@@ -927,7 +927,7 @@ function populateParameters(e, t) {
   const _ = i.replace(/_/g, "-"),
     w = {
       appId: "wxc53e069917cafc6a",
-      appName: "图秀",
+      appName: "片刻留光",
       appVersion: "1.0.0",
       appVersionCode: "100",
       appLanguage: getAppLanguage(_),
@@ -1050,7 +1050,7 @@ const getSystemInfo = {
         hostSDKVersion: o,
         hostTheme: i,
         appId: "wxc53e069917cafc6a",
-        appName: "图秀",
+        appName: "片刻留光",
         appVersion: "1.0.0",
         appVersionCode: "100",
         appLanguage: getAppLanguage(s)

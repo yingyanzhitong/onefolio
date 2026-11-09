@@ -1,6 +1,6 @@
 name: onefolio
 x-api: &api
-  image: onefolio-api:${API_VERSION:-0.4.31}
+  image: onefolio-api:${API_VERSION:-0.4.32}
   restart: unless-stopped
   env_file: .env.server
   read_only: true

@@ -23,7 +23,7 @@ const directory = 'evidence/visual-reference/2026-11-04';
       await fs.writeFile('backend/.tmp/account-history-before.json', JSON.stringify(await account()), {mode: 0o600});
       await mp.evaluate(value => {wx.setStorageSync('yingji.session', value); return true;}, session);
       const page = await mp.reLaunch('/packages/account/base-info'); await page.waitFor('.avatar-img');
-      await (await page.$$('.m-input input'))[0].input('映集登录验收');
+      await (await page.$$('.m-input input'))[0].input('片刻留光登录验收');
       await (await page.$('.avatar-img')).tap();
       result.nativeFileChooserRequested = true;
     } else {
@@ -53,13 +53,13 @@ const directory = 'evidence/visual-reference/2026-11-04';
       }
       const previous = await mp.currentPage(); assert.equal(previous.path, 'packages/account/base-info');
       await previous.waitFor('.avatar');
-      assert.equal(await (await previous.$$('.m-input input'))[0].value(), '映集登录验收');
+      assert.equal(await (await previous.$$('.m-input input'))[0].value(), '片刻留光登录验收');
       result.steps.push({action: '返回基本资料页保留头像和名称', passed: true});
       const before = JSON.parse(await fs.readFile('backend/.tmp/account-history-before.json')), after = await account();
       assert.equal(after.version, before.version + 1);
       assert.equal(after.quota.usedBytes, before.quota.usedBytes + bytes.length);
       assert.equal(after.quota.reservedBytes, 0);
-      assert.equal(after.home.name, '映集登录验收');
+      assert.equal(after.home.name, '片刻留光登录验收');
       result.quota = after.quota;
       result.steps.push({action: '保存仅增加一次配置版本且计入真实上传占用', passed: true});
       result.passed = true;

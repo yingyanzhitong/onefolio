@@ -101,7 +101,7 @@ if (!await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND nam
   await db.prepare(await readFile("migrations/0009_work_access.sql", "utf8")).run();
 const home = {
   id: "demo",
-  name: realCos ? "映集COS联调" : "映集本地联调",
+  name: realCos ? "片刻留光COS联调" : "片刻留光本地联调",
   synopsis: realCos ? "本机API与数据库，文件直传腾讯COS。" : "本地模拟环境，重启清空数据，不产生云账单。",
   logo: "",
   covers: [],

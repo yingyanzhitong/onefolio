@@ -47,7 +47,7 @@ async function main() {
       typeof __wxConfig === "undefined" ? [] : __wxConfig.pages));
     assert(Array.isArray(pages), "无法核对目标项目");
     for (const route of ["pages/home/index", "pages/portfolio/index", "pages/works/index", "pages/detail/index", "pages/about/index"])
-      assert(pages.includes(route), "当前自动化服务不是预期映集项目，停止操作");
+      assert(pages.includes(route), "当前自动化服务不是预期片刻留光项目，停止操作");
     const response = await fetch("http://127.0.0.1:8787/v1/public/homes/demo", {signal: AbortSignal.timeout(5000)});
     assert(response.ok, "本地主页接口不可用");
     const home = await response.json();

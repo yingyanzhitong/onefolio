@@ -416,7 +416,7 @@ test("社交资料局部保存、视频号规则与失败更新保持原字段",
 });
 const home = (id) => ({
   id,
-  name: "映集测试",
+  name: "片刻留光测试",
   synopsis: "测试数据",
   logo: "",
   covers: [],

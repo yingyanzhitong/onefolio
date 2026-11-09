@@ -1,4 +1,5 @@
 import {safeError} from "./observation";
+import {APP_NAME_EN} from "../../src/config/brand";
 interface GatewayEnv { DB: D1Database; D1_GATEWAY_TOKEN: string; API_VERSION?: string; }
 function authorized(actual: string, expected: string) {
   if (!expected || expected.length < 32 || actual.length !== expected.length) return false;
@@ -12,7 +13,7 @@ export default {
     const requestId = /^[a-f0-9]{32}$/.test(incoming) ? incoming : crypto.randomUUID().replaceAll("-", "");
     let dbDurationMs = 0;
     const log = (level: number, event: string, fields: Record<string, unknown> = {}) => console.log(JSON.stringify({
-      ...fields, level, time: new Date().toISOString(), service: "onefolio-db-gateway", instanceId: "db-gateway",
+      ...fields, level, time: new Date().toISOString(), service: `${APP_NAME_EN}-db-gateway`, instanceId: "db-gateway",
       version: env.API_VERSION || "0.4.0", requestId, event,
     }));
     const reply = (body: unknown, status = 200) => {

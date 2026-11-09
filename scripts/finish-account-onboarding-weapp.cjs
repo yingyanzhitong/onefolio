@@ -46,7 +46,7 @@ const directory = 'evidence/visual-reference/2026-11-04';
     page = await waitRoute('pages/home/index');
     await page.waitFor('.user-baseinfo'); await page.waitFor(1000);
     const after = await account();
-    assert.equal(after.home.name, '映集登录验收');
+    assert.equal(after.home.name, '片刻留光登录验收');
     assert.equal(after.home.phone, credentials.phone);
     assert(after.home.logo, '基本资料应持久化头像');
     assert.equal(after.quota.usedBytes, bytes.length);

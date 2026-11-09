@@ -37,7 +37,7 @@ const n = e.defineComponent({
         T(e)
       },
       p = e.ref(""),
-      f = e.ref("映集"),
+      f = e.ref("片刻留光"),
       x = e.ref({}),
       m = () => {
         u.value = !1, t.opusTopOrCancel(s.info.id, 1).then((i => {
@@ -85,7 +85,7 @@ const n = e.defineComponent({
           vipInfo: l
         } = i.store.state;
         if ([3, 4].includes(l) && 1 === t || 0 === t)
-          if (0 === t) v.value = t, p.value = "", f.value = "映集";
+          if (0 === t) v.value = t, p.value = "", f.value = "片刻留光";
           else {
             let i = null == (a = s.resXcx.data) ? void 0 : a.items[0];
             if (2 == (null == i ? void 0 : i.codeReviewStatus) && 1 == (null == i ? void 0 : i.releaseStatus)) v.value = t, p.value = null == (r = null == (n = x.value) ? void 0 : n.head_image_info) ? void 0 : r.head_image_url, f.value = null == (u = x.value) ? void 0 : u.nickname;

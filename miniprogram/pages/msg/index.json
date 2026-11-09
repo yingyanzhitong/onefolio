@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "映集",
+  "navigationBarTitleText": "片刻留光",
   "navigationStyle": "custom",
   "usingComponents": {
     "m-header": "../../components/m-header/index",

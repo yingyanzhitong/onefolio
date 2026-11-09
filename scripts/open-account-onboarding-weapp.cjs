@@ -34,7 +34,7 @@ const directory='evidence/visual-reference/2026-11-04';
   const response=await fetch('http://127.0.0.1:8787/v1/me',{headers:{Authorization:`Bearer ${session.token}`}});assert.equal(response.status,200);const account=await response.json();assert.equal(account.home.logo,'');
   await fs.writeFile('backend/.tmp/account-before-onboarding.json',JSON.stringify(account),{mode:0o600});
   await page.waitFor(1000);await shot('base-info-empty');await step('real-password-login-with-empty-logo-opens-onboarding');
-  await(await page.$('.global-btn')).tap();await(await page.$$('.m-input input'))[0].input('映集登录验收');
+  await(await page.$('.global-btn')).tap();await(await page.$$('.m-input input'))[0].input('片刻留光登录验收');
   await(await page.$('.avatar-img')).tap();result.nativeAvatarChooserRequested=true;
  }catch(error){result.failure=error.message;process.exitCode=1;
   try{if(previous!==undefined){await mp.evaluate(value=>{if(value)wx.setStorageSync('yingji.session',value);else wx.removeStorageSync('yingji.session');return true;},previous);await mp.reLaunch('/pages/home/index');result.sessionRestoredAfterFailure=true;}}catch(restore){result.restoreFailure=restore.message;}

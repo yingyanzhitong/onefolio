@@ -1,4 +1,5 @@
 import {createDesktopLogin, scanDesktopLogin, decideDesktopLogin, pollDesktopLogin, cancelDesktopLogin, denyDesktopLogin} from "./desktop-wechat";
+import {APP_NAME_EN} from "../../src/config/brand";
 import { randomToken, sha } from "./crypto";
 import {observe, safeError} from "./observation";
 import {desktopRequest} from "./desktop";
@@ -945,7 +946,7 @@ async function route(request: Request, env: Env) {
     return json({
       ok: true,
       version: env.API_VERSION,
-      service: "yingji-api",
+      service: `${APP_NAME_EN}-api`,
       environment: env.APP_ENV,
       media: {
         storage: "tencent-cos",

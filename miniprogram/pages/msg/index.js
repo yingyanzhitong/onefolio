@@ -92,7 +92,7 @@ const n = () => "../../components/m-header/index.js",
       }, e.unref(t.store).state.unReadMsgNum > 0 ? {
         i: e.t(e.unref(t.store).state.unReadMsgNum)
       } : {}, {
-        j: e.t(a.value.title || "欢迎使用映集"),
+        j: e.t(a.value.title || "欢迎使用片刻留光"),
         k: a.value.createTime
       }, a.value.createTime ? {
         l: e.t(a.value.createTime.split(" ")[0])

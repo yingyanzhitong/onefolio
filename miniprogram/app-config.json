@@ -161,14 +161,14 @@
   "page": {
     "pages/index/index.html": {
       "window": {
-        "navigationBarTitleText": "映集",
+        "navigationBarTitleText": "片刻留光",
         "navigationStyle": "custom",
         "backgroundColor": "#f5f5f5"
       }
     },
     "pages/msg/index.html": {
       "window": {
-        "navigationBarTitleText": "映集",
+        "navigationBarTitleText": "片刻留光",
         "navigationStyle": "custom"
       }
     },
@@ -269,7 +269,7 @@
     },
     "pages/sub-index/index-exclusive/liberal.html": {
       "window": {
-        "navigationBarTitleText": "映集"
+        "navigationBarTitleText": "片刻留光"
       }
     },
     "pages/sub-index/index-exclusive/regForm.html": {
@@ -742,7 +742,7 @@
     },
     "pages/common/introduce/index.html": {
       "window": {
-        "navigationBarTitleText": "映集",
+        "navigationBarTitleText": "片刻留光",
         "navigationStyle": "custom"
       }
     },
