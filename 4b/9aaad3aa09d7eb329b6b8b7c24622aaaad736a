@@ -1,0 +1,212 @@
+src/packages/account/notifications.config.ts
+  s_2164e37e4b2e2c::t_32803665623e62 1
+src/services/use-unread-count.ts
+  s_2164e37e4b2e2c::t_32803665623e62 1-6,10-12,16-17,19,24-27,29-33,35
+  s_e4858e19c264af::t_df5c621342f098 7,9,13-15,18,20-23,28,34
+  s_e4858e19c264af::t_8ed2d74952d0a3 8
+src/pages/visitors/index.tsx
+  s_e4858e19c264af::t_e97dca8b59873f 6-7,12,20-21,27-32,37,41-43,45-46,50,53-65,69-71,73,76-78,81,83
+  s_e4858e19c264af::t_5a69f013683222 3,94-96
+src/app.config.ts
+  s_e4858e19c264af::t_e97dca8b59873f 43,45
+backend/deploy/README.md
+  s_e4858e19c264af::t_eed1b05f9a235b 3
+backend/src/visitor-settings.ts
+  s_e4858e19c264af::t_bf76dcfdf80710 1-44
+backend/migrations/0015_notifications.sql
+  s_2164e37e4b2e2c::t_666525d9c372f5 1-13
+src/services/api.ts
+  s_2164e37e4b2e2c::t_d1d0a78ddbeb8f 46-49,51,126-131
+  s_e4858e19c264af::t_e97dca8b59873f 82
+backend/src/visitors.ts
+  s_e4858e19c264af::t_2243c1476f7f39 4,12-13,17,34,36-39,44-45,49
+scripts/test-visitor-settings.cjs
+  s_e4858e19c264af::t_37c5ceefda86f4 111-125
+  s_e4858e19c264af::t_69d3a35253757e 42
+  s_e4858e19c264af::t_0b0343ed81ef19 9,22,65,70,78,81
+  s_e4858e19c264af::t_4e4167281745a0 1-8,10-21,23-34,36-41,43-46,48-64,66-69,71-77,79-80,82-110
+  s_e4858e19c264af::t_123a217668ec24 35,47
+src/components/WorkbenchDrawer.tsx
+  s_2164e37e4b2e2c::t_74d81a19d05c06 4,17-18,35
+backend/src/account-security.ts
+  s_e4858e19c264af::t_e97dca8b59873f 119,123-125
+src/components/WorkbenchTabbar.scss
+  s_2164e37e4b2e2c::t_b8f158952a334f 104-108,110,123-124,130-132,138-139,145,147-149,155,199,201
+  s_2164e37e4b2e2c::t_0ea533b1836b93 7-10,30,102-103,111-119
+  s_2164e37e4b2e2c::t_b60593a8a951f1 120
+scripts/test-workbench-sharing.cjs
+  s_2164e37e4b2e2c::t_b6bf181c7938c5 38-39
+  s_2164e37e4b2e2c::t_6ac43b70144552 32,34
+backend/migrations/0016_visitor_settings.sql
+  s_e4858e19c264af::t_bf76dcfdf80710 1-17
+src/types/visitors.ts
+  s_e4858e19c264af::t_e97dca8b59873f 8
+scripts/test-notifications-state.cjs
+  s_e4858e19c264af::t_97946672dce757 14,16,19,34,43,54-126
+  s_e4858e19c264af::t_a10da0bae25bd4 1-13,15,17-18,20-33,35-42,44-53
+src/components/WorkbenchHeader.scss
+  s_2164e37e4b2e2c::t_b8f158952a334f 42-45
+  s_2164e37e4b2e2c::t_686367904640c5 1-41,46-72
+src/packages/visitor/settings.tsx
+  s_e4858e19c264af::t_32734a494651a6 37
+  s_e4858e19c264af::t_53a603950ba577 1-36,38-52
+src/components/WorkbenchTabbar.tsx
+  s_2164e37e4b2e2c::t_0ea533b1836b93 16
+  s_2164e37e4b2e2c::t_b8f158952a334f 8-10,12,17-19
+  s_2164e37e4b2e2c::t_00351f22ea0d54 3,6,11,13
+src/components/WorkbenchHeader.tsx
+  s_2164e37e4b2e2c::t_686367904640c5 1-5,7-16,18-29,31-45
+  s_e4858e19c264af::t_df5c621342f098 6,17,30
+src/services/notifications.ts
+  s_2164e37e4b2e2c::t_32803665623e62 1-54
+src/pages/home/original.scss
+  s_2164e37e4b2e2c::t_38a572e9c7c4bd 21-22,25-26,28-30,32-33
+  s_2192b0802168f7::t_72ab7b098dd3ec 8-15
+backend/src/notifications.ts
+  s_2164e37e4b2e2c::t_666525d9c372f5 1-68
+src/packages/visitor/settings.scss
+  s_e4858e19c264af::t_0b0343ed81ef19 3,15,17,28-31
+  s_e4858e19c264af::t_a71ebd4ccfa02f 1-2
+  s_e4858e19c264af::t_fa735a717e1e7a 4-6,12-14
+  s_e4858e19c264af::t_f1b57922e43297 16
+  s_e4858e19c264af::t_a1658055ffa583 18-20,25-27
+  s_e4858e19c264af::t_17632471b013c3 32-34
+  s_e4858e19c264af::t_3cdb240f0dc455 7-11,21-24,35-36
+backend/src/work-password.ts
+  s_e4858e19c264af::t_2243c1476f7f39 5,30,41
+src/services/use-account.ts
+  s_2164e37e4b2e2c::t_686367904640c5 1-21
+src/packages/schedule/index.tsx
+  s_2164e37e4b2e2c::t_4e7921070f512b 7
+  s_2164e37e4b2e2c::t_a000b6cb896a52 1-2,4-6,8
+src/components/Workbench.tsx
+  s_2164e37e4b2e2c::t_74d81a19d05c06 99,108
+  s_2164e37e4b2e2c::t_0ea533b1836b93 26
+  s_2164e37e4b2e2c::t_0ebd0c4f059f89 103
+  s_2164e37e4b2e2c::t_38a572e9c7c4bd 116
+  s_2164e37e4b2e2c::t_d1d0a78ddbeb8f 4-5,7,31-32,75-80,109,112
+  s_2164e37e4b2e2c::t_eb54caa3a5d720 115
+  s_2164e37e4b2e2c::t_955aa19cc45005 6,9,29-30,90,102,123-125
+scripts/test-account-auth.cjs
+  s_2164e37e4b2e2c::t_b6bf181c7938c5 150-166,168-175,178
+  s_e4858e19c264af::t_fa4d5d8857cb7e 29,38,167,176-177,179-186
+src/packages/account/notifications.scss
+  s_2164e37e4b2e2c::t_32803665623e62 1-25
+scripts/verify-weapp.py
+  s_2164e37e4b2e2c::t_88fe54db0a99e6 33-35,47
+  s_2164e37e4b2e2c::t_3801665c5d3965 42
+src/packages/visitor/index.tsx
+  s_2164e37e4b2e2c::t_3801665c5d3965 33
+backend/src/index.ts
+  s_e4858e19c264af::t_76c8820cc29864 18-19,1005-1013,1018,1021,1027,1049-1057
+src/services/visitors.ts
+  s_e4858e19c264af::t_bf76dcfdf80710 29-36
+src/packages/account/notifications.tsx
+  s_2164e37e4b2e2c::t_32803665623e62 1-38,40-48,50-55,57-80
+  s_2164e37e4b2e2c::t_9bf089439c8ca6 39,49,56
+backend/src/node-media.ts
+  s_e4858e19c264af::t_ca14734eac0087 19,22-25
+src/components/WorkbenchDrawer.scss
+  s_2164e37e4b2e2c::t_d1d0a78ddbeb8f 2,29-30,34-35,39-40,44-45
+  s_2164e37e4b2e2c::t_19c4fbdbaeabbb 27
+src/components/ScheduleCalendar.tsx
+  s_2164e37e4b2e2c::t_0ebd0c4f059f89 52
+  s_2164e37e4b2e2c::t_d7d7bed7fbcdfa 1-51,53-83
+backend/test/runtime.test.mjs
+  s_e4858e19c264af::t_bb8e76d47fc6d8 202-215
+backend/src/likes.ts
+  s_e4858e19c264af::t_2243c1476f7f39 7,9-10,22,34,51,61
+CHANGELOG.md
+  s_2164e37e4b2e2c::t_38a572e9c7c4bd 11-14
+  s_2164e37e4b2e2c::t_103b3dbebb1bd4 22-25,31
+  s_2164e37e4b2e2c::t_87a15283713ab0 26
+  s_e4858e19c264af::t_a8aacfd3083773 1-10,15-21,27-30
+config/index.ts
+  s_2164e37e4b2e2c::t_3801665c5d3965 42-45,47
+src/pages/visitors/original.scss
+  s_e4858e19c264af::t_e97dca8b59873f 352-364
+  s_e4858e19c264af::t_123a217668ec24 366
+  s_e4858e19c264af::t_572129dfccd88e 118-122,373
+  s_e4858e19c264af::t_255f610f88b4d4 350-351
+  s_e4858e19c264af::t_a2d92cc021d8cd 365
+  s_e4858e19c264af::t_6cc4b00352cdbb 367-372
+docs/设计风格迁移与产品闭环建议-1.0.0.html
+  s_e4858e19c264af::t_5f33ae5329c9dd 1-3,6-67
+  s_e4858e19c264af::t_eed1b05f9a235b 5
+  s_e4858e19c264af::t_8b56d58db0948f 4
+src/services/home.ts
+  s_e4858e19c264af::t_e97dca8b59873f 1-2,6,48-52,62-68
+README.md
+  s_e4858e19c264af::t_424f6799677319 7
+backend/package-lock.json
+  s_e4858e19c264af::t_40e4bb6719573c 3,9
+backend/package.json
+  s_e4858e19c264af::t_970ea9bd6e60a5 3
+backend/scripts/build-node.mjs
+  s_2164e37e4b2e2c::t_73cccb366f39dd 3
+backend/test/api.test.mjs
+  s_e4858e19c264af::t_86dbe74c04f0e8 2739-2856
+package-lock.json
+  s_e4858e19c264af::t_de4fab30c46bc2 3,9
+package.json
+  s_e4858e19c264af::t_7f2b566221f8d5 3
+scripts/test-schedule-calendar-source.cjs
+  s_2164e37e4b2e2c::t_b9dacebb16c93c 1
+scripts/test-visitors.cjs
+  s_e4858e19c264af::t_56bfd05e8158bd 19
+src/components/ScheduleCalendar.scss
+  s_2164e37e4b2e2c::t_e408b52cafb172 1,54-60,201,204-435
+src/packages/schedule/api.ts
+  s_2164e37e4b2e2c::t_ab97e068a9cd8e 17,21-25
+src/packages/services/detail.tsx
+  s_2164e37e4b2e2c::t_ae9f8f60a1ea65 15-18
+src/packages/visitor/blacklist.config.ts
+  s_e4858e19c264af::t_771dc68c444b77 1
+src/packages/visitor/blacklist.tsx
+  s_e4858e19c264af::t_c5ce74b1ddfbdf 1-54
+src/packages/visitor/login.config.ts
+  s_e4858e19c264af::t_908ad81af85b1b 1
+src/packages/visitor/login.tsx
+  s_e4858e19c264af::t_d7a927d7a4aae8 1-28
+src/packages/visitor/settings.config.ts
+  s_e4858e19c264af::t_26745d3d86cf03 1
+src/pages/messages/index.tsx
+  s_2164e37e4b2e2c::t_0e2248f523f32d 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4b9aaad3aa09d7eb329b6b8b7c24622aaaad736a",
+  "prompts": {},
+  "logical_commit_id": "4b9aaad3aa09d7eb329b6b8b7c24622aaaad736a",
+  "sessions": {
+    "s_2164e37e4b2e2c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1b093-25b9-7411-9508-829f0ca8f0e3",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 6289,
+      "total_deletions": 903
+    },
+    "s_2192b0802168f7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1bf78-ad12-7223-b06c-8080f6a4a80d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>"
+    },
+    "s_e4858e19c264af": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c010-9e61-7fd3-b5e4-09607bedaebd",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 477,
+      "total_deletions": 48
+    }
+  }
+}
