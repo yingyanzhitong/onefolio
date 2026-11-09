@@ -26,3 +26,11 @@ export function mergeVisitorGroups(previous: VisitorGroup[], incoming: VisitorGr
   }
   return groups;
 }
+
+export interface VisitorSettings {loginRequired: boolean; phoneRequired: boolean;}
+export interface BlockedVisitor {id: string; name: string; avatarUrl: string; createdAt: number;}
+export const getVisitorSettings = () => api<VisitorSettings>("/v1/me/visitor-settings");
+export const saveVisitorSettings = (loginRequired: boolean) => api<VisitorSettings>("/v1/me/visitor-settings", "PATCH", {loginRequired});
+export const getVisitorBlocks = () => api<{items: BlockedVisitor[]}>("/v1/me/visitor-blocks");
+export const blockVisitor = (visitorId: string) => api("/v1/me/visitor-blocks", "POST", {visitorId});
+export const unblockVisitor = (id: string) => api(`/v1/me/visitor-blocks/${encodeURIComponent(id)}`, "DELETE");

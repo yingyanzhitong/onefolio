@@ -30,18 +30,20 @@ config=json.loads((dist/'app.json').read_text())
 packages=config.get('subPackages',config.get('subpackages',[]))
 package_roots=[package['root'].rstrip('/')+'/' for package in packages]
 main_size=sum(p.stat().st_size for p in dist.rglob('*') if p.is_file() and not any(str(p.relative_to(dist)).startswith(prefix) for prefix in package_roots))
-assert main_size<2*1024*1024, f'主包超过2MiB: {main_size}'
+# 微信正式打包还会追加运行文件，预留32KiB并继续用CLI预览复核实际包体积。
+main_reserve=32*1024
+assert main_size+main_reserve<2*1024*1024, f'主包需要保留32KiB打包余量: {main_size}'
 package_sizes={prefix:sum(p.stat().st_size for p in (dist/prefix).rglob('*') if p.is_file()) for prefix in package_roots}
 assert all(value<2*1024*1024 for value in package_sizes.values()), f'分包超过2MiB: {package_sizes}'
 assert config['pages'][0]=='pages/home/index'
 static_references=set()
 for path in [*(root/'src').rglob('*.ts'),*(root/'src').rglob('*.tsx')]:
     text=path.read_text()
-    static_references.update(re.findall(r'''["']((?:/static|/packages/(?:media|account|collaboration|works)/static)/[\w/.-]+\.(?:png|jpg|jpeg|svg|webp))["']''',text))
+    static_references.update(re.findall(r'''["']((?:/static|/packages/(?:media|account|collaboration|works|services|visitor)/static)/[\w/.-]+\.(?:png|jpg|jpeg|svg|webp))["']''',text))
     for forbidden in ['api.toshow','image.toshow','myqcloud.com','ghp_','SecretId','SecretKey','AppSecret']:
         assert forbidden not in text, f'前端不应包含生产域名或服务端凭证: {path.name}: {forbidden}'
 missing_assets=sorted(name for name in static_references if not (dist/name.lstrip('/')).is_file())
 assert not missing_assets, f'编译产物缺少静态图片: {missing_assets}'
-result.update({'passed':True,'wxmlFiles':len(wxml),'wxssFiles':len(wxss),'jsFiles':len(list(dist.rglob('*.js'))),'totalBytes':size,'mainPackageBytes':main_size,'subPackageBytes':package_sizes,'pages':config['pages'],'subPackages':packages,'literalStaticAssetsVerified':len(static_references)})
+result.update({'passed':True,'wxmlFiles':len(wxml),'wxssFiles':len(wxss),'jsFiles':len(list(dist.rglob('*.js'))),'totalBytes':size,'mainPackageBytes':main_size,'mainPackageReserveBytes':main_reserve,'subPackageBytes':package_sizes,'pages':config['pages'],'subPackages':packages,'literalStaticAssetsVerified':len(static_references)})
 (root/'evidence/taro-migration/verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({k:v for k,v in result.items() if k!='checks'},ensure_ascii=False,indent=2))

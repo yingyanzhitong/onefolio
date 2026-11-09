@@ -14,12 +14,15 @@ export const failure = (e: unknown) => notice((e as Error).message || "操作失
 export const go = (path: string) => void Taro.navigateTo({url: `/packages/schedule/${path}`}).catch(failure);
 export const today = () => {const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;};
 export const defaultSettings = (): Settings => ({openSchedule:"1;2;3;4;5;6;7",dailySingleQuantity:10,onlineBooking:0,cusSessions:[]});
-export function useScheduleData<T>(load: () => Promise<T>) {
+export function useScheduleData<T>(load: () => Promise<T>, active?: boolean) {
   const [value, setValue] = useState<T | null>(null), [error, setError] = useState(""), version = useRef(0), token = useRef("");
   async function reload() {const current = session()?.token || "", n = ++version.current;if (current !== token.current) setValue(null);token.current=current;setError("");try {const v=await load();if(n===version.current&&current===session()?.token)setValue(v);}catch(e){if(n===version.current)setError((e as Error).message);}}
   useEffect(()=>()=>{version.current++;},[]);
-  useDidShow(() => {void reload();});
-  return {value, setValue, error, reload};
+  useEffect(() => {
+    if (active && (!value || token.current !== session()?.token)) void reload();
+  }, [active]);
+  useDidShow(() => {if (active !== false) void reload();});
+  return {value: token.current === session()?.token ? value : null, setValue, error, reload};
 }
 export const emptySchedule = (): Schedule => ({customerName:"",phone:"",typeId:"",typeName:"",servicePackageId:"",servicePackageName:"",servicePlace:"",lat:"",lon:"",startTime:today()+" 00:00:00",isPending:0,amount:0,paidAmount:0,unpaidAmount:0,isSettle:0,remark:"",remarkImages:[]});
 export const payload = (row: Schedule) => {

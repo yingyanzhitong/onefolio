@@ -1,9 +1,9 @@
-import Taro, {useRouter} from "@tarojs/taro";
-import { useEffect, useState } from "react";
+import Taro, {useDidShow, useRouter} from "@tarojs/taro";
+import { useEffect, useRef, useState } from "react";
 import { demoHome } from "../data/demo";
 import type { HomePage, TemplateId } from "../types/home";
 
-import { API_BASE_URL, api, getAccount, session } from "./api";
+import { API_BASE_URL, api, ApiRequestError, getAccount, session } from "./api";
 export { API_BASE_URL } from "./api";
 export function isTemplateId(id: number): id is TemplateId {
   return Number.isInteger(id) && id >= 1 && id <= 10;
@@ -45,6 +45,11 @@ export function useHome(id?: string, ownerPreview = false) {
   const [home, setHome] = useState<HomePage | null>(null);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const lastToken = useRef(session()?.token);
+  useDidShow(() => {
+    const token = session()?.token;
+    if (lastToken.current !== token) {lastToken.current = token; setAttempt(value => value + 1);}
+  });
   useEffect(() => {
     let active = true;
     setError("");
@@ -54,7 +59,13 @@ export function useHome(id?: string, ownerPreview = false) {
         if (active) setHome(data);
       })
       .catch((e: Error) => {
-        if (active) setError(e.message || "暂时无法连接");
+        if (!active) return;
+        setError(e.message || "暂时无法连接");
+        if (e instanceof ApiRequestError && e.errorCode === "VISITOR_LOGIN_REQUIRED") {
+          void Taro.showModal({title: "访客授权登录", content: "该主页已开启访客授权登录，登录后可继续浏览。", confirmText: "去登录"})
+            .then(answer => {if (active && answer.confirm) return Taro.navigateTo({url: "/packages/visitor/login"});})
+            .catch(() => {});
+        }
       });
     return () => {
       active = false;

@@ -199,3 +199,17 @@ test('访客记忆访问只签目标主页COS路径，不把当前登录账号�
   const output=await signMediaResponse(value,'/v1/me/work-access/owner/work-id','Bearer '+'b'.repeat(64),env,false);
   assert(new URL(output.work.images[0]).searchParams.has('q-signature'));assert.equal(output.work.images[1],value.work.images[1]);
 });
+
+test('访客记录与黑名单签发关联访客的发布区头像，其他字段和暂存图保持权限边界', async () => {
+  const origin='https://onefolio-test-1234567890.cos.ap-shanghai.myqcloud.com';
+  const env={COS_BUCKET:'onefolio-test-1234567890',COS_REGION:'ap-shanghai',COS_SECRET_ID:'test',COS_SECRET_KEY:'test',DB:{prepare:()=>({bind:()=>({first:async()=>({tenant_id:'owner'})})})}};
+  const avatar=origin+'/yingji/published/visitor/logo.jpg';
+  const data={items:[{avatarUrl:avatar,other:avatar},{avatarUrl:origin+'/yingji/staging/visitor/logo.jpg'}]};
+  for (const path of ['/v1/me/visitors?page=1','/v1/me/visitor-blocks']) {
+    const signed=await signMediaResponse(data,path,'Bearer '+'a'.repeat(64),env,false);
+    assert(new URL(signed.items[0].avatarUrl).searchParams.has('q-signature'));
+    assert.equal(signed.items[0].other,avatar);
+    assert.equal(signed.items[1].avatarUrl,data.items[1].avatarUrl);
+  }
+  assert.deepEqual(await signMediaResponse(data,'/v1/me','Bearer '+'a'.repeat(64),env,false),data);
+});

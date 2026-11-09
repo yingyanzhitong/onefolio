@@ -39,8 +39,12 @@ const config: UserConfigExport = {
   plugins: ["@tarojs/plugin-platform-weapp"],
   copy: {
     patterns: [
+      { from: "src/assets/original/reference/personal-background.jpg", to: `${outputRoot}/packages/visitor/static/personal-background.jpg` },
+      { from: "src/assets/original/reference/service-detail", to: `${outputRoot}/packages/services/static/detail` },
+      { from: "src/packages/schedule/assets/add.png", to: `${outputRoot}/static/schedule-add.png` },
+      { from: "src/packages/schedule/assets/search.png", to: `${outputRoot}/static/schedule-search.png` },
       { from: "src/packages/schedule/assets", to: `${outputRoot}/packages/schedule/static` },
-      { from: "src/assets/original", to: `${outputRoot}/static`, ignore: ["**/reference/visitors-background.png"] },
+      { from: "src/assets/original", to: `${outputRoot}/static`, ignore: ["**/reference/visitors-background.png", "**/reference/service-detail/**", "**/reference/personal-background.jpg"] },
       { from: "src/assets/demo", to: `${outputRoot}/demo` },
       { from: "src/packages/membership/assets", to: `${outputRoot}/packages/membership/static` },
       { from: "src/packages/media/assets", to: `${outputRoot}/packages/media/static` },

@@ -15,6 +15,8 @@ import {storageInfo, requestStorage, cancelStorage} from "./storage";
 import {cleanupReleasedMedia, deleteWorkAndReleaseMedia, mediaReleaseEnabled} from "./media-lifecycle";
 import {ownerHome, ownerWork, setWorkPassword, unlockWork, rememberedWorkAccess} from "./work-password";
 import { recordVisit, visitorReport } from "./visitors";
+import {visitorSettings, updateVisitorSettings, requireVisitorAccess, visitorBlocks, blockVisitor, unblockVisitor} from "./visitor-settings";
+import {notificationSummary, notificationList, readNotifications} from "./notifications";
 import { templateCatalog } from "./templates";
 import { guideAssets } from "./guide";
 import { collaborationInfo } from "./collaboration";
@@ -1000,20 +1002,29 @@ async function route(request: Request, env: Env) {
       .run();
     return json({ ok: true });
   }
+  const visitorHome = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})(?:\/|$)/);
+  let visitorActor: string | undefined;
+  if (visitorHome) {
+    if (request.headers.has("authorization")) {
+      try {visitorActor = (await tenantFor(request, env)).id;}
+      catch (failure) {if (!(failure instanceof ApiError && failure.status === 401)) throw failure;}
+    }
+    await requireVisitorAccess(env, visitorHome[1], visitorActor);
+  }
   const publicMatch = path.match(
     /^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})$/,
   );
   if (publicMatch && request.method === "GET") {
-    return json(await publishedHome(env, publicMatch[1]));
+    return json(await publishedHome(env, publicMatch[1], visitorActor));
   }
   const workUnlock = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/works\/([a-zA-Z0-9_-]{1,100})\/unlock$/);
-  if (workUnlock && request.method === "POST") return json(await unlockWork(request, env, workUnlock[1], workUnlock[2], await body(request)));
+  if (workUnlock && request.method === "POST") return json(await unlockWork(request, env, workUnlock[1], workUnlock[2], await body(request), visitorActor));
   const likesShare = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/likes\/([a-f0-9]{64})$/);
   if (likesShare && request.method === "GET")
     return json(await sharedLikes(env, likesShare[1], likesShare[2], new URL(request.url)));
   const visit = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/visits$/);
   if (visit && request.method === "POST") {
-    const result = await recordVisit(env, visit[1], await body(request));
+    const result = await recordVisit(env, visit[1], await body(request), visitorActor);
     return json(result, result.duplicate ? 200 : 201);
   }
   if (path.startsWith("/v1/desktop/")) {
@@ -1035,6 +1046,15 @@ async function route(request: Request, env: Env) {
   }
   if (path.startsWith("/v1/me")) {
     const tenant = await tenantFor(request, env);
+    if (path === "/v1/me/visitor-settings" && request.method === "GET") return json(await visitorSettings(env, tenant.id));
+    if (path === "/v1/me/visitor-settings" && request.method === "PATCH") return json(await updateVisitorSettings(env, tenant, await body(request)));
+    if (path === "/v1/me/visitor-blocks" && request.method === "GET") return json(await visitorBlocks(env, tenant));
+    if (path === "/v1/me/visitor-blocks" && request.method === "POST") return json(await blockVisitor(env, tenant, await body(request)));
+    const visitorBlock = path.match(/^\/v1\/me\/visitor-blocks\/([a-zA-Z0-9_-]{1,80})$/);
+    if (visitorBlock && request.method === "DELETE") return json(await unblockVisitor(env, tenant, visitorBlock[1]));
+    if (path === "/v1/me/notifications/summary" && request.method === "GET") return json(await notificationSummary(env, tenant));
+    if (path === "/v1/me/notifications" && request.method === "GET") return json(await notificationList(env, tenant, new URL(request.url)));
+    if (path === "/v1/me/notifications/read" && request.method === "POST") return json(await readNotifications(env, tenant, await body(request)));
     if (path === "/v1/me/feedback/images" && request.method === "POST")
       return json(await reserveFeedbackImage(env, tenant, await body(request)), 201);
     const feedbackImage = path.match(/^\/v1\/me\/feedback\/images\/([a-f0-9-]{36})\/complete$/);

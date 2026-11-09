@@ -26,7 +26,7 @@ function apiModule(env={}, platform='devtools', options={}) {
  vm.runInNewContext(compile('src/services/invitation-context.ts'),{exports:invitationModule.exports,require:()=>({__esModule:true,default:taro})});
  vm.runInNewContext(compile('src/services/api.ts'),{
   exports:result.exports,
-  require:name=>name==='./invitation-context'?invitationModule.exports:({__esModule:true,default:taro}),
+  require:name=>name==='./invitation-context'?invitationModule.exports:name==='./diagnostics'?{setDiagnosticAccount(){},recordRequest(){}}:({__esModule:true,default:taro}),
   process:{env:{TARO_APP_API_BASE_URL:'https://local.invalid',...env}},
  });
  return {
@@ -35,6 +35,7 @@ function apiModule(env={}, platform='devtools', options={}) {
   stored:()=>stored,
   invitation:()=>invitation,
   respond:value=>resolve(value),
+  pendingResponse:()=>resolve,
   request:()=>requestOptions,
   debugCalls:()=>debugCalls,
  };
@@ -146,4 +147,41 @@ test('有头像进入工作台，缺头像进入基本资料页',async()=>{
   return {getAccount:async()=>({home:{logo}})};
  }});
  await value.exports.enterAccount();assert.equal(route,'/packages/account/base-info');logo='avatar';await value.exports.enterAccount();assert.equal(route,'/pages/home/index');
+});
+
+test('账号资料缓存随会话隔离，请求失败保留资料且退出登录清空',async()=>{
+ const value=apiModule();
+ assert.equal(value.api.cachedAccount(),null);
+ const account={home:{id:'fixture',name:'缓存账号'},plan:'basic'};
+ const first=value.api.getAccount();value.respond({statusCode:200,data:account});await first;
+ assert.equal(value.api.cachedAccount(),account);
+ const failure=value.api.getAccount();value.respond({statusCode:503,data:{error:{message:'暂时不可用'}}});await assert.rejects(failure);
+ assert.equal(value.api.cachedAccount(),account);
+ value.replace({token:'another-session',expiresAt:Date.now()/1000+60});
+ assert.equal(value.api.cachedAccount(),null);
+ value.api.logoutLocal();assert.equal(value.api.cachedAccount(),null);
+});
+
+test('旧会话的迟到响应不能覆盖新账号缓存，401清除当前资料',async()=>{
+ const value=apiModule();
+ const old=value.api.getAccount(), respondOld=value.pendingResponse();
+ value.replace({token:'new-session',expiresAt:Date.now()/1000+60});
+ const fresh=value.api.getAccount(), account={home:{id:'new'}};
+ value.respond({statusCode:200,data:account});await fresh;
+ respondOld({statusCode:200,data:{home:{id:'old'}}});await old;
+ assert.equal(value.api.cachedAccount(),account);
+ const denied=value.api.getAccount();value.respond({statusCode:401,data:{error:{message:'会话失效'}}});await assert.rejects(denied);
+ assert.equal(value.api.session(),null);assert.equal(value.api.cachedAccount(),null);
+});
+
+test('公开主页请求携带当前访客会话，匿名访问保持可用，拒绝访问不清除有效会话', async () => {
+ const value=apiModule();
+ let request=value.api.api('/v1/public/homes/other','GET',undefined,false);
+ assert.equal(value.request().header.Authorization,'Bearer old-session');
+ value.respond({statusCode:403,data:{error:{code:'VISITOR_BLOCKED',message:'暂时无法访问'}}});
+ await assert.rejects(request,/暂时无法访问/);assert.equal(value.stored().token,'old-session');
+ value.replace(null);
+ request=value.api.api('/v1/public/homes/other','GET',undefined,false);
+ assert.equal(value.request().header.Authorization,undefined);
+ value.respond({statusCode:200,data:{}});await request;
 });

@@ -20,7 +20,6 @@ function originalShare(home, loggedIn) {
 
 function workbenchShare(home) {
   let callback;
-  let stateIndex = 0;
   const hooks = {useDidHide() {}, useLoad() {}, usePageScroll() {}, useDidShow() {}, useShareAppMessage: fn => {callback = fn;}};
   const taro = {getWindowInfo: () => ({statusBarHeight: 47}), getMenuButtonBoundingClientRect: () => ({top: 55, height: 32, width: 87})};
   const urls = {exports: {}};
@@ -30,11 +29,14 @@ function workbenchShare(home) {
   const imports = {
     '@tarojs/taro': {__esModule: true, default: taro, ...hooks},
     '@tarojs/components': {},
-    react: {useEffect() {}, useRef: value => ({current: value}), useState: value => [stateIndex++ === 0 ? home ? {home, plan: 'basic'} : null : value, () => {}]},
+    react: {useEffect() {}, useRef: value => ({current: value}), useState: value => [typeof value === 'function' ? value() : value, () => {}]},
     'react/jsx-runtime': {jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props})},
+    './WorkbenchHeader': {workbenchContentTop: () => 93},
     '../domain/sharing': sharing,
     '../domain/image-url': urls.exports,
     '../config/brand': {APP_NAME: '片刻留光'},
+    '../services/use-account': {useAccount: () => [home ? {home, plan: 'basic'} : null, () => {}]},
+    '../services/api': {session: () => home ? {token: 'fixture'} : null},
   };
   const exports = {};
   const compiled = ts.transpileModule(fs.readFileSync('src/components/Workbench.tsx', 'utf8'), {compilerOptions: {module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX}}).outputText;

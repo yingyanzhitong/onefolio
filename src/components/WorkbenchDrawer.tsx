@@ -1,7 +1,7 @@
 import {imageUrl} from "../domain/image-url";
 import { useEffect, useState } from "react";
 import { Image, View } from "@tarojs/components";
-import type { Account } from "../services/api";
+import {session, type Account} from "../services/api";
 import {APP_NAME} from "../config/brand";
 import {membershipLabel} from "../domain/membership";
 import "./WorkbenchDrawer.scss";
@@ -14,7 +14,8 @@ export default function WorkbenchDrawer({visible, account, onClose, onAction}: {
     return () => clearTimeout(timer);
   }, [visible]);
   if (!rendered) return null;
-  const plan = account && account.home.memberStatus !== 0 ? ({basic: "初级版VIP", advanced: "高级版VIP", professional: "专业版VIP", team: "团队版VIP"}[account.plan] || "未开通VIP") : "未开通VIP";
+  const authenticated = Boolean(session());
+  const plan = account && account.home.memberStatus !== 0 ? ({basic: "初级版VIP", advanced: "高级版VIP", professional: "专业版VIP", team: "团队版VIP"}[account.plan] || "未开通VIP") : authenticated && !account ? "会员信息待加载" : "未开通VIP";
   function row(action: Action, title: string, icon?: string, extra?: string) {
     return <View className="horitical-wrap" key={action}><View className="horitical-item" onClick={() => onAction(action)}>
       {title && <View className="horitical-item__left">{icon && <Image className="icon" mode="widthFix" src={icon} />}{title}</View>}
@@ -31,7 +32,7 @@ export default function WorkbenchDrawer({visible, account, onClose, onAction}: {
       <View className="m-left-content">
         <View className="user-baseinfo" onClick={() => onAction("overview")}>
           <View className="m-avatar"><Image className="avatar" mode="aspectFill" src={imageUrl(account?.home.logo || "/static/reference/default-avatar.png", 200)} /></View>
-          <View className="user-content"><View className="name">{account?.home.name || "游客"}</View>{!account && <View className="label">点击登录</View>}</View>
+          <View className="user-content"><View className="name">{account?.home.name || (authenticated ? "资料待加载" : "游客")}</View>{!authenticated && <View className="label">点击登录</View>}</View>
         </View>
         <View className="vip-info" onClick={() => onAction("member")}>
           <View className="vip-info__wrap"><View className="vip-info__left"><View className="name">{plan}</View><View className="dateline">{account ? membershipLabel(account.plan, account.home) : "开通会员解锁专属服务"}</View></View><View className="btn">会员中心</View></View>

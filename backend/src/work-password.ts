@@ -2,6 +2,7 @@ import {hashPassword, verifyPassword} from "./password";
 import {sha} from "./crypto";
 import {ApiError, now, requireValue, type Env, type HomePage} from "./types";
 import type {Work} from "../../src/types/home";
+import {requireVisitorAccess} from "./visitor-settings";
 
 type StoredWork = Work & {accessPasswordHash?: string};
 export function ownerWork(work: StoredWork): Work {
@@ -26,6 +27,7 @@ export function setWorkPassword(home: HomePage, work: StoredWork, input: unknown
   if (home.shareCover && work.images.includes(home.shareCover)) home.shareCover = "";
 }
 export async function rememberedWorkAccess(env: Env, actorId: string, homeId: string, workId: string) {
+  await requireVisitorAccess(env, homeId, actorId);
   const row = await env.DB.prepare(`SELECT t.home_json,a.credential_hash FROM tenants t
     LEFT JOIN work_access a ON a.home_id=t.id AND a.actor_id=? AND a.work_id=?
     WHERE t.id=? AND t.published=1`).bind(actorId, workId, homeId)
@@ -36,6 +38,7 @@ export async function rememberedWorkAccess(env: Env, actorId: string, homeId: st
   return {granted: true, work: {...ownerWork(work), locked: false}};
 }
 export async function unlockWork(request: Request, env: Env, homeId: string, workId: string, input: Record<string, unknown>, actorId?: string) {
+  await requireVisitorAccess(env, homeId, actorId);
   requireValue(Object.keys(input).length === 1 && typeof input.password === "string" && /^[A-Za-z0-9]{1,6}$/.test(input.password), "请输入1至6位访问密码");
   const tenant = await env.DB.prepare("SELECT home_json FROM tenants WHERE id=? AND published=1").bind(homeId).first<{home_json: string}>();
   const work = tenant && (JSON.parse(tenant.home_json) as HomePage).works.find(item => item.id === workId) as StoredWork | undefined;

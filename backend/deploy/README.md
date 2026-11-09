@@ -1,6 +1,6 @@
 # 腾讯云轻量服务器 Docker 部署
 
-当前版本0.4.30。服务器 `43.142.59.122`（上海、2核4GB），目录 `/opt/onefolio`。使用Docker Compose运行两个 Fastify＋Pino API容器和一个Nginx入口，没有安装Kubernetes。
+发布版本由`backend/package.json`管理，线上状态通过`npm run deploy:server -- --check`核对。服务器 `43.142.59.122`（上海、2核4GB），目录 `/opt/onefolio`。使用Docker Compose运行两个 Fastify＋Pino API容器和一个Nginx入口，没有安装Kubernetes。
 
 ## 两端扩容申请（0.4.26 · 2026-11-08）
 

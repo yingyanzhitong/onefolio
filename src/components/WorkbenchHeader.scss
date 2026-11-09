@@ -1,0 +1,72 @@
+.workbench-header {
+  .workbench-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: -1;
+  }
+  .workbench-navigation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      box-sizing: content-box;
+      padding-left: 20rpx;
+      padding-bottom: 20rpx;
+  }
+  .workbench-navigation.is-scrolling {
+      background: #3c72e2;
+  }
+  .workbench-navigation button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44PX;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border-radius: 0;
+      line-height: 1;
+      color: #fff;
+  }
+  .workbench-navigation button::after {
+      border: 0;
+  }
+  .workbench-navigation .open-icon-wrap {
+      width: 44PX;
+  }
+  .workbench-navigation .open-icon-wrap .open-icon {
+      width: 36rpx;
+      height: 36rpx;
+  }
+  .workbench-navigation .home-feedback {
+      gap: 10rpx;
+      padding: 0 12rpx;
+      font-size: 26rpx;
+  }
+  .notification-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      min-width: 30rpx;
+      height: 30rpx;
+      padding: 0 6rpx;
+      border: 2rpx solid #fff;
+      border-radius: 18rpx;
+      background: #d52c38;
+      color: #fff;
+      font-size: 20rpx;
+      line-height: 26rpx;
+      text-align: center;
+  }
+  .workbench-navigation .home-notifications {
+      position: relative;
+      overflow: visible;
+      width: 44PX;
+      margin-left: auto;
+  }
+}

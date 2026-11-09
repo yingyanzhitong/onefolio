@@ -30,7 +30,7 @@ export default function VisitorPersonal() {
   return <View className="visitor-personal home-template">
     {params.isShare === "1" ? <View className="home-icon-wrap" style={{top: `${2 * status}rpx`}} onClick={() => void Taro.redirectTo({url: `/pages/portfolio/index?home=${encodeURIComponent(home.id)}&isShare=1`})}><Image className="home-icon" src="/static/home-icon.png" /></View> : <View className="back-wrap" style={{top: `${2 * status}rpx`}} onClick={() => void Taro.navigateBack()}><Image className="back-icon" src="/static/common/back-icon.png" /></View>}
     <View style={{height: `${headerHeight}px`}} />
-    <Image className="page-bg" mode="widthFix" src="/static/reference/personal-background.jpg" />
+    <Image className="page-bg" mode="widthFix" src="/packages/visitor/static/personal-background.jpg" />
     <View className="about-body">
       <View className="avatar-wrap"><Image className="index-avatar" mode="aspectFill" src={imageUrl(home.logo, 200)} />{![1, 5].includes(home.memberStatus || 0) && <Image className="vip" src="/static/show/vip-icon.png" />}</View>
       <View className="username">{home.name}</View>

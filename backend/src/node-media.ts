@@ -16,9 +16,13 @@ export async function signMediaResponse(data: unknown, path: string, bearer: str
     homeId = owner?.tenant_id;
   }
   if (!homeId || !/^[a-zA-Z0-9_-]{1,80}$/.test(homeId)) return data;
+  const visitorAvatars = ["/v1/me/visitors", "/v1/me/visitor-blocks"].includes(path.split("?")[0]);
   const prefix = `${origin}/yingji/published/${homeId}/`, cache = new Map<string, string>();
   return JSON.parse(JSON.stringify(data, (_key, value) => {
-    if (typeof value !== "string" || !value.startsWith(prefix)) return value;
+    if (typeof value !== "string") return value;
+    // 这两个鉴权接口返回已关联访客的头像，头像属于访客自己的发布目录。
+    const visitorAvatar = visitorAvatars && _key === "avatarUrl" && value.startsWith(`${origin}/yingji/published/`);
+    if (!value.startsWith(prefix) && !visitorAvatar) return value;
     if (cache.has(value)) return cache.get(value);
     const url = new URL(value), now = Math.floor(Date.now()/1000), time = `${now-30};${now+3600}`;
     const sk = createHmac("sha1", env.COS_SECRET_KEY!).update(time).digest("hex");
