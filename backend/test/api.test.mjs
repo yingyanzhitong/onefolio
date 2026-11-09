@@ -2736,3 +2736,121 @@ test('校验与记忆写入之间并发改密、隐藏、下线或删除，不�
     }finally{await s.mf.dispose()}
   }
 });
+
+test("通知欢迎消息幂等、已读持久化、鉴权及账号隔离", async t => {
+  const s = await setup(); t.after(() => s.mf.dispose());
+  const summaries = await Promise.all(Array.from({length: 8}, () => s.request('/v1/me/notifications/summary').then(r => r.json())));
+  assert(summaries.every(row => row.unreadCount === 1));
+  const page = await (await s.request('/v1/me/notifications')).json();
+  assert.equal(page.items.length, 1); assert.equal(page.items[0].readAt, 0);
+  const other = await (await s.request('/v1/me/notifications', {tenant:'b'})).json();
+  const foreign = await s.request('/v1/me/notifications/read', {method:'POST',data:{id:other.items[0].id}});
+  assert.equal((await foreign.json()).unreadCount, 1);
+  const read = await s.request('/v1/me/notifications/read', {method:'POST',data:{id:page.items[0].id}});
+  assert.equal((await read.json()).unreadCount, 0);
+  assert.equal((await (await s.request('/v1/me/notifications/summary',{tenant:'b'})).json()).unreadCount, 1);
+  assert((await (await s.request('/v1/me/notifications')).json()).items[0].readAt > 0);
+  assert.equal((await (await s.request('/v1/me/notifications/read',{method:'POST',data:{id:page.items[0].id}})).json()).unreadCount, 0);
+  for(const data of [{id:'1'},{throughId:0},{id:1,tenantId:'b'},{id:1,throughId:1}])
+    assert.equal((await s.request('/v1/me/notifications/read',{method:'POST',data})).status, 400);
+  assert.equal((await s.request('/v1/me/notifications',{token:''})).status, 401);
+  assert.equal((await s.request('/v1/me/notifications?before=-1')).status, 400);
+});
+
+test("通知从真实奖励及扩容记录补发，一键已读保留之后到达的消息，游标分页完整", async t => {
+  const s = await setup(); t.after(() => s.mf.dispose());
+  const stamp = Math.floor(Date.now()/1000);
+  await s.db.prepare("INSERT INTO referrals(invitee_id,inviter_id,created_at) VALUES('b','a',?)").bind(stamp).run();
+  await s.db.prepare("INSERT INTO referral_rewards(id,tenant_id,invitee_id,kind,days,created_at,applied_at) VALUES('notice-reward','a','b','registration',3,?,?)").bind(stamp,stamp).run();
+  await s.db.prepare("INSERT INTO storage_expansion_requests(id,tenant_id,request_key,additional_gib,status,created_at) VALUES('notice-storage','a','notice-key',20,'applied',?)").bind(stamp).run();
+  const page = await (await s.request('/v1/me/notifications')).json();
+  assert.equal(page.unreadCount, 3); assert.equal(page.items.length, 3);
+  assert(page.items.some(row=>row.destination==='referrals'&&row.content.includes('3天')));
+  assert(page.items.some(row=>row.destination==='storage'&&row.content.includes('20G')));
+  await s.db.prepare("INSERT INTO account_notifications(tenant_id,event_key,title,content,destination,created_at) VALUES('a','after-snapshot','新消息','测试','',?)").bind(stamp).run();
+  const read = await (await s.request('/v1/me/notifications/read',{method:'POST',data:{throughId:page.throughId}})).json();
+  assert.equal(read.unreadCount, 1);
+  for(let i=0;i<22;i++) await s.db.prepare("INSERT INTO account_notifications(tenant_id,event_key,title,content,destination,created_at) VALUES('a',?,'消息','内容','',?)").bind('page-'+i,stamp).run();
+  const first = await (await s.request('/v1/me/notifications')).json();
+  const second = await (await s.request('/v1/me/notifications?before='+first.nextBefore)).json();
+  assert.equal(first.items.length, 20); assert.equal(second.items.length, 6); assert.equal(second.nextBefore, 0);
+  assert.equal(new Set([...first.items,...second.items].map(row=>row.id)).size, 26);
+  assert.equal((await (await s.request('/v1/me/notifications/summary')).json()).unreadCount, 23);
+});
+
+test("访客设置默认兼容旧账号，保存按账号隔离并拒绝手机验证及非法字段", async t => {
+  const s = await setup(); t.after(() => s.mf.dispose());
+  const path = '/v1/me/visitor-settings';
+  assert.deepEqual(await (await s.request(path)).json(), {loginRequired:false, phoneRequired:false});
+  const saved = await s.request(path, {method:'PATCH', data:{loginRequired:true}});
+  assert.equal(saved.status, 200); assert.equal((await saved.json()).loginRequired, true);
+  assert.equal((await (await s.request(path)).json()).loginRequired, true);
+  assert.equal((await (await s.request(path, {tenant:'b'})).json()).loginRequired, false);
+  for (const data of [{}, {loginRequired:1}, {phoneRequired:true}, {loginRequired:false,tenantId:'b'}])
+    assert.equal((await s.request(path, {method:'PATCH',data})).status, 400);
+  assert.equal((await s.request(path, {token:''})).status, 401);
+  assert.equal((await s.request('/v1/me/visitor-blocks', {token:''})).status, 401);
+});
+
+test("访客授权登录覆盖公开主页、解锁、分享及统计，登录访客可访问，本人预览不计数", async t => {
+  const s = await setup(); t.after(() => s.mf.dispose());
+  await s.request('/v1/me/visitor-settings', {method:'PATCH',data:{loginRequired:true}});
+  for (const [path, method, data] of [
+    ['/v1/public/homes/a','GET'],
+    ['/v1/public/homes/a/works/work/unlock','POST',{password:'123'}],
+    ['/v1/public/homes/a/likes/'+'f'.repeat(64),'GET'],
+    ['/v1/public/homes/a/visits','POST',{visitorId:'1'.repeat(64),requestKey:'protected-visit-0001'}],
+  ]) {
+    const response = await s.request(path, {method,data,token:''});
+    assert.equal(response.status,403,path); assert.equal((await response.json()).error.code,'VISITOR_LOGIN_REQUIRED');
+  }
+  assert.equal((await s.request('/v1/public/homes/a', {token:'f'.repeat(64)})).status,403);
+  assert.equal((await s.request('/v1/public/homes/a', {tenant:'b'})).status,200);
+  assert.equal((await s.request('/v1/public/homes/a')).status,200);
+  await s.request('/v1/public/homes/a/visits',{method:'POST',data:{visitorId:'1'.repeat(64),requestKey:'owner-preview-0001'}});
+  assert.equal((await (await s.request('/v1/me/visitors')).json()).totalVisits,0);
+  await s.request('/v1/me/visitor-settings',{method:'PATCH',data:{loginRequired:false}});
+  assert.equal((await s.request('/v1/public/homes/a', {token:''})).status,200);
+});
+
+test("黑名单绑定真实登录访客、跨设备保持身份，加入移出幂等且无法跨账号管理", async t => {
+  const s = await setup(); t.after(() => s.mf.dispose());
+  const visit = id => s.request('/v1/public/homes/a/visits',{tenant:'b',method:'POST',data:{visitorId:id.repeat(64),requestKey:'logged-in-visit-'+id}});
+  assert.equal((await visit('1')).status,201); assert.equal((await visit('2')).status,201);
+  const report = await (await s.request('/v1/me/visitors')).json();
+  assert.equal(report.totalVisits,2); assert.equal(report.visitorTotal,1);
+  const record = report.visitorRecordResultVo.timeGroupVisitorRecordVos[0].visitorRecordInfos[0];
+  assert.equal(record.visitorVo.blockable,true);
+  for (let i=0;i<2;i++) assert.equal((await s.request('/v1/me/visitor-blocks',{method:'POST',data:{visitorId:record.visitorId}})).status,200);
+  assert.equal((await s.request('/v1/me/visitor-blocks',{tenant:'b',method:'POST',data:{visitorId:record.visitorId}})).status,400);
+  assert.equal((await (await s.request('/v1/me/visitor-blocks')).json()).items.length,1);
+  assert.equal((await s.request('/v1/public/homes/a',{tenant:'b'})).status,403);
+  assert.equal((await s.request('/v1/me/work-access/a/work',{tenant:'b'})).status,403);
+  assert.equal((await visit('3')).status,403);
+  const blockedReport = await (await s.request('/v1/me/visitors')).json();
+  assert.equal(blockedReport.totalVisits,2);
+  assert(blockedReport.visitorRecordResultVo.timeGroupVisitorRecordVos[0].visitorRecordInfos.every(row=>row.visitorVo.isBlack));
+  await s.request('/v1/me/visitor-blocks/b',{tenant:'b',method:'DELETE'});
+  assert.equal((await (await s.request('/v1/me/visitor-blocks')).json()).items.length,1);
+  for (let i=0;i<2;i++) assert.equal((await s.request('/v1/me/visitor-blocks/b',{method:'DELETE'})).status,200);
+  assert.equal((await s.request('/v1/public/homes/a',{tenant:'b'})).status,200);
+  assert.equal((await (await s.request('/v1/me/visitor-blocks')).json()).items.length,0);
+  assert.equal((await s.request('/v1/me/visitor-blocks',{method:'POST',data:{visitorId:'f'.repeat(64)}})).status,400);
+});
+
+test("匿名访问记录无法伪装为可拉黑账号，删除访客账号级联清理设置、身份和黑名单", async t => {
+  const s = await setup(); t.after(() => s.mf.dispose());
+  await s.request('/v1/public/homes/a/visits',{token:'',method:'POST',data:{visitorId:'1'.repeat(64),requestKey:'anonymous-visit-001'}});
+  const report = await (await s.request('/v1/me/visitors')).json();
+  const record = report.visitorRecordResultVo.timeGroupVisitorRecordVos[0].visitorRecordInfos[0];
+  assert.equal(record.visitorVo.blockable,false);
+  assert.equal((await s.request('/v1/me/visitor-blocks',{method:'POST',data:{visitorId:record.visitorId}})).status,400);
+  await s.db.prepare("INSERT INTO visitor_accounts VALUES('a',?,'b')").bind('f'.repeat(64)).run();
+  await s.db.prepare("INSERT INTO visitor_blocks VALUES('a','b',1)").run();
+  await s.db.prepare("INSERT INTO visitor_settings VALUES('b',1)").run();
+  await s.db.prepare("DELETE FROM sessions WHERE tenant_id='b'").run();
+  await s.db.prepare("DELETE FROM tenants WHERE id='b'").run();
+  assert.equal((await s.db.prepare('SELECT COUNT(*) n FROM visitor_accounts').first()).n,0);
+  assert.equal((await s.db.prepare('SELECT COUNT(*) n FROM visitor_blocks').first()).n,0);
+  assert.equal((await s.db.prepare('SELECT COUNT(*) n FROM visitor_settings').first()).n,0);
+});

@@ -5,7 +5,7 @@ export interface VisitorRecord {
   visitOrShareTypeName?: string;
   visitorSource: number;
   visitTime2: string;
-  visitorVo: {nickName: string; avatarUrl: string; phone: string; total: number; isBlack?: boolean};
+  visitorVo: {nickName: string; avatarUrl: string; phone: string; total: number; isBlack?: boolean; blockable?: boolean};
 }
 export interface VisitorGroup {
   dateTime: string;

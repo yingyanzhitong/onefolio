@@ -16,7 +16,7 @@ function service() {
   });
   return {storage, requests, api: exports};
 }
-test("浏览统计沿用匿名标识，不发送微信个人资料或管理会话", async () => {
+test("匿名浏览统计沿用匿名标识，不发送微信个人资料", async () => {
   const s = service();
   await s.api.trackHomeVisit("studio-a"); await s.api.trackHomeVisit("studio-a");
   const [first, second] = s.requests;

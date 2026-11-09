@@ -43,7 +43,12 @@ export function session(): Session | null {
   const value = Taro.getStorageSync("yingji.session") as Session;
   return value?.token && value.expiresAt > Date.now() / 1000 ? value : null;
 }
+let accountCache: {token: string; account: Account} | null = null;
+export function cachedAccount(): Account | null {
+  return accountCache?.token === session()?.token ? accountCache?.account || null : null;
+}
 export function logoutLocal() {
+  accountCache = null;
   Taro.removeStorageSync("yingji.session");
   setDiagnosticAccount("");
 }
@@ -74,7 +79,7 @@ export async function api<T>(
     timeout: 15000,
     header: {
       "content-type": "application/json",
-      ...(authenticated && current
+      ...((authenticated || path.startsWith("/v1/public/homes/")) && current
         ? { Authorization: `Bearer ${current.token}` }
         : {}),
     },
@@ -119,7 +124,12 @@ export async function logout() {
     logoutLocal();
   }
 }
-export const getAccount = () => api<Account>("/v1/me");
+export async function getAccount() {
+  const token = session()?.token;
+  const account = await api<Account>("/v1/me");
+  if (token && token === session()?.token) accountCache = {token, account};
+  return account;
+}
 export const updateTemplate = (templateId: number) =>
   api<{ home: HomePage }>("/v1/me/home", "PATCH", { templateId });
 export interface LocalMediaFile {

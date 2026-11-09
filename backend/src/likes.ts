@@ -4,8 +4,10 @@ import { ApiError, requireValue, type Env, type HomePage, type Tenant } from "./
 import {watermarkedHome} from "./watermark";
 import {hasActiveMembership, membershipHome} from "./membership";
 import {visitorWork} from "./work-password";
+import {requireVisitorAccess} from "./visitor-settings";
 
-export async function publishedHome(env: Env, id: string): Promise<HomePage> {
+export async function publishedHome(env: Env, id: string, actorId?: string): Promise<HomePage> {
+  await requireVisitorAccess(env, id, actorId);
   const row = await env.DB.prepare("SELECT home_json,plan FROM tenants WHERE id=? AND published=1")
     .bind(id).first<Pick<Tenant, "home_json" | "plan">>();
   if (!row) throw new ApiError(404, "NOT_FOUND", "主页不存在或尚未发布");
@@ -17,7 +19,7 @@ export async function publishedHome(env: Env, id: string): Promise<HomePage> {
 
 export async function changeLike(env: Env, actor: string, homeId: string, kind: "work" | "service", id: string, data: Record<string, unknown>) {
   requireValue(Object.keys(data).length === 1 && typeof data.liked === "boolean", "请提供喜欢状态");
-  const home = await publishedHome(env, homeId);
+  const home = await publishedHome(env, homeId, actor);
   const resources = kind === "work" ? home.works : home.services;
   if (!resources.some(item => item.id === id))
     throw new ApiError(404, "RESOURCE_NOT_FOUND", "内容不存在或已下架");
@@ -29,7 +31,7 @@ export async function changeLike(env: Env, actor: string, homeId: string, kind: 
 }
 
 export async function likesList(env: Env, actor: string, homeId: string, url: URL) {
-  const home = await publishedHome(env, homeId);
+  const home = await publishedHome(env, homeId, actor);
   const kind = url.searchParams.get("kind") || "work";
   const page = Number(url.searchParams.get("page") || 1);
   requireValue(kind === "work" || kind === "service", "喜欢类型无效");
@@ -46,7 +48,7 @@ export async function likesList(env: Env, actor: string, homeId: string, url: UR
 }
 
 export async function likeStates(env: Env, actor: string, homeId: string) {
-  const home = await publishedHome(env, homeId);
+  const home = await publishedHome(env, homeId, actor);
   const rows = await env.DB.prepare("SELECT kind,resource_id FROM resource_likes WHERE actor_id=? AND home_id=? AND liked=1")
     .bind(actor, homeId).all<{kind: "work" | "service"; resource_id: string}>();
   const works = new Set(home.works.map(item => item.id));
@@ -56,7 +58,7 @@ export async function likeStates(env: Env, actor: string, homeId: string) {
 }
 
 export async function prepareLikesShare(env: Env, actor: string, homeId: string) {
-  await publishedHome(env, homeId);
+  await publishedHome(env, homeId, actor);
   await env.DB.prepare("INSERT INTO likes_shares(actor_id,home_id,share_key) VALUES(?,?,?) ON CONFLICT(actor_id,home_id) DO NOTHING")
     .bind(actor, homeId, randomToken()).run();
   const row = await env.DB.prepare("SELECT share_key FROM likes_shares WHERE actor_id=? AND home_id=?")

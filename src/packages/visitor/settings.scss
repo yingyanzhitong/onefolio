@@ -1,0 +1,36 @@
+page {background: #f5f5f5;}
+.visitor-settings-page {
+  min-height: 100vh;
+  color: #333;
+  .visitor-setting-info {padding: 13rpx 30rpx; color: #999; font-size: 22rpx; line-height: 52rpx;}
+  .visitor-setting-error {padding: 24rpx 30rpx; color: #be2b2b; font-size: 26rpx;}
+  .visitor-setting-switch {position: relative; width: 80rpx; height: 40rpx; min-height: 0; margin: 0; padding: 0; border-radius: 24rpx; background: #f5f5f5; overflow: hidden;}
+  .visitor-setting-switch::after {border: 0;}
+  .visitor-setting-switch view {position: absolute; left: 4rpx; top: 4rpx; width: 32rpx; height: 32rpx; border-radius: 50%; background: #fff; box-shadow: 0 1rpx 4rpx rgba(0,0,0,.15);}
+  .visitor-setting-switch.is-on {background: #3c72e2;}
+  .visitor-setting-switch.is-on view {left: 44rpx;}
+  .visitor-setting-switch[disabled] {opacity: .6;}
+}
+.visitor-blacklist {
+  min-height: 100vh;
+  padding: 30rpx 30rpx calc(30rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  color: #333;
+  .blacklist-note {margin-bottom: 30rpx; color: #888; font-size: 24rpx; line-height: 1.7;}
+  .blacklist-empty {padding: 160rpx 30rpx; text-align: center; color: #999; font-size: 28rpx;}
+  .blacklist-item {display: flex; align-items: center; padding: 30rpx; margin-bottom: 20rpx; background: #fff; border-radius: 12rpx;}
+  .blacklist-avatar {width: 80rpx; height: 80rpx; flex-shrink: 0; border-radius: 50%;}
+  .blacklist-name {flex: 1; min-width: 0; margin: 0 20rpx; font-size: 28rpx; overflow-wrap: anywhere;}
+  .blacklist-remove {flex-shrink: 0; margin: 0; padding: 0 20rpx; background: #f5f5f5; color: #3c72e2; font-size: 24rpx; line-height: 60rpx;}
+  .blacklist-remove::after {border: 0;}
+}
+.visitor-login {
+  min-height: 100vh;
+  padding: 160rpx 48rpx 48rpx;
+  box-sizing: border-box;
+  background: #fff;
+  text-align: center;
+  .visitor-login-title {font-size: 36rpx; font-weight: 600;}
+  .visitor-login-description {margin: 32rpx 0 60rpx; color: #777; font-size: 28rpx; line-height: 1.7;}
+  .visitor-login-button {margin-bottom: 32rpx; background: #3c72e2; color: #fff; border-radius: 52rpx; font-size: 30rpx;}
+}

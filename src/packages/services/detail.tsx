@@ -12,10 +12,10 @@ import { changeLike, getLikeStates } from "../../services/likes";
 import "./detail.scss";
 
 const icons: Record<string, string> = {
-  duration: "/static/reference/service-detail/duration.png", originals: "/static/reference/service-detail/originals.png",
-  retouch: "/static/reference/service-detail/retouch.png", delivery: "/static/reference/service-detail/delivery.png",
-  clothes: "/static/reference/service-detail/clothes.png", makeup: "/static/reference/service-detail/makeup.png",
-  brand: "/static/reference/service-detail/brand.png", style: "/static/reference/service-detail/style.png",
+  duration: "/packages/services/static/detail/duration.png", originals: "/packages/services/static/detail/originals.png",
+  retouch: "/packages/services/static/detail/retouch.png", delivery: "/packages/services/static/detail/delivery.png",
+  clothes: "/packages/services/static/detail/clothes.png", makeup: "/packages/services/static/detail/makeup.png",
+  brand: "/packages/services/static/detail/brand.png", style: "/packages/services/static/detail/style.png",
 };
 
 export default function ServiceDetail() {

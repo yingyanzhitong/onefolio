@@ -1,5 +1,5 @@
 /* Source: popup, left-content and horitical-item native WXSS; only rendered drawer rules retained. */
-.original-workbench .workbench-drawer {
+.workbench-drawer {
 .m-popup__wrapper {
     background-color: #fff;
     border-radius: 16rpx;
@@ -24,24 +24,25 @@
     width: 100vw
 }
 
+// 动画结束后保持终态，等待组件卸载，避免侧栏短暂闪回。
 &.slide-left__enter .popup-mask {
-    -webkit-animation: fadeIn .3s;
-    animation: fadeIn .3s
+    -webkit-animation: fadeIn .3s both;
+    animation: fadeIn .3s both
 }
 
 &.slide-left__enter .m-popup__wrapper {
-    -webkit-animation: slideLeftIn .3s;
-    animation: slideLeftIn .3s
+    -webkit-animation: slideLeftIn .3s both;
+    animation: slideLeftIn .3s both
 }
 
 &.slide-left__leave .popup-mask {
-    -webkit-animation: fadeOut .3s;
-    animation: fadeOut .3s
+    -webkit-animation: fadeOut .3s both;
+    animation: fadeOut .3s both
 }
 
 &.slide-left__leave .m-popup__wrapper {
-    -webkit-animation: slideLeftOut .3s;
-    animation: slideLeftOut .3s
+    -webkit-animation: slideLeftOut .3s both;
+    animation: slideLeftOut .3s both
 }
 
 @-webkit-keyframes fadeIn {

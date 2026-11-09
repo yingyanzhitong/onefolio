@@ -1,0 +1,25 @@
+.notifications-page {
+  min-height: 100vh;
+  color: #333;
+  background: #f5f5f5;
+  button::after {border: 0;}
+  .notifications-header {position: fixed; top: 0; left: 0; right: 0; background: #fff; z-index: 2;}
+  .notifications-header > text {position: absolute; left: 50%; transform: translate(-50%, -50%); font-size: 34rpx; font-weight: 600;}
+  .notification-back {position: absolute; left: 8PX; display: flex; align-items: center; justify-content: center; width: 44PX; height: 44PX; margin: 0; padding: 0; background: transparent;}
+  .notification-back image {width: 20PX; height: 20PX;}
+  .notifications-scroll {position: fixed; left: 0; right: 0; bottom: 0; height: auto;}
+  .notification-member {display: flex; align-items: center; justify-content: space-between; padding: 30rpx; background: #f3dfbf; color: #61421d; font-size: 28rpx;}
+  .notification-member view view {margin-top: 10rpx; font-size: 24rpx;}
+  .notification-feedback {margin: 0 24rpx 32rpx; padding: 20rpx; background: transparent; color: #3c72e2; font-size: 28rpx; line-height: 1.5;}
+  .notification-toolbar {display: flex; align-items: center; justify-content: space-between; padding: 16rpx 32rpx; color: #666; font-size: 26rpx;}
+  .notification-toolbar button {margin: 0; padding: 16rpx 0 16rpx 24rpx; color: #3c72e2; font-size: 26rpx; line-height: 1.5; background: transparent;}
+  .notification-toolbar button[disabled] {color: #777;}
+  .notification-item {margin: 0 24rpx 20rpx; padding: 28rpx; border-radius: 16rpx; background: #fff;}
+  .notification-title {display: flex; align-items: center; font-size: 30rpx; font-weight: 600; line-height: 1.5;}
+  .unread-dot {flex-shrink: 0; width: 12rpx; height: 12rpx; margin-right: 12rpx; background: #e54545; border-radius: 50%;}
+  .notification-content {margin-top: 16rpx; font-size: 28rpx; line-height: 1.7; word-break: break-all;}
+  .notification-footer {display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12rpx; margin-top: 24rpx; color: #666; font-size: 22rpx;}
+  .is-read .notification-title {font-weight: 500;}
+  .notification-state {padding: 40rpx 32rpx calc(40rpx + env(safe-area-inset-bottom)); text-align: center; color: #666; font-size: 26rpx;}
+  .notification-state button {margin-top: 24rpx; color: #3c72e2; font-size: 28rpx; background: #fff;}
+}

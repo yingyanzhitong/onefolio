@@ -1,17 +1,9 @@
-import {useState} from "react";
-import {Image, ScrollView, View} from "@tarojs/components";
-import Taro from "@tarojs/taro";
-import PageState from "../../components/PageState";
-import Cards from "./Cards";
-import {calendar} from "./lunar-calendar";
-import {go, scheduleList, today, useScheduleData} from "./api";
-import "./index.scss";
-import "./calendar.scss";
+import Taro, {useLoad} from "@tarojs/taro";
+import {profileFailure} from "../../services/profile";
 
-export default function ScheduleCalendar() {
-  const {value,error,reload}=useScheduleData(scheduleList),[months,setMonths]=useState(()=>[0,1,2]),[selected,setSelected]=useState<string|null>(null),[refreshing,setRefreshing]=useState(false),date=today(),status=Taro.getWindowInfo().statusBarHeight||0;
-  if(!value)return <PageState error={error} retry={()=>void reload()}/>;
-  const items=value.items.filter(row=>selected==="待定档期"?row.isPending===1:row.startTime?.slice(0,10)===selected),weeks=value.settings.openSchedule.split(";"),base=new Date(date+"T00:00:00");
-  function month(offset:number) {const first=new Date(base.getFullYear(),base.getMonth()+offset,1),year=first.getFullYear(),m=first.getMonth()+1,days=new Date(year,m,0).getDate(),before=first.getDay(),total=Math.ceil((before+days)/7)*7;return <View className="box" key={offset}><View className="calendarBox"><View className="navBox"><View className="date">{year}年{m}月</View></View><View className="list">{Array.from({length:total},(_,index)=>{const day=index-before+1;if(day<1||day>days)return <View key={index} className="day blur"/>;const key=`${year}-${String(m).padStart(2,"0")}-${String(day).padStart(2,"0")}`,week=new Date(year,m-1,day).getDay()||7,count=value!.items.filter(row=>row.startTime?.slice(0,10)===key).length,type=!weeks.includes(String(week))?"关":count?count>=value!.settings.dailySingleQuantity?"满":count+"单":"",lunar=calendar.solar2lunar(year,m,day);return <View key={index} data-date={key} className={`day ${type==="关"?"hday":type==="满"?"rday":type?"yday":""}`} onClick={()=>setSelected(key)}><View className={`numberTop ${type==="关"?"topc1":type==="满"?"topc2":"topc3"}`}>{type||" "}</View><View className={key===date?"numberNow":"number"}>{key===date?"今天":day}</View><View className="lunarCalendar">{lunar===-1?"":lunar.IDayCn==="初一"?lunar.IMonthCn:lunar.IDayCn}</View></View>})}</View></View></View>}
-  return <><View className="schedule"><View className="header"><View className="top-status" style={{height:status+"px"}}/><View className="top-center"><Image className="arrow" src="/static/common/back-icon.png" onClick={()=>void Taro.navigateBack()}/><View className="setting" onClick={()=>go("settings")}>设置</View></View><View className="top-week">{"日一二三四五六".split("").map(day=><View key={day} className="sub">{day}</View>)}</View></View><View className="scroll-box" style={{marginTop:`${status+76}px`}}><ScrollView className="scroll-Y" scrollY style={{height:`calc(100vh - ${status+137}px)`}} refresherEnabled refresherTriggered={refreshing} onRefresherRefresh={()=>{setRefreshing(true);setMonths(v=>[v[0]-6,v[0]-5,v[0]-4,v[0]-3,v[0]-2,v[0]-1,...v]);setRefreshing(false);}} onScrollToLower={()=>setMonths(v=>[...v,...Array.from({length:6},(_,i)=>v[v.length-1]+i+1)])}>{months.map(month)}<View className="load-more">正在加载往后6个月的档期</View></ScrollView></View><View className="bottom"><View className="leftb" onClick={()=>setSelected("待定档期")}>待定档期（{value.items.filter(row=>row.isPending===1).length}）</View><View className="rightb" onClick={()=>setSelected(date)}>今日档期（{value.items.filter(row=>row.startTime?.slice(0,10)===date).length}）</View></View></View>{selected!=="待定档期"&&<View className="add" onClick={()=>go(`edit${selected?"?startTime="+selected:""}`)}><Image src="/packages/schedule/static/add.png"/></View>}<View className="search" onClick={()=>go("search")}><Image src="/packages/schedule/static/search.png"/></View>{selected!==null&&<View className="schedule-overlay" onClick={()=>setSelected(null)}><View className="schedule-sheet popup-wrap" onClick={e=>e.stopPropagation()}><View className="top" onClick={()=>setSelected(null)}><View className="block"/></View><View className="title">{selected}{items.length>0&&<View className="subtitle">{items.length}单</View>}</View>{items.length?<Cards items={items}/>:<View className="nodata"><Image src="/static/show/empty-icon.png"/><View className="tip">暂无档期</View></View>}</View></View>}</>;
+export default function ScheduleEntry() {
+  useLoad(() => {
+    void Taro.redirectTo({url: "/pages/home/index?tab=schedule"}).catch(profileFailure);
+  });
+  return null;
 }
