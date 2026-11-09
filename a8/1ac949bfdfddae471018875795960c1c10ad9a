@@ -1,0 +1,95 @@
+scripts/finish-account-onboarding-weapp.cjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 49
+scripts/capture-weapp.cjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 50
+backend/README.md
+  s_2164e37e4b2e2c::t_5d8491082d2829 1,131
+backend/src/logger.ts
+  s_2164e37e4b2e2c::t_43ea424af5a660 2,9
+src/data/demo.ts
+  s_2164e37e4b2e2c::t_9c7ca78b2d7fe7 14
+CHANGELOG.md
+  s_2164e37e4b2e2c::t_ce21b405e1783b 2-6
+  s_2164e37e4b2e2c::t_ea36e62ebd4cdb 1
+src/config/brand.ts
+  s_2164e37e4b2e2c::t_43ea424af5a660 1,3
+config/index.ts
+  s_2164e37e4b2e2c::t_5d8491082d2829 4,19
+backend/src/db-gateway.ts
+  s_2164e37e4b2e2c::t_43ea424af5a660 2,16
+backend/src/index.ts
+  s_2164e37e4b2e2c::t_05192b65d27f80 2,949
+miniprogram/pages/msg/index.json
+  s_2164e37e4b2e2c::t_5d8491082d2829 2
+miniprogram/pages/index/index.js
+  s_2164e37e4b2e2c::t_5d8491082d2829 122,180
+backend/deploy/nginx.conf
+  s_2164e37e4b2e2c::t_05192b65d27f80 8
+README.md
+  s_2164e37e4b2e2c::t_ea36e62ebd4cdb 7
+  s_2164e37e4b2e2c::t_43ea424af5a660 3,5
+  s_2164e37e4b2e2c::t_5db0143aed8b87 6
+miniprogram/components/work-item/index.js
+  s_2164e37e4b2e2c::t_5d8491082d2829 40,88
+miniprogram/components/check/index.wxml
+  s_2164e37e4b2e2c::t_5d8491082d2829 7
+miniprogram/common/vendor.js
+  s_2164e37e4b2e2c::t_4d9ce1abff082e 930,1053
+backend/deploy/compose.yaml
+  s_2164e37e4b2e2c::t_ea36e62ebd4cdb 3
+scripts/test-account-history-weapp.cjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 26,56,62
+backend/package.json
+  s_2164e37e4b2e2c::t_ea36e62ebd4cdb 3
+  s_2164e37e4b2e2c::t_5d8491082d2829 2
+package.json
+  s_2164e37e4b2e2c::t_ea36e62ebd4cdb 3
+  s_2164e37e4b2e2c::t_5d8491082d2829 2
+backend/test/api.test.mjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 419
+miniprogram/pages/msg/index.js
+  s_2164e37e4b2e2c::t_5d8491082d2829 95
+miniprogram/components/contact/index.wxml
+  s_2164e37e4b2e2c::t_5d8491082d2829 47,51
+scripts/check-account-final-state.cjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 18
+scripts/test-profile-weapp.cjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 88,132
+backend/scripts/local.mjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 104
+backend/scripts/seed-profile-qa.mjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 11
+miniprogram/pages/index/components/left-content.js
+  s_2164e37e4b2e2c::t_4d9ce1abff082e 97
+miniprogram/pages/index/index.json
+  s_2164e37e4b2e2c::t_5d8491082d2829 2
+miniprogram/app-config.json
+  s_2164e37e4b2e2c::t_5d8491082d2829 164,171,272,745
+scripts/open-account-onboarding-weapp.cjs
+  s_2164e37e4b2e2c::t_5d8491082d2829 37
+backend/deploy/.env.server.example
+  s_2164e37e4b2e2c::t_ea36e62ebd4cdb 1
+backend/package-lock.json
+  s_2164e37e4b2e2c::t_fa230f783550c7 2-3,8-9
+package-lock.json
+  s_2164e37e4b2e2c::t_fd396566ec3f04 2-3,8-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a81ac949bfdfddae471018875795960c1c10ad9a",
+  "prompts": {},
+  "logical_commit_id": "a81ac949bfdfddae471018875795960c1c10ad9a",
+  "sessions": {
+    "s_2164e37e4b2e2c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1b093-25b9-7411-9508-829f0ca8f0e3",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 5583,
+      "total_deletions": 536
+    }
+  }
+}
