@@ -1,0 +1,10 @@
+{
+  "Rules": [
+    {
+      "ID": "onefolio-feedback-images-30-days",
+      "Status": "Enabled",
+      "Filter": {"Prefix": "yingji/published/_feedback/"},
+      "Expiration": {"Days": 30}
+    }
+  ]
+}

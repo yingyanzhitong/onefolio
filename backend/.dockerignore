@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!.tmp/
+!.tmp/node/
+!.tmp/node/server.mjs
+!.tmp/node/server.mjs.map

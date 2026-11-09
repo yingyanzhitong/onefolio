@@ -1,0 +1,16 @@
+<view class="page">
+    <view class="content">
+        <view class="icon-container">
+            <i class="weui-icon-info"></i>
+        </view>
+        <view class="text-container">
+            <view class="primary-text">已授权</view>
+            <view class="text-ext">你此前已授权过{{name}}，你可继续使用或修改授权的权限集</view>
+        </view>
+    </view>
+    <view class="btn-container">
+        <a bindtap="confirm" class="weui-btn weui-btn_primary">继续使用</a>
+        <a bindtap="modify" class="weui-btn weui-btn_default">修改权限集</a>
+    </view>
+    <mp-authorize-footer showBtn="{{false}}"></mp-authorize-footer>
+</view>

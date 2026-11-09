@@ -1,0 +1,46 @@
+{
+  "name": "yingji",
+  "version": "0.4.35",
+  "private": true,
+  "description": "Taro 4 + React 18 + NutUI 摄影作品集微信小程序",
+  "scripts": {
+    "dev:weapp": "taro build --type weapp --watch",
+    "build:weapp": "taro build --type weapp",
+    "check": "tsc --noEmit",
+    "verify:weapp": "python3 scripts/verify-weapp.py",
+    "dev:weapp:local": "TARO_APP_LOCAL_API_BASE_URL=http://127.0.0.1:8787 taro build --type weapp --watch",
+    "backend:local": "npm --prefix backend run dev:local",
+    "backend:local:cos": "npm --prefix backend run dev:local:cos",
+    "backend:test": "npm --prefix backend test",
+    "deploy:server": "node backend/scripts/deploy-server.mjs",
+    "build:weapp:local": "TARO_APP_LOCAL_API_BASE_URL=http://127.0.0.1:8787 taro build --type weapp",
+    "backend:server:tunnel": "ssh -N -L 8788:127.0.0.1:8080 43.142.59.122",
+    "build:weapp:server": "TARO_APP_LOCAL_API_BASE_URL= taro build --type weapp",
+    "dev:weapp:server": "TARO_APP_LOCAL_API_BASE_URL= taro build --type weapp --watch",
+    "build:weapp:tunnel": "TARO_APP_LOCAL_API_BASE_URL=http://127.0.0.1:8788 taro build --type weapp"
+  },
+  "dependencies": {
+    "@nutui/icons-react-taro": "3.0.2",
+    "@nutui/nutui-react-taro": "3.0.20",
+    "@tarojs/components": "4.2.1",
+    "@tarojs/plugin-framework-react": "4.2.1",
+    "@tarojs/plugin-platform-weapp": "4.2.1",
+    "@tarojs/react": "4.2.1",
+    "@tarojs/runtime": "4.2.1",
+    "@tarojs/taro": "4.2.1",
+    "react": "18.3.1",
+    "react-refresh": "0.14.2"
+  },
+  "devDependencies": {
+    "@babel/core": "7.26.0",
+    "@babel/preset-react": "7.25.9",
+    "@pmmmwh/react-refresh-webpack-plugin": "0.5.15",
+    "@tarojs/cli": "4.2.1",
+    "@tarojs/webpack5-runner": "4.2.1",
+    "@types/react": "18.3.12",
+    "babel-preset-taro": "4.2.1",
+    "sass": "1.90.0",
+    "typescript": "5.7.3",
+    "webpack": "5.91.0"
+  }
+}

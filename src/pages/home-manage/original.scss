@@ -1,0 +1,132 @@
+page {
+    background-color: #f5f5f5
+}
+
+.p-editindex {
+    padding-bottom: 92rpx
+}
+
+.p-editindex .process {
+    display: -webkit-flex;
+    display: flex;
+    position: relative
+}
+
+.p-editindex .process .avatar {
+    border-radius: 50%;
+    height: 100rpx;
+    width: 100rpx
+}
+
+.p-editindex .process .userinfo {
+    -webkit-flex: 1;
+    flex: 1;
+    margin-left: 26rpx
+}
+
+.p-editindex .process .userinfo .name {
+    color: #000;
+    font-size: 32rpx
+}
+
+.p-editindex .process-info {
+    color: #333;
+    font-size: 30rpx;
+    line-height: 1;
+    margin-top: 10rpx
+}
+
+.p-editindex .process-label {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #999;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 26rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    line-height: 1;
+    margin-top: 32rpx
+}
+
+.p-editindex .process-label .view-icon {
+    background-color: #3c72e2;
+    border-radius: 24rpx;
+    box-shadow: 0 0 4rpx 0 rgba(92,174,239,.52);
+    color: #fff;
+    font-size: 24rpx;
+    height: 48rpx;
+    line-height: 48rpx;
+    text-align: center;
+    width: 100rpx
+}
+
+.p-editindex .process .close-icon {
+    height: 20rpx;
+    position: absolute;
+    right: 36rpx;
+    top: 34rpx;
+    width: 20rpx
+}
+
+.p-editindex .process-groove {
+    background-color: #f5f5f5;
+    border-radius: 5rpx;
+    height: 10rpx;
+    width: 450rpx
+}
+
+.p-editindex .process-wrap {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 26rpx
+}
+
+.p-editindex .process-wrap .preview-btn {
+    background-color: #f3f3f3;
+    border-radius: 8rpx;
+    color: #3c72e2;
+    font-size: 24rpx;
+    height: 44rpx;
+    line-height: 44rpx;
+    margin-left: 54rpx;
+    text-align: center;
+    width: 120rpx
+}
+
+.p-editindex .process-percent {
+    background: linear-gradient(270deg,#00fdf7,#0091ff);
+    border-radius: 5PX;
+    height: 10rpx
+}
+
+.p-editindex .m-module {
+    background-color: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    height: 226rpx;
+    margin: 20rpx auto 0;
+    overflow: hidden;
+    padding: 34rpx 30rpx 30rpx;
+    width: 686rpx
+}
+
+.p-editindex .section-title {
+    color: #999;
+    font-size: 30rpx;
+    line-height: 1;
+    margin: 20rpx 30rpx
+}
+
+.p-editindex .m-section {
+    background-color: #fff;
+    border-radius: 16rpx;
+    margin: 20rpx auto 0;
+    overflow: hidden;
+    width: 686rpx
+}
+
+
+.p-editindex {font-family:"PingFang SC"; min-height:100vh; background:#f5f5f5;}

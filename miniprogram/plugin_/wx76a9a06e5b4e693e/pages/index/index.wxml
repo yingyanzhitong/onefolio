@@ -1,0 +1,10 @@
+<view class="locationpicker-page" hidden="{{pageHidden}}" style="box-sizing: border-box;">
+    <header bind:totalBarHeight="onGetTotalBarHeight" title="{{title}}"></header>
+    <map enableRotate showLocation showScale bindregionchange="onRegionchange" enable3D="{{true}}" enableOverlooking="{{true}}" id="locationpicker-map" latitude="{{location.latitude}}" longitude="{{location.longitude}}" scale="{{scale}}" style="width: 100%;" subkey="{{subkey}}" wx:if="{{mapShow}}">
+        <cover-image bindanimationend="onMarkerAnimationend" class="locationpicker-ic-marker {{animation?'locationpicker-animation':''}}" src="./img/Big_Marker@2x.png"></cover-image>
+        <cover-image bindtap="onChooseMyLocation" class="locationpicker-location" src="./img/main_bt_position@2x.png"></cover-image>
+    </map>
+    <view class="locationpicker-pois-container">
+        <poi-list bindchooselocation="onChooseLocation" bindretry="onRetry" bindscrollstart="onScrollStart" bindscrolltoupper="onScrollToUpper" bindselectpoi="onSelectPoi" category="{{category}}" compData="{{poiListData}}" id="poiList" location="{{poiLocation}}"></poi-list>
+    </view>
+</view>

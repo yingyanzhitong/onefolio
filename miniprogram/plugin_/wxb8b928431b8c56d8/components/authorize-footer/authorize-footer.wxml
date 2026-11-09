@@ -1,0 +1,12 @@
+<view class="footer {{isFixed?'fixed':''}}">
+    <view class="btn-container" wx:if="{{showBtn}}">
+        <a bindtap="confirm" class="weui-btn weui-btn_primary" wx:if="{{showConfirm}}">授权</a>
+        <a bindtap="cancel" class="weui-btn weui-btn_default" wx:if="{{showCancel}}">取消</a>
+        <view class="footer-text">授权表明你同意《<text bindtap="goToAgreeMent">微信公众平台公众账号授权服务法律条款</text>》</view>
+    </view>
+    <view class="footer-arrow-container" wx:if="{{showArrow}}">
+        <view bindtap="back" class="left-arrow {{isLeftArrowActive?'active':''}}"></view>
+        <view bindtap="forward" class="right-arrow"></view>
+    </view>
+    <view class="space" wx:else></view>
+</view>

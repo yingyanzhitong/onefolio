@@ -1,0 +1,41 @@
+<view bindtap="{{c}}" class="home-icon-wrap data-v-7e9adc20" style="{{'top:'+b}}" wx:if="{{a}}">
+    <image class="home-icon data-v-7e9adc20" src="/static/home-icon.png"></image>
+</view>
+<view bindtap="{{f}}" class="back-wrap data-v-7e9adc20" style="{{'top:'+e}}" wx:elif="{{d}}">
+    <image class="back-icon data-v-7e9adc20" src="/static/common/back-icon.png"></image>
+</view>
+<view class="data-v-7e9adc20" style="{{'height:'+g}}"></view>
+<image class="page-bg data-v-7e9adc20" mode="widthFix" src="https://image.toshow.cc/15/opusPic/1735873584566_eOQoNWZknz2Yee0b9e2b39f830e2f842e40e97bef737.jpg"></image>
+<view class="about-body data-v-7e9adc20">
+    <view class="avatar-wrap data-v-7e9adc20">
+        <image class="index-avatar data-v-7e9adc20" mode="aspectFill" src="{{h}}"></image>
+        <image class="vip data-v-7e9adc20" src="/static/show/vip-icon.png" wx:if="{{i}}"></image>
+    </view>
+    <view class="username data-v-7e9adc20">{{j}}</view>
+    <view class="action-items data-v-7e9adc20">
+        <view bindtap="{{k}}" class="action-item data-v-7e9adc20">
+            <image class="data-v-7e9adc20" src="/static/show/mobile-icon_black.png"></image>
+        </view>
+        <view bindtap="{{l}}" class="action-item data-v-7e9adc20">
+            <image class="data-v-7e9adc20" src="/static/show/wx-icon_black.png"></image>
+        </view>
+        <view bindtap="{{m}}" class="action-item data-v-7e9adc20">
+            <image class="data-v-7e9adc20" src="/static/common/location-icon__white.png"></image>
+        </view>
+        <button class="action-item share-btn data-v-7e9adc20" openType="share">
+            <image class="data-v-7e9adc20" src="/static/show/share-icon_black.png"></image>
+        </button>
+    </view>
+    <view class="content data-v-7e9adc20">
+        <horitical-item bind:__l="__l" bindclick="{{n}}" class="data-v-7e9adc20" uI="7e9adc20-0" uP="{{o}}" wx:if="{{o}}"></horitical-item>
+        <horitical-item bind:__l="__l" bindclick="{{p}}" class="data-v-7e9adc20" uI="7e9adc20-1" uP="{{q}}" wx:if="{{q}}"></horitical-item>
+    </view>
+</view>
+<contact bind:__l="__l" class="data-v-7e9adc20" uI="7e9adc20-2" uP="{{r}}" wx:if="{{r}}"></contact>
+<popup bind:__l="__l" bindupdateVisible="{{y}}" class="data-v-7e9adc20" uI="7e9adc20-3" uP="{{z}}" uS="{{['d']}}" wx:if="{{z}}">
+    <image bindtap="{{s}}" class="close-icon data-v-7e9adc20" src="/static/index/close-icon.png"></image>
+    <view class="code-title data-v-7e9adc20">{{t}}</view>
+    <image class="wx-image data-v-7e9adc20" showMenuByLongpress="{{true}}" src="{{w}}" wx:if="{{v}}"></image>
+    <image class="mask-wxcode data-v-7e9adc20" src="https://image.toshow.cc/1/homeCover/1704962260_zwT8hqyH6tnUd9c52abc4470722d1a2cda3e89a3b7d4.png" wx:else></image>
+    <view class="wx-code data-v-7e9adc20">微信号：{{x}}</view>
+</popup>

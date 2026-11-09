@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "关于",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "check": "../../components/check/index",
+    "profile-about": "../../components/about/profile",
+    "login": "../../components/login/index",
+    "pwd-with-visite": "../../components/lib-comp/pwd-with-visite/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

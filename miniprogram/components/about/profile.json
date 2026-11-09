@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "m-header": "../m-header/index",
+    "m-tabbar": "../tabbar/index",
+    "contact": "../contact/index",
+    "popup": "../popup/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

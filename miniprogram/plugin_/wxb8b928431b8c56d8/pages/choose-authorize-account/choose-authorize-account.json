@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "mp-authorize-footer": "../../components/authorize-footer/authorize-footer",
+    "mp-navigation-bar": "../../miniprogram_npm/weui-miniprogram/navigation-bar/navigation-bar"
+  },
+  "navigationStyle": "custom"
+}

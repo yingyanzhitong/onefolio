@@ -1,0 +1,39 @@
+<view class="p-msg" style="{{'padding-top:'+f+';'+'background-image:'+'url(https://www.51yww.cn/images/v_home/1/homeCover/DbgL54SzMevnfd090d535c445ac741d3b95b3658a78320221026195459748.png)'}}">
+    <m-header bind:__l="__l" uI="315f897b-0" uS="{{['d']}}">
+        <image bindtap="{{a}}" class="custom-icon" src="/static/msg/epsa-icon.png"></image>
+        <label class="title">消息</label>
+    </m-header>
+    <view bindtap="{{e}}" class="vip-info">
+        <view class="vip-info__wrap">
+            <view class="vip-info__left">
+                <view class="name">{{b}}</view>
+                <view class="dateline" wx:if="{{c}}">到期时间{{d}}</view>
+                <view class="dateline" wx:else>开通会员解锁专属服务</view>
+            </view>
+            <image alt="" class="vip-icon" src="/static/common/vip-bg.png"></image>
+            <view class="btn">会员中心</view>
+        </view>
+    </view>
+</view>
+<view class="msg-list" wx:if="{{g}}">
+    <view bindtap="{{m}}" class="msg-item border-bottom">
+        <view class="msg-icon">
+            <image src="https://image.toshow.cc/config/static/msg/msg-info.png"></image>
+            <view class="unread-msg" wx:if="{{h}}">{{i}}</view>
+        </view>
+        <view class="msg-info">
+            <view class="msg-title">系统通知</view>
+            <view class="msg-desc">{{j}}</view>
+        </view>
+        <view class="msg-time" wx:if="{{k}}">{{l}}</view>
+    </view>
+</view>
+<view bindtap="{{n}}" class="contact-us">联系客服</view>
+<view class="public-notice" wx:if="{{o}}">
+    <view class="notice-txt">关注公众号及时接收客户信息</view>
+    <view bindtap="{{p}}" class="notice-btn">关注</view>
+</view>
+<custom-tabbar bind:__l="__l" uI="315f897b-1" uP="{{q}}" wx:if="{{q}}"></custom-tabbar>
+<popup bind:__l="__l" bindupdateVisible="{{r}}" uI="315f897b-2" uP="{{s}}" uS="{{['d']}}" wx:if="{{s}}">
+    <left-content bind:__l="__l" uI="315f897b-3,315f897b-2"></left-content>
+</popup>

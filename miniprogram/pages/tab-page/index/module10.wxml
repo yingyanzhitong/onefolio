@@ -1,0 +1,40 @@
+<view class="module-10">
+    <m-header bind:__l="__l" uI="da833032-0" uP="{{a}}" wx:if="{{a}}"></m-header>
+    <view class="content">
+        <scroll-view>
+            <view class="swiper-wrapper" wx:if="{{b}}">
+                <video autoplay loop class="m-swiper" controls="{{false}}" id="coverVideo" objectFit="cover" showCenterPlayBtn="{{false}}" src="{{c}}"></video>
+                <view bindtap="{{d}}" class="expore-btn">即刻探索</view>
+            </view>
+            <view class="swiper-wrapper" wx:else>
+                <swiper autoplay bindchange="{{f}}" class="m-swiper" interval="5000">
+                    <swiper-item class="swiper-item" wx:for="{{e}}" wx:key="c">
+                        <view class="mask-item"></view>
+                        <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                    </swiper-item>
+                </swiper>
+                <view class="dots" style="{{i}}">
+                    <view class="dot-track" style="{{h}}">
+                        <view class="{{['dot-item',_item.c&&'active']}}" style="{{_item.b}}" wx:for="{{g}}" wx:for-item="_item" wx:key="a"></view>
+                    </view>
+                </view>
+                <view bindtap="{{j}}" class="expore-btn">即刻探索</view>
+            </view>
+            <view class="title">{{k}}</view>
+            <view class="sub-title">WORKS DISPLAY</view>
+            <view class="classify-list">
+                <view bindtap="{{item.e}}" class="classify-item" wx:for="{{l}}" wx:key="d">
+                    <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                    <view class="classify-name">{{item.c}}</view>
+                    <view class="tip">CLASSIFICATION</view>
+                </view>
+            </view>
+            <view style="padding:0 30rpx 80rpx" wx:if="{{m}}">
+                <home-video-section bind:__l="__l" uI="da833032-3" uP="{{n}}" wx:if="{{n}}"></home-video-section>
+            </view>
+            <contact bind:__l="__l" uI="da833032-4"></contact>
+            <view class="placeholder"></view>
+        </scroll-view>
+    </view>
+    <tabbar bind:__l="__l" uI="da833032-5" uP="{{o}}" wx:if="{{o}}"></tabbar>
+</view>

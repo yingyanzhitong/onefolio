@@ -1,0 +1,32 @@
+page {
+    background-color: #e7f6ff;
+    padding-bottom: 48rpx
+}
+
+.title {
+    color: #3c72e2;
+    font-size: 40rpx;
+    margin-top: 34rpx;
+    text-align: center
+}
+
+.image {
+    margin: 26rpx 28rpx 0;
+    width: 690rpx
+}
+
+.global-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    border-radius: 50rpx;
+    box-shadow: 4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);
+    color: #fff;
+    font-size: 34rpx;
+    height: 104rpx;
+    line-height: 104rpx;
+    text-align: center;
+    width: 556rpx;
+    margin: 82rpx auto 0
+}
+
+page {font-family: "PingFang SC";}
+.official-account-guide view {box-sizing: content-box;}

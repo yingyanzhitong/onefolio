@@ -1,0 +1,18 @@
+<view class="{{l}}">
+    <m-header bind:__l="__l" uI="72b8fa0f-0" uP="{{a}}" wx:if="{{a}}"></m-header>
+    <view class="page-content" style="{{'padding-top:'+d}}">
+        <service-combo bind:__l="__l" bindcontentScroll="{{b}}" uI="72b8fa0f-1" uP="{{c}}" wx:if="{{c}}"></service-combo>
+    </view>
+    <view bindtap="{{g}}" class="{{['appoint-icon','like-icon',f&&'collapse']}}" wx:if="{{e}}">
+        <image src="/static/show/appoint-icon.png"></image>
+        <view class="like-txt">预约</view>
+    </view>
+    <view bindtap="{{i}}" class="{{['like-icon',h&&'collapse']}}">
+        <image src="/static/brand/user-icon.png"></image>
+        <view class="like-txt">我的</view>
+    </view>
+    <m-tabbar bind:__l="__l" uI="72b8fa0f-2" uP="{{k}}" wx:if="{{j}}"></m-tabbar>
+</view>
+<login bind:__l="__l" class="r" uI="72b8fa0f-3" uP="{{o}}" uR="loginRef" wx:if="{{m}}"></login>
+<check bind:__l="__l" uI="72b8fa0f-4"></check>
+<pwd-with-visite bind:__l="__l" uI="72b8fa0f-5"></pwd-with-visite>

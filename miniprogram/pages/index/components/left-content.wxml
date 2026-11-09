@@ -1,0 +1,39 @@
+<view class="m-left-content data-v-6dcafd7b">
+    <view bindtap="{{f}}" class="user-baseinfo data-v-6dcafd7b">
+        <view class="m-avatar data-v-6dcafd7b" wx:if="{{a}}">
+            <image class="avatar data-v-6dcafd7b" mode="aspectFill" src="{{b}}"></image>
+        </view>
+        <view class="m-avatar data-v-6dcafd7b" wx:else>
+            <image class="avatar data-v-6dcafd7b" mode="aspectFill" src="https://image.toshow.cc/config/static/default-avatar.png"></image>
+        </view>
+        <view class="user-content data-v-6dcafd7b">
+            <view class="name data-v-6dcafd7b" wx:if="{{c}}">{{d}}</view>
+            <view class="name data-v-6dcafd7b" wx:else>游客</view>
+            <view class="label data-v-6dcafd7b" wx:if="{{e}}">点击登录</view>
+        </view>
+    </view>
+    <view bindtap="{{j}}" class="vip-info data-v-6dcafd7b">
+        <view class="vip-info__wrap data-v-6dcafd7b">
+            <view class="vip-info__left data-v-6dcafd7b">
+                <view class="name data-v-6dcafd7b">{{g}}</view>
+                <view class="dateline data-v-6dcafd7b" wx:if="{{h}}">到期时间{{i}}</view>
+                <view class="dateline data-v-6dcafd7b" wx:else>开通会员解锁专属服务</view>
+            </view>
+            <view class="btn data-v-6dcafd7b">会员中心</view>
+        </view>
+        <view class="label-info data-v-6dcafd7b">服务低至20.7元/月起<image class="data-v-6dcafd7b" src="/static/common/arrow-icon.png"></image>
+        </view>
+    </view>
+    <view class="action-list data-v-6dcafd7b">
+        <horitical-item bind:__l="__l" bindclick="{{k}}" class="data-v-6dcafd7b" uI="6dcafd7b-0" uP="{{l}}" wx:if="{{l}}"></horitical-item>
+        <horitical-item bind:__l="__l" bindclick="{{m}}" class="data-v-6dcafd7b" uI="6dcafd7b-1" uP="{{n}}" wx:if="{{n}}"></horitical-item>
+        <horitical-item bind:__l="__l" class="data-v-6dcafd7b" uI="6dcafd7b-2" uP="{{p}}" uS="{{['right']}}" wx:if="{{p}}">
+            <view catchtap="{{o}}" class="custom-icon data-v-6dcafd7b" slot="right">
+                <image class="data-v-6dcafd7b" mode="widthFix" src="https://image.toshow.cc/config/static/common/custom-icon.png"></image>联系客服</view>
+        </horitical-item>
+        <horitical-item bind:__l="__l" bindclick="{{r}}" class="data-v-6dcafd7b" uI="6dcafd7b-3" uP="{{s}}" uS="{{['right']}}" wx:if="{{q}}">
+            <label class="label data-v-6dcafd7b" slot="right">得会员</label>
+        </horitical-item>
+        <horitical-item bind:__l="__l" bindclick="{{t}}" class="data-v-6dcafd7b" uI="6dcafd7b-4" uP="{{v}}" wx:if="{{v}}"></horitical-item>
+    </view>
+</view>

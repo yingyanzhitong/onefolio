@@ -1,0 +1,82 @@
+<m-header bind:__l="__l" uI="274f2bc0-0" uP="{{a}}" wx:if="{{a}}"></m-header>
+<page-meta pageStyle="overflow:hidden"></page-meta>
+<view class="module8-header" style="{{'padding-top:'+d}}">
+    <view bindtap="{{b}}" class="open-icon-wrap">
+        <image class="open-icon" src="/static/common/espa.png"></image>
+    </view>
+    <view class="module8-header-title">{{c}}</view>
+</view>
+<view class="container">
+    <scroll-view scrollY bindscroll="{{J}}" class="content">
+        <view style="{{'height:'+e}}"></view>
+        <video autoplay loop class="video-item" controls="{{false}}" id="coverVideo" objectFit="cover" showCenterPlayBtn="{{false}}" src="{{g}}" wx:if="{{f}}"></video>
+        <view class="swiper-content" wx:else>
+            <swiper autoplay bindchange="{{i}}" class="swiper" interval="3000">
+                <swiper-item class="swiper-item" wx:for="{{h}}" wx:key="c">
+                    <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                </swiper-item>
+            </swiper>
+            <view class="indicator-dots">
+                <view class="{{['inner-dot',item.b&&'active']}}" wx:for="{{j}}" wx:key="a"></view>
+            </view>
+        </view>
+        <view class="title work-title">{{k}}</view>
+        <view class="title-sub">
+            <label class="txt">Works</label>
+        </view>
+        <scroll-view enableFlex scrollWithAnimation scrollX class="classify-wrap" scrollLeft="{{p}}">
+            <view bindtap="{{n}}" class="{{['sort-item',m&&'active']}}" wx:if="{{l}}">全部</view>
+            <view bindtap="{{item.e}}" class="{{[item.b&&'active','sort-item']}}" id="{{item.d}}" wx:for="{{o}}" wx:key="c">{{item.a}}</view>
+        </scroll-view>
+        <view style="{{'opacity:'+I}}">
+            <view class="work-list" wx:if="{{q}}">
+                <view bindtap="{{item.f}}" class="{{['work-item',t]}}" id="{{item.d}}" wx:for="{{r}}" wx:key="e">
+                    <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                    <view class="name center" wx:if="{{s}}">{{item.c}}</view>
+                </view>
+            </view>
+            <view class="work-empty" wx:else>
+                <image src="/static/show/empty-icon.png"></image>
+                <view class="empty-txt">暂无相关作品</view>
+            </view>
+            <view bindtap="{{v}}" class="more-btn">更多</view>
+            <view class="space"></view>
+            <block wx:if="{{w}}">
+                <view class="title work-title">{{x}}</view>
+                <view class="title-sub">
+                    <label class="txt">Service</label>
+                </view>
+                <view class="list-wrap">
+                    <view bindtap="{{item.g}}" class="combo-item item" wx:for="{{y}}" wx:key="f">
+                        <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                        <view class="name">{{item.c}}</view>
+                        <view class="price">
+                            <label wx:if="{{item.d}}">￥</label>{{item.e}}</view>
+                    </view>
+                </view>
+                <view bindtap="{{z}}" class="more-btn">更多</view>
+            </block>
+            <block wx:if="{{A}}">
+                <view class="space"></view>
+                <view class="title work-title">视频</view>
+                <view class="title-sub">
+                    <label class="txt">Videos</label>
+                </view>
+                <view style="margin-top:48rpx;margin-bottom:154rpx">
+                    <home-video-section bind:__l="__l" uI="274f2bc0-4" uP="{{B}}" wx:if="{{B}}"></home-video-section>
+                </view>
+            </block>
+            <view class="about-userinfo" wx:if="{{C}}">
+                <view class="userinfo-content">
+                    <image class="userinfo-avatar" mode="aspectFill" src="{{D}}"></image>
+                    <view class="userinfo-intro">
+                        <view class="name">{{E}}</view>
+                        <view class="intro">{{F}}</view>
+                    </view>
+                </view>
+            </view>
+            <contact bind:__l="__l" uI="274f2bc0-5"></contact>
+            <module8-left bind:__l="__l" bindupdateVisible="{{G}}" uI="274f2bc0-6" uP="{{H}}" wx:if="{{H}}"></module8-left>
+        </view>
+    </scroll-view>
+</view>

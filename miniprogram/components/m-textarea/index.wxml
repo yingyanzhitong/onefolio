@@ -1,0 +1,9 @@
+<view class="m-textarea data-v-419e16a6">
+    <textarea bindinput="{{c}}" class="textarea data-v-419e16a6" maxlength="{{d}}" placeholder="{{a}}" placeholderStyle="color: #bdbdbd" style="{{'text-align:'+e}}" value="{{b}}" wx:if="{{r0}}"></textarea>
+    <view class="textarea-footer data-v-419e16a6">
+        <view class="footer-left data-v-419e16a6">
+            <slot name="footer-left"></slot>
+        </view>
+        <view class="limit data-v-419e16a6">{{f}}/{{g}}</view>
+    </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "item": "item",
+    "pop-over": "../popover/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

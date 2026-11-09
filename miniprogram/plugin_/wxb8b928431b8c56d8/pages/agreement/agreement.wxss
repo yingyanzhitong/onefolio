@@ -1,0 +1,41 @@
+.page {
+    padding-bottom: 64px;
+    padding-top: 88px;
+    transition: padding-top .3s ease-in-out
+}
+
+.inner {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1600px;
+    padding: 24px 40px
+}
+
+.header {
+    font-size: 22px;
+    padding: 10px 0 14px;
+    text-align: left
+}
+
+.content,.sign {
+    word-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    color: #353535;
+    font-family: mp-quote;
+    font-size: 14px;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 22.4px;
+    margin-top: 14px;
+    word-break: normal
+}
+
+.link {
+    color: #576b95
+}
+
+.sign {
+    padding-top: 28px;
+    text-align: right
+}

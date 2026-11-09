@@ -1,0 +1,30 @@
+<view class="poi-list" style="height: {{compData.height}}px">
+    <view class="search-container">
+        <view bindtap="onSearch" class="search-input">
+            <image class="search-img" src="{{searchIcon}}"></image> 搜索地点 </view>
+    </view>
+    <view class="category-container">
+        <view class="category-tab" wx:if="{{uniqueCategories.length>1}}">
+            <view bindtap="onSelectCategory" class="category-tab-item {{index===categoryIndex?'active':''}}" data-index="{{index}}" wx:for="{{uniqueCategories}}" wx:key="{{index}}"> {{item}} </view>
+        </view>
+        <view class="category-scroll-view" wx:if="{{!status}}">
+            <scroll-view scrollY bindscroll="onScroll" bindscrolltolower="onScrolltolower" bindscrolltoupper="onUpper" scrollTop="{{scrollTop}}" style="height:{{scrollViewHeight}}" upperThreshold="{{upperThreshold}}">
+                <view bindtap="onSelectPoi" class="poi-item" data-index="{{index}}" data-poi="{{item}}" wx:for="{{pois}}" wx:key="{{index}}">
+                    <view class="poi-item-name">
+                        <image class="poi-item-image" src="{{item.icon?item.icon:poiIcon}}"></image>{{item.title}} </view>
+                    <view class="poi-address"> {{item.address}} </view>
+                    <view class="right-icon" wx:if="{{item.title===selectedPoi.title}}"></view>
+                </view>
+                <view class="no-pois" wx:if="{{!status&&pois.length===0}}">
+                    <view class="no-pois-text"> 暂无分类位置内容 </view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="flex-1" hidden="{{!status}}">
+            <status height="100%" status="{{status}}"></status>
+        </view>
+    </view>
+    <view class="btn-container {{isIOS?'iphone-bottom':''}}" hidden="{{status}}">
+        <view bindtap="onChooseLocation" class="btn-location {{selectedPoi?'active':''}}"> 确认选点 </view>
+    </view>
+</view>

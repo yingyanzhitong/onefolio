@@ -1,0 +1,78 @@
+.work-channel-editor {
+background:#f5f5f5;min-height:100vh;font-family:initial;
+.m-header__dark {background:#f5f5f5}
+.content-info {
+    background-color: #fff;
+    border-radius: 16rpx;
+    margin: 30rpx 32rpx 0;
+    overflow: hidden;
+    padding: 0 30rpx
+}
+
+.text-info {
+    color: #999;
+    font-size: 22rpx;
+    margin: 24rpx 52rpx
+}
+
+.left-content {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #333;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 26rpx
+}
+
+.warn-icon {
+    height: 32rpx;
+    margin-left: 8rpx;
+    width: 32rpx
+}
+
+.sp-cover {
+    height: 36rpx;
+    margin-top: 4rpx;
+    width: 64rpx
+}
+
+.bottom-area {
+    background-color: #fff;
+    bottom: 0;
+    left: 0;
+    padding: 20rpx 106rpx 48rpx;
+    position: fixed
+}
+
+.title {
+    padding: 36rpx 0;
+    position: relative;
+    text-align: center;
+    width: 100%
+}
+
+.title .close-icon {
+    height: 24rpx;
+    left: 36rpx;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    width: 24rpx
+}
+
+.image {
+    margin: 0 60rpx 0 50rpx;
+    width: calc(100vw - 110rpx)
+}
+
+.txt {
+    color: #999;
+    font-size: 24rpx;
+    margin: 20rpx 48rpx 96rpx
+}
+
+
+.channel-id-row {position:relative}
+.channel-id-row > .warn-icon {position:absolute;left:74rpx;top:40rpx;margin-left:8rpx}
+}

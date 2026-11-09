@@ -1,0 +1,38 @@
+page {background:#f5f5f5;}
+.multiple-work-menus {font-family:"PingFang SC"; min-height:100vh; display:flow-root;
+.container {
+    background-color: #fff;
+    border-radius: 16rpx;
+    margin: 20rpx 32rpx 0;
+    padding-left: 30rpx
+}
+
+.container .item {
+    color: #000;
+    font-size: 26rpx;
+    height: 100rpx;
+    line-height: 100rpx
+}
+
+.container .item.border {
+    border-bottom: 1rpx solid #f5f5f5
+}
+
+.container .item.add-btn {
+    color: #0067ff
+}
+
+.txt {
+    color: #999;
+    font-size: 22rpx;
+    margin: 24rpx 52rpx 0
+}
+
+.link {
+    color: #547092;
+    font-size: 22rpx;
+    margin: 10rpx 52rpx 0
+}
+
+
+}

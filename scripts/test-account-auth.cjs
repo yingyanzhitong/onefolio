@@ -1,0 +1,149 @@
+const fs=require('node:fs'),vm=require('node:vm'),test=require('node:test'),assert=require('node:assert/strict'),ts=require('typescript');
+const compile=file=>ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+function apiModule(env={}, platform='devtools', options={}) {
+ let stored={token:'old-session',homeId:'fixture',expiresAt:Math.floor(Date.now()/1000)+3600};
+ let invitation=options.invitation;
+ let resolve, requestOptions, debugCalls=0;
+ const taro={
+  getDeviceInfo:()=>({platform}),
+  getAccountInfoSync:()=>({miniProgram:{envVersion:options.envVersion || 'develop'}}),
+  setEnableDebug:settings=>{
+   assert.equal(settings.enableDebug,true);
+   debugCalls++;
+   return options.enableDebug ? options.enableDebug() : Promise.resolve();
+  },
+  login:async()=>({code:'synthetic-wechat-code'}),
+  getStorageSync:key=>key==='yingji.session'?stored:key==='yingji.invitation'?invitation:undefined,
+  setStorageSync:(key,value)=>{if(key==='yingji.session')stored=value;},
+  removeStorageSync:key=>{if(key==='yingji.session')stored=null;if(key==='yingji.invitation')invitation=undefined;},
+  request:settings=>{
+   requestOptions=settings;
+   return new Promise(callback=>{resolve=callback;});
+  },
+ };
+ const result={exports:{}};
+ const invitationModule={exports:{}};
+ vm.runInNewContext(compile('src/services/invitation-context.ts'),{exports:invitationModule.exports,require:()=>({__esModule:true,default:taro})});
+ vm.runInNewContext(compile('src/services/api.ts'),{
+  exports:result.exports,
+  require:name=>name==='./invitation-context'?invitationModule.exports:({__esModule:true,default:taro}),
+  process:{env:{TARO_APP_API_BASE_URL:'https://local.invalid',...env}},
+ });
+ return {
+  api:result.exports,
+  replace:value=>{stored=value;},
+  stored:()=>stored,
+  invitation:()=>invitation,
+  respond:value=>resolve(value),
+  request:()=>requestOptions,
+  debugCalls:()=>debugCalls,
+ };
+}
+test('微信登录透传邀请，失败可重试且成功后清除邀请，保留新会话',async()=>{
+ for(const statusCode of [200,503]){
+  const invitation={code:'a'.repeat(24),receivedAt:Date.now()};
+  const value=apiModule({},'devtools',{invitation});const pending=value.api.loginWithWechat();
+  await new Promise(setImmediate);assert.equal(value.request().data.inviteCode,invitation.code);
+  value.respond({statusCode,data:statusCode===200?{token:'new',homeId:'new-home',expiresAt:Date.now()/1000+60}:{error:{message:'微信暂不可用'}}});
+  if(statusCode===200){await pending;assert.equal(value.invitation(),undefined);assert.equal(value.stored().token,'new');}
+  else {await assert.rejects(pending);assert.equal(value.invitation().code,invitation.code);assert.equal(value.stored().token,'old-session');}
+ }
+});
+test('HTTP开发版和体验版等待手机调试开启后发请求，后续请求复用设置',async()=>{
+ for(const envVersion of ['develop','trial']) {
+  let enableDebug;
+  const value=apiModule({TARO_APP_API_BASE_URL:'http://43.142.59.122'},'ios',{
+   envVersion,
+   enableDebug:()=>new Promise(resolve=>{enableDebug=resolve;}),
+  });
+  const request=value.api.api('/v1/me');
+  assert.equal(value.debugCalls(),1);
+  assert.equal(value.request(),undefined);
+  enableDebug();
+  await new Promise(setImmediate);
+  assert.equal(value.request().url,'http://43.142.59.122/v1/me');
+  value.respond({statusCode:200,data:{}});
+  await request;
+  const next=value.api.api('/v1/me');
+  await new Promise(setImmediate);
+  value.respond({statusCode:200,data:{}});
+  await next;
+  assert.equal(value.debugCalls(),1);
+ }
+});
+test('HTTPS接口和正式版直接请求，HTTP调试开启失败后允许重试',async()=>{
+ for(const env of [
+  {url:'https://api.one-folio.cloud',envVersion:'develop'},
+  {url:'http://43.142.59.122',envVersion:'release'},
+  {url:'http://127.0.0.1:8787',envVersion:'develop',platform:'devtools'},
+ ]) {
+  const value=apiModule({TARO_APP_API_BASE_URL:env.url},env.platform || 'ios',{envVersion:env.envVersion});
+  const request=value.api.api('/v1/me');
+  assert.equal(value.debugCalls(),0);
+  value.respond({statusCode:200,data:{}});
+  await request;
+ }
+ let fail=true;
+ const value=apiModule({TARO_APP_API_BASE_URL:'http://43.142.59.122'},'ios',{
+  enableDebug:async()=>{if(fail)throw Error('调试开关失败');},
+ });
+ await assert.rejects(value.api.api('/v1/me'),/调试开关失败/);
+ assert.equal(value.request(),undefined);
+ fail=false;
+ const request=value.api.api('/v1/me');
+ await new Promise(setImmediate);
+ value.respond({statusCode:200,data:{}});
+ await request;
+ assert.equal(value.debugCalls(),2);
+});
+test('本地调试包在模拟器使用本地接口，iOS和Android使用服务器接口',async()=>{
+ for(const localUrl of ['http://127.0.0.1:8787','http://127.0.0.1:8788'])for(const platform of ['devtools','ios','android']){
+  const value=apiModule({TARO_APP_API_BASE_URL:'http://43.142.59.122',TARO_APP_LOCAL_API_BASE_URL:localUrl},platform);
+  const request=value.api.loginWithWechat();await new Promise(setImmediate);
+  assert.equal(value.request().url,(platform==='devtools'?localUrl:'http://43.142.59.122')+'/v1/auth/wechat');
+  assert.equal(value.request().data.code,'synthetic-wechat-code');assert.equal(value.request().data.agreementAccepted,true);
+  assert.equal(value.request().header.Authorization,undefined);
+  value.respond({statusCode:200,data:{token:'wechat-session',expiresAt:123}});await request;assert.equal(value.stored().token,'wechat-session');
+ }
+});
+test('服务器构建在所有设备使用服务器接口，并允许后续切换HTTPS域名',()=>{
+ for(const url of ['http://43.142.59.122','https://api.one-folio.cloud'])for(const platform of ['devtools','ios','android']){
+  assert.equal(apiModule({TARO_APP_API_BASE_URL:url,TARO_APP_LOCAL_API_BASE_URL:''},platform).api.API_BASE_URL,url);
+ }
+});
+test('旧请求迟到的401保留新登录会话',async()=>{
+ const value=apiModule(),request=value.api.api('/v1/me');
+ const current={token:'new-session',homeId:'new-owner',expiresAt:Math.floor(Date.now()/1000)+3600};value.replace(current);
+ value.respond({statusCode:401,data:{error:{message:'旧会话失效'}}});await assert.rejects(request,/旧会话失效/);assert.equal(value.stored(),current);
+});
+test('当前请求401仍清除当前会话，匿名请求不清除账户',async()=>{
+ const value=apiModule();let request=value.api.api('/v1/me');value.respond({statusCode:401,data:{}});await assert.rejects(request);assert.equal(value.stored(),null);
+ const session={token:'active',expiresAt:Math.floor(Date.now()/1000)+3600};value.replace(session);request=value.api.api('/v1/public/fixture','GET',undefined,false);value.respond({statusCode:401,data:{}});await assert.rejects(request);assert.equal(value.stored(),session);
+});
+test('手机号校验与原版函数保持一致',()=>{
+ const result={exports:{}};vm.runInNewContext(compile('src/domain/auth.ts'),{exports:result.exports});
+ const source=fs.readFileSync('../wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/utils/mUtils.js','utf8');
+ const literal=source.match(/exports\.isMobile = function\(e\) {\s*return (\/.*\/)\.test\(e\)/)?.[1];assert(literal);
+ const original=vm.runInNewContext(literal);
+ for(const prefix of ['130','145','149','154','156','165','166','167','170','178','179','188','190','194','199']){
+  const phone=prefix+'12345678';assert.equal(result.exports.isAccountPhone(phone),original.test(phone));
+ }
+ for(const phone of ['','1880000110','188000011044',' 18800001104','18800001104 ','188x0001104'])assert.equal(result.exports.isAccountPhone(phone),original.test(phone));
+});
+test('密码登录客户端只持久化会话，失败保留原会话',async()=>{
+ let stored={token:'original'},shouldFail=false,body;
+ const value={exports:{}};vm.runInNewContext(compile('src/services/auth.ts'),{exports:value.exports,require(name){
+  if(name==='@tarojs/taro')return {__esModule:true,default:{setStorageSync:(_key,data)=>{stored=data;}}};
+  return {api:async(_path,_method,data)=>{body=data;if(shouldFail)throw Error('失败');return {token:'signed-in',homeId:'fixture',expiresAt:123};}};
+ }});
+ await value.exports.loginWithPassword('18800001104','synthetic-password');assert.equal(stored.token,'signed-in');assert(!('password' in stored));assert.equal(body.agreementAccepted,true);
+ shouldFail=true;await assert.rejects(value.exports.loginWithPassword('18800001104','wrong'));assert.equal(stored.token,'signed-in');
+});
+test('有头像进入工作台，缺头像进入基本资料页',async()=>{
+ let logo='',route;
+ const value={exports:{}};vm.runInNewContext(compile('src/services/auth.ts'),{exports:value.exports,require(name){
+  if(name==='@tarojs/taro')return {__esModule:true,default:{reLaunch:async value=>{route=value.url;}}};
+  return {getAccount:async()=>({home:{logo}})};
+ }});
+ await value.exports.enterAccount();assert.equal(route,'/packages/account/base-info');logo='avatar';await value.exports.enterAccount();assert.equal(route,'/pages/home/index');
+});

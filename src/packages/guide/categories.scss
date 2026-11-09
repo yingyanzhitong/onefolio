@@ -1,0 +1,181 @@
+page {background: #fff;}
+.category-guide-settings {
+ min-height: 100vh;
+ background: #fff;
+ font-family: "PingFang SC";
+ view {box-sizing: content-box;}
+.manage-title {
+    color: #333;
+    font-size: 30rpx;
+    margin: 30rpx 30rpx 0
+}
+
+.choose-item {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    float: left;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 30rpx 0 0 30rpx;
+    position: relative
+}
+
+.choose-item.active .choose-txt {
+    background-color: #333;
+    color: #fff
+}
+
+.choose-item.active .choose-mask {
+    display: none
+}
+
+.choose-item wx-image {
+    height: 220rpx;
+    width: 200rpx
+}
+
+.choose-item .choose-txt {
+    border-radius: 38rpx;
+    color: #333;
+    font-size: 24rpx;
+    height: 44rpx;
+    line-height: 44rpx;
+    margin-top: 30rpx;
+    text-align: center;
+    width: 152rpx
+}
+
+.choose-item .choose-mask {
+    background: hsla(0,0%,80%,.4);
+    height: 220rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 200rpx;
+    z-index: 10
+}
+
+.line-item {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-left: 32rpx;
+    padding: 16rpx 32rpx 16rpx 0
+}
+
+.line-item .title {
+    color: #000;
+    font-size: 30rpx
+}
+
+.line-item .label {
+    color: rgba(0,0,0,.5);
+    font-size: 26rpx;
+    margin-top: 8rpx
+}
+
+.line-item__left {
+    padding-bottom: 28rpx;
+    padding-top: 16rpx
+}
+
+.line-item.has-border {
+    position: relative
+}
+
+.line-item.has-border::after {
+    background-color: #e9e9e9;
+    bottom: 0;
+    content: "";
+    height: 1rpx;
+    position: absolute;
+    width: 718rpx;
+    z-index: 1
+}
+
+.ellipsis--l2 {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.global-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    border-radius: 50rpx;
+    box-shadow: 4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);
+    color: #fff;
+    font-size: 34rpx;
+    height: 104rpx;
+    line-height: 104rpx;
+    text-align: center;
+    width: 556rpx
+}
+
+.required {
+    padding-right: 28rpx;
+    position: relative
+}
+
+.required::after {
+    color: red;
+    content: "*";
+    font-size: 28rpx;
+    font-weight: 700;
+    position: absolute;
+    right: 0;
+    top: 4rpx
+}
+
+.slide-bottom-enter-active,.slide-bottom-leave-active {
+    transition: all .3s ease-in-out
+}
+
+.slide-bottom-enter-from {
+    -webkit-transform: translateY(-100%);
+    transform: translateY(-100%)
+}
+
+.share-button {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: hsla(0,0%,100%,.6);
+    border: 1rpx solid rgba(0,0,0,.08);
+    border-radius: 50%;
+    bottom: 16rpx;
+    display: -webkit-flex;
+    display: flex;
+    height: 64rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-left: 0;
+    padding: 0;
+    position: absolute;
+    width: 64rpx
+}
+
+.share-button::after {
+    border: none
+}
+
+.share-button wx-image {
+    height: 40rpx;
+    width: 40rpx
+}
+
+}
+
+.category-guide-settings {
+ .evan-switch {width:40PX;height:20PX;border:1PX solid rgba(0,0,0,.1);box-sizing:initial;position:relative;border-radius:20PX;background:#f5f5f5;transition:background-color .3s;}
+ .evan-switch.is-on {background:#3c72e2;}
+ .evan-switch__circle {width:20PX;height:20PX;background:#fff;border-radius:50%;position:absolute;left:0;top:0;box-shadow:0 3PX 1PX rgba(0,0,0,.05),0 2PX 2PX rgba(0,0,0,.1),0 3PX 3PX rgba(0,0,0,.05);transition:transform .3s;}
+ .evan-switch.is-on .evan-switch__circle {transform:translateX(20PX);}
+}

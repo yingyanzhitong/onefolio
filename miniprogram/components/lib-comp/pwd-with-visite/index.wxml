@@ -1,0 +1,10 @@
+<popup bind:__l="__l" bindupdateVisible="{{h}}" class="data-v-73044f6c" uI="73044f6c-0" uP="{{i}}" uS="{{['d']}}" wx:if="{{i}}">
+    <view class="m-content data-v-73044f6c" style="{{'transform:'+g}}">
+        <image class="placeholder data-v-73044f6c" src="https://vhome-test-1304556156.cos.ap-nanjing.myqcloud.com/191/homeCover/1755250780139_xzEbVki4b4Zy7a88dbbbcd6d708ec0e958635126d84f.png"></image>
+        <view class="txt data-v-73044f6c">小程序需要访问权限 请输入密码后访问</view>
+        <view class="input-wrap data-v-73044f6c">
+            <m-input bind:__l="__l" bindblur="{{b}}" bindfocus="{{a}}" bindupdateModelValue="{{c}}" class="data-v-73044f6c" uI="73044f6c-1,73044f6c-0" uP="{{d}}" wx:if="{{d}}"></m-input>
+        </view>
+        <view bindtap="{{e}}" class="{{['btn','data-v-73044f6c',f&&'disabled']}}">进入</view>
+    </view>
+</popup>

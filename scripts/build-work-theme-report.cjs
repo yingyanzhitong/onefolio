@@ -1,0 +1,43 @@
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const {parseEnv}=require('node:util');
+const directory='evidence/visual-reference/2026-11-05',reports='reports/2026-11-05',assets=`${reports}/assets/work-theme`;
+const read=async name=>JSON.parse(await fs.readFile(`${directory}/${name}.json`));
+(async()=>{
+ const comparison=await read('work-theme-paired-comparison'),source=await read('work-theme-paired-restored-capture'),target=await read('work-theme-paired-migrated-capture'),final=await read('work-theme-final-state');
+ assert(source.passed&&target.passed);assert.equal(comparison.frames.length,40);
+ const files=new Set(['work-theme-paired-comparison.json','work-theme-paired-restored-capture.json','work-theme-paired-migrated-capture.json','work-theme-baseline-provenance.json','work-theme-final-state.json','work-theme-project-switch.json','work-theme-bootstrap-timeout.log','work-theme-typecheck.log','work-theme-build.log','work-theme-package-check.log','work-list-selector-roundtrip.json']);
+ for(const file of['work-theme-style-provenance.json','work-theme-first-root-switch-failure.json','work-theme-first-root-failure.log','work-theme-clean-compile.log','work-theme-reset-fileutils.log','work-theme-reference-clean-compile.log','work-theme-after-cache-probe.json'])files.add(file);
+ files.add('work-theme-cache-recheck.json');
+ for(const file of['work-theme-first-final-state-failure.json','work-theme-final-clean-compile.log','work-theme-final-reset-fileutils.log','work-theme-final-native-route-recovery.json','work-theme-final-ide-observation.json','work-theme-final-state-check.log'])files.add(file);
+ for(const frame of comparison.frames){for(const shot of[frame.source,frame.target]){assert.equal(createHash('sha256').update(await fs.readFile(shot.file)).digest('hex'),shot.sha256);files.add(path.basename(shot.file));}files.add(path.basename(frame.differenceImage));}
+ await fs.mkdir(assets,{recursive:true});for(const file of files)await fs.copyFile(`${directory}/${file}`,`${assets}/${file}`);
+ const passed=comparison.frames.filter(frame=>frame.fixtureVisualGatePassed).length,maxBoundary=frame=>Math.max(0,...frame.geometry.map(item=>item.maxError??Infinity));
+ const rows=comparison.frames.map(frame=>`<tr><td>${frame.name}</td><td>${frame.ssim.toFixed(8)}</td><td>${(100*frame.changedRatio).toFixed(5)}%</td><td>${maxBoundary(frame).toFixed(3)}</td><td>${frame.fixtureVisualGatePassed?'达标':'未达标'}</td></tr>`).join('');
+ const pairs=comparison.frames.map(frame=>`<details><summary>${frame.name} · ${frame.fixtureVisualGatePassed?'达标':'未达标'}</summary><div class="pair"><figure><figcaption>还原代码＋本机QA快照</figcaption><img loading="lazy" src="assets/work-theme/${path.basename(frame.source.file)}" alt="还原代码画面"></figure><figure><figcaption>Taro＋本机API</figcaption><img loading="lazy" src="assets/work-theme/${path.basename(frame.target.file)}" alt="Taro画面"></figure><figure><figcaption>差异放大</figcaption><img loading="lazy" src="assets/work-theme/${path.basename(frame.differenceImage)}" alt="差异图"></figure></div></details>`).join('');
+ const html=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作品页十模板主题对照</title><style>body{margin:0;background:#f5f6f8;color:#202830;font:16px/1.8 -apple-system,"PingFang SC",sans-serif}main{max-width:1200px;margin:auto;padding:28px}details{background:#fff;padding:20px;margin:20px 0;border:1px solid #dce2e8;border-radius:10px}summary{cursor:pointer;font-weight:600}.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}figure{margin:0}img{display:block;width:100%;height:auto}figcaption{color:#526170;margin:12px 0}table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #dce2e8;padding:8px;text-align:left}.status{padding:16px;background:#fff2d7}a{color:#1764a9}@media(max-width:700px){main{padding:14px}.pair{grid-template-columns:1fr}}</style><main>
+<h1>作品页十模板主题对照</h1><p>2026-11-05 · 当前${final.compiledPages}个微信编译页面 · 本轮没有新增页面</p>
+<p class="status">10个模板编号，各4个作品页状态，共40组配对，${passed}组达到静态门槛。本报告仅验收列出的本机QA状态；全部首页、真实原版线上、真机及整款功能继续未验收。</p>
+<h2>修正的实际差异</h2><p>从pages/tab-page/page-work.wxss补回普通作品页的主题覆盖规则。浅色主题恢复分类背景、选中颜色、下划线、作品名称和纵向分类栏；深色主题恢复子分类边框／选中背景、瀑布流名称及卡片背景、页头和联系留白。仅作用于普通作品页，不把这些规则套到独立旧作品页。保留原版组件中的字体、间距、图片处理参数与布局算法。</p>
+<p>原版映射是模板1、6、8、10使用主题1，模板2使用主题2，模板3、4、5、7、9使用主题3；这不是10套互不相同的作品列表设计。仍逐个模板编号检查，因为搜索图标、页头、底部导航及模板8的无Tab行为取决于原始模板编号。BrandHeader和SiteNav分别对应原版m-header、m-tabbar，几何测量按明确别名配对。</p>
+<p><a href="assets/work-theme/work-theme-style-provenance.json">主题映射、样式迁移片段及两侧源码哈希</a></p>
+<h2>覆盖与操作</h2><p>每个模板检查：横向分类双列网格、瀑布流、纵向父子分类过滤至7项、15→21项并继续滚动到空分页后的页尾。分类选择和滚动由官方SDK操作真实元素完成；未修改页面data或模拟滚动回调。两侧均使用未替换的原生SelectorQuery测量边界，模板8还检查普通作品页不显示Tab及底部操作条。</p>
+<p>数据来自此前已建的本机QA账号，21项作品、父子分类和3项套餐均保持。新版通过真实本机API切换该QA主页模板及展示配置，再读取公开主页渲染。还原端使用同一份公开数据快照；每组先进入原始独立旧页，由其真实生命周期重新加载指定主页数据，再SDK压栈进入普通作品页加载展示配置。没有直接修改store。这属于已加载主页上下文的作品页对照，不代表本轮已验证10套完整首页的可见入口或微信进程级冷启动。</p>
+<h2>来源与证据限制</h2><p>本轮未取得原版线上截图或上传，已有窗口读取超时记录，线上对比继续待完成。40份原始页面和组件文件保持哈希；还原副本两份作品页WXSS沿用已证明的body→page选择器还原适配，组件JSON修正sg-image路径。原始提取目录不改。<a href="assets/work-theme/work-theme-baseline-provenance.json">源码与快照清单</a> · <a href="assets/work-theme/work-list-selector-roundtrip.json">官方编译器及原始已编译样式证据</a></p>
+<p>本轮复核微信缓存，仍是v217的主包、common、sub-index、module-1共4包，与已有提取副本哈希完全一致，未发现新分包，未重复反编译。44条业务路由缺源码的限制没有解除。<a href="assets/work-theme/work-theme-cache-recheck.json">实际包哈希复核</a></p>
+<p>媒体为原版公开图片URL，不是本轮真实COS上传。新增账号0、上传对象0、线上部署0；Cloudflare逻辑仍在本机8787，腾讯CDN尚未接通。有效会员数据不覆盖未开通／过期、登录遮罩、密码、预约、黑名单及其他权限组合，这些继续待验收。主首页轮播、视频、模板菜单和动画也不由本报告的作品页结果代替。</p>
+<h2>测量结果</h2><p>同390 CSS px及390×844像素；只裁顶部47 CSS px系统状态栏，保留完整底部，不缩放、无业务遮罩。要求SSIM≥0.99，任一RGB通道差&gt;12的像素占比≤1%，所测关键边界误差≤2 CSS px。类型检查、Taro正式微信构建及官方WXML／WXSS检查通过；本轮业务后端未改。</p>
+<table><thead><tr><th>状态</th><th>SSIM</th><th>差异像素</th><th>最大边界差 CSS px</th><th>结果</th></tr></thead><tbody>${rows}</tbody></table>
+<p>首次构建后的SDK存储读取返回响应超时，发生在保存前置快照与修改QA配置之前；保留失败日志，随后独立核验原后台工作台、官方SDK页面和存储读取可用后继续，未重启或置顶开发工具。最终恢复dist/及私有配置、原账号会话和3个QA账号的完整主页与容量；配置版本按真实写入递增，未回写旧版本。11项取证开关关闭。历史警告和运行质量仍待归因；本报告静态引用、截图哈希与凭据已检查，浏览器版式未复核。</p>
+<p>还原根目录首次切换也失败：SDK持续返回getPageMetaByWebviewId的rawPath为空，后台控制台观察到同类错误。脚本终止后恢复配置；随后使用官方CLI清理编译缓存并重置文件索引，再次切换后基准可运行。保留首轮失败及后续命令日志；具体根因没有完全归因，不能把CLI返回成功本身当作修复证明。</p>
+<p>配对结束后恢复Taro运行时，也曾出现ReactiveCache的miniProgramCustomComponentConfig未注册错误，最终状态检查未通过。已保留失败记录；随后通过原生“工具→编译”操作，观察到新运行时和工作台恢复，后台显示0条错误、4条警告。未重新打开项目或重启开发工具，未调用置顶动作；历史缓存错误及全部警告仍未完全归因。<a href="assets/work-theme/work-theme-final-ide-observation.json">实际后台恢复观察</a></p>
+<p><a href="assets/work-theme/work-theme-paired-comparison.json">全部测量</a> · <a href="assets/work-theme/work-theme-paired-restored-capture.json">还原端操作</a> · <a href="assets/work-theme/work-theme-paired-migrated-capture.json">新版操作</a> · <a href="assets/work-theme/work-theme-final-state.json">最终恢复状态</a> · <a href="assets/work-theme/work-theme-bootstrap-timeout.log">首次失败日志</a></p>${pairs}</main></html>`;
+ const report=`${reports}/作品页十模板主题对照.html`;await fs.writeFile(report,html);
+ let linksChecked=0;for(const[,reference]of html.matchAll(/(?:href|src)="([^"]+)"/g)){await fs.access(path.join(reports,reference));linksChecked++;}
+ const vars=parseEnv(await fs.readFile('backend/.dev.vars','utf8')),owner=JSON.parse(await fs.readFile('backend/.tmp/collaboration-original-session.json')),sessions=JSON.parse(await fs.readFile('backend/.tmp/work-list-qa-sessions.json'));
+ const secrets=[vars.COS_SECRET_ID,vars.COS_SECRET_KEY,owner?.token,...Object.values(sessions).map(value=>value.token)].filter(Boolean),patterns=[/q-signature=/,/Bearer\s+[A-Za-z0-9_.-]{20,}/,/ghp_[A-Za-z0-9]{20,}/,/AKID[A-Za-z0-9]{12,}/];
+ for(const file of[report,...[...files].filter(file=>/\.(json|log)$/.test(file)).map(file=>`${assets}/${file}`)]){const text=await fs.readFile(file,'utf8');assert(secrets.every(secret=>!text.includes(secret))&&patterns.every(pattern=>!pattern.test(text)),`凭据检查失败 ${path.basename(file)}`);}
+ const result={checkedAt:new Date().toISOString(),report,linksChecked,templates:10,pairedFrames:40,visualGatesPassed:passed,minimumSSIM:Math.min(...comparison.frames.map(frame=>frame.ssim)),maximumChangedRatio:Math.max(...comparison.frames.map(frame=>frame.changedRatio)),maximumMeasuredBoundaryCssPx:Math.max(...comparison.frames.map(maxBoundary)),measuredBoundaries:comparison.frames.reduce((n,frame)=>n+frame.geometry.length,0),browserRendered:false,credentialScanPassed:true,productionCompared:false,wholeFeatureAccepted:false};await fs.writeFile(`${directory}/work-theme-report-check.json`,JSON.stringify(result,null,2)+'\n');console.log(result);
+})().catch(error=>{console.error(error.stack);process.exitCode=1;});

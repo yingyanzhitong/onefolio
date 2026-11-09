@@ -1,0 +1,22 @@
+<view class="{{[h,'m-popup']}}" style="{{'padding-top:'+i}}" wx:if="{{a}}">
+    <view catchtap="{{b}}" catchtouchmove="{{c}}" class="popup-mask"></view>
+    <scroll-view scrollY class="{{['m-popup__wrapper',g]}}" enhanced="{{true}}" showScrollbar="{{false}}">
+        <view class="avatar-wrap">
+            <image class="avatar" mode="aspectFill" src="{{d}}"></image>
+            <view class="name">{{e}}</view>
+        </view>
+        <view class="item" wx:for="{{f}}" wx:key="i">
+            <view bindtap="{{item.e}}" class="inner-item">
+                <view class="{{item.a}}"></view>
+                <view class="_name">{{item.b}}</view>
+                <block wx:if="{{item.c}}">
+                    <image class="na-icon" src="/static/navigator/open-icon.png" wx:if="{{item.d}}"></image>
+                    <image class="na-icon" src="/static/navigator/fold-icon.png" wx:else></image>
+                </block>
+            </view>
+            <view class="classify-list" wx:if="{{item.f}}">
+                <view catchtap="{{classify.b}}" class="classify-item" wx:for="{{item.g}}" wx:for-item="classify" wx:key="h">{{classify.a}}</view>
+            </view>
+        </view>
+    </scroll-view>
+</view>

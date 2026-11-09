@@ -1,0 +1,98 @@
+page {
+  background: #fff;
+}
+.desktop-login-page {
+  padding: 72rpx 52rpx 48rpx;
+  color: #222;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  text-align: center;
+}
+.desktop-login-icon {
+  width: 176rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  border: 4rpx solid #3478e5;
+  border-radius: 16rpx;
+  margin: 0 auto 44rpx;
+  color: #3478e5;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.desktop-login-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.desktop-login-message {
+  margin: 24rpx auto 40rpx;
+  max-width: 590rpx;
+  color: #737373;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+.desktop-login-account {
+  font-size: 26rpx;
+  color: #888;
+  margin-bottom: 36rpx;
+}
+.desktop-login-account text {
+  display: block;
+  color: #222;
+  font-size: 32rpx;
+  margin-top: 8rpx;
+}
+.desktop-login-warning {
+  margin: 24rpx 0 38rpx;
+  font-size: 24rpx;
+  color: #8a661c;
+  line-height: 1.7;
+  text-align: left;
+}
+.desktop-login-agreement .login-protocal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 24rpx;
+  color: #888;
+  line-height: 1.8;
+  margin: 0 0 30rpx;
+}
+.desktop-login-agreement .check-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+}
+.desktop-login-agreement .check-box image {
+  width: 28rpx;
+  height: 28rpx;
+}
+.desktop-login-agreement .tag {
+  color: #3478e5;
+}
+.desktop-login-confirm {
+  background: #3478e5;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  line-height: 96rpx;
+  height: 96rpx;
+}
+.desktop-login-confirm[disabled] {
+  background: #d8e3f4;
+  color: #7e97ba;
+}
+.desktop-login-cancel {
+  background: transparent;
+  color: #777;
+  font-size: 28rpx;
+  line-height: 80rpx;
+  height: 80rpx;
+  margin-top: 14rpx;
+}
+.desktop-login-cancel::after,
+.desktop-login-confirm::after {
+  border: 0;
+}

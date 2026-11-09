@@ -1,0 +1,177 @@
+/* Original about/profile.wxss; scoped to the migrated profile. */
+.profile-about {
+& {
+    background-color: #fff;
+    box-sizing: border-box;
+    color: #222;
+    min-height: 100vh
+}
+
+&.dark-theme {
+    background-color: #111;
+    color: #fff
+}
+
+&.dark-theme .profile-area,&.dark-theme .synopsis {
+    color: #aaa
+}
+
+&.dark-theme .action {
+    background-color: #303030;
+    box-shadow: none
+}
+
+.profile-main {
+    padding: 76rpx 40rpx 160rpx
+}
+
+.avatar-wrap {
+    height: 152rpx;
+    margin: 0 auto;
+    position: relative;
+    width: 152rpx
+}
+
+.avatar-wrap .avatar {
+    border-radius: 50%;
+    height: 100%;
+    width: 100%
+}
+
+.avatar-wrap .vip {
+    bottom: 4rpx;
+    height: 32rpx;
+    position: absolute;
+    right: 4rpx;
+    width: 32rpx
+}
+
+.profile-name {
+    font-size: 30rpx;
+    font-weight: 700;
+    margin-top: 38rpx;
+    text-align: center
+}
+
+.profile-area {
+    color: #aaa;
+    font-size: 22rpx;
+    margin-top: 14rpx;
+    text-align: center
+}
+
+.synopsis {
+    box-sizing: border-box;
+    color: #777;
+    font-size: 24rpx;
+    line-height: 1.8;
+    margin: 0 auto;
+    max-width: 600rpx;
+    min-height: 100rpx;
+    padding: 88rpx 48rpx 118rpx;
+    position: relative;
+    text-align: center
+}
+
+.synopsis .quote {
+    height: 28rpx;
+    position: absolute;
+    width: 32rpx
+}
+
+.synopsis .quote-left {
+    left: 0;
+    top: 40rpx
+}
+
+.synopsis .quote-right {
+    bottom: 50rpx;
+    right: 0
+}
+
+.actions {
+    gap: 42rpx
+}
+
+.action,.actions {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.action {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 6rpx 22rpx rgba(0,0,0,.1);
+    height: 80rpx;
+    margin: 0;
+    padding: 0;
+    width: 80rpx
+}
+
+.action::after {
+    border: 0
+}
+
+.action image {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.brand-card {
+    height: 404rpx;
+    margin-top: 160rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.brand-cover,.brand-mask {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%
+}
+
+.brand-mask {
+    background: rgba(0,0,0,.25)
+}
+
+.brand-content {
+    color: #fff;
+    left: 50%;
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    -webkit-transform: translate(-50%,-42%);
+    transform: translate(-50%,-42%);
+    width: 90%
+}
+
+.brand-card-title {
+    font-family: serif;
+    font-size: 38rpx
+}
+
+.brand-subtitle {
+    font-family: serif;
+    font-size: 20rpx;
+    margin-top: 14rpx
+}
+
+.brand-button {
+    box-sizing: content-box;
+    background: rgba(0,0,0,.2);
+    border: 1rpx solid hsla(0,0%,100%,.65);
+    border-radius: 24rpx;
+    font-size: 20rpx;
+    height: 44rpx;
+    line-height: 44rpx;
+    margin: 64rpx auto 0;
+    width: 136rpx
+}
+
+
+}

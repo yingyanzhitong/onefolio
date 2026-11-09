@@ -1,0 +1,13 @@
+<popup bind:__l="__l" bindupdateVisible="{{d}}" class="data-v-70c98a68" uI="70c98a68-0" uP="{{e}}" uS="{{['d']}}" wx:if="{{a}}">
+    <view class="login-wrap data-v-70c98a68">
+        <image class="m-avatar data-v-70c98a68" src="https://image.toshow.cc/config/static/default-avatar.png"></image>
+        <view class="info data-v-70c98a68">登录后可进行操作，查看更多内容</view>
+        <button bindtap="{{b}}" class="login-btn common-btn data-v-70c98a68">登录</button>
+        <view bindtap="{{c}}" class="cancel-btn common-btn data-v-70c98a68">取消</view>
+    </view>
+</popup>
+<view bindtap="{{h}}" class="{{['login-mask','data-v-70c98a68',g&&'login-mask__clickable']}}" wx:if="{{f}}"></view>
+<view bindtap="{{o}}" class="nickname-popup data-v-70c98a68" wx:if="{{i}}">
+    <image class="animate-name data-v-70c98a68" src="https://image.toshow.cc/1/homeCover/1709692985_CJDI868kwjPO3aa65c59b8430da66b57d293a8824d86.png" style="{{j}}"></image>
+    <input bindinput="{{n}}" bindnicknamereview="{{l}}" class="input-nickname data-v-70c98a68" focus="{{k}}" placeholderStyle="color: #999" type="nickname" value="{{m}}"></input>
+</view>

@@ -1,0 +1,132 @@
+<view class="page" style="background-color:{{step===0?'#F8F8F8':'white'}};">
+    <mp-navigation-bar back="{{false}}" background="white" title="{{navTitle}}">
+        <view bindtap="onCloseClick" class="close-container" slot="left">
+            <i class="uiv2-icon-cross"></i>
+        </view>
+    </mp-navigation-bar>
+    <view class="choose-authorize-account-page" wx:if="{{step===STEP_NAME.CHOOSE}}">
+        <view class="choose-authorize-account-content">
+            <view class="content-title">请选择你要授权的账号</view>
+            <view class="account-list">
+                <view wx:if="{{mpAccountList.length>0}}">
+                    <view class="account-list-title">小程序</view>
+                    <view bindtap="goToMpConfirm" class="account-list-item" data-index="{{index}}" wx:for="{{mpAccountList}}">
+                        <image class="account-list-item-icon" src="{{item.src}}"></image>
+                        <view class="account-list-item-name">{{item.name}}</view>
+                        <view class="navigator-arrow"></view>
+                    </view>
+                </view>
+                <view wx:if="{{offiAccountList.length>0}}">
+                    <view class="account-list-title">公众号</view>
+                    <view bindtap="goToOffiConfirm" class="account-list-item" data-index="{{index}}" wx:for="{{offiAccountList}}">
+                        <image class="account-list-item-icon" src="{{item.src}}"></image>
+                        <view class="account-list-item-name">{{item.name}}</view>
+                        <view class="navigator-arrow"></view>
+                    </view>
+                </view>
+                <view wx:if="{{mshopAccountList.length>0}}">
+                    <view class="account-list-title">小商店</view>
+                    <view bindtap="goToShopConfirm" class="account-list-item" data-index="{{index}}" wx:for="{{mshopAccountList}}">
+                        <image class="account-list-item-icon" src="{{item.src}}"></image>
+                        <view class="account-list-item-name">{{item.name}}</view>
+                        <view class="navigator-arrow"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="exist-authorize-page" wx:if="{{step===STEP_NAME.EXIST}}">
+        <view class="exist-authorize-content">
+            <view class="icon-container">
+                <i class="weui-icon-info"></i>
+            </view>
+            <view class="text-container">
+                <view class="primary-text">已授权</view>
+                <view class="text-ext">你此前已授权过{{existName}}，你可继续使用或修改授权的权限集</view>
+            </view>
+        </view>
+        <view class="btn-container">
+            <a bindtap="doAuthorize" class="weui-btn weui-btn_primary">继续使用</a>
+            <a bindtap="goToUpdateAuthorize" class="weui-btn weui-btn_default">修改权限集</a>
+        </view>
+    </view>
+    <view class="confirm-page" wx:elif="{{step===STEP_NAME.CONFIRM}}">
+        <view class="confirm-content">
+            <view class="link-container">
+                <view class="link-item">
+                    <image class="avatar" src="{{avatarFrom}}"></image>
+                    <view class="link-name">{{fromName}}</view>
+                </view>
+                <view class="sep">-></view>
+                <view class="link-item">
+                    <image class="avatar" src="{{avatarTo}}"></image>
+                    <view class="link-name">{{toName}}</view>
+                </view>
+            </view>
+            <view class="authorize-list-container">
+                <view class="authorize-list-name">{{toName}}将获得以下权限:</view>
+                <view class="authorize-list">
+                    <view class="authorize-list-item" wx:for="{{authList}}">{{item.name}}</view>
+                    <view class="custom-authorize">
+                        <text bindtap="goToUpdateAuthorize">
+                            <text class="custom-link-icon"></text>自定义权限
+            </text>
+                    </view>
+                </view>
+            </view>
+            <view class="exist-authorize-list" wx:if="{{existAuthorizeList.length>0}}">
+                <view class="exist-authorize-list-title">以下权限已授权给其他第三方平台，无法重复授权:</view>
+                <view class="authorize-list">
+                    <view class="authorize-list-item" wx:for="{{existAuthorizeList}}">{{item.name}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="update-authorize-page" wx:elif="{{step===STEP_NAME.UPDATE}}">
+        <view class="update-authorize-content">
+            <view class="update-authorize-title">请选择授权给"{{name}}"的权限</view>
+            <view class="authorize-list">
+                <view bindtap="changeCheck" class="authorize-list-item" mark:index="{{idx}}" wx:for="{{authList}}" wx:for-index="idx">
+                    <view class="checkBox  {{item.checked?'checked':''}}">
+                        <i class="active" wx:if="{{item.checked}}"></i>
+                    </view>
+                    <view class="auth-item-contentBox">
+                        <text class="auth-item-name">{{item.name}}</text>
+                        <text class="auth-item-ext">{{item.ext}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="update-authorize-title" wx:if="{{existAuthorizeList.length>0}}">以下权限已授权给其他第三方平台：</view>
+            <view class="authorize-list">
+                <view class="authorize-list-item" wx:for="{{existAuthorizeList}}" wx:for-index="idx">
+                    <view class="auth-item-contentBox">
+                        <text class="auth-item-name">{{item.name}}</text>
+                        <text class="auth-item-ext">{{item.ext}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="result-page" wx:elif="{{step===STEP_NAME.RESULT}}">
+        <view class="result-content">
+            <view class="icon-container">
+                <i class="weui-icon-success"></i>
+            </view>
+            <view class="text-container">
+                <view class="primary-text">授权成功</view>
+            </view>
+            <a bindtap="exit" class="weui-btn weui-btn_default">我知道了</a>
+        </view>
+    </view>
+    <view class="result-page" wx:elif="{{step===STEP_NAME.AUTH_FAIL}}">
+        <view class="result-content">
+            <view class="icon-container">
+                <i class="weui-icon-warn"></i>
+            </view>
+            <view class="text-container">
+                <view class="error-text">小程序已开通个人支付，不可解除与该服务商的授权关系。</view>
+            </view>
+        </view>
+    </view>
+    <mp-authorize-footer bind:back="onBack" bind:cancel="onCancel" bind:customConfirm="onConfirm" isFixed="{{isFixed}}" showArrow="{{showArrow}}" showBtn="{{showBtn}}" showCancel="{{showCancel}}" wx:if="{{showFooter}}"></mp-authorize-footer>
+</view>

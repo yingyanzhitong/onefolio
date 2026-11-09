@@ -1,0 +1,13 @@
+{
+  "pages": {
+    "authorize-page": "pages/authorize-create/authorize-create",
+    "beta-miniprogram-list": "pages/trial-miniprogram/trial-miniprogram",
+    "agreement": "pages/agreement/agreement",
+    "choose-authorize-account": "pages/choose-authorize-account/choose-authorize-account",
+    "authorize-confirm": "pages/authorize-confirm/authorize-confirm",
+    "update-authorize": "pages/update-authorize/update-authorize",
+    "authorize-result": "pages/authorize-result/authorize-result",
+    "exist-authorize": "pages/exist-authorize/exist-authorize"
+  },
+  "main": "index.js"
+}

@@ -1,0 +1,87 @@
+page {
+    background: #fff!important
+}
+
+.locationpicker-page {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 100vh
+}
+
+#locationpicker-map {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: hidden;
+    -webkit-transform: translate(0,0);
+    transform: translate(0,0)
+}
+
+.locationpicker-pois-container {
+    overflow: hidden
+}
+
+.locationpicker-map-view {
+    position: relative;
+    width: 100%
+}
+
+.locationpicker-ic-marker {
+    height: 44px;
+    left: 50%;
+    margin-left: -15px;
+    margin-top: -44px;
+    position: fixed;
+    top: 50%;
+    width: 30px;
+    z-index: 9999
+}
+
+.locationpicker-location {
+    bottom: 16px;
+    height: 52px;
+    position: fixed;
+    right: 8px;
+    width: 52px;
+    z-index: 9999
+}
+
+.locationpicker-animation {
+    -webkit-animation: markermove .5s ease;
+    animation: markermove .5s ease
+}
+
+@-webkit-keyframes markermove {
+    from {
+        -webkit-transform: translateY(0);
+        transform: translateY(0)
+    }
+
+    50% {
+        -webkit-transform: translateY(-50px);
+        transform: translateY(-50px)
+    }
+
+    to {
+        -webkit-transform: translateY(0);
+        transform: translateY(0)
+    }
+}
+
+@keyframes markermove {
+    from {
+        -webkit-transform: translateY(0);
+        transform: translateY(0)
+    }
+
+    50% {
+        -webkit-transform: translateY(-50px);
+        transform: translateY(-50px)
+    }
+
+    to {
+        -webkit-transform: translateY(0);
+        transform: translateY(0)
+    }
+}

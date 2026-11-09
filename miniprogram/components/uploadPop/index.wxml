@@ -1,0 +1,9 @@
+<popup bind:__l="__l" bindupdateVisible="{{c}}" class="data-v-73c92333" uI="73c92333-0" uP="{{d}}" uS="{{['d']}}" wx:if="{{d}}">
+    <view class="upload-pop data-v-73c92333">
+        <view class="upload-pop__title data-v-73c92333">正在上传</view>
+        <view class="upload-pop__process data-v-73c92333">已完成{{a}}%</view>
+        <view class="process-wrapper data-v-73c92333">
+            <view class="inner-process data-v-73c92333" style="{{'width:'+b}}"></view>
+        </view>
+    </view>
+</popup>

@@ -1,0 +1,87 @@
+<m-header bind:__l="__l" uI="276b5ac2-0" uP="{{a}}" wx:if="{{a}}"></m-header>
+<view class="template-7">
+    <video autoplay loop class="video-item" controls="{{false}}" id="coverVideo" objectFit="cover" showCenterPlayBtn="{{false}}" src="{{c}}" style="{{'margin-top:'+d}}" wx:if="{{b}}"></video>
+    <block wx:else>
+        <swiper autoplay bindchange="{{g}}" class="swiper" interval="3000" style="{{'margin-top:'+f}}">
+            <swiper-item class="swiper-item" wx:for="{{e}}" wx:key="c">
+                <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+            </swiper-item>
+        </swiper>
+        <view class="indicator-dots">
+            <view class="{{['inner-dot',item.b&&'active']}}" wx:for="{{h}}" wx:key="a"></view>
+        </view>
+    </block>
+    <view class="{{['classify-items',r&&'one-line',s&&'wrap-line']}}" wx:if="{{i}}">
+        <block wx:if="{{j}}">
+            <view bindtap="{{m}}" class="classify-item">
+                <sg-image bind:__l="__l" uI="276b5ac2-2" uP="{{k}}" wx:if="{{k}}"></sg-image>
+                <view class="name">{{l}}</view>
+            </view>
+            <view class="classify-item">
+                <image class="placeholder" src="/static/worklist/placeholder.png"></image>
+            </view>
+            <view bindtap="{{p}}" class="classify-item">
+                <sg-image bind:__l="__l" uI="276b5ac2-3" uP="{{n}}" wx:if="{{n}}"></sg-image>
+                <view class="name">{{o}}</view>
+            </view>
+        </block>
+        <block wx:else>
+            <view bindtap="{{item.e}}" class="classify-item" wx:for="{{q}}" wx:key="d">
+                <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                <view class="name">{{item.c}}</view>
+            </view>
+        </block>
+    </view>
+    <view bindtap="{{v}}" class="work-name">
+        <view class="line"></view>
+        <view class="txt">{{t}}</view>
+        <image class="arrow-icon" src="/static/common/enter-icon.png"></image>
+    </view>
+    <view class="list-wrap">
+        <view bindtap="{{item.e}}" class="{{['work-item item',y]}}" wx:for="{{w}}" wx:key="d">
+            <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+            <view class="name center" wx:if="{{x}}">{{item.c}}</view>
+        </view>
+    </view>
+    <view bindtap="{{z}}" class="more-btn">查看更多</view>
+    <block wx:if="{{A}}">
+        <view class="split"></view>
+        <view bindtap="{{C}}" class="work-name">
+            <view class="line"></view>
+            <view class="txt">{{B}}</view>
+            <image class="arrow-icon" src="/static/common/enter-icon.png"></image>
+        </view>
+        <view class="work-list">
+            <view bindtap="{{item.g}}" class="work-item" wx:for="{{D}}" wx:key="f">
+                <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                <view class="name">{{item.c}}</view>
+                <view class="price">
+                    <label wx:if="{{item.d}}">￥</label>{{item.e}}</view>
+            </view>
+        </view>
+        <view bindtap="{{E}}" class="more-btn" style="margin-bottom:80rpx">查看更多</view>
+    </block>
+    <block wx:if="{{F}}">
+        <view class="split"></view>
+        <view class="work-name">
+            <view class="line"></view>
+            <view class="txt">视频</view>
+        </view>
+        <view style="margin-top:30rpx">
+            <home-video-section bind:__l="__l" uI="276b5ac2-7"></home-video-section>
+        </view>
+    </block>
+</view>
+<view class="about-userinfo">
+    <image class="userinfo-bg" mode="aspectFill" src="https://vhome-test-1304556156.cos.ap-nanjing.myqcloud.com/191/opusPic/1781059702955_jSi5AHVGUYn524174d1b77311d7379f27227a0c56510.jpg"></image>
+    <view class="userinfo-content">
+        <image class="userinfo-avatar" mode="aspectFill" src="{{G}}"></image>
+        <view class="userinfo-intro">
+            <view class="name">{{H}}</view>
+            <view class="intro">{{I}}</view>
+        </view>
+    </view>
+</view>
+<contact bind:__l="__l" uI="276b5ac2-8" uP="{{J}}" wx:if="{{J}}"></contact>
+<m-tabbar bind:__l="__l" uI="276b5ac2-9" uP="{{K}}" wx:if="{{K}}"></m-tabbar>
+<view class="m-tabbar__placeholder" style="{{'height:'+L}}"></view>

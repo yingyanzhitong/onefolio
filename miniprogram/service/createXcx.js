@@ -1,0 +1,79 @@
+var e = require("../utils/constant.js"),
+  t = require("./request.js");
+exports.addSche = function(r) {
+  return t.request.post(e.HOST + "/schedule/add", r)
+}, exports.addSession = function(r) {
+  return t.request.post(e.HOST + "/scheduleSetting/addCusSession", r)
+}, exports.checkNickName = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/checkNickName", r)
+}, exports.commit = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/commit", r)
+}, exports.createXcx = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/createXcx", r)
+}, exports.editScheV2 = function(r) {
+  return t.request.post(e.HOST + "/schedule/editV2", r)
+}, exports.editSession = function(r) {
+  return t.request.post(e.HOST + "/scheduleSetting/editCusSession", r)
+}, exports.getAccountBasicInfo = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/getAccountBasicInfo", r)
+}, exports.getAuthMsg = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/getAuthorizerInfo", r)
+}, exports.getAuthUrlWeb = function() {
+  return t.request.get(e.HOST + "/thirdParty/getAuthUrl")
+}, exports.getBookingNo = function(r) {
+  return t.request.post(e.HOST + "/onlineBooking/judgeTimeBooking", r)
+}, exports.getById = function(r) {
+  return t.request.post(e.HOST + "/schedule/getById", r)
+}, exports.getCompany = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/getCompany", r)
+}, exports.getCurrentLogin = function() {
+  return t.request.get(e.HOST + "/scheduleSetting/getCurrentLogin")
+}, exports.getIcpEntranceInfo = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/getIcpEntranceInfo", r)
+}, exports.getJudgeDateBookingSession = function(r) {
+  return t.request.post(e.HOST + "/onlineBooking/judgeDateBookingSession", r)
+}, exports.getNickNameStatus = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/getNickNameStatus", r)
+}, exports.getOnlineBookingDetail = function(r) {
+  return t.request.post(e.HOST + "/onlineBooking/getById", r)
+}, exports.getPreAuthCode = function() {
+  return t.request.get(e.HOST + "/thirdParty/getPreAuthCode")
+}, exports.getScheduleTotal = function(r) {
+  return t.request.get(e.HOST + "/schedule/getScheduleTotal", r)
+}, exports.modifyHeadImage = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/modifyHeadImage", r)
+}, exports.modifySignature = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/modifySignature", r)
+}, exports.myCreateXcx = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/myCreateXcx", r)
+}, exports.queryCreateXcxStatus = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/queryCreateXcxStatus", r)
+}, exports.release = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/release", r)
+}, exports.removeSche = function(r) {
+  return t.request.post(e.HOST + "/schedule/remove", r)
+}, exports.removeSession = function(r) {
+  return t.request.post(e.HOST + "/scheduleSetting/removeCusSession", r)
+}, exports.saveAppoint = function(r) {
+  return t.request.post(e.HOST + "/onlineBooking/add", r)
+}, exports.scheduleList = function(r) {
+  return t.request.post(e.HOST + "/schedule/list", r)
+}, exports.scheduleSettingAdd = function(r) {
+  return t.request.post(e.HOST + "/scheduleSetting/add", r)
+}, exports.scheduleSettingEdit = function(r) {
+  return t.request.post(e.HOST + "/scheduleSetting/edit", r)
+}, exports.scheduleTypeAdd = function(r) {
+  return t.request.post(e.HOST + "/scheduleType/add", r)
+}, exports.scheduleTypeEdit = function(r) {
+  return t.request.post(e.HOST + "/scheduleType/edit", r)
+}, exports.scheduleTypeList = function(r) {
+  return t.request.post(e.HOST + "/scheduleType/list", r)
+}, exports.scheduleTypeRemove = function(r) {
+  return t.request.post(e.HOST + "/scheduleType/remove", r)
+}, exports.scheduleTypeSort = function(r) {
+  return t.request.post(e.HOST + "/scheduleType/sortV2", r)
+}, exports.setNickName = function(r) {
+  return t.request.post(e.HOST + "/thirdParty/setNickName", r)
+}, exports.updateAppointStatus = function(r) {
+  return t.request.post(e.HOST + "/onlineBooking/updateStatus", r)
+};

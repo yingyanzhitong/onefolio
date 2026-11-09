@@ -1,0 +1,6 @@
+<view class="{{['u-subsection','data-v-67eaaa58',g]}}" ref="u-subsection" style="{{h+';'+i}}">
+    <view class="{{['u-subsection__bar','data-v-67eaaa58',b,c,d,e]}}" ref="u-subsection__bar" style="{{a}}"></view>
+    <view bindtap="{{item.i}}" class="{{['u-subsection__item','data-v-67eaaa58',item.c,item.d,item.e,item.f]}}" ref="{{item.g}}" style="{{item.h}}" wx:for="{{f}}" wx:key="j">
+        <text class="u-subsection__item__text data-v-67eaaa58" style="{{item.b}}">{{item.a}}</text>
+    </view>
+</view>

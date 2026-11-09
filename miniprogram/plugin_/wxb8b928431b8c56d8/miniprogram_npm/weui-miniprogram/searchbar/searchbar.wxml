@@ -1,0 +1,19 @@
+<view class="weui-search-bar {{searchState?'weui-search-bar_focusing':''}} {{extClass}}">
+    <view class="weui-search-bar__form">
+        <view class="weui-search-bar__box">
+            <icon class="weui-icon-search" size="12" type="search"></icon>
+            <input bindblur="inputBlur" bindfocus="inputFocus" bindinput="inputChange" class="weui-search-bar__input" focus="{{focus}}" placeholder="{{placeholder}}" type="text" value="{{value}}"></input>
+            <text bindtap="clearInput" class="weui-icon-clear" hoverClass="weui-active" wx:if="{{value.length>0}}"></text>
+        </view>
+        <label bindtap="showInput" class="weui-search-bar__label">
+            <icon class="weui-icon-search" size="12" type="search"></icon>
+            <text class="weui-search-bar__text">搜索</text>
+        </label>
+    </view>
+    <view bindtap="hideInput" class="weui-search-bar__cancel-btn" wx:if="{{cancel&&searchState}}">{{cancelText}}</view>
+</view>
+<mp-cells extClass=" {{'searchbar-result '+extClass}}" wx:if="{{searchState&&result.length>0}}">
+    <mp-cell hover bindtap="selectResult" bodyClass="weui-cell_primary" class="result" data-index="{{index}}" wx:for="{{result}}" wx:key="index">
+        <view>{{item.text}}</view>
+    </mp-cell>
+</mp-cells>

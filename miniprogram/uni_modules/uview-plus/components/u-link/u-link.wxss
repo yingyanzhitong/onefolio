@@ -1,0 +1,28 @@
+wx-scroll-view.data-v-2000a7b8,wx-swiper-item.data-v-2000a7b8,wx-view.data-v-2000a7b8 {
+    -webkit-align-content: flex-start;
+    align-content: flex-start;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-basis: auto;
+    flex-basis: auto;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-flex-grow: 0;
+    flex-grow: 0;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0
+}
+
+.u-link.data-v-2000a7b8 {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 1;
+    flex: 1;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    line-height: 1
+}

@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "popup": "../popup/index",
+    "qr-popup": "../qr-popup/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

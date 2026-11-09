@@ -1,0 +1,178 @@
+// 原版 pages/common/search/index.wxss，保持尺寸与选择器。
+.source-search-page {
+    background: #fff;
+
+.search-content {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding-bottom: 48rpx
+}
+
+.search-content.detail-module__2,.search-content.detail-module__2 .m-search__wrap,.search-content.detail-module__3,.search-content.detail-module__3 .m-search__wrap {
+    background-color: #fff
+}
+
+.search-content.detail-module__2 .work-name,.search-content.detail-module__3 .work-name {
+    color: #111!important
+}
+
+.search-content .m-search__wrap {
+    left: 0;
+    padding: 32rpx 38rpx 60rpx;
+    position: fixed
+}
+
+.search-content .m-search {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #f6f6f6;
+    border-radius: 60rpx;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    height: 80rpx;
+    padding: 0 36rpx;
+    width: 674rpx
+}
+
+.search-content .m-search .search-icon {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.search-content .m-search .m-input {
+    color: #333;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 28rpx;
+    margin-left: 14rpx
+}
+
+.search-content .list {
+    -webkit-flex: 1;
+    flex: 1;
+    padding: 0 20rpx
+}
+
+.search-content .list .list-item {
+    margin-bottom: 52rpx;
+    position: relative
+}
+
+.search-content .list .list-item .img-count {
+    border: 1rpx solid #fff;
+    border-radius: 8rpx;
+    color: #fff;
+    font-size: 20rpx;
+    padding: 0 8rpx;
+    position: absolute;
+    right: 18rpx;
+    top: 18rpx
+}
+
+.search-content .list .list-item .work-image {
+    height: 400rpx;
+    width: 710rpx
+}
+
+.search-content .list .list-item .work-name {
+    color: #111;
+    font-size: 28rpx;
+    margin: 30rpx 10rpx 0;
+    position: relative
+}
+
+.search-content .list .list-item .work-name .get-mobile,.search-content .list .list-item .work-name image {
+    height: 32rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 32rpx
+}
+
+.search-content .list .list-item .work-name .get-mobile {
+    background-color: initial;
+    padding: 0
+}
+
+.search-content .list .list-item .work-name .get-mobile::after {
+    border: none
+}
+
+.search-content .list .list-item .classify {
+    color: #999;
+    font-size: 24rpx;
+    margin: 10rpx 10rpx 0
+}
+
+.search-content .work-empty {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 600rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 30%;
+    width: 100%
+}
+
+.search-content .work-empty image {
+    height: 144rpx;
+    width: 186rpx
+}
+
+.search-content .work-empty .empty-txt {
+    color: #666;
+    font-size: 28rpx;
+    margin-top: 22rpx
+}
+
+.search-content .combo-item {
+    border-radius: 16rpx;
+    float: left;
+    font-size: 0;
+    margin: 0 10rpx 20rpx;
+    padding-bottom: 34rpx;
+    position: relative;
+    width: 338rpx
+}
+
+.search-content .combo-item .shadow {
+    background: linear-gradient(180deg,rgba(0,0,0,.1),hsla(0,0%,85%,0) 12%);
+    border-radius: 10rpx;
+    height: 340rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.search-content .combo-name {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 1;
+    margin: 20rpx 20rpx 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.search-content .combo-price {
+    color: #f56467;
+    font-family: HarmonyOS Sans SC;
+    font-size: 30rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin: 18rpx 20rpx 0
+}
+
+.search-content .combo-price .unit {
+    font-size: 24rpx
+}
+
+
+}

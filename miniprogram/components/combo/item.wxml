@@ -1,0 +1,9 @@
+<view catchtap="{{f}}" class="combo-item data-v-65411704">
+    <sg-image bind:__l="__l" class="combo-img data-v-65411704" uI="65411704-0" uP="{{a}}" wx:if="{{a}}"></sg-image>
+    <view class="combo-content data-v-65411704">
+        <view class="title data-v-65411704">{{b}}<image class="lock-icon data-v-65411704" src="/static/index/lock-icon.png" wx:if="{{c}}"></image>
+        </view>
+        <view class="price data-v-65411704">
+            <label class="data-v-65411704" wx:if="{{d}}">￥</label>{{e}}</view>
+    </view>
+</view>

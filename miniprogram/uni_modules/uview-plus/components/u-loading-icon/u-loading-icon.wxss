@@ -1,0 +1,198 @@
+wx-scroll-view.data-v-1f2b6a90,wx-swiper-item.data-v-1f2b6a90,wx-view.data-v-1f2b6a90 {
+    -webkit-align-content: flex-start;
+    align-content: flex-start;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-basis: auto;
+    flex-basis: auto;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-flex-grow: 0;
+    flex-grow: 0;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0
+}
+
+.u-loading-icon.data-v-1f2b6a90 {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #c8c9cc;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.u-loading-icon__text.data-v-1f2b6a90 {
+    color: #606266;
+    font-size: 14px;
+    line-height: 20px;
+    margin-left: 4px
+}
+
+.u-loading-icon__spinner.data-v-1f2b6a90 {
+    -webkit-animation: u-rotate-1f2b6a90 1s linear infinite;
+    animation: u-rotate-1f2b6a90 1s linear infinite;
+    box-sizing: border-box;
+    height: 30px;
+    max-height: 100%;
+    max-width: 100%;
+    position: relative;
+    width: 30px
+}
+
+.u-loading-icon__spinner--semicircle.data-v-1f2b6a90 {
+    border: 2px solid transparent;
+    border-bottom-left-radius: 100px;
+    border-bottom-right-radius: 100px;
+    border-top-left-radius: 100px;
+    border-top-right-radius: 100px
+}
+
+.u-loading-icon__spinner--circle.data-v-1f2b6a90 {
+    border: 2px solid #e5e5e5;
+    border-bottom-left-radius: 100px;
+    border-bottom-right-radius: 100px;
+    border-top-left-radius: 100px;
+    border-top-right-radius: 100px
+}
+
+.u-loading-icon--vertical.data-v-1f2b6a90 {
+    -webkit-flex-direction: column;
+    flex-direction: column
+}
+
+.data-v-1f2b6a90:host {
+    font-size: 0;
+    line-height: 1
+}
+
+.u-loading-icon__spinner--spinner.data-v-1f2b6a90 {
+    -webkit-animation-timing-function: steps(12);
+    animation-timing-function: steps(12)
+}
+
+.u-loading-icon__text.data-v-1f2b6a90:empty {
+    display: none
+}
+
+.u-loading-icon--vertical .u-loading-icon__text.data-v-1f2b6a90 {
+    color: #606266;
+    margin: 6px 0 0
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90 {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:before {
+    background-color: currentColor;
+    border-radius: 40%;
+    content: " ";
+    display: block;
+    height: 25%;
+    margin: 0 auto;
+    width: 2px
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(1) {
+    opacity: 1;
+    -webkit-transform: rotate(30deg);
+    transform: rotate(30deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(2) {
+    opacity: .9375;
+    -webkit-transform: rotate(60deg);
+    transform: rotate(60deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(3) {
+    opacity: .875;
+    -webkit-transform: rotate(90deg);
+    transform: rotate(90deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(4) {
+    opacity: .8125;
+    -webkit-transform: rotate(120deg);
+    transform: rotate(120deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(5) {
+    opacity: .75;
+    -webkit-transform: rotate(150deg);
+    transform: rotate(150deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(6) {
+    opacity: .6875;
+    -webkit-transform: rotate(180deg);
+    transform: rotate(180deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(7) {
+    opacity: .625;
+    -webkit-transform: rotate(210deg);
+    transform: rotate(210deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(8) {
+    opacity: .5625;
+    -webkit-transform: rotate(240deg);
+    transform: rotate(240deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(9) {
+    opacity: .5;
+    -webkit-transform: rotate(270deg);
+    transform: rotate(270deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(10) {
+    opacity: .4375;
+    -webkit-transform: rotate(300deg);
+    transform: rotate(300deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(11) {
+    opacity: .375;
+    -webkit-transform: rotate(330deg);
+    transform: rotate(330deg)
+}
+
+.u-loading-icon__dot.data-v-1f2b6a90:nth-of-type(12) {
+    opacity: .3125;
+    -webkit-transform: rotate(1turn);
+    transform: rotate(1turn)
+}
+
+@-webkit-keyframes u-rotate-1f2b6a90 {
+    0% {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg)
+    }
+
+    to {
+        -webkit-transform: rotate(1turn);
+        transform: rotate(1turn)
+    }
+}
+
+@keyframes u-rotate-1f2b6a90 {
+    0% {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg)
+    }
+
+    to {
+        -webkit-transform: rotate(1turn);
+        transform: rotate(1turn)
+    }
+}

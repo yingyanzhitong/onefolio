@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "uv-text": "../u-text/u-text",
+    "sg-image": "/components/sg-image/index"
+  }
+}

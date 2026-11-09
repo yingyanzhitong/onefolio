@@ -1,0 +1,80 @@
+page {
+    background-color: #e7f6ff;
+    padding-bottom: 48rpx
+}
+
+.title {
+    color: #3c72e2;
+    font-size: 40rpx;
+    margin-top: 34rpx;
+    text-align: center
+}
+
+.path-wrapper {
+    border-radius: 12rpx;
+    margin: 26rpx auto 0
+}
+
+.path-item,.path-wrapper {
+    overflow: hidden;
+    width: 694rpx
+}
+
+.path-item {
+    background-color: #fff;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 24rpx;
+    height: 100rpx;
+    line-height: 100rpx
+}
+
+.path-item.website {
+    border: none;
+    border-radius: 12rpx;
+    margin: 20rpx auto 0
+}
+
+.path-item:not(:first-child) {
+    border-top: 1rpx solid #ebebeb
+}
+
+.path-item .path-label {
+    background-color: #f5f5f5;
+    box-sizing: border-box;
+    color: #333;
+    padding-left: 32rpx;
+    width: 156rpx
+}
+
+.path-item .path-content {
+    color: #333;
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: hidden;
+    padding-left: 32rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.path-item .path-copy {
+    color: #3c72e2;
+    margin-left: 10rpx;
+    padding-right: 32rpx
+}
+
+
+.global-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    border-radius: 50rpx;
+    box-shadow: 4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);
+    color: #fff;
+    font-size: 34rpx;
+    height: 104rpx;
+    line-height: 104rpx;
+    text-align: center;
+    width: 556rpx
+}
+
+page {font-family: "PingFang SC";}
+.official-account-paths view {box-sizing: content-box;}

@@ -1,0 +1,51 @@
+<view class="{{['profile-about','data-v-57cde5c7',A&&'dark-theme']}}" style="{{'padding-top:'+B}}">
+    <m-header bind:__l="__l" class="data-v-57cde5c7" uI="57cde5c7-0" uP="{{a}}" wx:if="{{a}}"></m-header>
+    <view class="profile-main data-v-57cde5c7">
+        <view class="avatar-wrap data-v-57cde5c7">
+            <image class="avatar data-v-57cde5c7" mode="aspectFill" src="{{b}}"></image>
+            <image class="vip data-v-57cde5c7" src="/static/show/vip-icon.png" wx:if="{{c}}"></image>
+        </view>
+        <view class="profile-name data-v-57cde5c7">{{d}}</view>
+        <view class="profile-area data-v-57cde5c7" wx:if="{{e}}">{{f}}</view>
+        <view class="synopsis data-v-57cde5c7" wx:if="{{g}}">
+            <image class="quote quote-left data-v-57cde5c7" src="/static/brand/quote-left-dark.png" wx:if="{{h}}"></image>
+            <image class="quote quote-left data-v-57cde5c7" src="/static/brand/quote-left.png" wx:else></image>
+            <view class="data-v-57cde5c7">{{i}}</view>
+            <image class="quote quote-right data-v-57cde5c7" src="/static/brand/quote-right-dark.png" wx:if="{{j}}"></image>
+            <image class="quote quote-right data-v-57cde5c7" src="/static/brand/quote-right.png" wx:else></image>
+        </view>
+        <view class="actions data-v-57cde5c7">
+            <view bindtap="{{l}}" class="action data-v-57cde5c7">
+                <image class="data-v-57cde5c7" src="{{k}}"></image>
+            </view>
+            <view bindtap="{{n}}" class="action data-v-57cde5c7">
+                <image class="data-v-57cde5c7" src="{{m}}"></image>
+            </view>
+            <view bindtap="{{p}}" class="action data-v-57cde5c7">
+                <image class="data-v-57cde5c7" src="{{o}}"></image>
+            </view>
+            <button class="action share-action data-v-57cde5c7" openType="share">
+                <image class="data-v-57cde5c7" src="{{q}}"></image>
+            </button>
+        </view>
+        <view bindtap="{{v}}" class="brand-card data-v-57cde5c7">
+            <image class="brand-cover data-v-57cde5c7" mode="aspectFill" src="{{r}}"></image>
+            <view class="brand-mask data-v-57cde5c7"></view>
+            <view class="brand-content data-v-57cde5c7">
+                <view class="brand-title data-v-57cde5c7">{{s}}</view>
+                <view class="brand-subtitle data-v-57cde5c7">—  {{t}}  —</view>
+                <view class="brand-button data-v-57cde5c7">即刻查看</view>
+            </view>
+        </view>
+    </view>
+    <contact bind:__l="__l" class="data-v-57cde5c7" uI="57cde5c7-1" uP="{{w}}" wx:if="{{w}}"></contact>
+    <view class="data-v-57cde5c7" style="{{'height:'+x}}"></view>
+    <m-tabbar bind:__l="__l" class="data-v-57cde5c7" uI="57cde5c7-2" uP="{{z}}" wx:if="{{y}}"></m-tabbar>
+</view>
+<popup bind:__l="__l" bindupdateVisible="{{H}}" class="data-v-57cde5c7" uI="57cde5c7-3" uP="{{I}}" uS="{{['d']}}" wx:if="{{I}}">
+    <image bindtap="{{C}}" class="close-icon data-v-57cde5c7" src="/static/index/close-icon.png"></image>
+    <view class="code-title data-v-57cde5c7">{{D}}</view>
+    <image class="wx-image data-v-57cde5c7" showMenuByLongpress="{{true}}" src="{{F}}" wx:if="{{E}}"></image>
+    <image class="mask-wxcode data-v-57cde5c7" src="https://image.toshow.cc/1/homeCover/1704962260_zwT8hqyH6tnUd9c52abc4470722d1a2cda3e89a3b7d4.png" wx:else></image>
+    <view class="wx-code data-v-57cde5c7">微信号：{{G}}</view>
+</popup>

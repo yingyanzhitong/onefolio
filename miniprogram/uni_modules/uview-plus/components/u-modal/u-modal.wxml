@@ -1,0 +1,25 @@
+<u-popup bind:__l="__l" bindclick="{{v}}" class="data-v-fd961138" uI="fd961138-0" uP="{{w}}" uS="{{['d']}}" wx:if="{{w}}">
+    <view class="u-modal data-v-fd961138" style="{{'width:'+t}}">
+        <text class="u-modal__title data-v-fd961138" wx:if="{{a}}">{{b}}</text>
+        <view class="u-modal__content data-v-fd961138" style="{{'padding-top:'+d}}">
+            <slot wx:if="{{$slots.d}}"></slot>
+            <text class="u-modal__content__text data-v-fd961138" wx:else>{{c}}</text>
+        </view>
+        <view class="u-modal__button-group--confirm-button data-v-fd961138" wx:if="{{e}}">
+            <slot name="confirmButton"></slot>
+        </view>
+        <block wx:else>
+            <u-line bind:__l="__l" class="data-v-fd961138" uI="fd961138-1,fd961138-0"></u-line>
+            <view class="u-modal__button-group data-v-fd961138" style="{{'flex-direction:'+s}}">
+                <view bindtap="{{j}}" class="{{['u-modal__button-group__wrapper','u-modal__button-group__wrapper--cancel','data-v-fd961138',i]}}" hoverClass="u-modal__button-group__wrapper--hover" hoverStayTime="{{150}}" wx:if="{{f}}">
+                    <text class="u-modal__button-group__wrapper__text data-v-fd961138" style="{{'color:'+h}}">{{g}}</text>
+                </view>
+                <u-line bind:__l="__l" class="data-v-fd961138" uI="fd961138-2,fd961138-0" uP="{{l}}" wx:if="{{k}}"></u-line>
+                <view bindtap="{{r}}" class="{{['u-modal__button-group__wrapper','u-modal__button-group__wrapper--confirm','data-v-fd961138',q]}}" hoverClass="u-modal__button-group__wrapper--hover" hoverStayTime="{{150}}" wx:if="{{m}}">
+                    <u-loading-icon bind:__l="__l" class="data-v-fd961138" uI="fd961138-3,fd961138-0" wx:if="{{n}}"></u-loading-icon>
+                    <text class="u-modal__button-group__wrapper__text data-v-fd961138" style="{{'color:'+p}}" wx:else>{{o}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+</u-popup>

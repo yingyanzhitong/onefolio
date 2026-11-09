@@ -1,0 +1,5 @@
+<view bindtap="{{s}}" class="{{['u-icon','data-v-59a9dad8',t]}}">
+    <image class="u-icon__img data-v-59a9dad8" mode="{{c}}" src="{{b}}" style="{{d+';'+e}}" wx:if="{{a}}"></image>
+    <text class="{{['u-icon__icon','data-v-59a9dad8',g]}}" hoverClass="{{j}}" style="{{h+';'+i}}" wx:else>{{f}}</text>
+    <text class="u-icon__label data-v-59a9dad8" style="{{'color:'+m+';'+'font-size:'+n+';'+'margin-left:'+o+';'+'margin-top:'+p+';'+'margin-right:'+q+';'+'margin-bottom:'+r}}" wx:if="{{k}}">{{l}}</text>
+</view>

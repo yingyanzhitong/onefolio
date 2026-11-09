@@ -1,0 +1,12 @@
+<view class="loading container" style="height:{{height}}" wx:if="{{type==='loading'}}">
+    <view class="loading-icon"></view>
+    <text>{{loadingText}}</text>
+</view>
+<view class="container" style="height:{{height}}" wx:if="{{type==='loadError'||type==='locationError'||type==='locationAuthError'}}">
+    <text>{{loadErrorText}}</text>
+    <view bindtap="retryHandler" class="default-btn" wx:if="{{showRetryBtn}}">重试</view>
+</view>
+<view class="container" style="height:{{height}}" wx:if="{{type==='warning'}}">
+    <text wx:if="{{warningText}}">{{warningText}}</text>
+    <text wx:if="{{extraText}}">{{extraText}}</text>
+</view>

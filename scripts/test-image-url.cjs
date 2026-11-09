@@ -1,0 +1,43 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const ts = require("typescript");
+
+for (const file of ["src/domain/image-url.ts", "../onefolio-pc/src/adapters/image-url.ts"]) {
+  const context = {exports: {}};
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync(file, "utf8"), {
+    compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
+  }).outputText, context);
+  const {imageUrl, originalImageUrl} = context.exports;
+  const cos = "https://onefolio-dev-1319909213.cos.ap-shanghai.myqcloud.com/yingji/published/demo/image.jpg";
+  const signed = cos + "?q-signature=abc123&q-sign-time=10%3B20&q-url-param-list=";
+
+  test(`${file} 自有COS、CDN和旧域名按指定尺寸请求`, () => {
+    for (const source of [cos, "https://media.one-folio.cloud/photo.jpg", "https://custom-cdn.example/yingji/published/demo/photo.jpg", "https://image.toshow.cc/photo.jpg"])
+      assert.equal(imageUrl(source, 200), source + "?imageView2/2/w/200/q/85");
+  });
+  test(`${file} 签名参数与fragment完整保留，已有尺寸不会叠加`, () => {
+    const thumbnail = signed + "&imageView2/2/w/200/q/85";
+    assert.equal(imageUrl(signed, 200), thumbnail);
+    assert.equal(imageUrl(signed + "#photo", 200), thumbnail + "#photo");
+    assert.equal(imageUrl(thumbnail), thumbnail);
+    assert.equal(imageUrl(thumbnail, 600), signed + "&imageView2/2/w/600/q/85");
+  });
+  test(`${file} 修复桌面端第二个问号且不破坏签名`, () => {
+    assert.equal(imageUrl(signed + "?imageView2/2/w/400/q/85"), signed + "&imageView2/2/w/400/q/85");
+    assert.equal(imageUrl(signed + "&imageView2%2F2%2Fw%2F400%2Fq%2F85=", 200), signed + "&imageView2/2/w/200/q/85");
+  });
+  test(`${file} 原图预览去掉缩略及压缩操作并保留水印`, () => {
+    const watermark = "watermark/2/text/dGVzdA/fontsize/40";
+    const source = signed + "&imageMogr2/thumbnail/600x/quality/75|" + watermark;
+    assert.equal(originalImageUrl(source), signed + "&" + watermark);
+    assert.equal(imageUrl(source, 200), signed + "&imageView2/2/w/200/q/85|imageMogr2/quality/75|" + watermark);
+    assert.equal(imageUrl(imageUrl(signed, 200), watermark), signed + "&imageView2/2/w/200/q/85|" + watermark);
+    assert.equal(originalImageUrl(imageUrl(signed, 200)), signed);
+  });
+  test(`${file} 本地文件、data、blob和外部头像保持可访问`, () => {
+    for (const source of ["", "/static/a.png", "wxfile://tmp/a.png", "data:image/png;base64,abc", "blob:https://example.com/id", "https://wx.qlogo.cn/avatar/0"])
+      assert.equal(imageUrl(source, 200), source);
+  });
+}

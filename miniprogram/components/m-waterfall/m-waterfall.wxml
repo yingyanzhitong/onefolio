@@ -1,0 +1,12 @@
+<view class="waterfall-container data-v-ef564f16" style="{{'column-gap:'+d+';'+'padding-right:'+e+';'+'padding-left:'+f}}">
+    <view class="waterfall-column data-v-ef564f16" style="{{'width:'+c}}" wx:for="{{a}}" wx:for-item="colIndex" wx:key="b">
+        <view bindtap="{{item.k}}" class="waterfall-item data-v-ef564f16" data-item-key="{{item.j}}" style="{{'margin-bottom:'+b}}" wx:for="{{colIndex.a}}" wx:key="i">
+            <view class="image-wrap data-v-ef564f16">
+                <image lazyLoad class="waterfall-image data-v-ef564f16" mode="{{item.c}}" src="{{item.b}}" style="{{item.d}}" wx:if="{{item.a}}"></image>
+                <slot name="{{item.e}}"></slot>
+            </view>
+            <slot name="{{item.g}}" wx:if="{{$slots.content}}"></slot>
+            <block wx:else></block>
+        </view>
+    </view>
+</view>

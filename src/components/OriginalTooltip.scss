@@ -1,0 +1,60 @@
+.zb-tooltip {
+    position: relative
+}
+
+.zb_tooltip_content {
+    display: inline-block;
+    height: 100%;
+    position: relative
+}
+
+.zb_tooltip__popper {
+    word-wrap: break-word;
+    background: #686868;
+    border-radius: 4PX;
+    display: inline-block;
+    font-size: 12PX;
+    min-width: 10PX;
+    padding: 10PX;
+    position: absolute;
+    visibility: hidden;
+    white-space: nowrap;
+    z-index: 9
+}
+
+.zb_popper__icon {
+    height: 0;
+    position: absolute;
+    width: 0;
+    z-index: 9
+}
+
+.zb_popper__arrow {
+    border-left: 6PX solid transparent;
+    border-right: 6PX solid transparent;
+    border-top: 6PX solid #686868;
+    bottom: -5PX
+}
+
+.zb_popper__right {
+    border-right: 6PX solid #686868;
+    left: -5PX
+}
+
+.zb_popper__left,.zb_popper__right {
+    border-bottom: 6PX solid transparent;
+    border-top: 6PX solid transparent
+}
+
+.zb_popper__left {
+    border-left: 6PX solid #686868;
+    right: -5PX
+}
+
+.zb_popper__up {
+    border-bottom: 6PX solid #686868;
+    border-left: 6PX solid transparent;
+    border-right: 6PX solid transparent;
+    top: -5PX
+}
+

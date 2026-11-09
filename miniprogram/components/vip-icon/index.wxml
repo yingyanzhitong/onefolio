@@ -1,0 +1,6 @@
+<image class="data-v-03cfc77c" mode="aspectFill" src="https://image.toshow.cc/1/homeCover/1706255547_vPyV6Z47aEMd2161ff3fa40428faeb670d7b3b766075.png" style="{{b}}" wx:if="{{a}}"></image>
+<image class="data-v-03cfc77c" src="https://image.toshow.cc/1/homeCover/1706256701_7shGPa8SIejma5f2954b316d8660235257c0a2ac1212.png" style="{{d}}" wx:elif="{{c}}"></image>
+<image class="data-v-03cfc77c" src="https://image.toshow.cc/1/homeCover/1706256776_BGgygBxoPYfId2ec510496f9b6dcb832753e7a6eddbf.png" style="{{f}}" wx:elif="{{e}}"></image>
+<image class="data-v-03cfc77c" src="https://image.toshow.cc/1/homeCover/1706256818_mR3rBgnpEO1v1a2d24041f03f3529e4b27f1ceabe633.png" style="{{h}}" wx:elif="{{g}}"></image>
+<image class="data-v-03cfc77c" mode="aspectFill" src="/static/common/team-vip.png" style="{{j}}" wx:elif="{{i}}"></image>
+<image class="dateline data-v-03cfc77c" src="https://image.toshow.cc/1/homeCover/1706256818_mR3rBgnpEO1v1a2d24041f03f3529e4b27f1ceabe633.png" style="{{l}}" wx:elif="{{k}}"></image>

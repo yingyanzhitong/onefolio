@@ -1,0 +1,1 @@
+export default definePageConfig({navigationStyle: "custom", navigationBarTitleText: "我的喜欢", navigationBarBackgroundColor: "#ffffff", backgroundColor: "#111111", enableShareAppMessage: true, enableShareTimeline: true});

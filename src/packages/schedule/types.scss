@@ -1,0 +1,76 @@
+page {
+    background-color: #f5f5f5
+}
+
+.editType .inputtype {
+    padding: 35rpx 0;
+    width: 442rpx
+}
+
+.editType .foot {
+    -webkit-align-items: center;
+    align-items: center;
+    bottom: 60rpx;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    left: 0;
+    padding: 0 58rpx;
+    position: fixed;
+    width: 100%
+}
+
+.editType .foot .btn {
+    background: #fff;
+    box-shadow: 0 1px 6px 0 rgba(0,0,0,.146);
+    color: #333
+}
+
+.editType .foot .btn,.editType .foot .btn2 {
+    -webkit-align-items: center;
+    align-items: center;
+    border-radius: 25px;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 26rpx;
+    height: 90rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 300rpx
+}
+
+.editType .foot .btn2 {
+    background: linear-gradient(108deg,#3c72e2,#64bdf2 99%);
+    box-shadow: 0 0 2px 0 rgba(92,174,239,.521);
+    color: #fff
+}
+
+.nodata {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 100vh;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: -90rpx;
+    width: 100vw
+}
+
+.nodata image {
+    height: 180rpx;
+    width: 180rpx
+}
+
+.nodata .tip {
+    color: #666;
+    font-size: 24rpx;
+    margin-top: 25rpx
+}
+
+page {font-family:"PingFang SC";}
+.schedule-type-row{display:flex;height:56px;align-items:center;background:#fff;border-bottom:.5px solid #eee;padding:0 28rpx}.schedule-type-row .drag-item{flex:1;font-size:28rpx}.schedule-type-row .do-icon{width:36rpx;height:36rpx;margin-left:40rpx}.schedule-type-row.dragging{opacity:.6}.schedule-modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:100}.schedule-modal{background:#fff;width:650rpx;border-radius:16rpx;text-align:center;overflow:hidden}.modal-title{font-size:32rpx;padding-top:30rpx}.schedule-modal .inputtype{margin:0 auto;font-size:30rpx}.modal-actions{display:flex;border-top:.5px solid #eee}.modal-actions view{width:50%;padding:28rpx 0;font-size:32rpx}.modal-actions .confirm{color:#3c9cff;border-left:.5px solid #eee}

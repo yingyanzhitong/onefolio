@@ -1,0 +1,57 @@
+<view bindtap="{{t}}" class="p-visite">
+    <m-header bind:__l="__l" uI="7bade296-0" uP="{{e}}" uS="{{['right']}}" wx:if="{{e}}">
+        <zb-tooltip bind:__l="__l" class="config-icon" slot="right" style="{{c}}" uI="7bade296-1,7bade296-0" uP="{{d}}" uS="{{['d']}}">
+            <image catchtap="{{b}}" class="subimg" src="/static/common/config-icon.png" style="{{a}}"></image>
+        </zb-tooltip>
+    </m-header>
+    <scroll-view bindscroll="{{r}}" bindscrolltolower="{{q}}" class="scroll-body" scrollTop="{{s}}" scrollY="true" style="{{'padding-bottom:'+'48rpx'}}">
+        <view class="heaader-bg" style="{{'background-image:'+f+';'+'height:'+g}}"></view>
+        <view class="visite-items" style="{{'padding-top:'+o}}">
+            <view class="visite-item">
+                <view class="label">总访问量</view>
+                <view class="value">{{h}}</view>
+            </view>
+            <view class="visite-item">
+                <view class="label">今日访客</view>
+                <view class="value">
+                    <label>{{i}}</label>
+                    <label wx:if="{{j}}">+{{k}}</label>
+                </view>
+            </view>
+            <view class="visite-item">
+                <view class="label">今日访问量</view>
+                <view class="value">{{l}}<label wx:if="{{m}}">+{{n}}</label>
+                </view>
+            </view>
+        </view>
+        <view class="visite-list">
+            <view class="visite-date" wx:for="{{p}}" wx:key="c">
+                <view class="visite-title">{{item.a}}</view>
+                <view bindtap="{{visite.r}}" class="visite-data" wx:for="{{item.b}}" wx:for-item="visite" wx:key="q">
+                    <view class="visite-data__body">
+                        <popover bind:__l="__l" binddisable="{{visite.e}}" uI="{{visite.f}}" uP="{{visite.g}}" uS="{{['d','popover']}}" wx:if="{{visite.g}}">
+                            <view>
+                                <image class="visite-avatar" mode="aspectFill" src="{{visite.a}}"></image>
+                                <image class="phone-icon" src="/static/worklist/phone-icon.png" wx:if="{{visite.b}}"></image>
+                            </view>
+                            <view catchtap="{{visite.d}}" class="popover-txt" slot="popover">{{visite.c}}<image class="copy-icon" src="/static/worklist/copy-icon.png"></image>
+                            </view>
+                        </popover>
+                        <view class="visite-data__info">
+                            <view class="name">{{visite.h}}<view class="sub" wx:if="{{visite.i}}">
+                                    <zb-tooltip bind:__l="__l" bindchangShow="{{visite.j}}" uI="{{visite.k}}" uP="{{visite.l}}" uS="{{['d']}}" wx:if="{{visite.l}}">
+                                        <view>通</view>
+                                    </zb-tooltip>
+                                </view>
+                                <image class="banned-icon" src="/static/common/banned-icon.png" wx:if="{{visite.m}}"></image>
+                            </view>
+                            <view class="label">{{visite.n}}</view>
+                        </view>
+                        <view class="time">{{visite.o}}</view>
+                    </view>
+                    <view class="visite-data__label">该访客共访问了<label class="num">{{visite.p}}</label>次</view>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+</view>

@@ -1,0 +1,371 @@
+// Taro 组件替换原 sg-image/m-header 等组件所需的尺寸与跨端适配。
+.home-template {
+  font-family: "PingFang SC";
+  width: 100%;
+  min-height: 100vh;
+  color: #111;
+  background: #fff;
+  .media-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8e7e3;
+    color: #777;
+    font-size: 22px;
+  }
+  .header-spacer {
+    height: calc(88px + var(--safe-top, 0px));
+  }
+  .brand-header {
+    color: #000;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", Arial, sans-serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(88px + var(--safe-top, 0px));
+    padding-top: var(--safe-top, 0px);
+    display: flex;
+    align-items: center;
+    padding: var(--safe-top, 0px) 30px 0;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 600;
+    background: #fff;
+    z-index: 99;
+  }
+  .brand-back {
+    position: absolute;
+    left: 10PX;
+    transform: translateY(-50%);
+    width: 22PX;
+    height: 22PX;
+  }
+  .brand-title {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    max-width: 230PX;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .brand-header.is-overlay {
+    background: transparent;
+  }
+  .brand-header.is-dark {
+    color: #fff;
+  }
+  .brand-header.is-dark:not(.is-overlay) {
+    background-color: #111;
+  }
+  .cover-wrap {
+    position: relative;
+  }
+  .cover-empty {
+    width: 100%;
+    height: 100%;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 24px;
+  }
+  .swiper-item > .media-image {
+    height: 100%;
+    width: 100%;
+  }
+  .site-nav {
+    box-sizing: content-box;
+    position: fixed;
+    z-index: 800;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(100px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 20px;
+    color: #999;
+    background: #fff;
+    backdrop-filter: blur(60px);
+  }
+  .site-nav .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+  }
+  .site-nav .nav-item.active {
+    color: #111;
+  }
+  .site-nav.bordered { border-top: 1rpx solid #f2f2f2; }
+  .site-nav .nav-icon {
+    width: 60px;
+    height: 60px;
+  }
+  .site-nav.is-dark {
+    box-sizing: border-box;
+    height: 144px;
+    padding-bottom: 0;
+    font-size: 22px;
+  }
+  .site-nav.is-dark .nav-item {
+    color: #fff;
+    height: auto;
+  }
+  .site-nav.is-dark .nav-item > text {
+    font-size: 22px;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 18px;
+  }
+  .site-nav.is-dark .nav-item.active > text { border-bottom-color: #d8d8d8; }
+  .site-nav.is-dark {
+    background: rgba(0,0,0,.5);
+    border-color: #292929;
+    color: #fff;
+  }
+  .site-nav > view,
+  .site-nav > taro-view-core {
+    padding: 0;
+  }
+  .nav-spacer {
+    height: var(--original-nav-spacer, calc(100px + env(safe-area-inset-bottom)));
+  }
+  .explore-icon {
+    width: 32px;
+    height: 32px;
+    margin-left: 20px;
+    margin-right: 10px;
+  }
+  .horizontal-categories {
+    overflow-x: auto;
+  }
+}
+.theme-1 {
+  background: #111;
+  .p-main .info .more-btn { box-sizing: content-box; }
+  .p-main .info { position: fixed; }
+}
+.theme-2 .more-btn { box-sizing: content-box; }
+.theme-3 .decorated .label {
+  font-size: 72px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0;
+  color: #ececec;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+}
+.theme-5 {
+  .menu-items .menu-item {
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .category-work-block {
+    margin-bottom: 100px;
+  }
+  .category-cover {
+    width: 100%;
+    height: 500px;
+    margin-top: 24px;
+  }
+  .classify-work-list .work-item .media-image {
+    width: 286px;
+    height: 382px;
+    border-radius: 6px;
+    display: block;
+    box-shadow: 0 5px 8px 0 rgba(0, 0, 0, .1);
+  }
+  .category-work-block .more { box-sizing: content-box; }
+}
+.theme-6 {
+  .more-btn { box-sizing: content-box; }
+  background: #111;
+  .swiper-container {
+    height: 100vh;
+    position: relative;
+  }
+  .swiper-container .swiper,
+  .fade-swiper {
+    width: 100%;
+    height: 100%;
+  }
+  .fade-swiper {
+    position: relative;
+  }
+  .fade-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .fade-slide.is-active {
+    opacity: 1;
+    z-index: 9;
+  }
+  .fade-slide.is-leaving {
+    z-index: 10;
+    transition: opacity 1s ease;
+  }
+  .fade-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.25);
+  }
+  .fade-slide .media-image {
+    width: 100%;
+    height: 100%;
+  }
+  .classify-mask {
+    pointer-events: none;
+  }
+  .bottom-info {
+    z-index: 13;
+  }
+  .down-icon {
+    animation: down-cue 1s ease-in-out infinite;
+  }
+  .list-wrap .work-item .media-image {
+    width: 100%;
+    height: calc((100vw - 72px) * 4 / 9);
+  }
+  .list-wrap .combo-item .media-image {
+    width: 100%;
+    height: 348px;
+  }
+  @keyframes down-cue {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(10PX);
+    }
+  }
+}
+.theme-7 {
+  .more-btn { box-sizing: content-box; }
+  .cover-wrap {
+    height: 1000px;
+  }
+  .classify-items .classify-item .media-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 12px solid #f5f5f5;
+    box-sizing: content-box;
+  }
+  .classify-items .classify-item {
+    flex-shrink: 0;
+  }
+  .list-wrap .work-item .media-image {
+    width: 100%;
+    height: calc((100vw - 72px) * 4 / 9);
+  }
+}
+.theme-4 .about-userinfo .userinfo-content,
+.theme-6 .about-userinfo .userinfo-content,
+.theme-7 .about-userinfo .userinfo-content,
+.theme-8 .about-userinfo .userinfo-content {
+  box-sizing: content-box;
+}
+.theme-8 {
+  background: #111;
+  height: 100vh;
+  overflow: hidden;
+  .container {
+    height: 100vh;
+  }
+  .container .content {
+    height: 100%;
+  }
+  .module8-header .open-icon-wrap,
+  .container .content .classify-wrap .sort-item {
+    box-sizing: content-box;
+  }
+  .work-list .work-item .media-image,
+  .list-wrap .item .media-image {
+    width: 100%;
+    height: calc((100vw - 40px) * 117 / 350);
+  }
+
+}
+.theme-9 {
+  .content .more { box-sizing: content-box; }
+  .work-list .work-item .media-image {
+    width: 100%;
+    height: 474px;
+  }
+  .combo-list .combo-item .media-image {
+    width: 100%;
+    height: 358px;
+  }
+}
+.theme-10 {
+  .expore-btn { box-sizing: content-box; }
+  background: #111;
+  .module-10 .classify-list .classify-item .media-image {
+    width: 100%;
+    height: 440px;
+  }
+  .module-10 .swiper-wrapper .dots {
+    max-width: 382px;
+  }
+  .module-10 .swiper-wrapper .dots .dot-item {
+    width: 10px;
+    height: 10px;
+    margin-right: 10px;
+    border-radius: 50%;
+  }
+  .module-10 .swiper-wrapper .dots .dot-item.active {
+    background: transparent;
+  }
+}
+.qr-sheet {
+  min-height: 560px;
+  padding: 80px 50px;
+  text-align: center;
+  color: #222;
+  background: #fff;
+}
+.qr-heading {
+  font-size: 32px;
+  font-weight: 600;
+}
+.qr-image,
+.qr-placeholder {
+  width: 280px;
+  height: 280px;
+  margin: 50px auto;
+}
+.qr-placeholder {
+  background: #f5f5f5;
+  color: #888;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-copy {
+  font-size: 24px;
+  color: #666;
+}
+
+.source-contact .contact-item:first-child {
+  margin-top: 0;
+}
+.source-contact .phone-item {
+  align-items: flex-start;
+}
+.theme-6 .nav-spacer {
+  height: 0;
+}

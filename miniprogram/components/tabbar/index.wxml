@@ -1,0 +1,7 @@
+<view class="{{['m-tabbar','data-v-72b83f71',b,c]}}" style="{{d}}">
+    <view bindtap="{{tab.g}}" class="{{['m-tabbar__item','data-v-72b83f71',tab.f&&'active']}}" wx:for="{{a}}" wx:for-item="tab" wx:key="e">
+        <image class="icon-path data-v-72b83f71" src="{{tab.b}}" wx:if="{{tab.a}}"></image>
+        <image class="icon-path data-v-72b83f71" src="{{tab.c}}" wx:else></image>
+        <view class="path-name data-v-72b83f71">{{tab.d}}</view>
+    </view>
+</view>

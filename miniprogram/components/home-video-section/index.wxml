@@ -1,0 +1,8 @@
+<view class="{{['data-v-0dade578','home-video-section',j]}}">
+    <view class="video-poster data-v-0dade578">
+        <video bindended="{{f}}" binderror="{{g}}" bindpause="{{e}}" bindplay="{{d}}" class="video-item data-v-0dade578" controls="{{false}}" id="{{a}}" initialTime="{{0.01}}" objectFit="cover" poster="{{c}}" showCenterPlayBtn="{{false}}" src="{{b}}"></video>
+        <view catchtap="{{i}}" class="video-control data-v-0dade578">
+            <image class="play-icon data-v-0dade578" hidden="{{!h}}" src="/static/common/video-pause.png"></image>
+        </view>
+    </view>
+</view>

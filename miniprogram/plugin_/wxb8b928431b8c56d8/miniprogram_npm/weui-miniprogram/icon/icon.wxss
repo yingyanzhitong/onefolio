@@ -1,0 +1,11 @@
+.weui-icon {
+    background: #000;
+    display: inline-block;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    -moz-mask-repeat: no-repeat;
+    mask-size: cover;
+    -webkit-mask-size: cover;
+    -moz-mask-size: cover;
+    vertical-align: middle
+}

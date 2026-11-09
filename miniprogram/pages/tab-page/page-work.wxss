@@ -1,0 +1,160 @@
+body .has-margin {
+    margin-left: 210rpx!important
+}
+
+body .work-list__tmp {
+    overflow-x: hidden
+}
+
+body .work-list__tmp-1 {
+    background-color: #111;
+    box-sizing: border-box;
+    min-height: 100vh
+}
+
+body .work-list__tmp-1 .m-header {
+    background-color: #111
+}
+
+body .work-list__tmp-1 wx-scroll-view ::-webkit-scrollbar {
+    background-color: initial;
+    height: 0;
+    width: 0
+}
+
+body .work-list__tmp-1 .contact-space {
+    background-color: #111!important
+}
+
+body .work-list__tmp-1 .sort-module.sort-vertical {
+    box-sizing: border-box
+}
+
+body .work-list__tmp-1 .childlist {
+    border-color: #333!important
+}
+
+body .work-list__tmp-1 .childlist .child-item.active {
+    background: #333;
+    color: #fff
+}
+
+body .work-list__tmp-1 .childlist.childfixed {
+    background-color: #111!important
+}
+
+body .work-list__tmp-1 .waterfall-work-name {
+    color: #fff!important
+}
+
+body .work-list__tmp-1 .waterfall-item {
+    background-color: #111!important
+}
+
+body .work-list__tmp-2 .sort-module,body .work-list__tmp-3 .sort-module {
+    background-color: #fff
+}
+
+body .work-list__tmp-2 .sort-module .sort-item.active,body .work-list__tmp-3 .sort-module .sort-item.active {
+    color: #111!important
+}
+
+body .work-list__tmp-2 .sort-module .sort-item.active::after,body .work-list__tmp-3 .sort-module .sort-item.active::after {
+    background-color: #111!important
+}
+
+body .work-list__tmp-2 .list .work-name,body .work-list__tmp-3 .list .work-name {
+    color: #111!important
+}
+
+body .work-list__tmp-2 .m-search__wrap,body .work-list__tmp-3 .m-search__wrap {
+    background-color: #fff
+}
+
+body .work-list__tmp-2 .m-search__wrap .m-search,body .work-list__tmp-3 .m-search__wrap .m-search {
+    background-color: #fff;
+    box-shadow: 4rpx 4rpx 12rpx 2rpx hsla(0,0%,60%,.15)
+}
+
+body .work-list__tmp-2 .sort-vertical,body .work-list__tmp-3 .sort-vertical {
+    background-color: #f5f5f5
+}
+
+body .work-list__tmp-2 .sort-vertical .sort-item,body .work-list__tmp-3 .sort-vertical .sort-item {
+    color: #111!important
+}
+
+body .work-list__tmp-2 .sort-vertical .sort-item.active,body .work-list__tmp-3 .sort-vertical .sort-item.active {
+    background-color: #fff!important
+}
+
+.ellipsis--l2 {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.global-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    border-radius: 50rpx;
+    box-shadow: 4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);
+    color: #fff;
+    font-size: 34rpx;
+    height: 104rpx;
+    line-height: 104rpx;
+    text-align: center;
+    width: 556rpx
+}
+
+.required {
+    padding-right: 28rpx;
+    position: relative
+}
+
+.required::after {
+    color: red;
+    content: "*";
+    font-size: 28rpx;
+    font-weight: 700;
+    position: absolute;
+    right: 0;
+    top: 4rpx
+}
+
+.slide-bottom-enter-active,.slide-bottom-leave-active {
+    transition: all .3s ease-in-out
+}
+
+.slide-bottom-enter-from {
+    -webkit-transform: translateY(-100%);
+    transform: translateY(-100%)
+}
+
+.share-button {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: hsla(0,0%,100%,.6);
+    border: 1rpx solid rgba(0,0,0,.08);
+    border-radius: 50%;
+    bottom: 16rpx;
+    display: -webkit-flex;
+    display: flex;
+    height: 64rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-left: 0;
+    padding: 0;
+    position: absolute;
+    width: 64rpx
+}
+
+.share-button::after {
+    border: none
+}
+
+.share-button wx-image {
+    height: 40rpx;
+    width: 40rpx
+}

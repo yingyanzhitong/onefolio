@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "套餐",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "check": "../../components/check/index",
+    "service-combo": "../../components/work-list/service-combo",
+    "m-tabbar": "../../components/tabbar/index",
+    "m-header": "../../components/m-header/index",
+    "login": "../../components/login/index",
+    "pwd-with-visite": "../../components/lib-comp/pwd-with-visite/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

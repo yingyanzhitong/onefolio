@@ -1,0 +1,92 @@
+wx-scroll-view.data-v-fd961138,wx-swiper-item.data-v-fd961138,wx-view.data-v-fd961138 {
+    -webkit-align-content: flex-start;
+    align-content: flex-start;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-basis: auto;
+    flex-basis: auto;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-flex-grow: 0;
+    flex-grow: 0;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0
+}
+
+.u-modal.data-v-fd961138 {
+    border-radius: 6px;
+    overflow: hidden;
+    width: 650rpx
+}
+
+.u-modal__title.data-v-fd961138 {
+    color: #606266;
+    font-size: 16px;
+    font-weight: 700;
+    padding-top: 25px;
+    text-align: center
+}
+
+.u-modal__content.data-v-fd961138 {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding: 12px 25px 25px
+}
+
+.u-modal__content__text.data-v-fd961138 {
+    color: #606266;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 15px
+}
+
+.u-modal__button-group.data-v-fd961138 {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row
+}
+
+.u-modal__button-group--confirm-button.data-v-fd961138 {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    padding: 0 25px 15px
+}
+
+.u-modal__button-group__wrapper.data-v-fd961138 {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 1;
+    flex: 1;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    height: 48px;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.u-modal__button-group__wrapper--confirm.data-v-fd961138,.u-modal__button-group__wrapper--only-cancel.data-v-fd961138 {
+    border-bottom-right-radius: 6px
+}
+
+.u-modal__button-group__wrapper--cancel.data-v-fd961138,.u-modal__button-group__wrapper--only-confirm.data-v-fd961138 {
+    border-bottom-left-radius: 6px
+}
+
+.u-modal__button-group__wrapper--hover.data-v-fd961138 {
+    background-color: #f3f4f6
+}
+
+.u-modal__button-group__wrapper__text.data-v-fd961138 {
+    color: #606266;
+    font-size: 16px;
+    text-align: center
+}

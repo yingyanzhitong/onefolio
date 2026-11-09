@@ -1,0 +1,41 @@
+.invite-page {
+  min-height: 100vh;
+  background: #e7f6ff;
+  padding: 48px 28px calc(166px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  color: #333;
+  font-size: 28px;
+  .invite-intro { padding: 12px 8px 46px; text-align: center; }
+  .invite-title { font-size: 44px; font-weight: 600; }
+  .invite-subtitle { margin-top: 20px; color: #315a76; font-size: 26px; line-height: 1.6; }
+  .invite-section { border-radius: 12px; margin-bottom: 36px; overflow: hidden; }
+  .section-title { background: #a9dfff; font-size: 34px; line-height: 84px; text-align: center; }
+  .section-content { background: #fff; overflow: hidden; }
+  .invite-stats { display: flex; justify-content: space-around; padding: 42px 16px 30px; text-align: center; }
+  .count { font-size: 56px; font-variant-numeric: tabular-nums; }
+  .stat-label { font-size: 26px; margin-top: 8px; }
+  .records-link { color: #245bb5; text-align: center; padding: 24px; background: #f5f5f5; margin: 0 40px 36px; border-radius: 8px; }
+  .pending-rewards { margin: 0 40px 28px; font-size: 25px; line-height: 1.7; color: #555; }
+  .pending-title { color: #333; font-size: 28px; margin-bottom: 8px; }
+  .text-button { display: flex; align-items: center; min-height: 88px; box-sizing: border-box; padding: 8px 0; margin: 0; background: transparent; color: #245bb5; font-size: 26px; text-align: left; line-height: 1.5; }
+  .text-button::after { border: 0; }
+  .invite-steps { padding: 32px 40px; line-height: 1.8; }
+  .invite-steps > view + view { margin-top: 18px; }
+  .step-note { color: #555; font-size: 25px; }
+  .invite-rules { padding: 30px 40px; }
+  .rule-line { font-size: 25px; line-height: 1.8; margin-bottom: 20px; }
+  .rule-line:last-child { margin-bottom: 0; }
+  .invite-record { display: flex; align-items: center; margin: 0 32px; padding: 28px 0; border-bottom: 1px solid #eee; gap: 20px; }
+  .invite-record:last-child { border-bottom: 0; }
+  .record-info { flex: 1; min-width: 0; }
+  .record-time { margin-top: 10px; color: #666; font-size: 24px; }
+  .record-state { margin-top: 8px; color: #555; font-size: 24px; }
+  .record-days { color: #245bb5; font-size: 30px; white-space: nowrap; }
+  .invite-empty { padding: 90px 36px; text-align: center; color: #666; line-height: 1.8; }
+  .more-records { margin: 20px 32px 32px; font-size: 26px; color: #245bb5; background: #f5f5f5; }
+  .more-records::after { border: 0; }
+  .invite-error { color: #9f342a; margin-bottom: 24px; line-height: 1.6; }
+  .invite-bottom { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 20px 56px calc(24px + env(safe-area-inset-bottom)); z-index: 10; }
+  .invite-button { background: linear-gradient(101deg, #245bb5, #2768ba 99%); color: #fff; border-radius: 50px; font-size: 32px; line-height: 96px; }
+  .invite-button::after { border: 0; }
+}

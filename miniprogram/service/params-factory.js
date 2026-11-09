@@ -1,0 +1,3 @@
+exports.getParams = function() {
+  return {}
+};

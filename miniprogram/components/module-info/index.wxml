@@ -1,0 +1,9 @@
+<view class="m-module__info">
+    <view class="m-module__title">{{a}}<view bindtap="{{c}}" class="edit-icon" wx:if="{{b}}">编辑</view>
+    </view>
+    <view bindtap="{{g}}" class="empty-txt" wx:if="{{d}}">
+        <view class="empty-title">{{e}}</view>
+        <view class="empty-intro">{{f}}</view>
+    </view>
+    <slot wx:else></slot>
+</view>

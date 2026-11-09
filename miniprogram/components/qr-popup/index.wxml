@@ -1,0 +1,7 @@
+<view class="{{['data-v-3dfc3c93',g]}}" hidden="{{!f}}">
+    <view catchtap="{{a}}" catchtouchmove="{{b}}" class="qr-popup-mask data-v-3dfc3c93"></view>
+    <view class="qr-popup-wrapper data-v-3dfc3c93">
+        <image bindlongpress="{{d}}" class="qr-popup-image data-v-3dfc3c93" mode="aspectFill" src="{{c}}"></image>
+        <image catchtap="{{e}}" class="qr-popup-close data-v-3dfc3c93" src="/static/common/popup-close.png"></image>
+    </view>
+</view>

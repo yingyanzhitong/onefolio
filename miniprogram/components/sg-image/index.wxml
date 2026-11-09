@@ -1,0 +1,5 @@
+<view bindtap="{{b}}" class="audit-tip" wx:if="{{a}}">
+    <image class="warn-icon" src="/static/audit.png"></image>
+    <view class="audit-tip-text">图片审核中，可以<label class="contact-customer">联系人工</label>催审</view>
+</view>
+<image fadeIn binderror="{{i}}" bindload="{{h}}" bindtap="{{g}}" class="render-image" mode="{{f}}" src="{{e}}" style="{{d}}" wx:elif="{{c}}"></image>

@@ -1,0 +1,27 @@
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const {execFile}=require('node:child_process');
+const {promisify}=require('node:util');
+const {createHash}=require('node:crypto');
+const directory='evidence/visual-reference/2026-11-05';
+(async()=>{
+ const cwd=path.resolve('backend/.tmp/wxss-selector-probe');await fs.mkdir(cwd,{recursive:true});
+ const input='page { background:#112233; }\npage .selector-probe {color:#223344;}\nbody .selector-body {color:#334455;}\n';
+ await fs.writeFile(path.join(cwd,'page.wxss'),input);
+ const compiler='/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/node_modules/wcc-exec/wcsc';
+ await promisify(execFile)(compiler,['-o','output.js','page.wxss'],{cwd});
+ const output=await fs.readFile(path.join(cwd,'output.js'),'utf8');
+ assert(output.includes('body .%%HERESUFFIX%%selector-probe'));
+ assert(output.includes('wx-body .%%HERESUFFIX%%selector-body'));
+ const original='../wechat-replica/wxc53e069917cafc6a/unpacked/wxc53e069917cafc6a/app-wxss.js';
+ const raw=await fs.readFile(original,'utf8'),begin=raw.indexOf("__wxAppCode__['pages/tab-page/page-work.wxss']");
+ assert(begin>=0);const fragment=raw.slice(begin,begin+800);
+ assert(fragment.includes('body .')&&fragment.includes('work-list__tmp-1{background-color:#111'));
+ const decoder='../wechat-replica/.tools/node_modules/wedecode/dist/decompilation-controller.js';
+ const decodeText=await fs.readFile(decoder,'utf8');
+ assert(decodeText.includes('const cssBodyToPageReg = /body\\s*\\{/g;'));
+ const proof={checkedAt:new Date().toISOString(),passed:true,compiler,input,compiledOutput:output,originalCompiledStyles:{file:original,sha256:createHash('sha256').update(raw).digest('hex'),fragment},decoder:{file:decoder,sha256:createHash('sha256').update(decodeText).digest('hex'),limitation:'只替换 body{，未替换 body 后代选择器或逗号前 body'},conclusion:'恢复副本的两份作品页WXSS将选择器中的body还原为page；原始提取文件不改。此为编译还原适配，不作为原版线上实拍证据。'};
+ await fs.writeFile(`${directory}/work-list-selector-roundtrip.json`,JSON.stringify(proof,null,2)+'\n');
+ console.log({passed:proof.passed,originalCompiledPageFound:true});
+})().catch(error=>{console.error(error.stack);process.exitCode=1;});

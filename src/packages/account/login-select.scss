@@ -1,0 +1,137 @@
+.account-login-select {
+.p-login {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding-bottom: 48rpx;
+    position: relative
+}
+
+.p-login .logo-img {
+    background-color: #fff;
+    height: 160rpx;
+    left: 50%;
+    margin: 280rpx auto 0;
+    position: relative;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    width: 160rpx
+}
+
+.p-login .login-protocal {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #999;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 26rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 194rpx;
+    text-align: center
+}
+
+.p-login .login-protocal.tips {
+    position: relative
+}
+
+.p-login .login-protocal.tips::before {
+    background-color: #3c72e2;
+    border-radius: 12rpx;
+    color: #fff;
+    content: "请勾选用户协议";
+    font-size: 26rpx;
+    height: 72rpx;
+    left: 30rpx;
+    line-height: 72rpx;
+    position: absolute;
+    text-align: center;
+    top: -88rpx;
+    width: 218rpx
+}
+
+.p-login .login-protocal.tips::after {
+    border: 12rpx solid transparent;
+    border-top-color: #3c72e2;
+    content: "";
+    height: 0;
+    left: 122rpx;
+    position: absolute;
+    top: -18rpx;
+    width: 0
+}
+
+.p-login .login-protocal .check-box {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    height: 56rpx;
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end;
+    padding-right: 24rpx;
+    width: 56rpx
+}
+
+.p-login .login-protocal .check-box wx-image {
+    height: 28rpx;
+    width: 28rpx
+}
+
+.p-login .login-protocal .tag {
+    color: #417be4
+}
+
+.p-login .global-btn {
+    box-shadow: none;
+    margin: 160rpx auto 0;
+    overflow: hidden;
+    position: relative
+}
+
+.p-login .global-btn.disabled {
+    opacity: .5
+}
+
+.p-login .global-btn .login-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    color: #fff;
+    font-size: 34rpx;
+    height: 100%;
+    line-height: 104rpx;
+    text-align: center;
+    width: 100%
+}
+
+.p-login .global-btn .login-mask {
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10
+}
+
+.p-login .global-btn.other-btn {
+    background: #fff;
+    border: 2rpx solid #3c72e2;
+    color: #3c72e2;
+    margin-top: 24rpx
+}
+
+.p-login .buttom-area {
+    bottom: 0;
+    height: 758rpx;
+    left: 0;
+    position: absolute;
+    width: 750rpx;
+    z-index: -1
+}
+
+.p-login .buttom-area wx-image {
+    height: 100%;
+    width: 100%
+}
+
+
+}

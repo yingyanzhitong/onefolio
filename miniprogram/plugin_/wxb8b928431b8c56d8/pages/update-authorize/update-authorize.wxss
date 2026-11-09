@@ -1,0 +1,85 @@
+page {
+    background-color: #fff;
+    height: 100%
+}
+
+.content {
+    padding-bottom: 220px
+}
+
+.update-authorize-title {
+    background-color: #f0f0f0;
+    box-sizing: border-box;
+    color: #a4a4a4;
+    height: 70px;
+    padding: 35px 0 0 18px;
+    width: 100%
+}
+
+.update-authorize-title wx-text {
+    color: #576b95
+}
+
+.authorize-list {
+    padding-left: 10px
+}
+
+.authorize-list-item {
+    -webkit-align-items: center;
+    align-items: center;
+    border-bottom: 1px solid #f5f5f6;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    min-height: 70px;
+    padding: 10px 0;
+    position: relative
+}
+
+.checkBox {
+    border: 1px solid #dbdbdb;
+    border-radius: 50%;
+    height: 22px;
+    min-width: 22px;
+    position: relative;
+    text-align: center;
+    vertical-align: middle
+}
+
+.checked {
+    background-color: #44ba2c;
+    border: 1px solid #44ba2c
+}
+
+.auth-item-contentBox {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-flex-grow: 1;
+    flex-grow: 1;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-left: 10px
+}
+
+.auth-item-ext {
+    color: #9d9d9d
+}
+
+.checkBox .active {
+    background-color: #fff;
+    display: inline-block;
+    height: 16px;
+    left: 50%;
+    -webkit-mask: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E  %3Cpath fill='%23FFF' fill-rule='evenodd' d='M5.91 11.078L2.373 7.542l-.707.708 3.535 3.535a1 1 0 0 0 1.414 0l7.543-7.542-.707-.707-7.543 7.542z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    width: 16px
+}

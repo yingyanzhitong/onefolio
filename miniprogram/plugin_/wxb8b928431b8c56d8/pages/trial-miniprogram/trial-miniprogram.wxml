@@ -1,0 +1,18 @@
+<view class="page">
+    <view class="platform-info">
+        <image class="platform-headimg" src="{{platformInfo.head}}" wx:if="{{platformInfo.head}}"></image>
+        <text class="platform-name">{{platformInfo.name}}</text>
+        <text>为你创建了以下试用小程序</text>
+    </view>
+    <view class="tips">轻触直接使用</view>
+    <view class="app-list">
+        <view bindtap="openTrial" class="app-wrapper" data-appid="{{item.appid}}" wx:for="{{appList}}">
+            <image class="app-headimg" src="{{item.appHeadImgUrl}}"></image>
+            <view class="app-content">
+                <text class="app-name">{{item.appName}}</text>
+                <text class="app-desc">将在 {{item.expiretime}} 注销</text>
+            </view>
+            <view class="app-arrow"></view>
+        </view>
+    </view>
+</view>

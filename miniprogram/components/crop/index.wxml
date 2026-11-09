@@ -1,0 +1,10 @@
+<view class="clip-view data-v-b91d6dba" style="{{'height:'+r+';'+'width:'+s+';'+'position:'+'relative'+';'+'overflow:'+'hidden'}}">
+    <movable-area class="moveare data-v-b91d6dba" style="{{'height:'+j+';'+'width:'+k}}">
+        <movable-view bindchange="{{h}}" bindscale="{{i}}" class="data-v-b91d6dba" damping="1000" direction="all" scale="true" scaleMin="{{1}}" style="{{'height:'+d+';'+'width:'+e}}" x="{{f}}" y="{{g}}">
+            <image class="clip-img data-v-b91d6dba" src="{{a}}" style="{{'min-height:'+b+';'+'min-width:'+c}}"></image>
+        </movable-view>
+    </movable-area>
+    <view class="data-v-b91d6dba" style="{{'height:'+o+';'+'width:'+p+';'+'position:'+'absolute'+';'+'z-index:'+q+';'+'opacity:'+0}}" wx:if="{{l}}">
+        <canvas canvasId="img_clip_canvas" class="clip-canvas data-v-b91d6dba" id="img_clip_canvas" style="{{'height:'+m+';'+'width:'+n}}"></canvas>
+    </view>
+</view>

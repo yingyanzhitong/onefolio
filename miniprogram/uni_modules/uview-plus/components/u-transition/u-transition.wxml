@@ -1,0 +1,3 @@
+<view bindtap="{{b}}" bindtouchmove="{{e}}" class="{{['u-transition','data-v-5d1ac858',c]}}" ref="u-transition" style="{{d}}" wx:if="{{a}}">
+    <slot></slot>
+</view>

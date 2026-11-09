@@ -1,0 +1,79 @@
+@import "../../../../styles/weui.wxss";
+
+.weui-btn {
+    width: 100%
+}
+
+.footer-text {
+    color: #b3b3b3;
+    font-size: 12px;
+    margin: 10px 0;
+    text-align: center
+}
+
+.footer-text wx-text {
+    color: #576b95
+}
+
+.fixed {
+    background-color: #fff;
+    border-top: 1px solid #f7f7f8;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0
+}
+
+.footer-arrow-container {
+    background-color: #f7f7f7;
+    display: -webkit-flex;
+    display: flex;
+    height: 50px;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding-top: 10px;
+    width: 100%
+}
+
+.left-arrow,.right-arrow {
+    height: 40px;
+    position: relative;
+    width: 80px
+}
+
+.left-arrow::before {
+    border: solid #b7b7b7;
+    border-width: 2px 0 0 2px
+}
+
+.left-arrow::before,.right-arrow::before {
+    content: "";
+    height: 10px;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%) rotate(-45deg);
+    transform: translate(-50%,-50%) rotate(-45deg);
+    width: 10px
+}
+
+.right-arrow::before {
+    border: solid #b7b7b7;
+    border-width: 0 2px 2px 0
+}
+
+.active::before {
+    border: solid #454544;
+    border-width: 2px 0 0 2px;
+    -webkit-transform: translate(-50%,-50%) rotate(-45deg);
+    transform: translate(-50%,-50%) rotate(-45deg)
+}
+
+.btn-container {
+    padding: 15px 20px 0
+}
+
+.space {
+    height: 20px;
+    width: 100%
+}

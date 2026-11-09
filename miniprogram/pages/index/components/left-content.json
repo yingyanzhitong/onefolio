@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "horitical-item": "../../../components/horitical-item/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

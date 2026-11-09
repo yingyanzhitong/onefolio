@@ -1,0 +1,10 @@
+<view class="u-loadmore data-v-6b739d98" style="{{l+';'+m}}">
+    <u-line bind:__l="__l" class="data-v-6b739d98" uI="6b739d98-0" uP="{{b}}" wx:if="{{a}}"></u-line>
+    <view class="{{[i,'u-loadmore__content','data-v-6b739d98']}}">
+        <view class="u-loadmore__content__icon-wrap data-v-6b739d98" wx:if="{{c}}">
+            <u-loading-icon bind:__l="__l" class="data-v-6b739d98" uI="6b739d98-1" uP="{{d}}" wx:if="{{d}}"></u-loading-icon>
+        </view>
+        <text bindtap="{{h}}" class="{{['u-line-1','data-v-6b739d98',g]}}" style="{{f}}">{{e}}</text>
+    </view>
+    <u-line bind:__l="__l" class="data-v-6b739d98" uI="6b739d98-2" uP="{{k}}" wx:if="{{j}}"></u-line>
+</view>

@@ -1,0 +1,5 @@
+<view bindtap="{{b}}" class="sp-wrap">
+    <image class="sp-video" mode="aspectFit" src="{{a}}"></image>
+    <image class="play-icon" src="/static/index/play-icon.png"></image>
+    <slot name="corner"></slot>
+</view>

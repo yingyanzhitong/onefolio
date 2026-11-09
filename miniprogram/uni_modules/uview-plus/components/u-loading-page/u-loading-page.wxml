@@ -1,0 +1,12 @@
+<u-transition bind:__l="__l" class="data-v-7f100810" uI="7f100810-0" uP="{{i}}" uS="{{['d']}}" wx:if="{{i}}">
+    <view class="u-loading-page data-v-7f100810">
+        <view class="u-loading-page__warpper data-v-7f100810">
+            <view class="u-loading-page__warpper__loading-icon data-v-7f100810">
+                <image class="u-loading-page__warpper__loading-icon__img data-v-7f100810" mode="widthFit" src="{{b}}" style="{{'width:'+c+';'+'height:'+d}}" wx:if="{{a}}"></image>
+                <u-loading-icon bind:__l="__l" class="data-v-7f100810" uI="7f100810-1,7f100810-0" uP="{{e||''}}" wx:else></u-loading-icon>
+            </view>
+            <slot wx:if="{{$slots.d}}"></slot>
+            <text class="u-loading-page__warpper__text data-v-7f100810" style="{{'font-size:'+g+';'+'color:'+h}}" wx:else>{{f}}</text>
+        </view>
+    </view>
+</u-transition>

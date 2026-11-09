@@ -1,0 +1,35 @@
+<view class="content data-v-240debef">
+    <view class="{{['liy-select-fixed','data-v-240debef',j]}}" style="{{k}}">
+        <view class="liy-search-warp data-v-240debef">
+            <view class="liy-search-input data-v-240debef">
+                <view class="lsi-warp data-v-240debef">
+                    <image class="lsi-icon data-v-240debef" mode="widthFix" src="https://image.toshow.cc/1/homeCover/1703339863_lO7Ryr5eHxbL327fd9c5840abcccd28406c0d12c8eaa.png"></image>
+                    <input bindblur="{{b}}" bindfocus="{{a}}" bindinput="{{c}}" class="lsi-input data-v-240debef" placeholder="请输入企业名称选择对应企业" value="{{d}}"></input>
+                </view>
+            </view>
+            <scroll-view bindscrolltolower="{{i}}" class="scroll-Y data-v-240debef" scrollY="true">
+                <view class="liy-search-list data-v-240debef" wx:if="{{e}}">
+                    <view bindtap="{{item.e}}" class="liy-search-li data-v-240debef" wx:for="{{f}}" wx:key="d">
+                        <view class="liy-search-left data-v-240debef">
+                            <view class="liy-search-title data-v-240debef" wx:if="{{g}}">{{item.a}}</view>
+                            <view class="liy-search-title data-v-240debef" wx:else>未选择标题</view>
+                            <view class="liy-search-desc data-v-240debef" wx:if="{{h}}">{{item.b}}</view>
+                        </view>
+                        <view class="liy-search-icon data-v-240debef" wx:if="{{item.c}}">
+                            <image class="lsi-icon data-v-240debef" mode="widthFix" src="https://image.toshow.cc/1/homeCover/1703339438_IisRrdiSX6eubd20498234548735ec8e8b69f60241f4.png"></image>
+                        </view>
+                    </view>
+                    <view class="liy-loading data-v-240debef">
+                        <image class="liy-loading-img data-v-240debef" mode="widthFix" src="https://image.toshow.cc/1/homeCover/1703339745_o4LyjpindO1Id4edc01f4e3ee976863d824c93a5768f.png"></image>
+                        <view class="liy-loading-text data-v-240debef">加载完成</view>
+                    </view>
+                </view>
+                <view class="liy-void data-v-240debef" wx:else>
+                    <image class="liy-void-img data-v-240debef" mode="widthFix" src="https://image.toshow.cc/1/homeCover/1703339898_KZmfefqxtfRQf2fb3c507cdb98cf488070c6a268a652.png"></image>
+                    <view class="liy-void-text data-v-240debef">未查询到内容</view>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+    <view bindtap="{{m}}" class="liy-overlay data-v-240debef" wx:if="{{l}}"></view>
+</view>

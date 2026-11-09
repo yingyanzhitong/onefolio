@@ -1,0 +1,36 @@
+page {background: #fff;}
+.storage-page {padding: 40rpx 36rpx calc(48rpx + env(safe-area-inset-bottom)); color: #333; font-family: "PingFang SC", sans-serif;}
+.storage-heading {display: flex; align-items: center; justify-content: space-between; font-size: 36rpx; font-weight: 600;}
+.storage-page button {margin: 0; padding: 0; font-size: 28rpx; line-height: 1.5;}
+.storage-page button::after {border: 0;}
+.storage-page .storage-refresh {padding: 14rpx 24rpx; background: #f5f5f5; color: #417be4; font-weight: 400;}
+.storage-error {padding: 24rpx 0; color: #a43d35; font-size: 28rpx; line-height: 1.6;}
+.storage-error text {margin-left: 20rpx; text-decoration: underline;}
+.storage-remaining {font-size: 44rpx; font-weight: 600; margin-top: 40rpx;}
+.storage-track {height: 12rpx; margin-top: 28rpx; background: #eceff4; border-radius: 6rpx; overflow: hidden;}
+.storage-fill {height: 100%; background: #417be4;}
+.storage-usage,.storage-copy {font-size: 26rpx; color: #666; line-height: 1.7;}
+.storage-usage {margin-top: 18rpx;}
+.storage-breakdown {margin-top: 26rpx; padding-bottom: 28rpx; border-bottom: 1rpx solid #eee;}
+.storage-breakdown view {display: flex; justify-content: space-between; padding: 10rpx 0; font-size: 28rpx;}
+.storage-title {font-size: 32rpx; font-weight: 600; margin: 44rpx 0 16rpx;}
+.storage-offers {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20rpx; margin-top: 24rpx;}
+.storage-page .storage-offer {flex: 1; padding: 28rpx 8rpx; background: #f7f8fa; color: #333; border: 2rpx solid #ddd; border-radius: 12rpx;}
+.storage-page .storage-offer.selected {border-color: #417be4; background: #eef4ff; color: #285bb5;}
+.storage-page .storage-offer[disabled] {opacity: .6;}
+.storage-preview {font-size: 28rpx; margin-top: 26rpx;}
+.storage-preview text {font-weight: 600; margin-left: 20rpx;}
+.storage-explanation {margin-top: 24rpx;}
+.storage-page .storage-primary {width: 100%; padding: 24rpx; margin-top: 28rpx; background: #417be4; color: #fff; border-radius: 50rpx; box-sizing: border-box;}
+.storage-page .storage-primary[disabled] {background: #e8e8e8; color: #666;}
+.storage-pending {margin-top: 28rpx; padding: 24rpx 0; color: #624321; font-size: 28rpx;}
+.storage-pending button {margin-top: 20rpx; padding: 18rpx; border: 1rpx solid #ccc; color: #555; background: #fff;}
+.storage-record {padding: 24rpx 0; border-bottom: 1rpx solid #eee;}
+.storage-record>view:first-child {display: flex; justify-content: space-between; font-size: 28rpx; margin-bottom: 10rpx;}
+.storage-status {color: #666;}
+.storage-status.pending {color: #80551e;}
+.storage-status.applied {color: #26713c;}
+.storage-footer {margin-top: 28rpx;}
+
+.storage-offer-price {font-size: 24rpx; margin-top: 8rpx;}
+.storage-estimate {margin-top: 10rpx;}

@@ -1,0 +1,34 @@
+page {
+    background: #fff;
+    font-family: "PingFang SC";
+}
+
+.more {
+    box-sizing: border-box;
+    padding: 28rpx
+}
+
+.more .imgbg {
+    margin-bottom: 20PX;
+    width: 100%
+}
+
+.more .desc {
+    color: #7d7d7d;
+    font-size: 10PX;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 17PX;
+    margin-bottom: 10PX
+}
+.equity-table {border: 1rpx solid #ececec; border-radius: 16rpx; overflow: hidden; margin-bottom: 40rpx;}
+.equity-table .table-row {display: grid; grid-template-columns: 1.25fr repeat(3, 1fr); min-height: 62rpx; border-bottom: 1rpx solid #ececec; font-size: 22rpx;}
+.equity-table .feature-name {padding: 20rpx 14rpx; line-height: 1.5;}
+.equity-table .feature-note {font-size: 20rpx; color: #777;}
+.equity-table .value {display: flex; align-items: center; justify-content: center; text-align: center; padding: 16rpx 4rpx; border-left: 1rpx solid #ececec; line-height: 1.5;}
+.equity-table .table-head {font-size: 26rpx; font-weight: 500; background: #f7f8fa;}
+.equity-table .plan-1 {background: #edf7ff;}
+.equity-table .plan-2 {background: #fff6e8;}
+.equity-table .plan-3 {background: #fff0ed;}
+.equity-table .plan-4 {background: #f0f0f0; color: #946023;}
+.equity-table .table-section {padding: 10rpx 14rpx; font-size: 22rpx; color: #777; border-bottom: 1rpx solid #ececec;}

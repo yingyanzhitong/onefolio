@@ -1,0 +1,11 @@
+
+<wxs module="mod">
+module.exports = ({
+  showList: (function(originList, showMore) {
+    return (showMore ? originList : originList.slice(0, 6))
+  }),
+  remainLength: (function(originList) {
+    return (originList.length - 6)
+  }),
+});
+</wxs>

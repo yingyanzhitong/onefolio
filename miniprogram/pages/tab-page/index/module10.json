@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "m-header": "../../../components/m-header/index",
+    "tabbar": "../../../components/tabbar/index",
+    "contact": "../../../components/contact/index",
+    "home-video-section": "../../../components/home-video-section/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

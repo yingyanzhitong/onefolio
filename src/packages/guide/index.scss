@@ -1,0 +1,227 @@
+page {background: #fff;}
+.user-guide {
+ min-height: 100vh;
+ background: #fff;
+ font-family: "PingFang SC";
+ view {box-sizing: content-box;}
+.step-section {
+    padding-top: 90rpx
+}
+
+.step-section .step-no {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #333;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 700;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.step-section .step-no .no-image {
+    height: 36rpx;
+    margin-right: 16rpx;
+    width: 36rpx
+}
+
+.step-section .step-no .no {
+    background-color: #3c72e2;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 24rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    margin-right: 16rpx;
+    text-align: center;
+    width: 40rpx
+}
+
+.step-section .step-desc {
+    color: #666;
+    font-size: 26rpx;
+    line-height: 44rpx;
+    margin: 64rpx 64rpx 0
+}
+
+.step-section .go-to {
+    color: #666;
+    font-size: 26rpx;
+    margin: 50rpx 64rpx 0
+}
+
+.step-section .go-to.no-mg {
+    margin-top: 0
+}
+
+.step-section .go-to .to-link {
+    color: #3c72e2
+}
+
+.step-section .image-content {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 90rpx 100rpx 0
+}
+
+.step-section .image-content.center {
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 70rpx
+}
+
+.step-section .image-content.center .image-render {
+    width: 306rpx
+}
+
+.step-section .image-content .m-swiper {
+    height: 632rpx;
+    width: 306rpx
+}
+
+.step-section .image-content .m-swiper .swiper-item {
+    height: 100%;
+    width: 100%
+}
+
+.step-section .image-content .image-render {
+    width: 248rpx
+}
+
+.step-section .indicator-dots {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 40rpx
+}
+
+.step-section .indicator-dots .indicator-dot {
+    background-color: #e6e6e6;
+    border-radius: 6rpx;
+    height: 12rpx;
+    margin: 0 4rpx;
+    width: 32rpx
+}
+
+.step-section .indicator-dots .indicator-dot.active-dot {
+    background-color: #3f78e3
+}
+
+.step-section .show-txt {
+    color: #999;
+    font-size: 24rpx;
+    margin-top: 52rpx;
+    text-align: center
+}
+
+.step-section .btns {
+    bottom: 72rpx;
+    display: -webkit-flex;
+    display: flex;
+    height: 104rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    left: 60rpx;
+    position: fixed;
+    width: 630rpx
+}
+
+.step-section .btns .btn {
+    border-radius: 50rpx;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 34rpx;
+    height: 100%;
+    line-height: 104rpx;
+    text-align: center
+}
+
+.step-section .btns .btn.next-btn {
+    background: linear-gradient(108deg,#3c72e2,#64bdf2 99%);
+    color: #fff
+}
+
+.step-section .btns .btn.before-btn {
+    box-shadow: 0 2PX 12PX 0 rgba(0,0,0,.146);
+    color: #666;
+    margin-right: 40rpx
+}
+
+.ellipsis--l2 {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.global-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    border-radius: 50rpx;
+    box-shadow: 4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);
+    color: #fff;
+    font-size: 34rpx;
+    height: 104rpx;
+    line-height: 104rpx;
+    text-align: center;
+    width: 556rpx
+}
+
+.required {
+    padding-right: 28rpx;
+    position: relative
+}
+
+.required::after {
+    color: red;
+    content: "*";
+    font-size: 28rpx;
+    font-weight: 700;
+    position: absolute;
+    right: 0;
+    top: 4rpx
+}
+
+.slide-bottom-enter-active,.slide-bottom-leave-active {
+    transition: all .3s ease-in-out
+}
+
+.slide-bottom-enter-from {
+    -webkit-transform: translateY(-100%);
+    transform: translateY(-100%)
+}
+
+.share-button {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: hsla(0,0%,100%,.6);
+    border: 1rpx solid rgba(0,0,0,.08);
+    border-radius: 50%;
+    bottom: 16rpx;
+    display: -webkit-flex;
+    display: flex;
+    height: 64rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-left: 0;
+    padding: 0;
+    position: absolute;
+    width: 64rpx
+}
+
+.share-button::after {
+    border: none
+}
+
+.share-button wx-image {
+    height: 40rpx;
+    width: 40rpx
+}
+
+}

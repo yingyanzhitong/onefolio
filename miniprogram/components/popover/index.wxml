@@ -1,0 +1,9 @@
+<view bindtap="{{b}}" class="popover-mask data-v-0427e5f0" wx:if="{{a}}"></view>
+<view class="popcover data-v-0427e5f0">
+    <view catchtap="{{c}}" class="render-popcover data-v-0427e5f0">
+        <slot></slot>
+    </view>
+    <view catchtap="{{e}}" class="popover-wrap data-v-0427e5f0" wx:if="{{d}}">
+        <slot name="popover"></slot>
+    </view>
+</view>

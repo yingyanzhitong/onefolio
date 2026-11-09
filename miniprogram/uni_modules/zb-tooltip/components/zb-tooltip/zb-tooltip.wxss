@@ -1,0 +1,71 @@
+.zb-tooltip.data-v-40b94032 {
+    position: relative
+}
+
+.zb_tooltip_content.data-v-40b94032 {
+    display: inline-block;
+    height: 100%;
+    position: relative
+}
+
+.zb_tooltip__popper.data-v-40b94032 {
+    word-wrap: break-word;
+    background: #686868;
+    border-radius: 4px;
+    display: inline-block;
+    font-size: 12px;
+    min-width: 10px;
+    padding: 10px;
+    position: absolute;
+    visibility: hidden;
+    white-space: nowrap;
+    z-index: 9
+}
+
+.zb_popper__icon.data-v-40b94032 {
+    height: 0;
+    position: absolute;
+    width: 0;
+    z-index: 9
+}
+
+.zb_popper__arrow.data-v-40b94032 {
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #686868;
+    bottom: -5px
+}
+
+.zb_popper__right.data-v-40b94032 {
+    border-right: 6px solid #686868;
+    left: -5px
+}
+
+.zb_popper__left.data-v-40b94032,.zb_popper__right.data-v-40b94032 {
+    border-bottom: 6px solid transparent;
+    border-top: 6px solid transparent
+}
+
+.zb_popper__left.data-v-40b94032 {
+    border-left: 6px solid #686868;
+    right: -5px
+}
+
+.zb_popper__up.data-v-40b94032 {
+    border-bottom: 6px solid #686868;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    top: -5px
+}
+
+.fixed.data-v-40b94032 {
+    background: red;
+    height: 100vh;
+    left: 0;
+    pointer-events: auto;
+    position: absolute;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    z-index: -1
+}

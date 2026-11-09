@@ -1,0 +1,12 @@
+<view class="image-wrap data-v-53ba9c22" data-theme="{{j}}" style="{{k}}">
+    <view bindtap="{{b}}" class="audit-placeholder data-v-53ba9c22" wx:if="{{a}}">
+        <image class="audit-icon data-v-53ba9c22" src="/static/audit.png"></image>
+        <view class="audit-text data-v-53ba9c22">图片审核中，可以<label class="contact-customer data-v-53ba9c22">联系人工</label>催审</view>
+    </view>
+    <block wx:else>
+        <view class="img-placeholder data-v-53ba9c22" wx:if="{{c}}">
+            <view class="placeholder-shimmer data-v-53ba9c22"></view>
+        </view>
+        <image binderror="{{h}}" bindload="{{g}}" bindtap="{{i}}" class="data-v-53ba9c22" src="{{e}}" style="{{'opacity:'+f}}" wx:if="{{d}}"></image>
+    </block>
+</view>

@@ -1,0 +1,83 @@
+<view class="locationpicker-search-sd-location">
+    <header bind:totalBarHeight="onGetTotalBarHeight" title="{{title}}"></header>
+    <view class="locationpicker-logo-content">
+        <image class="locationpicker-tencent-map-logo" src="{{logo}}"></image>
+        <text>腾讯位置服务提供支持</text>
+    </view>
+    <view class="locationpicker-search-sd-location-content">
+        <view class="locationpicker-search-content locationpicker-search-flex">
+            <input autoFocus="{{true}}" bindconfirm="onSearch" bindinput="onInputChange" class="locationpicker-search-content-ipt" confirmType="search" focus="{{searchFocus}}" placeholder="搜索地点" type="text" value="{{searchValue}}"></input>
+            <view bindtap="onClearInput" class="locationpicker-search-clear">
+                <image class="locationpicker-search-clear-ipt" hidden="{{!inputChangeShow}}" src="{{closeIcon}}"></image>
+            </view>
+            <view class="locationpicker-search--content-btn-line"></view>
+            <view bindtap="onSearch" class="locationpicker-search-content-btn">搜索</view>
+        </view>
+        <view class="locationpicker-search-line"></view>
+        <view class="locationpicker-search-status" wx:if="{{searchContentShow==='status'}}">
+            <status height="100%" status="{{status}}"></status>
+        </view>
+        <scroll-view scrollY="true" style="height: {{scrollHeight}}px;">
+            <view class="locationpicker-history-content" wx:if="{{searchContentShow==='history'}}">
+                <view wx:for="{{historyPoi}}" wx:key="{{index}}">
+                    <view bindtap="onClickListItem" class="locationpicker-search-list-item" data-historyindex="{{index}}">
+                        <view class="locationpicker-search-list-item-content">
+                            <image class="locationpicker-searchData-item-iocn" src="{{item.icon||poiIcon}}"></image>
+                            <view class="locationpicker-search-name">{{item.allTitle?item.allTitle:item.title}}</view>
+                            <view class="locationpicker-search-address" wx:if="{{item.type!==1&&item.type!==2}}"> {{item.address}}</view>
+                            <view class="locationpicker-search-address locationpicker-search-bus" wx:if="{{item.type===1}}"> {{item.city!==undefined&&item.district!==undefined?item.city+item.district+item.address:item.ad_info!==undefined?item.ad_info.city+item.ad_info.district+item.address:item.address}} </view>
+                            <view class="locationpicker-search-address" wx:if="{{item.type===2}}">
+                                <view class="locationpicker-search-subway" wx:for="{{item.address}}" wx:for-item="subway">{{subway}}</view>
+                            </view>
+                            <view class="locationpicker-search-subs-list" wx:if="{{item.subPois}}">
+                                <view class="locationpicker-search-subPois locationpicker-search-subs-list-item" wx:for="{{item.subArray}}" wx:for-item="subPois">
+                                    <view catchtap="onClickSubPoi" class="locationpicker-search-subPoi-title" data-historysubpoi="{{subPoi}}" style="width:{{(windowWidth-66)/3}}px" wx:for="{{subPois}}" wx:for-index="subIndex" wx:for-item="subPoi" wx:key="subIndex">{{subPoi.title}} <view class="locationpicker-search-vertical-line" wx:if="{{subIndex<subPois.length-1}}">|</view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="locationpicker-clear-history" hidden="{{!clearHistoryBtn}}">
+                    <view bindtap="onClearHistory" class="locationpicker-clear-history-btn">清空历史记录</view>
+                </view>
+                <view class="locationpicker-empty-history" hidden="{{clearHistoryBtn}}">
+                    <view class="locationpicker-empty-history-title1">还没有历史记录</view>
+                    <view class="locationpicker-empty-history-title2">快来体验世界吧</view>
+                </view>
+            </view>
+            <view class="locationpicker-search-result">
+                <view wx:if="{{searchContentShow==='suggestion'}}" wx:for="{{suggestionData}}" wx:key="{{index}}">
+                    <view bindtap="onClickListItem" class="locationpicker-search-list-item" data-sugIndex="{{index}}">
+                        <view class="locationpicker-search-list-item-content">
+                            <image class="locationpicker-searchData-item-iocn" src="{{item.icon}}"></image>
+                            <view class="locationpicker-search-name">{{item.title}}</view>
+                            <view class="locationpicker-search-address" wx:if="{{item.type!==1&&item.type!==2}}"> {{item.address}}</view>
+                            <view class="locationpicker-search-address locationpicker-search-bus" wx:if="{{item.type===1}}"> {{item.city+item.district+item.address}} </view>
+                            <view class="locationpicker-search-address" wx:if="{{item.type===2}}">
+                                <view class="locationpicker-search-subway" wx:for="{{item.address}}" wx:for-item="subway">{{subway}}</view>
+                            </view>
+                            <view class="locationpicker-search-subs-list" wx:if="{{item.subPois}}">
+                                <view class="locationpicker-search-subPois locationpicker-search-subs-list-item" wx:for="{{item.subArray}}" wx:for-index="subListIndex" wx:for-item="subPois" wx:key="subListIndex">
+                                    <view catchtap="onClickSubPoi" class="locationpicker-search-subPoi-title" data-subPoi="{{subPoi}}" style="width:{{(windowWidth-66)/3}}px" wx:for="{{subPois}}" wx:for-index="subIndex" wx:for-item="subPoi" wx:key="subIndex">{{subPoi.title}} <view class="locationpicker-search-vertical-line" wx:if="{{subIndex<subPois.length-1}}">|</view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view wx:if="{{searchContentShow==='search'}}" wx:for="{{searchData}}" wx:key="{{index}}">
+                    <view bindtap="onClickListItem" class="locationpicker-search-list-item" data-searchIndex="{{index}}">
+                        <view class="locationpicker-search-list-item-content">
+                            <image class="locationpicker-searchData-item-iocn" src="{{item.icon}}"></image>
+                            <view class="locationpicker-search-name">{{item.title}}</view>
+                            <view class="locationpicker-search-address search-item-address" wx:if="{{item.type!==1}}">{{item.address}}</view>
+                            <view class="locationpicker-search-address search-item-address locationpicker-search-bus" wx:if="{{item.type===1}}">{{item.ad_info.city+item.ad_info.district+item.address}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="locationpicker-search-empty" wx:if="{{searchContentShow==='empty'}}">没有找到匹配的结果</view>
+        </scroll-view>
+    </view>
+</view>

@@ -1,0 +1,33 @@
+{
+  "name": "yingji-api",
+  "version": "0.4.31",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8787",
+    "check": "tsc --noEmit",
+    "bundle": "WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --outdir .tmp",
+    "test": "npm run bundle && npm run build:node && node --test test/*.test.mjs",
+    "migrate:local": "wrangler d1 migrations apply yingji-db --local",
+    "migrate:remote": "wrangler d1 migrations apply yingji-db --remote",
+    "deploy": "wrangler deploy",
+    "dev:local": "npm run bundle && node scripts/local.mjs",
+    "dev:local:cos": "npm run bundle && node scripts/local.mjs --real-cos",
+    "provision:remote": "node scripts/provision.mjs --remote",
+    "build:node": "node scripts/build-node.mjs",
+    "deploy:server": "node scripts/deploy-server.mjs",
+    "start:node": "node --enable-source-maps .tmp/node/server.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261103.1",
+    "@types/node": "26.6.6",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261102.0-beta",
+    "typescript": "5.7.3",
+    "wrangler": "4.156.2"
+  },
+  "dependencies": {
+    "fastify": "5.12.8",
+    "pino": "10.4.0"
+  }
+}

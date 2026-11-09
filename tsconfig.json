@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", "module": "ESNext", "moduleResolution": "Bundler",
+    "jsx": "react-jsx", "strict": true, "esModuleInterop": true,
+    "skipLibCheck": true, "resolveJsonModule": true,
+    "types": ["@tarojs/taro", "@tarojs/components", "node"]
+  },
+  "include": ["src", "config", "scripts/*.ts"]
+}

@@ -1,0 +1,37 @@
+node_modules/
+project.private.config.json
+*.log
+.DS_Store
+dist/
+dist-h5/
+
+# 服务端本地状态与密钥
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env.local
+.env.server
+.gateway-secrets
+.wrangler/
+backend/.owner-access.json
+backend/.tmp/
+backend/.owner-access.local.json
+backend/.owner-access.local-cos.json
+backend/.smoke-*.json
+.reference-weapp/
+.reference-home-weapp/
+
+.priority-reference-weapp/
+
+# 线上TLS私钥和证书仅保留服务器
+backend/deploy/tls/
+
+# 独立原版QA基准，不随产品提交
+/qa-membership-reference/
+
+# 本机检查缓存与生成的验收产物
+/.swc/
+/.impeccable/
+/evidence/
+/reports/
+/qa-schedule-reference/

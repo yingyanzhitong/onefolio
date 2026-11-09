@@ -1,0 +1,260 @@
+// 原版WXSS迁移，来源见visitor-personal-source.json。
+page {background:#fff;}
+.visitor-personal {font-family:"PingFang SC";
+.back-wrap {
+    -webkit-align-items: center;
+    align-items: center;
+    border: 1PX solid rgba(0,0,0,.08);
+    border-radius: 50%;
+    display: -webkit-flex;
+    display: flex;
+    height: 64rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    left: 20rpx;
+    position: fixed;
+    width: 64rpx;
+    z-index: 10
+}
+
+.back-wrap .back-icon {
+    height: 22PX;
+    width: 22PX
+}
+
+.about-body {
+    position: relative;
+    z-index: 1
+}
+
+.page-bg {
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0
+}
+
+.about-body .name {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #fff;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 700;
+    margin: 44rpx 0 0 36rpx
+}
+
+.about-body .avatar-wrap {
+    height: 132rpx;
+    margin: 38rpx auto 0;
+    position: relative;
+    width: 132rpx
+}
+
+.about-body .avatar-wrap .index-avatar {
+    border: 2rpx solid #d5d5d5;
+    border-radius: 50%;
+    height: 132rpx;
+    margin-right: 24rpx;
+    width: 132rpx
+}
+
+.about-body .avatar-wrap .vip {
+    bottom: 4rpx;
+    height: 32rpx;
+    position: absolute;
+    right: 4rpx;
+    width: 32rpx
+}
+
+.about-body .username {
+    color: #1e1e1e;
+    font-size: 30rpx;
+    font-weight: 700;
+    margin-top: 42rpx;
+    text-align: center
+}
+
+.about-body .subtitle {
+    color: #999;
+    font-size: 24rpx;
+    margin: 34rpx 36rpx 0
+}
+
+.about-body .action-items {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 80rpx
+}
+
+.about-body .action-items.white-bg .action-item {
+    background-color: #fff;
+    box-shadow: 2PX 2PX 6PX 1PX rgba(0,0,0,.1)
+}
+
+.about-body .action-items .action-item {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 24rpx 4rpx rgba(0,0,0,.15);
+    display: -webkit-flex;
+    display: flex;
+    height: 80rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 0 25rpx;
+    width: 80rpx
+}
+
+.about-body .action-items .action-item.share-btn {
+    padding: 0
+}
+
+.about-body .action-items .action-item.share-btn::after {
+    border: none
+}
+
+.about-body .action-items .action-item image {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.about-body .content {
+    margin: 124rpx 50rpx 0
+}
+
+.home-icon-wrap {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    height: 64rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    left: 20rpx;
+    position: absolute;
+    width: 64rpx;
+    z-index: 1
+}
+
+.home-icon-wrap .home-icon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.code-title {
+    color: #000;
+    font-size: 30rpx;
+    font-weight: 700;
+    padding-top: 44rpx;
+    text-align: center
+}
+
+.mask-wxcode,.image {
+    height: 280rpx;
+    margin: 72rpx 234rpx 0;
+    width: 280rpx
+}
+
+.mask-wxcode {
+    background: #f5f5f5;
+    border-radius: 10rpx
+}
+
+.wx-code {
+    color: #999;
+    font-size: 24rpx;
+    margin-top: 50rpx;
+    text-align: center
+}
+
+.close-icon {
+    height: 24rpx;
+    left: 32rpx;
+    position: absolute;
+    top: 40rpx;
+    width: 24rpx
+}
+
+.ellipsis--l2 {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.global-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    border-radius: 50rpx;
+    box-shadow: 4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);
+    color: #fff;
+    font-size: 34rpx;
+    height: 104rpx;
+    line-height: 104rpx;
+    text-align: center;
+    width: 556rpx
+}
+
+.required {
+    padding-right: 28rpx;
+    position: relative
+}
+
+.required::after {
+    color: red;
+    content: "*";
+    font-size: 28rpx;
+    font-weight: 700;
+    position: absolute;
+    right: 0;
+    top: 4rpx
+}
+
+.slide-bottom-enter-active,.slide-bottom-leave-active {
+    transition: all .3s ease-in-out
+}
+
+.slide-bottom-enter-from {
+    -webkit-transform: translateY(-100%);
+    transform: translateY(-100%)
+}
+
+.share-button {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: hsla(0,0%,100%,.6);
+    border: 1rpx solid rgba(0,0,0,.08);
+    border-radius: 50%;
+    bottom: 16rpx;
+    display: -webkit-flex;
+    display: flex;
+    height: 64rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-left: 0;
+    padding: 0;
+    position: absolute;
+    width: 64rpx
+}
+
+.share-button::after {
+    border: none
+}
+
+.share-button image {
+    height: 40rpx;
+    width: 40rpx
+}
+
+}
+.visitor-personal {min-height:100vh;}
+.visitor-personal .personal-footer {position:fixed;bottom:0;width:100%;}
+
+.visitor-personal .back-wrap {box-sizing:content-box;}
+.visitor-personal .original-contact-popup.profile-popup .code-title {font-weight:700;}

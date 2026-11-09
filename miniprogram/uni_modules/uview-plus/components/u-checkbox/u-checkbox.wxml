@@ -1,0 +1,9 @@
+<view catchtap="{{k}}" class="{{['u-checkbox','data-v-03c33898',l,m]}}" style="{{j}}">
+    <view catchtap="{{b}}" class="{{['u-checkbox__icon-wrap','data-v-03c33898',c]}}" style="{{d}}">
+        <slot name="icon" wx:if="{{$slots.icon}}"></slot>
+        <block wx:else>
+            <u-icon bind:__l="__l" class="u-checkbox__icon-wrap__icon data-v-03c33898" uI="03c33898-0" uP="{{a}}" wx:if="{{a}}"></u-icon>
+        </block>
+    </view>
+    <text catchtap="{{f}}" class="data-v-03c33898" style="{{'color:'+g+';'+'font-size:'+h+';'+'line-height:'+i}}">{{e}}</text>
+</view>

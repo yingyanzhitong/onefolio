@@ -1,0 +1,18 @@
+<view class="drag-container data-v-606c8ab1" style="{{'width:'+i+';'+'height:'+j}}">
+    <view bindlongpress="{{item.n}}" bindtap="{{item.q}}" bindtouchend="{{item.p}}" bindtouchmove="{{item.o}}" class="drag-item drag-item-transition data-v-606c8ab1" style="{{'transform:'+item.l+';'+'z-index:'+item.m+';'+'width:'+d+';'+'height:'+e}}" wx:for="{{a}}" wx:key="k">
+        <view class="mask-video data-v-606c8ab1" wx:if="{{item.a}}">
+            <image class="data-v-606c8ab1" src="/static/worklist/video-icon.png"></image>
+        </view>
+        <sg-image bind:__l="__l" class="data-v-606c8ab1" uI="{{item.b}}" uP="{{item.c}}" wx:if="{{item.c}}"></sg-image>
+        <view class="name data-v-606c8ab1">{{item.d}}</view>
+        <image class="corner-icon data-v-606c8ab1" src="{{item.e}}" wx:if="{{b}}"></image>
+        <image class="left-corner data-v-606c8ab1" src="{{item.g}}" wx:if="{{item.f}}"></image>
+        <label bindtap="{{item.h}}" class="del-image data-v-606c8ab1" wx:if="{{c}}">
+            <image class="data-v-606c8ab1" src="/static/common/del-icon.png"></image>
+        </label>
+        <view class="mask-bottom data-v-606c8ab1" hidden="{{!item.j}}" wx:if="{{item.i}}">封面</view>
+    </view>
+    <view bindtap="{{g}}" class="add-img data-v-606c8ab1" style="{{'transform:'+h}}" wx:if="{{f}}">
+        <image class="data-v-606c8ab1" src="/static/index/plus-icon.png"></image>
+    </view>
+</view>
