@@ -1,0 +1,9 @@
+.weui-cell_radio .weui-check+.weui-icon-checked {
+    color: transparent
+}
+
+.weui-check[checked]+.weui-icon-checked {
+    color: var(--weui-BRAND);
+    -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.657 18.435 3 12.778l1.414-1.414 4.95 4.95L20.678 5l1.414 1.414-12.02 12.021a1 1 0 0 1-1.415 0z' fill-rule='evenodd'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.657 18.435 3 12.778l1.414-1.414 4.95 4.95L20.678 5l1.414 1.414-12.02 12.021a1 1 0 0 1-1.415 0z' fill-rule='evenodd'/%3E%3C/svg%3E")
+}

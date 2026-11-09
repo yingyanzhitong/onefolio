@@ -1,0 +1,106 @@
+<m-header bind:__l="__l" uI="09c2ca92-0" uP="{{a}}" wx:if="{{a}}"></m-header>
+<view bindtap="{{e}}" class="{{['header-search-btn',c]}}" style="{{d}}">
+    <image class="header-search-icon" src="{{b}}"></image>
+</view>
+<view class="m-tabs" style="{{'top:'+m}}" wx:if="{{f}}">
+    <view bindtap="{{i}}" class="{{['m-tab',h&&'active']}}">{{g}}</view>
+    <view bindtap="{{l}}" class="{{['m-tab',k&&'active']}}">{{j}}</view>
+</view>
+<block wx:if="{{n}}">
+    <view catchtap="{{p}}" class="classify-expanded-mask" wx:if="{{o}}"></view>
+    <view class="{{['sort-module',L&&'is-expanded',M&&'is-dark-theme']}}" style="{{'top:'+K}}" wx:if="{{q}}">
+        <view class="classify-bar">
+            <scroll-view enableFlex scrollWithAnimation scrollX class="sort-content space" scrollLeft="{{x}}" style="{{w}}">
+                <view bindtap="{{t}}" class="{{['sort-item',s&&'active']}}" wx:if="{{r}}">全部</view>
+                <view bindtap="{{item.e}}" class="{{[item.b&&'active','sort-item']}}" id="{{item.d}}" wx:for="{{v}}" wx:key="c">{{item.a}}</view>
+            </scroll-view>
+            <view catchtap="{{z}}" class="classify-expand-trigger">
+                <view class="{{['classify-arrow',y&&'expanded']}}"></view>
+            </view>
+        </view>
+        <view class="classify-expanded-panel" wx:if="{{A}}">
+            <view bindtap="{{D}}" class="{{['expanded-classify-item',C&&'active']}}" wx:if="{{B}}">全部</view>
+            <view bindtap="{{item.d}}" class="{{['expanded-classify-item',item.c&&'active']}}" wx:for="{{E}}" wx:key="b">{{item.a}}</view>
+        </view>
+        <scroll-view enableFlex scrollX class="childlist" style="{{'margin-top:'+J}}" wx:if="{{F}}">
+            <view bindtap="{{H}}" class="{{['child-item',G&&'active']}}">综合</view>
+            <view bindtap="{{item.d}}" class="{{['child-item',item.c]}}" wx:for="{{I}}" wx:key="b">{{item.a}}</view>
+        </scroll-view>
+    </view>
+    <view class="sort-module sort-vertical" style="{{'top:'+T+';'+'bottom:'+U}}" wx:elif="{{N}}">
+        <scroll-view scrollWithAnimation scrollY class="sort-content sort-content2" enhanced="{{true}}" scrollTop="{{S}}" showScrollbar="{{false}}">
+            <view bindtap="{{Q}}" class="{{['sort-item',P&&'active']}}" wx:if="{{O}}">全部</view>
+            <view bindtap="{{item.e}}" class="{{[item.b&&'active','sort-item']}}" id="{{item.d}}" wx:for="{{R}}" wx:key="c">{{item.a}}</view>
+        </scroll-view>
+    </view>
+    <scroll-view enableFlex scrollX class="childlist childfixed" style="{{'top:'+Z}}" wx:if="{{V}}">
+        <view bindtap="{{X}}" class="{{['child-item',W&&'active']}}">综合</view>
+        <view bindtap="{{item.d}}" class="{{['child-item',item.c]}}" wx:for="{{Y}}" wx:key="b">{{item.a}}</view>
+    </scroll-view>
+    <scroll-view scrollY bindscroll="{{aA}}" bindscrolltolower="{{az}}" class="{{['list',at&&'vertical-layout',av&&'double-list__horitical',aw&&'double-list__vertical',ax&&'waterfall-list',ay&&'auto-single']}}" lowerThreshold="{{300}}" style="{{as}}">
+        <block wx:if="{{aa}}">
+            <m-waterfall bind:__l="__l" binditemClick="{{ag}}" uI="09c2ca92-1" uP="{{ah}}" uS="{{['content','imgTop']}}" wx:if="{{ab}}">
+                <view slot="{{v0.e}}" wx:for="{{ac}}" wx:for-item="v0" wx:key="d">
+                    <block wx:if="{{ad}}">
+                        <view class="waterfall-work-name">{{v0.a}}</view>
+                        <view class="waterfall-work-classify" wx:if="{{v0.b}}">{{v0.c}}</view>
+                    </block>
+                </view>
+                <view slot="{{v0.f}}" wx:for="{{ae}}" wx:for-item="v0" wx:key="e">
+                    <view class="title-mask" style="{{v0.d}}" wx:if="{{af}}">
+                        <view class="top-name">{{v0.a}}</view>
+                        <view class="top-classify" wx:if="{{v0.b}}">{{v0.c}}</view>
+                    </view>
+                </view>
+            </m-waterfall>
+            <view class="list-container" wx:else>
+                <view class="list-item" style="{{ak}}" wx:for="{{ai}}" wx:key="s">
+                    <view class="img-count" wx:if="{{item.a}}">{{item.b}}图</view>
+                    <view bindtap="{{item.j}}" class="img-wrap">
+                        <image class="work-image" mode="aspectFill" src="{{item.c}}" style="{{item.d}}"></image>
+                        <view class="title-mask" wx:if="{{item.e}}">
+                            <view class="top-name" wx:if="{{item.f}}">{{item.g}}</view>
+                            <view class="top-classify" wx:if="{{item.h}}">{{item.i}}</view>
+                        </view>
+                    </view>
+                    <block wx:if="{{aj}}">
+                        <view class="work-name">{{item.k}}<label class="like-wrap">
+                                <image bindtap="{{item.m}}" src="/static/show/liked-icon.png" wx:if="{{item.l}}"></image>
+                                <button bindgetphonenumber="{{item.o}}" class="get-mobile" openType="getPhoneNumber" wx:elif="{{item.n}}">
+                                    <image src="/static/show/gray-like.png"></image>
+                                </button>
+                                <image bindtap="{{item.p}}" src="/static/show/gray-like.png" wx:else></image>
+                            </label>
+                        </view>
+                        <view class="classify" wx:if="{{item.q}}">{{item.r}}</view>
+                    </block>
+                </view>
+            </view>
+        </block>
+        <view class="{{[am&&'empty-vertical','work-empty']}}" wx:elif="{{al}}">
+            <image src="/static/show/empty-icon.png"></image>
+            <view class="empty-txt">暂无相关作品</view>
+        </view>
+        <contact bind:__l="__l" uI="09c2ca92-2" uP="{{ao}}" wx:if="{{an}}"></contact>
+        <view class="m-tabbar__placeholder" style="{{'height:'+aq}}" wx:if="{{ap}}"></view>
+        <view class="fix-bottom__placeholder" wx:if="{{ar}}"></view>
+    </scroll-view>
+    <view class="fix-bottom" wx:if="{{aB}}">
+        <view bindtap="{{aE}}" class="fix-left">
+            <image mode="aspectFill" src="{{aC}}"></image>{{aD}}</view>
+        <button class="action-item share-btn" openType="share">
+            <image src="/static/show/show-share.png"></image>分享</button>
+        <view bindtap="{{aF}}" class="action-item">
+            <image src="/static/show/show-msg.png"></image>联系</view>
+    </view>
+    <view bindtap="{{aI}}" class="{{['appoint-icon','like-icon',aH&&'collapse']}}" wx:if="{{aG}}">
+        <image src="/static/show/appoint-icon.png"></image>
+        <view class="like-txt">预约</view>
+    </view>
+</block>
+<service-combo bind:__l="__l" bindcontentScroll="{{aK}}" uI="09c2ca92-3" uP="{{aL}}" wx:elif="{{aJ}}"></service-combo>
+<view bindtap="{{aN}}" class="{{['like-icon',aM&&'collapse']}}">
+    <image src="/static/brand/user-icon.png"></image>
+    <view class="like-txt">我的</view>
+</view>
+<m-tabbar bind:__l="__l" uI="09c2ca92-4" uP="{{aP}}" wx:if="{{aO}}"></m-tabbar>

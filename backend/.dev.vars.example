@@ -1,0 +1,17 @@
+# 复制为 .dev.vars 填写。此文件不含真实凭证。
+# 上线时写入 Worker Secrets；不写入小程序。
+COS_SECRET_ID=""
+COS_SECRET_KEY=""
+# 桶名含APPID后缀，例如 yingji-media-1250000000
+COS_BUCKET=""
+COS_REGION="ap-shanghai"
+CDN_BASE_URL=""
+# 取得自己的AppID后再配置微信登录
+WECHAT_APP_ID=""
+WECHAT_APP_SECRET=""
+
+# 额外PC网页来源，逗号分隔，填写完整Origin。
+DESKTOP_ORIGINS=""
+
+# 媒体回收灰度账号（逗号分隔；留空关闭，* 代表全部）。先应用0008迁移并更新两个实例。
+MEDIA_RELEASE_TENANTS=

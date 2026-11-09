@@ -1,0 +1,59 @@
+<view class="bg-box">
+    <view class="text-content">
+        <view class="class-name">{{a}}</view>
+        <view class="class-name2">CLASSFICATION</view>
+        <view class="class-num">
+            <view class="line"></view>{{b}}个作品<view class="line"></view>
+        </view>
+    </view>
+    <image class="topbg" mode="aspectFill" src="{{c}}"></image>
+</view>
+<view class="childlist" wx:if="{{d}}">
+    <view bindtap="{{f}}" class="{{['child-item',e&&'active']}}">全部</view>
+    <view bindtap="{{item.c}}" class="{{['child-item',item.d]}}" wx:for="{{g}}" wx:key="b">{{item.a}}</view>
+</view>
+<view class="{{['list',s&&'double-list__horitical',t&&'double-list__vertical',v&&'waterfall-list',w&&'auto-single']}}" wx:if="{{h}}">
+    <m-waterfall bind:__l="__l" binditemClick="{{n}}" uI="2f91f281-0" uP="{{o}}" uS="{{['content','imgTop']}}" wx:if="{{i}}">
+        <view slot="{{v0.e}}" wx:for="{{j}}" wx:for-item="v0" wx:key="d">
+            <block wx:if="{{k}}">
+                <view class="waterfall-work-name">{{v0.a}}</view>
+                <view class="waterfall-work-classify" wx:if="{{v0.b}}">{{v0.c}}</view>
+            </block>
+        </view>
+        <view slot="{{v0.f}}" wx:for="{{l}}" wx:for-item="v0" wx:key="e">
+            <view class="title-mask" style="{{v0.d}}" wx:if="{{m}}">
+                <view class="top-name">{{v0.a}}</view>
+                <view class="top-classify" wx:if="{{v0.b}}">{{v0.c}}</view>
+            </view>
+        </view>
+    </m-waterfall>
+    <block wx:else>
+        <view bindtap="{{item.s}}" class="list-item" style="{{r}}" wx:for="{{p}}" wx:key="r">
+            <view class="img-count" wx:if="{{item.a}}">{{item.b}}图</view>
+            <view class="img-wrap">
+                <image class="work-image" mode="aspectFill" src="{{item.c}}" style="{{item.d}}"></image>
+                <view class="title-mask" wx:if="{{item.e}}">
+                    <view class="top-name" wx:if="{{item.f}}">{{item.g}}</view>
+                    <view class="top-classify" wx:if="{{item.h}}">{{item.i}}</view>
+                </view>
+            </view>
+            <block wx:if="{{q}}">
+                <view class="work-name">{{item.j}}<label class="like-wrap">
+                        <image catchtap="{{item.l}}" src="/static/show/liked-icon.png" wx:if="{{item.k}}"></image>
+                        <button bindgetphonenumber="{{item.n}}" class="get-mobile" openType="getPhoneNumber" wx:elif="{{item.m}}">
+                            <image src="/static/show/gray-like.png"></image>
+                        </button>
+                        <image catchtap="{{item.o}}" src="/static/show/gray-like.png" wx:else></image>
+                    </label>
+                </view>
+                <view class="classify" wx:if="{{item.p}}">{{item.q}}</view>
+            </block>
+        </view>
+    </block>
+</view>
+<view class="{{[y&&'empty-vertical','work-empty']}}" wx:elif="{{x}}">
+    <image src="/static/show/empty-icon.png"></image>
+    <view class="empty-txt">暂无相关作品</view>
+</view>
+<contact bind:__l="__l" uI="2f91f281-1" uP="{{A}}" wx:if="{{z}}"></contact>
+<pwd-with-visite bind:__l="__l" uI="2f91f281-2"></pwd-with-visite>

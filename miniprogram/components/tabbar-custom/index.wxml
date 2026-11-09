@@ -1,0 +1,31 @@
+<view class="tabbar data-v-41ff5a63" style="{{'padding-bottom:'+b}}">
+    <view bindtap="{{item.n}}" class="{{['tabbar-item','data-v-41ff5a63',item.m&&'single-icon']}}" wx:for="{{a}}" wx:key="l">
+        <block wx:if="{{item.a}}">
+            <image class="item-img data-v-41ff5a63" src="{{item.c}}" wx:if="{{item.b}}"></image>
+            <image class="item-img data-v-41ff5a63" src="{{item.d}}" wx:else></image>
+            <view class="{{['item-name','data-v-41ff5a63',item.g&&'tabbarActive']}}" wx:if="{{item.e}}">{{item.f}}</view>
+            <label class="unread-msg data-v-41ff5a63" wx:if="{{item.h}}">{{item.i}}</label>
+        </block>
+        <block wx:else>
+            <view class="item-img data-v-41ff5a63">
+                <view class="mask-tab data-v-41ff5a63"></view>
+                <image class="publish-icon data-v-41ff5a63" src="{{item.j}}"></image>
+            </view>
+            <view class="item-name data-v-41ff5a63">{{item.k}}</view>
+        </block>
+    </view>
+</view>
+<view class="{{[f&&'show','mask-publish','data-v-41ff5a63']}}">
+    <view class="publish-title data-v-41ff5a63">上传的内容将同步更新在小程序主页中</view>
+    <view class="action-btns data-v-41ff5a63">
+        <view bindtap="{{c}}" class="action-btn data-v-41ff5a63">
+            <view class="image-wrap data-v-41ff5a63">
+                <image class="img-icon data-v-41ff5a63" src="https://image.toshow.cc/1/homeCover/1704792767_ZhSAieZjS6Nrd01cb462016c9b84b614bbc53dda4b26.png"></image>
+            </view>主页信息</view>
+        <view bindtap="{{d}}" class="action-btn data-v-41ff5a63">
+            <view class="image-wrap orange data-v-41ff5a63">
+                <image class="img-icon data-v-41ff5a63" src="https://image.toshow.cc/1/homeCover/1704953531_J620Szg0eO6h0dd98f30a404f6077e249a629069d4a8.png"></image>
+            </view>创建作品</view>
+    </view>
+    <image catchtap="{{e}}" class="close-icon data-v-41ff5a63" src="https://image.toshow.cc/1/homeCover/1704953416_yn1U6dd7HPiE25e711d7246f1468edc08cf0a1fb423f.png"></image>
+</view>

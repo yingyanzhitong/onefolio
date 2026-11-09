@@ -1,0 +1,23 @@
+<view class="{{['u-steps-item','data-v-f24f9a50',t]}}" ref="u-steps-item">
+    <view class="{{['u-steps-item__line','data-v-f24f9a50',b]}}" style="{{c}}" wx:if="{{a}}"></view>
+    <view class="{{['u-steps-item__wrapper','data-v-f24f9a50',n,o]}}">
+        <slot name="icon" wx:if="{{$slots.icon}}"></slot>
+        <block wx:else>
+            <view class="u-steps-item__wrapper__dot data-v-f24f9a50" style="{{'background-color:'+e}}" wx:if="{{d}}"></view>
+            <view class="u-steps-item__wrapper__icon data-v-f24f9a50" wx:elif="{{f}}">
+                <u-icon bind:__l="__l" class="data-v-f24f9a50" uI="f24f9a50-0" uP="{{g}}" wx:if="{{g}}"></u-icon>
+            </view>
+            <view class="u-steps-item__wrapper__circle data-v-f24f9a50" style="{{'background-color:'+l+';'+'border-color:'+m}}" wx:else>
+                <text class="u-steps-item__wrapper__circle__text data-v-f24f9a50" style="{{'color:'+j}}" wx:if="{{h}}">{{i}}</text>
+                <u-icon bind:__l="__l" class="data-v-f24f9a50" uI="f24f9a50-1" uP="{{k||''}}" wx:else></u-icon>
+            </view>
+        </block>
+    </view>
+    <view class="{{['u-steps-item__content','data-v-f24f9a50',r]}}" style="{{s}}">
+        <u--text bind:__l="__l" class="data-v-f24f9a50" uI="f24f9a50-2" uP="{{p}}" wx:if="{{p}}"></u--text>
+        <slot name="desc" wx:if="{{$slots.desc}}"></slot>
+        <block wx:else>
+            <u--text bind:__l="__l" class="data-v-f24f9a50" uI="f24f9a50-3" uP="{{q}}" wx:if="{{q}}"></u--text>
+        </block>
+    </view>
+</view>

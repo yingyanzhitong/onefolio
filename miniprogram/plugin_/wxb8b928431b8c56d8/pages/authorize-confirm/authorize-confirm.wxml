@@ -1,0 +1,33 @@
+<view class="page">
+    <view class="content">
+        <view class="link-container">
+            <view class="link-item">
+                <image class="avatar" src="{{avatarFrom}}"></image>
+                <view class="link-name">{{fromName}}</view>
+            </view>
+            <view class="sep">-></view>
+            <view class="link-item">
+                <image class="avatar" src="{{avatarTo}}"></image>
+                <view class="link-name">{{toName}}</view>
+            </view>
+        </view>
+        <view class="authorize-list-container">
+            <view class="authorize-list-name">{{toName}}将获得以下权限:</view>
+            <view class="authorize-list">
+                <view class="authorize-list-item" wx:for="{{authorizeList}}">{{item.content}}</view>
+                <view class="custom-authorize">
+                    <text bindtap="goToUpdateAuthorize">
+                        <text class="custom-link-icon"></text>自定义权限
+          </text>
+                </view>
+            </view>
+        </view>
+        <view class="exist-authorize-list">
+            <view class="exist-authorize-list-title">以下权限已授权给其他第三方平台，无法重复授权:</view>
+            <view class="authorize-list">
+                <view class="authorize-list-item" wx:for="{{existAuthorizeList}}">{{item.content}}</view>
+            </view>
+        </view>
+    </view>
+    <mp-authorize-footer isFixed="{{false}}" showArrow="{{false}}"></mp-authorize-footer>
+</view>

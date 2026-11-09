@@ -1,0 +1,150 @@
+page { background:#f5f5f5; padding-bottom:180rpx; }
+.introduction-settings {
+font-family:"PingFang SC";
+background:#f5f5f5;
+view { box-sizing:content-box; }
+
+
+& {
+    box-sizing: border-box;
+    min-height: 100vh
+}
+
+& .brand-header {
+    background-color: #f5f5f5!important;
+    border-bottom: 1rpx solid #f2f2f2
+}
+
+& .preview-tip {
+    color: #aaa;
+    font-size: 24rpx;
+    padding: 22rpx 0;
+    text-align: center
+}
+
+& .preview-card {
+    background: linear-gradient(145deg,#d8d8d8,#aaa 55%,#343434);
+    height: 354rpx;
+    margin: 0 auto 38rpx;
+    overflow: hidden;
+    position: relative;
+    width: 590rpx
+}
+
+& .preview-cover,& .preview-mask {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%
+}
+
+& .preview-mask {
+    background: rgba(0,0,0,.15);
+    z-index: 2
+}
+
+& .preview-content {
+    color: #fff;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-45%);
+    transform: translate(-50%,-45%);
+    width: 88%;
+    z-index: 3
+}
+
+& .preview-title {
+    font-size: 38rpx;
+    text-align: center
+}
+
+& .preview-subtitle {
+    font-family: serif;
+    font-size: 20rpx;
+    margin-top: 12rpx;
+    text-align: center
+}
+
+& .preview-button {
+    background: rgba(0,0,0,.2);
+    border: 1rpx solid hsla(0,0%,100%,.6);
+    border-radius: 22rpx;
+    font-size: 20rpx;
+    height: 42rpx;
+    line-height: 42rpx;
+    margin: 66rpx auto 0;
+    text-align: center;
+    width: 122rpx
+}
+
+& .form-section {
+    background-color: #fff
+}
+
+& .cover-row {
+    -webkit-align-items: center;
+    align-items: center;
+    border-bottom: 1rpx solid #ededed;
+    box-sizing: border-box;
+    color: #333;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 30rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-left: 32rpx;
+    min-height: 132rpx;
+    padding: 16rpx 28rpx 16rpx 0
+}
+
+& .cover-upload {
+    background-color: #fafafa;
+    border: 1rpx dashed #ccc;
+    border-radius: 8rpx;
+    color: #bbb;
+    font-size: 54rpx;
+    font-weight: 200;
+    height: 104rpx;
+    line-height: 100rpx;
+    overflow: hidden;
+    text-align: center;
+    width: 104rpx
+}
+
+& .cover-upload image {
+    height: 100%;
+    width: 100%
+}
+
+& .split-space {
+    height: 20rpx
+}
+
+& .description {
+    color: #999;
+    font-size: 24rpx;
+    padding: 20rpx 32rpx
+}
+
+& .button-wrap {
+    bottom: 0;
+    left: 0;
+    padding: 20rpx 97rpx calc(48rpx + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0
+}
+
+
+.global-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    border-radius: 50rpx;
+    box-shadow: 4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);
+    color: #fff;
+    font-size: 34rpx;
+    height: 104rpx;
+    line-height: 104rpx;
+    text-align: center;
+    width: 556rpx
+}
+}

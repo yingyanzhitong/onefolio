@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "分类",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 126,
+  "backgroundColor": "#ffffff",
+  "usingComponents": {
+    "work-list": "ui/index-class",
+    "login": "../../components/login/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

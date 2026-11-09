@@ -1,0 +1,25 @@
+<view class="{{['data-v-ec75e2be','classify-wrap',h]}}" style="{{i}}" wx:if="{{a}}">
+    <scroll-view enableFlex scrollWithAnimation scrollX class="classify data-v-ec75e2be" scrollLeft="{{c}}">
+        <view bindtap="{{item.d}}" class="{{['data-v-ec75e2be','classify-item',item.c]}}" id="{{item.e}}" wx:for="{{b}}" wx:key="b">{{item.a}}</view>
+    </scroll-view>
+    <image bindtap="{{e}}" class="search-icon data-v-ec75e2be" src="/static/show/search-icon__white.png" wx:if="{{d}}"></image>
+    <image bindtap="{{g}}" class="search-icon data-v-ec75e2be" src="/static/show/search-icon.png" style="{{'background:'+'linear-gradient(268.05deg, rgba(255,255,255,1) 56.64%,rgba(255,255,255,0.2) 96.69%);'}}" wx:elif="{{f}}"></image>
+</view>
+<scroll-view scrollY bindscroll="{{q}}" bindscrolltolower="{{p}}" class="{{['combo-content','data-v-ec75e2be',n]}}" style="{{o}}">
+    <view class="data-v-ec75e2be" style="min-height:101%;overflow:hidden">
+        <block wx:if="{{j}}">
+            <view bindtap="{{item.f}}" class="combo-item data-v-ec75e2be" wx:for="{{k}}" wx:key="e">
+                <sg-image bind:__l="__l" class="data-v-ec75e2be" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                <view class="shadow data-v-ec75e2be"></view>
+                <view class="combo-name data-v-ec75e2be">{{item.c}}</view>
+                <view class="combo-price data-v-ec75e2be">
+                    <label class="unit data-v-ec75e2be">￥</label>{{item.d}}</view>
+            </view>
+        </block>
+        <view class="work-empty data-v-ec75e2be" wx:elif="{{l}}">
+            <image class="data-v-ec75e2be" src="/static/show/empty-icon.png"></image>
+            <view class="empty-txt data-v-ec75e2be">暂无相关套餐</view>
+        </view>
+        <view class="holder data-v-ec75e2be" style="{{m}}"></view>
+    </view>
+</scroll-view>

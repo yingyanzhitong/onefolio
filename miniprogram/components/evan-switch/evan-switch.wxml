@@ -1,0 +1,3 @@
+<view bindtap="{{d}}" class="{{['evan-switch','data-v-13393d17',e&&'evan-switch--disabled']}}" style="{{'width:'+f+';'+'height:'+g+';'+'border-radius:'+h+';'+'background-color:'+i}}">
+    <view class="evan-switch__circle data-v-13393d17" style="{{'width:'+a+';'+'height:'+b+';'+'transform:'+c}}"></view>
+</view>

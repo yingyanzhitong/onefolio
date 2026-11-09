@@ -1,0 +1,16 @@
+# 独立公网TLS入口；默认compose不加载本文件，不影响现有SSH隧道。
+services:
+  public-ingress:
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./nginx-public.conf:/etc/nginx/nginx.conf:ro
+      - ./tls/api.one-folio.cloud:/etc/nginx/tls:ro
+    depends_on:
+      api-1: {condition: service_healthy}
+      api-2: {condition: service_healthy}
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}

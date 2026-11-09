@@ -1,0 +1,30 @@
+wx-scroll-view.data-v-85400b50,wx-swiper-item.data-v-85400b50,wx-view.data-v-85400b50 {
+    -webkit-align-content: flex-start;
+    align-content: flex-start;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-basis: auto;
+    flex-basis: auto;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-flex-grow: 0;
+    flex-grow: 0;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0
+}
+
+.u-checkbox-group--row.data-v-85400b50 {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-flow: row wrap;
+    flex-flow: row wrap
+}
+
+.u-checkbox-group--column.data-v-85400b50 {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column
+}

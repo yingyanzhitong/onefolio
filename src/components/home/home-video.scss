@@ -1,0 +1,45 @@
+.source-home-video.home-video-section {
+    background-color: #fff;
+    box-sizing: border-box;
+    width: 100%
+}
+
+.source-home-video.home-video-section.dark {
+    background-color: #111
+}
+
+.source-home-video.home-video-section.flush {
+    padding-left: 0;
+    padding-right: 0
+}
+
+.source-home-video.home-video-section .video-poster {
+    height: 426rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.source-home-video.home-video-section .video-control,.source-home-video.home-video-section .section-video {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.source-home-video.home-video-section .video-control {
+    z-index: 2
+}
+
+.source-home-video.home-video-section .play-icon {
+    height: 82rpx;
+    left: 50%;
+    opacity: .7;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    width: 70rpx
+}
+

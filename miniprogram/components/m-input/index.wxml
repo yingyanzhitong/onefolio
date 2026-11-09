@@ -1,0 +1,8 @@
+<view bindtap="{{y}}" class="m-input" style="{{z}}">
+    <slot name="prefix"></slot>
+    <input adjustPosition="{{g}}" bindblur="{{j}}" bindfocus="{{i}}" bindinput="{{e}}" cursorSpacing="{{h}}" focus="{{c}}" maxlength="{{f}}" placeholder="{{d}}" placeholderStyle="color: #bdbdbd" type="password" value="{{b}}" wx:if="{{a}}"></input>
+    <block wx:else>
+        <input adjustPosition="{{t}}" bindblur="{{x}}" bindconfirm="{{p}}" bindfocus="{{w}}" bindinput="{{o}}" bindkeypress="{{q}}" cursorSpacing="{{v}}" disabled="{{r}}" focus="{{k}}" maxlength="{{s}}" placeholder="{{n}}" placeholderStyle="color: #bdbdbd" type="{{m}}" value="{{l}}" wx:if="{{r0}}"></input>
+    </block>
+    <slot name="suffix"></slot>
+</view>

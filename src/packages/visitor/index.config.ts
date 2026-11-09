@@ -1,0 +1,1 @@
+export default definePageConfig({navigationStyle: "custom", navigationBarBackgroundColor: "#F8F8F8", backgroundColor: "#111111", enablePullDownRefresh: true, enableShareAppMessage: true, enableShareTimeline: true});

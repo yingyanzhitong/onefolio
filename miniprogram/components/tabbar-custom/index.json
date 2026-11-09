@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "sg-image": "/components/sg-image/index"
+  }
+}

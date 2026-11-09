@@ -1,0 +1,29 @@
+.tui-drag__wrap.data-v-568e7e4e {
+    position: relative
+}
+
+.tui-drag__wrap .tui-drag__item.data-v-568e7e4e {
+    left: 0;
+    position: absolute;
+    top: 0;
+    z-index: 2
+}
+
+.tui-drag__transition.data-v-568e7e4e {
+    transition: -webkit-transform .35s!important;
+    transition: transform .35s!important;
+    transition: transform .35s,-webkit-transform .35s!important
+}
+
+.tui-drag__wrap .tui-drag__current.data-v-568e7e4e {
+    z-index: 10!important
+}
+
+.tui-drag__wrap .tui-drag__fixed.data-v-568e7e4e {
+    z-index: 1!important
+}
+
+.tui-drag__hidden.data-v-568e7e4e {
+    opacity: 0;
+    visibility: hidden
+}

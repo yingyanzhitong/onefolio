@@ -1,0 +1,6 @@
+<view bindtap="{{e}}" class="{{d}}">
+    <work-list bind:__l="__l" class="r" uI="e56389c0-0" uP="{{c}}" uR="workRef" wx:if="{{a}}"></work-list>
+</view>
+<login bind:__l="__l" class="r" uI="e56389c0-1" uP="{{h}}" uR="loginRef" wx:if="{{f}}"></login>
+<check bind:__l="__l" uI="e56389c0-2"></check>
+<pwd-with-visite bind:__l="__l" uI="e56389c0-3"></pwd-with-visite>

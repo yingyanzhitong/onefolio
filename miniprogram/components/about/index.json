@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "contact": "../contact/index",
+    "horitical-item": "../horitical-item/index",
+    "popup": "../popup/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

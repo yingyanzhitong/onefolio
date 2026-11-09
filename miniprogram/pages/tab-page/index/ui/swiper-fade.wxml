@@ -1,0 +1,6 @@
+<view class="swiper data-v-3b6756f2">
+    <view animation="{{item.e}}" class="{{['data-v-3b6756f2','swiper-item',item.d]}}" wx:for="{{a}}" wx:key="c">
+        <view class="classify-mask data-v-3b6756f2"></view>
+        <sg-image bind:__l="__l" class="data-v-3b6756f2" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+    </view>
+</view>

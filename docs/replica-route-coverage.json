@@ -1,0 +1,1152 @@
+[
+  {
+    "original": "pages/index/index",
+    "target": "pages/home/index",
+    "status": "工作台部分还原；分享面板、预览、名片与海报入口已贯通并配对，整页所有功能仍待验收",
+    "sourceImplementation": "有实现",
+    "accepted": false,
+    "evidence": [
+      "evidence/home-share/2026-11-06/runtime.json",
+      "evidence/home-share/2026-11-06/comparison.json"
+    ]
+  },
+  {
+    "original": "pages/msg/index",
+    "target": "pages/messages/index",
+    "status": "isolated-build-passed-target-runtime-pending",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/visite/index",
+    "target": "pages/visitors/index",
+    "status": "source-and-backend-implemented-native-acceptance-pending",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/tab-page/pageIndex",
+    "target": "pages/portfolio/index",
+    "status": "首轮实现，未完成一比一验收",
+    "sourceImplementation": "有实现",
+    "compatibilityEntry": "pages/tab-page/pageIndex",
+    "officialAccountPathCompatibility": {
+      "uidPaddingNormalized": true,
+      "guestAndOtherAccountVerified": true,
+      "wholeRouteAccepted": false,
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/official-runtime.json",
+        "reports/2026-11-05/关联公众号与分享路径联调对照.html"
+      ]
+    },
+    "homeStatic": {
+      "checkedAt": "2026-11-05T01:49:58.384Z",
+      "status": "partial",
+      "source": "独立还原代码＋公开响应快照；访客身份与统计回执为明确标记的本机合成响应",
+      "target": "Taro＋本机公开案例API",
+      "templateIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "pairedStates": 24,
+      "passedStates": 24,
+      "failedStates": [],
+      "nativeMocksUsed": false,
+      "originalNativeCompared": false,
+      "wholeFeatureAccepted": false,
+      "wholeAppAccepted": false,
+      "shareMetadataChecks": 24,
+      "favoriteReopenChecks": 3,
+      "unitTests": 4,
+      "compiledPages": 57,
+      "newQaAccounts": 0,
+      "newCloudUploads": 0,
+      "originalSessionRestored": true,
+      "qaConfigurationsAndQuotasUnchanged": true,
+      "backendBusinessCodeChanged": false,
+      "localTemplate5ReferenceInputCorrected": true,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/首页静态模板与收藏分享对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/home-current-comparison.json",
+        "evidence/visual-reference/2026-11-05/home-current-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/home-current-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/home-current-input-contract.json",
+        "evidence/visual-reference/2026-11-05/home-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/home-baseline-integrity.json",
+        "evidence/visual-reference/2026-11-05/home-favorite-runtime.json",
+        "evidence/visual-reference/2026-11-05/home-favorite-source-test.log",
+        "evidence/visual-reference/2026-11-05/home-current-native-read-attempt.json",
+        "evidence/visual-reference/2026-11-05/home-current-cache-recheck.json",
+        "evidence/visual-reference/2026-11-05/home-template5-input-correction.json",
+        "evidence/visual-reference/2026-11-05/home-template5-assets.json",
+        "evidence/visual-reference/2026-11-05/home-share-metadata-comparison.json",
+        "evidence/visual-reference/2026-11-05/home-current-code-provenance.json",
+        "evidence/visual-reference/2026-11-05/home-current-ide-recovery.json",
+        "evidence/visual-reference/2026-11-05/home-current-final-state.json",
+        "evidence/visual-reference/2026-11-05/template5-layout-diagnosis.json",
+        "evidence/visual-reference/2026-11-05/template5-layout-after-fix-comparison.json",
+        "evidence/visual-reference/2026-11-05/template5-popup-comparison.json",
+        "evidence/visual-reference/2026-11-05/template5-interactions.json",
+        "evidence/visual-reference/2026-11-05/template5-placeholder-integrity.json",
+        "evidence/visual-reference/2026-11-05/template5-code-provenance.json",
+        "evidence/visual-reference/2026-11-05/template5-final-ide-state.json",
+        "evidence/visual-reference/2026-11-05/template5-failures.json",
+        "evidence/visual-reference/2026-11-05/template5-left-frame-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/template5-original-window-check.json"
+      ],
+      "gaps": [
+        "模板6视频与模板9动图",
+        "二维码已上传及微信号为空等其他数据状态",
+        "完整交互、权限、加载失败及其他尺寸组合",
+        "原版线上、真机与正式微信分享收藏",
+        "商家自定义分享封面真实鉴权与海报",
+        "工作台scroll-view padding提示、库API弃用、预加载警告与编辑器问题",
+        "44条缺源码业务路由和其他未完成功能"
+      ],
+      "popupPairedStates": 1,
+      "popupPassedStates": 1,
+      "template5InteractionChecks": 5,
+      "template5InteractionPassed": true,
+      "horizontalGestureVerified": true,
+      "arrowCapturePolicy": "采集原生CSS动画左端画面，完整PNG中箭头像素边界误差≤1 CSS px，整图像素门槛保持原定义",
+      "newlyCapturedHomeStates": 3,
+      "reusedImageHashVerifiedStates": 21,
+      "fullHomeTemplateMatrixAccepted": false
+    }
+  },
+  {
+    "original": "pages/tab-page/page-work",
+    "target": "pages/works/index",
+    "status": "普通作品页10模板×4状态共40组本机QA配对达标，356项边界一致；真实首页入口、权限全状态、原版线上和完整验收待完成",
+    "sourceImplementation": "有实现",
+    "compatibilityEntry": "pages/tab-page/page-work",
+    "officialAccountPathCompatibility": {
+      "uidPaddingNormalized": true,
+      "guestAndOtherAccountVerified": true,
+      "wholeRouteAccepted": false,
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/official-runtime.json",
+        "reports/2026-11-05/关联公众号与分享路径联调对照.html"
+      ]
+    }
+  },
+  {
+    "original": "pages/tab-page/page-class",
+    "target": "pages/category/index",
+    "status": "isolated-build-passed-target-runtime-pending",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/tab-page/page-about",
+    "target": "pages/about/index",
+    "status": "首轮实现，未完成一比一验收",
+    "sourceImplementation": "有实现",
+    "compatibilityEntry": "pages/tab-page/page-about",
+    "officialAccountPathCompatibility": {
+      "uidPaddingNormalized": true,
+      "guestAndOtherAccountVerified": true,
+      "wholeRouteAccepted": false,
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/official-runtime.json",
+        "reports/2026-11-05/关联公众号与分享路径联调对照.html"
+      ]
+    }
+  },
+  {
+    "original": "pages/tab-page/page-combo",
+    "target": "pages/works/index?kind=services",
+    "status": "首轮实现，未完成一比一验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wx76a9a06e5b4e693e/pages/index/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wx76a9a06e5b4e693e/pages/search/search",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wxb8b928431b8c56d8/pages/authorize-create/authorize-create",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wxb8b928431b8c56d8/pages/trial-miniprogram/trial-miniprogram",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wxb8b928431b8c56d8/pages/agreement/agreement",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wxb8b928431b8c56d8/pages/choose-authorize-account/choose-authorize-account",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wxb8b928431b8c56d8/pages/authorize-confirm/authorize-confirm",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wxb8b928431b8c56d8/pages/update-authorize/update-authorize",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wxb8b928431b8c56d8/pages/authorize-result/authorize-result",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "plugin_/wxb8b928431b8c56d8/pages/exist-authorize/exist-authorize",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-share/work-set/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/module-1/work-list",
+    "target": "packages/works/list",
+    "status": "本机QA作品列表17组静态配对与12项UI检查通过；原版线上、旧页可见入口和完整验收待完成",
+    "sourceImplementation": "有实现（2026-11-04个人中心分包补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-personal-2026-11-04/restored/pages/module-1/work-list.js"
+  },
+  {
+    "original": "pages/module-1/about",
+    "target": "packages/visitor/index",
+    "status": "个人中心10项本机流程、7组固定比例快照达标，订单和正式登录待完成",
+    "sourceImplementation": "有实现（2026-11-04个人中心分包补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-personal-2026-11-04/restored/pages/module-1/about.js",
+    "originalNative": "叶净意VISION个人中心已观察，订单和喜欢业务待测",
+    "accepted": false
+  },
+  {
+    "original": "pages/sub-index/user-example/index",
+    "target": "packages/examples/index",
+    "status": "案例目录、9类筛选及43项分页已迁移，3组静态配对达标；原版线上、完整内容与多尺寸待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/user-example/index.js",
+    "accepted": false,
+    "originalNative": "not_compared_host_timeout",
+    "evidence": [
+      "reports/2026-11-05/用户案例目录与主页入口联调对照.html",
+      "evidence/visual-reference/2026-11-05/examples-public-source.json",
+      "evidence/visual-reference/2026-11-05/examples-category-source-check.json",
+      "evidence/visual-reference/2026-11-05/examples-real-api.json",
+      "evidence/visual-reference/2026-11-05/examples-database-check.json",
+      "evidence/visual-reference/2026-11-05/examples-baseline-provenance.json",
+      "evidence/visual-reference/2026-11-05/examples-runtime.json",
+      "evidence/visual-reference/2026-11-05/examples-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/examples-shared-regression.json",
+      "evidence/visual-reference/2026-11-05/examples-converter-check.json",
+      "evidence/visual-reference/2026-11-05/examples-failures.json",
+      "evidence/visual-reference/2026-11-05/examples-final-state.json",
+      "evidence/visual-reference/2026-11-05/examples-final-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/examples-report-check.json"
+    ]
+  },
+  {
+    "original": "pages/sub-index/index-room/index",
+    "target": "pages/work-display/index",
+    "status": "partial-native-settings-and-empty-title-catalog-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-room/index.js",
+    "accepted": false,
+    "originalNative": "not_run",
+    "evidence": [
+      "evidence/visual-reference/2026-11-04/work-display-runtime.json",
+      "evidence/visual-reference/2026-11-04/work-display-paired-comparison.json",
+      "evidence/visual-reference/2026-11-04/work-display-original-native-attempt.json",
+      "reports/2026-11-04/作品展示设置与访客效果对照.html"
+    ],
+    "remaining": "作品名称选项鉴权数据、作品分类/作品管理入口、原版上传与同内容、多尺寸、加载和失败状态待核验"
+  },
+  {
+    "original": "pages/sub-index/wartermark/index",
+    "target": "packages/watermark/index",
+    "status": "水印设置5帧局部达标，10项UI及真实COS通过；正常入口与线上待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/wartermark/index.js",
+    "accepted": false,
+    "originalNative": "window_read_timeout_not_compared",
+    "evidence": [
+      "evidence/visual-reference/2026-11-05/watermark-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/watermark-runtime.json",
+      "evidence/visual-reference/2026-11-05/watermark-shared-regression.json",
+      "evidence/visual-reference/2026-11-05/watermark-detail-regression.json",
+      "evidence/visual-reference/2026-11-05/watermark-baseline-provenance.json",
+      "evidence/visual-reference/2026-11-05/watermark-original-retry.json",
+      "evidence/visual-reference/2026-11-05/watermark-failures.json",
+      "evidence/visual-reference/2026-11-05/watermark-final-state.json",
+      "evidence/visual-reference/2026-11-05/watermark-pre-isolation-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/watermark-isolation-start-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/watermark-final-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/watermark-report-check.json",
+      "reports/2026-11-05/作品水印设置与真实COS效果对照.html"
+    ],
+    "remaining": "原版线上和真机；普通用户正常入口；多尺寸；非会员原生提示及会员开通；原生图片预览和保存权限；其他图片布局水印显示；会员到期访客规则；预览模板图片及处理域名自有化；失败及加载态视觉；历史超时及警告归因"
+  },
+  {
+    "original": "pages/sub-index/classify-manage/index",
+    "target": "packages/guide/categories",
+    "status": "已迁移并实际操作，恢复代码QA配对局部达标，线上及完整状态待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/classify-manage/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/新手引导与分类显示设置联调对照.html",
+      "evidence/visual-reference/2026-11-05/guide-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/guide-runtime.json"
+    ]
+  },
+  {
+    "original": "pages/sub-index/invite/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/invite/index.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/index.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/liberal",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/liberal.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/regForm",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/regForm.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/xcxData",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/xcxData.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/xcxName",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/xcxName.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/xcxRemark",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/xcxRemark.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/xcxHave",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/xcxHave.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/xcxShow",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/xcxShow.js"
+  },
+  {
+    "original": "pages/sub-index/index-exclusive/xcxQrCode",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-exclusive/xcxQrCode.js"
+  },
+  {
+    "original": "pages/sub-index/index-card/index",
+    "target": "packages/sharing/card",
+    "status": "通用名片已实现，部分功能与视觉验证；保存及会员权限分支待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-card/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-06/主页名片与真实微信码验收.html",
+      "evidence/home-share/2026-11-06/runtime.json"
+    ]
+  },
+  {
+    "original": "pages/sub-index/module-select/index",
+    "target": "pages/templates/index",
+    "status": "按原版源码迁移，像素校正及完整流程验收中",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/module-select/index.js"
+  },
+  {
+    "original": "pages/sub-index/img-txt/index",
+    "target": "pages/introduction-content/index",
+    "status": "partial-text-and-paired-visual-tested-native-video-failed",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/img-txt/index.js",
+    "accepted": false,
+    "originalNative": "not_run",
+    "evidence": [
+      "evidence/visual-reference/2026-11-04/introduction-runtime.json",
+      "evidence/visual-reference/2026-11-04/introduction-controls-runtime.json",
+      "evidence/visual-reference/2026-11-04/introduction-paired-comparison.json",
+      "evidence/visual-reference/2026-11-04/introduction-video-native-runtime.json",
+      "reports/2026-11-04/品牌介绍与图文编辑联调对照.html"
+    ]
+  },
+  {
+    "original": "pages/sub-index/social/index",
+    "target": "pages/social/index",
+    "status": "partial-local-native-and-paired-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/social/index.js",
+    "accepted": false
+  },
+  {
+    "original": "pages/sub-index/social/xhs",
+    "target": "pages/social/xhs",
+    "status": "partial-local-native-and-paired-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/social/xhs.js",
+    "accepted": false
+  },
+  {
+    "original": "pages/sub-index/social/douyin",
+    "target": "pages/social/douyin",
+    "status": "partial-local-native-and-paired-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/social/douyin.js",
+    "accepted": false
+  },
+  {
+    "original": "pages/sub-index/navigator-name/index",
+    "target": "pages/navigation/index",
+    "status": "partial-local-native-and-paired-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/navigator-name/index.js"
+  },
+  {
+    "original": "pages/sub-index/mul-menu/index",
+    "target": "pages/multiple-work-menus/index",
+    "status": "partial-local-native-and-paired-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/mul-menu/index.js"
+  },
+  {
+    "original": "pages/sub-index/mul-menu/intro",
+    "target": "pages/multiple-work-menus/intro",
+    "status": "partial-local-native-and-paired-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/mul-menu/intro.js"
+  },
+  {
+    "original": "pages/sub-index/edit-index/index",
+    "target": "pages/home-manage/index",
+    "status": "partial-native-local-tested-original-online-pending",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/edit-index/index.js"
+  },
+  {
+    "original": "pages/sub-index/overview/index",
+    "target": "packages/media/overview",
+    "status": "概览3组快照、正常入口与现有编辑返回通过，分类和作品管理及线上未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/overview/index.js"
+  },
+  {
+    "original": "pages/sub-index/index-video/index",
+    "target": "packages/media/home-video",
+    "status": "视频页2组快照和devtools真实COS上传保存删除通过，真机和会员流量未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-video/index.js"
+  },
+  {
+    "original": "pages/sub-index/index-info/index",
+    "target": "pages/brand-info/index",
+    "status": "partial-native-local-tested-original-online-pending",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-info/index.js"
+  },
+  {
+    "original": "pages/sub-index/index-name/index",
+    "target": "pages/profile-name/index",
+    "status": "partial-native-local-tested-original-online-pending",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-name/index.js"
+  },
+  {
+    "original": "pages/sub-index/contact-mobile/index",
+    "target": "pages/profile-phones/index",
+    "status": "partial-native-local-tested-original-online-pending",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/contact-mobile/index.js"
+  },
+  {
+    "original": "pages/sub-index/brand-intro/index",
+    "target": "pages/introduction/index",
+    "status": "partial-local-native-and-paired-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/brand-intro/index.js",
+    "accepted": false,
+    "originalNative": "not_run",
+    "evidence": [
+      "evidence/visual-reference/2026-11-04/introduction-runtime.json",
+      "evidence/visual-reference/2026-11-04/introduction-controls-runtime.json",
+      "evidence/visual-reference/2026-11-04/introduction-paired-comparison.json",
+      "evidence/visual-reference/2026-11-04/introduction-video-native-runtime.json",
+      "reports/2026-11-04/品牌介绍与图文编辑联调对照.html"
+    ]
+  },
+  {
+    "original": "pages/sub-index/index-intro/index",
+    "target": "pages/profile-intro/index",
+    "status": "partial-native-local-tested-original-online-pending",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-intro/index.js"
+  },
+  {
+    "original": "pages/sub-index/index-cover/index",
+    "target": "pages/home-cover/index",
+    "status": "partial-local-native-and-paired-visual-tested",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/index-cover/index.js",
+    "accepted": false
+  },
+  {
+    "original": "pages/sub-index/wx/index",
+    "target": "pages/profile-wechat/index",
+    "status": "partial-native-local-tested-original-online-pending",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/wx/index.js"
+  },
+  {
+    "original": "pages/sub-index/service-combo/index",
+    "target": "packages/services/index",
+    "status": "管理端代码和本机流程部分迁移，原版线上、多尺寸及完整业务未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/service-combo/index.js"
+  },
+  {
+    "original": "pages/sub-index/combo-sort/index",
+    "target": "packages/services/sort",
+    "status": "管理端代码和本机流程部分迁移，原版线上、多尺寸及完整业务未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/combo-sort/index.js"
+  },
+  {
+    "original": "pages/sub-index/create-combo/index",
+    "target": "packages/services/edit",
+    "status": "管理端代码和本机流程部分迁移，原版线上、多尺寸及完整业务未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/create-combo/index.js"
+  },
+  {
+    "original": "pages/sub-index/combo-desc/index",
+    "target": "packages/services/description",
+    "status": "管理端代码和本机流程部分迁移，原版线上、多尺寸及完整业务未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/combo-desc/index.js"
+  },
+  {
+    "original": "pages/sub-index/combo-detail/index",
+    "target": "packages/services/detail",
+    "status": "专用详情13项本机流程和7组快照达标，预约与原版线上等未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/combo-detail/index.js"
+  },
+  {
+    "original": "pages/sub-index/share-timeline/index",
+    "target": "packages/sharing/poster",
+    "status": "已实现并通过页面配对及原生PNG导出比较；本地选图裁切等分支待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/share-timeline/index.js",
+    "accepted": false,
+    "evidence": [
+      "evidence/home-share/2026-11-06/comparison.json",
+      "evidence/home-share/2026-11-06/export-comparison.json"
+    ]
+  },
+  {
+    "original": "pages/sub-index/people-manage/index",
+    "target": "packages/collaboration/index",
+    "status": "多人管理页和邀请弹层已迁移，原生选择点击、会员升级、密码设置及线上待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/sub-index/people-manage/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/多人管理与账号共用分支联调对照.html",
+      "evidence/visual-reference/2026-11-05/collaboration-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/collaboration-runtime.json",
+      "evidence/visual-reference/2026-11-05/collaboration-mocked-runtime.json",
+      "evidence/visual-reference/2026-11-05/collaboration-failures.json",
+      "evidence/visual-reference/2026-11-05/collaboration-original-observation.json",
+      "evidence/visual-reference/2026-11-05/collaboration-final-state.json",
+      "evidence/visual-reference/2026-11-05/collaboration-final-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/collaboration-report-check.json"
+    ]
+  },
+  {
+    "original": "pages/sub-work/work-password/index",
+    "target": "packages/works/password",
+    "status": "正常入口及主流程已接通，整项功能仍未验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/work-list/index",
+    "target": "",
+    "status": "源码已补齐，迁移待完成",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/black-list/index",
+    "target": "",
+    "status": "源码已补齐，迁移待完成",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/visitor-detail/not-vip",
+    "target": "",
+    "status": "源码已补齐，迁移待完成",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/visitor-detail/index",
+    "target": "",
+    "status": "源码已补齐，迁移待完成",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/detail/index",
+    "target": "",
+    "status": "源码已补齐，迁移待完成",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/work-content/index",
+    "target": "packages/works/manage",
+    "status": "正常入口及主流程已接通，整项功能仍未验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/edit-work/index",
+    "target": "packages/works/create",
+    "status": "正常入口及主流程已接通，整项功能仍未验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/edit-work/sp-video",
+    "target": "packages/works/channel-video",
+    "status": "部分迁移：12项控制输入下UI检查、4组对照3达标，原生菜单/裁切/播放待验收",
+    "sourceImplementation": "有实现",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-06/视频号作品创建编辑与游客展示验收.html",
+      "evidence/channel-video/2026-11-06/comparison.json"
+    ]
+  },
+  {
+    "original": "pages/sub-work/edit-cover/index",
+    "target": "",
+    "status": "源码已补齐，迁移待完成",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/work-desc/index",
+    "target": "",
+    "status": "源码已补齐，迁移待完成",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/select-sort/index",
+    "target": "packages/works/categories?origin=1",
+    "status": "核心流程已接通且有UI与局部配对证据，整项未验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/work-detail/index",
+    "target": "packages/works/order",
+    "status": "核心界面流程已接通，局部截图对照；整项未验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/create-work/index",
+    "target": "packages/works/category-edit",
+    "status": "核心流程已接通且有UI与局部配对证据，整项未验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/work-sort/index",
+    "target": "packages/works/categories",
+    "status": "核心流程已接通且有UI与局部配对证据，整项未验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/search-work/index",
+    "target": "packages/services/search",
+    "status": "仅套餐搜索功能接通，原版源码缺失，布局与作品搜索待迁移",
+    "sourceImplementation": "有实现",
+    "targetScope": "仅type=1套餐管理搜索分支，其余搜索待迁移"
+  },
+  {
+    "original": "pages/sub-work/share-timeline/index",
+    "target": "",
+    "status": "源码已补齐，迁移待完成",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-work/ad-intro/index",
+    "target": "pages/brand-article/index",
+    "status": "functional-reader-only-source-layout-missing",
+    "sourceImplementation": "有实现",
+    "accepted": false,
+    "originalNative": "not_run",
+    "evidence": [
+      "evidence/visual-reference/2026-11-04/introduction-runtime.json",
+      "evidence/visual-reference/2026-11-04/introduction-controls-runtime.json",
+      "evidence/visual-reference/2026-11-04/introduction-paired-comparison.json",
+      "evidence/visual-reference/2026-11-04/introduction-video-native-runtime.json",
+      "reports/2026-11-04/品牌介绍与图文编辑联调对照.html"
+    ]
+  },
+  {
+    "original": "pages/sub-work/work-config/index",
+    "target": "packages/works/settings",
+    "status": "核心界面流程已接通，局部截图对照；整项未验收",
+    "sourceImplementation": "有实现"
+  },
+  {
+    "original": "pages/sub-msg/notice/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/notice/index.js",
+      "sha256": "e235abfb38febf18c67cb30ba2fac3af46947ae72b2696c7069e03479b352e05"
+    }
+  },
+  {
+    "original": "pages/sub-msg/change-mobile/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/change-mobile/index.js",
+      "sha256": "289a688c37d808c01050e81d0686663b0f7e1fcf784d6051f416b55fd9f97df8"
+    }
+  },
+  {
+    "original": "pages/sub-msg/vip-center/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/vip-center/index.js",
+      "sha256": "7ad36342f1e7163100da610732510d83646d1dad963b81ccdb648d499f117082"
+    }
+  },
+  {
+    "original": "pages/sub-msg/vip-center/more",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/vip-center/more.js",
+      "sha256": "246bced296c0ed4ca1cb361334d3dc4e6370c3c5dcf256e674364323b0c4c4b3"
+    }
+  },
+  {
+    "original": "pages/sub-msg/vip-center/show-board",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/vip-center/show-board.js",
+      "sha256": "aa6ef77957cc0019f4ea3e7c6498f46a8bc72a84eb15c2218a2f43161be77009"
+    }
+  },
+  {
+    "original": "pages/sub-msg/help-center/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/help-center/index.js",
+      "sha256": "8d13136fd7b0fc6973ae622b1ebd6d63e4a2271f84e9537b4a060d4446048767"
+    }
+  },
+  {
+    "original": "pages/sub-msg/about-us/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/about-us/index.js",
+      "sha256": "4bc03f1fec3653c9d0d424aaa802d91ef6678766d2ce2c01374bbec1aec774a5"
+    }
+  },
+  {
+    "original": "pages/sub-msg/forget-pwd/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/forget-pwd/index.js",
+      "sha256": "51fa731b16d071f770681a443879d8c9bcd8c7aa14bedd5509fbb3678843edd5"
+    }
+  },
+  {
+    "original": "pages/sub-msg/account/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/account/index.js",
+      "sha256": "a1f1d41e4d75bf4dc905857825d73b550fd3b6e98152089d0d52fbac8e6e86e8"
+    }
+  },
+  {
+    "original": "pages/sub-msg/pwd-set/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-05会员分包补提取）",
+    "sourceProvenance": {
+      "file": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored/pages/sub-msg/pwd-set/index.js",
+      "sha256": "fec8d18513e2569d52cb4ba338c8a8960d2e2ccab296521a5cb6da102a143197"
+    }
+  },
+  {
+    "original": "pages/sub-schedule/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/addSchedule",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/searchSchedule",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/editType",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/remark",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/detail",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/config/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/sessions/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/online-appoint/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/add-appoint/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/sub-schedule/my-appoint/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/show/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/show/work-list",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/show/about",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "还原占位"
+  },
+  {
+    "original": "pages/common/logoff/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/logoff/index.js"
+  },
+  {
+    "original": "pages/common/no-public/index",
+    "target": "packages/official/index",
+    "status": "公众号说明和路径列表已迁移，4组画面逐像素一致；正式绑定、会员开通及线上待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/no-public/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/关联公众号与分享路径联调对照.html",
+      "evidence/visual-reference/2026-11-05/official-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/official-runtime.json",
+      "evidence/visual-reference/2026-11-05/official-shared-regression.json",
+      "evidence/visual-reference/2026-11-05/official-baseline-provenance.json",
+      "evidence/visual-reference/2026-11-05/official-guide-assets.json",
+      "evidence/visual-reference/2026-11-05/official-view-extraction.json",
+      "evidence/visual-reference/2026-11-05/official-failures.json",
+      "evidence/visual-reference/2026-11-05/official-final-state.json",
+      "evidence/visual-reference/2026-11-05/official-pre-isolation-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/official-isolated-module-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/official-final-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/official-report-check.json"
+    ]
+  },
+  {
+    "original": "pages/common/path-list/index",
+    "target": "packages/official/paths",
+    "status": "公众号说明和路径列表已迁移，4组画面逐像素一致；正式绑定、会员开通及线上待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/path-list/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/关联公众号与分享路径联调对照.html",
+      "evidence/visual-reference/2026-11-05/official-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/official-runtime.json",
+      "evidence/visual-reference/2026-11-05/official-shared-regression.json",
+      "evidence/visual-reference/2026-11-05/official-baseline-provenance.json",
+      "evidence/visual-reference/2026-11-05/official-guide-assets.json",
+      "evidence/visual-reference/2026-11-05/official-view-extraction.json",
+      "evidence/visual-reference/2026-11-05/official-failures.json",
+      "evidence/visual-reference/2026-11-05/official-final-state.json",
+      "evidence/visual-reference/2026-11-05/official-pre-isolation-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/official-isolated-module-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/official-final-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/official-report-check.json"
+    ]
+  },
+  {
+    "original": "pages/common/common-page/index",
+    "target": "packages/account/legal",
+    "status": "本机测试协议配对达标，正式协议和线上待核验",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/common-page/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/账号登录与基本资料联调对照.html"
+    ]
+  },
+  {
+    "original": "pages/common/base-info/index",
+    "target": "packages/account/base-info",
+    "status": "空表单配对、真实COS头像与保存历史通过，真机待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/base-info/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/账号登录与基本资料联调对照.html"
+    ]
+  },
+  {
+    "original": "pages/common/visite-config/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/visite-config/index.js"
+  },
+  {
+    "original": "pages/common/introduce/index",
+    "target": "packages/onboarding/index",
+    "status": "部分还原：四组静态及正常入口检查通过，原版线上、进程冷启动与真机待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/introduce/index.js",
+    "accepted": false,
+    "evidence": [
+      "evidence/visual-reference/2026-11-05/onboarding-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/onboarding-paired-restored-capture.json",
+      "evidence/visual-reference/2026-11-05/onboarding-paired-migrated-capture.json",
+      "evidence/visual-reference/2026-11-05/onboarding-share-entry.json",
+      "evidence/visual-reference/2026-11-05/onboarding-baseline-provenance.json",
+      "evidence/visual-reference/2026-11-05/onboarding-source-response.json",
+      "evidence/visual-reference/2026-11-05/onboarding-selector-marker-comparison.json",
+      "evidence/visual-reference/2026-11-05/onboarding-failures.json",
+      "evidence/visual-reference/2026-11-05/onboarding-final-state.json",
+      "evidence/visual-reference/2026-11-05/onboarding-final-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/onboarding-project-switch.json",
+      "evidence/visual-reference/2026-11-05/onboarding-report-check.json"
+    ]
+  },
+  {
+    "original": "pages/common/login/index",
+    "target": "packages/account/login",
+    "status": "本机密码登录通过，短信和密码隐藏基准待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/login/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/账号登录与基本资料联调对照.html"
+    ]
+  },
+  {
+    "original": "pages/common/login-select/index",
+    "target": "packages/account/login-select",
+    "status": "选择页配对达标，正式微信手机号登录待接入",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/login-select/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/账号登录与基本资料联调对照.html"
+    ]
+  },
+  {
+    "original": "pages/common/banned-visite/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/banned-visite/index.js"
+  },
+  {
+    "original": "pages/common/detail/index",
+    "target": "packages/works/detail",
+    "status": "14组恢复代码QA配对达标，真实COS图片及静音视频通过，原版线上及完整状态未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/detail/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/作品专用详情与图片排版联调对照.html",
+      "evidence/visual-reference/2026-11-05/work-detail-paired-comparison.json"
+    ]
+  },
+  {
+    "original": "pages/common/search/index",
+    "target": "pages/search/index",
+    "status": "已迁移，原版线上及完整状态待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/search/index.js"
+  },
+  {
+    "original": "pages/common/photo-date/index",
+    "target": "packages/calendar/index",
+    "status": "部分还原：两组静态页面及真实导出PNG配对通过，完整组合流程失败，原版线上待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/photo-date/index.js",
+    "accepted": false,
+    "evidence": [
+      "evidence/visual-reference/2026-11-05/calendar-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/calendar-runtime.json",
+      "evidence/visual-reference/2026-11-05/calendar-functional-check.json",
+      "evidence/visual-reference/2026-11-05/calendar-account-return.json",
+      "evidence/visual-reference/2026-11-05/calendar-shared-regression.json",
+      "evidence/visual-reference/2026-11-05/calendar-baseline-provenance.json",
+      "evidence/visual-reference/2026-11-05/calendar-original-observation.json",
+      "evidence/visual-reference/2026-11-05/calendar-failures.json",
+      "evidence/visual-reference/2026-11-05/calendar-regression-hang-observation.json",
+      "evidence/visual-reference/2026-11-05/calendar-final-state.json",
+      "evidence/visual-reference/2026-11-05/calendar-final-ide-observation.json",
+      "evidence/visual-reference/2026-11-05/calendar-report-check.json"
+    ]
+  },
+  {
+    "original": "pages/common/like/index",
+    "target": "packages/visitor/likes",
+    "status": "喜欢/取消、分页和只读分享接通，7组相关本机快照达标，线上/其他布局/正式登录未验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/like/index.js",
+    "accepted": false
+  },
+  {
+    "original": "pages/common/visite/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/visite/index.js"
+  },
+  {
+    "original": "pages/common/webview/index",
+    "target": "pages/webview/index",
+    "status": "partial-article-entry-only-auth-bridge-pending",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/webview/index.js"
+  },
+  {
+    "original": "pages/common/user-guide/index",
+    "target": "packages/guide/index",
+    "status": "已迁移并实际操作，恢复代码QA配对局部达标，线上及完整状态待验收",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/user-guide/index.js",
+    "accepted": false,
+    "evidence": [
+      "reports/2026-11-05/新手引导与分类显示设置联调对照.html",
+      "evidence/visual-reference/2026-11-05/guide-paired-comparison.json",
+      "evidence/visual-reference/2026-11-05/guide-runtime.json"
+    ]
+  },
+  {
+    "original": "pages/common/make-page/index",
+    "target": "",
+    "status": "未还原",
+    "sourceImplementation": "有实现（2026-11-04补提取）",
+    "recoveredSource": "/Users/bigo/Desktop/workplace/wechat-replica/wxc53e069917cafc6a/recovery-admin-2026-11-04/restored/pages/common/make-page/index.js"
+  }
+]

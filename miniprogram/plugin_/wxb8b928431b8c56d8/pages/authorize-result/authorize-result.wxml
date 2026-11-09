@@ -1,0 +1,12 @@
+<view class="page">
+    <view class="content">
+        <view class="icon-container">
+            <i class="weui-icon-success"></i>
+        </view>
+        <view class="text-container">
+            <view class="primary-text">授权成功</view>
+            <view class="text-ext">请在电脑上使用{{name}}运营你的公众号</view>
+        </view>
+    </view>
+    <mp-authorize-footer showBtn="{{false}}"></mp-authorize-footer>
+</view>

@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "popup": "../../popup/index",
+    "m-input": "../../m-input/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

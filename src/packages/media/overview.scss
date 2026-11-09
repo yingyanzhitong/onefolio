@@ -1,0 +1,487 @@
+page {background:#f5f5f5;}
+.home-overview {
+font-family: "PingFang SC";
+&,view {box-sizing:content-box;}
+page {
+    background-color: #f5f5f5
+}
+
+body wx-scroll-view ::-webkit-scrollbar {
+    background-color: initial;
+    height: 0;
+    width: 0
+}
+
+.p-overview {
+    overflow-x: hidden;
+    padding-bottom: 180rpx
+}
+
+.p-overview .heaader-bg {
+    background-size: 100% auto;
+    height: 296rpx;
+    width: 100%;
+    z-index: -1
+}
+
+.p-overview .user-info {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 0 0 20rpx 54rpx
+}
+
+.p-overview .user-info__avatar {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between
+}
+
+.p-overview .user-info__avatar .m-avatar {
+    height: 160rpx;
+    margin: -72rpx 0 0;
+    position: relative;
+    width: 160rpx
+}
+
+.p-overview .user-info__avatar .m-avatar .avatar {
+    border-radius: 50%;
+    height: 100%;
+    width: 100%
+}
+
+.p-overview .user-info__avatar .m-avatar wx-image {
+    bottom: 0;
+    position: absolute;
+    right: 0
+}
+
+.p-overview .user-info__avatar .edit-btn {
+    background-color: #f1f1f1;
+    border-radius: 32rpx;
+    color: #999;
+    font-size: 26rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    margin: 26rpx 32rpx 0 0;
+    text-align: center;
+    width: 132rpx
+}
+
+.p-overview .user-info .username {
+    color: #000;
+    font-size: 40rpx;
+    margin-bottom: 24rpx;
+    margin-top: 30rpx
+}
+
+.p-overview .user-info .info-item {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    line-height: 52rpx;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.p-overview .user-info .info-item .label {
+    color: #999;
+    font-size: 28rpx
+}
+
+.p-overview .user-info .info-item .value {
+    color: #666;
+    font-size: 28rpx
+}
+
+.p-overview .connect-item {
+    background-color: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    height: 150rpx;
+    margin-right: 20rpx;
+    padding: 40rpx 0 40rpx 30rpx;
+    vertical-align: top;
+    width: 280rpx
+}
+
+.p-overview .connect-item.empty {
+    margin: 20rpx 0 0 32rpx
+}
+
+.p-overview .connect-item wx-image {
+    height: 28rpx;
+    width: 28rpx
+}
+
+.p-overview .connect-item wx-image.mobile-icon {
+    height: 30rpx;
+    width: 28rpx
+}
+
+.p-overview .connect-item wx-image.wx-icon {
+    height: 26rpx;
+    width: 32rpx
+}
+
+.p-overview .connect-item wx-image.video-icon {
+    height: 20rpx;
+    width: 30rpx
+}
+
+.p-overview .connect-item wx-image.social-icon {
+    height: 20rpx;
+    margin-top: 4rpx;
+    width: 30rpx
+}
+
+.p-overview .connect-item .connect-title {
+    margin-left: 12rpx;
+    width: 196rpx
+}
+
+.p-overview .connect-item .connect-title .title {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 1
+}
+
+.p-overview .connect-item .connect-title .label {
+    color: #3c72e2;
+    font-size: 26rpx;
+    margin-top: 16rpx
+}
+
+.p-overview .connect-item .connect-title .value {
+    color: #999;
+    font-size: 26rpx;
+    margin-top: 16rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.p-overview .connect {
+    margin: 20rpx 0 0 32rpx;
+    overflow-x: auto;
+    white-space: nowrap
+}
+
+.p-overview .covers {
+    margin: 20rpx 0 40rpx 30rpx;
+    overflow-x: auto;
+    white-space: nowrap
+}
+
+.p-overview .covers .cover-item {
+    border-radius: 6rpx;
+    height: 190rpx;
+    margin-right: 20rpx;
+    width: 190rpx
+}
+
+.p-overview .video-wrap {
+    border-radius: 6rpx;
+    height: 360rpx;
+    margin: 20rpx auto 40rpx;
+    overflow: hidden;
+    position: relative;
+    width: 626rpx
+}
+
+.p-overview .worklist {
+    margin: 20rpx 0 40rpx 30rpx;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap
+}
+
+.p-overview .worklist .work-item {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-right: 40rpx;
+    overflow: hidden;
+    width: 112rpx
+}
+
+.p-overview .worklist .work-item wx-image {
+    border-radius: 6rpx;
+    height: 104rpx;
+    width: 104rpx
+}
+
+.p-overview .worklist .work-item .work-name {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 1;
+    margin-top: 16rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.p-overview .work-set {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 20rpx 0 40rpx 30rpx;
+    white-space: nowrap
+}
+
+.p-overview .work-set .col-set {
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    -webkit-flex-direction: column;
+    flex-direction: column
+}
+
+.p-overview .work-set .col-set .set-item {
+    display: -webkit-flex;
+    display: flex;
+    height: 104rpx;
+    width: 520rpx
+}
+
+.p-overview .work-set .col-set .set-item:not(:first-child) {
+    margin-top: 20rpx
+}
+
+.p-overview .work-set .col-set .set-item wx-image {
+    border-radius: 6rpx;
+    height: 104rpx;
+    width: 104rpx
+}
+
+.p-overview .work-set .col-set .set-item .set-content {
+    margin-left: 30rpx;
+    margin-top: 12rpx
+}
+
+.p-overview .work-set .col-set .set-item .set-content .name {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 1;
+    max-width: 10em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.p-overview .work-set .col-set .set-item .set-content .time {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 1;
+    margin-top: 16rpx
+}
+
+.p-overview .pic-txt {
+    margin: 20rpx 6rpx 40rpx 20rpx;
+    position: relative
+}
+
+.p-overview .pic-txt .txt {
+    color: #333;
+    font-size: 28rpx;
+    padding-left: 10rpx
+}
+
+.p-overview .pic-txt .pic-list {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-top: 20rpx
+}
+
+.p-overview .pic-txt .pic-list wx-image {
+    border-radius: 6rpx;
+    height: 200rpx;
+    margin: 0 10rpx 20rpx;
+    width: 200rpx
+}
+
+.p-overview .pic-txt.overflow {
+    padding-bottom: 58rpx
+}
+
+.p-overview .pic-txt.overflow .pic-list {
+    height: 200rpx;
+    overflow: hidden
+}
+
+.p-overview .pic-txt.overflow .txt {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.p-overview .pic-txt .overflow-section {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.p-overview .pic-txt .overflow-section .overflow-mask {
+    background: linear-gradient(180deg,hsla(0,0%,100%,0),#fff);
+    height: 140rpx;
+    width: 100%
+}
+
+.p-overview .pic-txt .overflow-section .open {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #999;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 28rpx;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.p-overview .pic-txt .overflow-section .open wx-image {
+    height: 16rpx;
+    margin-left: 16rpx;
+    width: 24rpx
+}
+
+.p-overview .bottom-button {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 50rpx;
+    bottom: 48rpx;
+    box-shadow: 0 2rpx 12rpx 0 rgba(0,0,0,.15);
+    display: -webkit-flex;
+    display: flex;
+    height: 100rpx;
+    -webkit-justify-content: space-around;
+    justify-content: space-around;
+    left: 32rpx;
+    margin: 20rpx auto 0;
+    position: fixed;
+    width: 686rpx;
+    z-index: 100
+}
+
+.p-overview .bottom-button .btn-item {
+    color: #333;
+    font-family: PingFangSC-Semibold,PingFang SC;
+    font-size: 28rpx;
+    font-weight: 600
+}
+
+.p-overview .bottom-button .btn-item.active {
+    color: #3c72e2;
+    position: relative
+}
+
+.p-overview .bottom-button .btn-item.active::after {
+    background-color: #64bdf2;
+    bottom: -2rpx;
+    content: "";
+    height: 9rpx;
+    left: 0;
+    opacity: .3;
+    position: absolute;
+    width: 160rpx
+}
+
+.p-overview .bottom-button .btn-item wx-image {
+    margin-right: 8rpx
+}
+
+.p-overview .bottom-button .btn-item .size-1 {
+    height: 24rpx;
+    width: 34rpx
+}
+
+.p-overview .bottom-button .btn-item .size-2 {
+    height: 30rpx;
+    width: 30rpx
+}
+
+.p-overview .bottom-button .btn-item .size-3 {
+    height: 28rpx;
+    width: 26rpx
+}
+
+.m-module__info {
+    background-color: #fff;
+    border-radius: 16rpx;
+    margin: 20rpx auto 0;
+    overflow: hidden;
+    width: 686rpx
+}
+
+.m-module__info .m-module__title {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #333;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 30rpx;
+    font-weight: 600;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 28rpx 0 0 30rpx
+}
+
+.m-module__info .m-module__title .edit-icon {
+    border: 1rpx solid #ebebeb;
+    border-radius: 25rpx;
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 400;
+    height: 50rpx;
+    line-height: 50rpx;
+    margin-right: 20rpx;
+    text-align: center;
+    width: 120rpx
+}
+
+.m-module__info .empty-txt {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 244rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 100%
+}
+
+.m-module__info .empty-txt .empty-title {
+    color: #3c72e2;
+    font-size: 28rpx;
+    line-height: 1
+}
+
+.m-module__info .empty-txt .empty-intro {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 1;
+    margin-top: 30rpx
+}
+
+
+.overview-header {box-sizing:border-box;position:fixed;top:0;width:100%;z-index:99;background-size:100% auto;color:#fff;font-size:17PX;font-weight:500;}
+.overview-header .back-icon {position:absolute;left:10PX;top:var(--nav-menu-center);width:22PX;height:22PX;transform:translateY(-50%);z-index:2;}
+.overview-header .title {position:absolute;left:50%;top:var(--nav-menu-center);transform:translate(-50%,-50%);width:60%;max-width:230PX;text-align:center;}
+.vip-icon {width:44rpx;height:44rpx;}
+}
+.home-overview .video-wrap video {width:100%;height:100%;}
+.home-overview .video-wrap .video-play {height:60rpx;width:60rpx;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;}

@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "zb-tooltip": "../../uni_modules/zb-tooltip/components/zb-tooltip/zb-tooltip",
+    "m-header": "../../components/m-header/index",
+    "popover": "../../components/popover/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

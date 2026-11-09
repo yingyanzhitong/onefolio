@@ -1,0 +1,62 @@
+<view class="{{['data-v-249074c3',t,v]}}">
+    <view class="contact-space data-v-249074c3" wx:if="{{a}}"></view>
+    <view class="contact-module data-v-249074c3">
+        <view bindlongpress="{{b}}" class="contact-split data-v-249074c3"></view>
+        <view class="contact data-v-249074c3" style="{{p}}" wx:if="{{c}}">
+            <view class="mask data-v-249074c3"></view>
+            <view class="contact-wrap data-v-249074c3">
+                <view class="contact-item data-v-249074c3" style="margin-top:0">
+                    <image class="contact-icon data-v-249074c3" src="/static/common/contact-wx.png"></image>微信<label class="contact-val data-v-249074c3">{{d}}</label>
+                    <label bindtap="{{f}}" class="add-btn data-v-249074c3" wx:if="{{e}}">添加</label>
+                </view>
+                <view class="contact-item phone-item data-v-249074c3">
+                    <image class="contact-icon data-v-249074c3" src="/static/common/contact-phone.png"></image>电话<view class="contact-val data-v-249074c3">
+                        <block wx:if="{{g}}">
+                            <view class="data-v-249074c3" wx:for="{{h}}" wx:for-item="phone" wx:key="b">{{phone.a}}</view>
+                        </block>
+                        <block wx:else>未提供</block>
+                    </view>
+                </view>
+                <view class="contact-item data-v-249074c3">
+                    <image class="contact-icon data-v-249074c3" src="/static/common/contact-area.png"></image>地区<label class="contact-val data-v-249074c3">{{i}}</label>
+                </view>
+                <view class="contact-item data-v-249074c3">
+                    <image class="contact-icon data-v-249074c3" src="/static/common/contact-address.png"></image>地址<label class="contact-val data-v-249074c3">{{j}}</label>
+                </view>
+            </view>
+            <view class="socials data-v-249074c3">
+                <view bindtap="{{k}}" class="social-item dy-icon data-v-249074c3">
+                    <image class="data-v-249074c3" src="/static/show/phone.png"></image>
+                </view>
+                <view bindtap="{{l}}" class="social-item dy-icon data-v-249074c3">
+                    <image class="data-v-249074c3" src="/static/show/wx.png"></image>
+                </view>
+                <view bindtap="{{m}}" class="social-item red-icon data-v-249074c3">
+                    <image class="data-v-249074c3" src="/static/show/red-icon.png"></image>
+                </view>
+                <view bindtap="{{n}}" class="social-item dy-icon data-v-249074c3">
+                    <image class="data-v-249074c3" src="/static/show/douyin.png"></image>
+                </view>
+                <view bindtap="{{o}}" class="social-item sph-icon data-v-249074c3">
+                    <image class="data-v-249074c3" mode="aspectFill" src="/static/show/sph.png"></image>
+                </view>
+            </view>
+        </view>
+        <view bindtap="{{s}}" class="{{['toshow','data-v-249074c3',r&&'toshow--hidden']}}" wx:if="{{q}}">
+            <view class="toshow-txt data-v-249074c3">
+                <label class="theme1 data-v-249074c3">映集小程序</label>
+                <label class="theme2 data-v-249074c3">TOSHOW</label>
+                <image class="arrow-icon data-v-249074c3" src="/static/show/gray-arrow.png"></image>
+            </view>
+            <view class="toshow-label data-v-249074c3">映集提供技术支持</view>
+        </view>
+    </view>
+</view>
+<popup bind:__l="__l" bindupdateVisible="{{z}}" class="data-v-249074c3" uI="249074c3-0" uP="{{A}}" uS="{{['d']}}" wx:if="{{A}}">
+    <image bindtap="{{w}}" class="close-icon data-v-249074c3" src="/static/index/close-icon.png"></image>
+    <view class="code-title data-v-249074c3">长按添加微信</view>
+    <image class="wx-image data-v-249074c3" showMenuByLongpress="{{true}}" src="{{x}}"></image>
+    <view class="wx-code data-v-249074c3">微信号：{{y}}</view>
+</popup>
+<qr-popup bind:__l="__l" bindupdateVisible="{{B}}" class="data-v-249074c3" uI="249074c3-1" uP="{{C}}" wx:if="{{C}}"></qr-popup>
+<qr-popup bind:__l="__l" bindupdateVisible="{{D}}" class="data-v-249074c3" uI="249074c3-2" uP="{{E}}" wx:if="{{E}}"></qr-popup>

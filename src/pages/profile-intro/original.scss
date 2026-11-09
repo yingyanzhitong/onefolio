@@ -1,0 +1,54 @@
+page {background:#f5f5f5;}
+.original-form-page {
+.p-indexintro .global-btn {
+    bottom: 68rpx;
+    left: 50%;
+    position: absolute;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%)
+}
+
+.button-wrap {
+    bottom: 0;
+    left: 0;
+    padding: 20rpx 97rpx calc(48rpx + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0
+}
+
+
+.m-textarea {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 28rpx;
+    width: 100%
+}
+
+.m-textarea .textarea {
+    color: #333;
+    font-size: 28rpx;
+    height: 340rpx;
+    width: 100%
+}
+
+.m-textarea .textarea-footer {
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    min-height: 44rpx
+}
+
+.m-textarea .footer-left,.m-textarea .textarea-footer {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex
+}
+
+.m-textarea .limit {
+    color: #999;
+    font-size: 28rpx;
+    text-align: right
+}
+
+
+}

@@ -1,0 +1,919 @@
+{
+  "subPackages": [
+    {
+      "root": "pages/sub-share/",
+      "name": "share"
+    },
+    {
+      "root": "pages/module-1/",
+      "name": "module1"
+    },
+    {
+      "root": "pages/sub-index/",
+      "name": "index"
+    },
+    {
+      "root": "pages/sub-work/",
+      "name": "work-list"
+    },
+    {
+      "root": "pages/sub-msg/",
+      "name": "msg"
+    },
+    {
+      "root": "pages/sub-schedule/",
+      "name": "schedule"
+    },
+    {
+      "root": "pages/show/",
+      "name": "show"
+    },
+    {
+      "root": "pages/common/",
+      "name": "common"
+    }
+  ],
+  "entryPagePath": "pages/index/index.html",
+  "pages": [
+    "pages/index/index",
+    "pages/msg/index",
+    "pages/visite/index",
+    "pages/tab-page/pageIndex",
+    "pages/tab-page/page-work",
+    "pages/tab-page/page-class",
+    "pages/tab-page/page-about",
+    "pages/tab-page/page-combo",
+    "__plugin__/wx76a9a06e5b4e693e/pages/index/index",
+    "__plugin__/wx76a9a06e5b4e693e/pages/search/search",
+    "__plugin__/wxb8b928431b8c56d8/pages/authorize-create/authorize-create",
+    "__plugin__/wxb8b928431b8c56d8/pages/trial-miniprogram/trial-miniprogram",
+    "__plugin__/wxb8b928431b8c56d8/pages/agreement/agreement",
+    "__plugin__/wxb8b928431b8c56d8/pages/choose-authorize-account/choose-authorize-account",
+    "__plugin__/wxb8b928431b8c56d8/pages/authorize-confirm/authorize-confirm",
+    "__plugin__/wxb8b928431b8c56d8/pages/update-authorize/update-authorize",
+    "__plugin__/wxb8b928431b8c56d8/pages/authorize-result/authorize-result",
+    "__plugin__/wxb8b928431b8c56d8/pages/exist-authorize/exist-authorize",
+    "pages/sub-share/work-set/index",
+    "pages/module-1/work-list",
+    "pages/module-1/about",
+    "pages/sub-index/user-example/index",
+    "pages/sub-index/index-room/index",
+    "pages/sub-index/wartermark/index",
+    "pages/sub-index/classify-manage/index",
+    "pages/sub-index/invite/index",
+    "pages/sub-index/index-exclusive/index",
+    "pages/sub-index/index-exclusive/liberal",
+    "pages/sub-index/index-exclusive/regForm",
+    "pages/sub-index/index-exclusive/xcxData",
+    "pages/sub-index/index-exclusive/xcxName",
+    "pages/sub-index/index-exclusive/xcxRemark",
+    "pages/sub-index/index-exclusive/xcxHave",
+    "pages/sub-index/index-exclusive/xcxShow",
+    "pages/sub-index/index-exclusive/xcxQrCode",
+    "pages/sub-index/index-card/index",
+    "pages/sub-index/module-select/index",
+    "pages/sub-index/img-txt/index",
+    "pages/sub-index/social/index",
+    "pages/sub-index/social/xhs",
+    "pages/sub-index/social/douyin",
+    "pages/sub-index/navigator-name/index",
+    "pages/sub-index/mul-menu/index",
+    "pages/sub-index/mul-menu/intro",
+    "pages/sub-index/edit-index/index",
+    "pages/sub-index/overview/index",
+    "pages/sub-index/index-video/index",
+    "pages/sub-index/index-info/index",
+    "pages/sub-index/index-name/index",
+    "pages/sub-index/contact-mobile/index",
+    "pages/sub-index/brand-intro/index",
+    "pages/sub-index/index-intro/index",
+    "pages/sub-index/index-cover/index",
+    "pages/sub-index/wx/index",
+    "pages/sub-index/service-combo/index",
+    "pages/sub-index/combo-sort/index",
+    "pages/sub-index/create-combo/index",
+    "pages/sub-index/combo-desc/index",
+    "pages/sub-index/combo-detail/index",
+    "pages/sub-index/share-timeline/index",
+    "pages/sub-index/people-manage/index",
+    "pages/sub-work/work-password/index",
+    "pages/sub-work/work-list/index",
+    "pages/sub-work/black-list/index",
+    "pages/sub-work/visitor-detail/not-vip",
+    "pages/sub-work/visitor-detail/index",
+    "pages/sub-work/detail/index",
+    "pages/sub-work/work-content/index",
+    "pages/sub-work/edit-work/index",
+    "pages/sub-work/edit-work/sp-video",
+    "pages/sub-work/edit-cover/index",
+    "pages/sub-work/work-desc/index",
+    "pages/sub-work/select-sort/index",
+    "pages/sub-work/work-detail/index",
+    "pages/sub-work/create-work/index",
+    "pages/sub-work/work-sort/index",
+    "pages/sub-work/search-work/index",
+    "pages/sub-work/share-timeline/index",
+    "pages/sub-work/ad-intro/index",
+    "pages/sub-work/work-config/index",
+    "pages/sub-msg/notice/index",
+    "pages/sub-msg/change-mobile/index",
+    "pages/sub-msg/vip-center/index",
+    "pages/sub-msg/vip-center/more",
+    "pages/sub-msg/vip-center/show-board",
+    "pages/sub-msg/help-center/index",
+    "pages/sub-msg/about-us/index",
+    "pages/sub-msg/forget-pwd/index",
+    "pages/sub-msg/account/index",
+    "pages/sub-msg/pwd-set/index",
+    "pages/sub-schedule/index",
+    "pages/sub-schedule/addSchedule",
+    "pages/sub-schedule/searchSchedule",
+    "pages/sub-schedule/editType",
+    "pages/sub-schedule/remark",
+    "pages/sub-schedule/detail",
+    "pages/sub-schedule/config/index",
+    "pages/sub-schedule/sessions/index",
+    "pages/sub-schedule/online-appoint/index",
+    "pages/sub-schedule/add-appoint/index",
+    "pages/sub-schedule/my-appoint/index",
+    "pages/show/index",
+    "pages/show/work-list",
+    "pages/show/about",
+    "pages/common/logoff/index",
+    "pages/common/no-public/index",
+    "pages/common/path-list/index",
+    "pages/common/common-page/index",
+    "pages/common/base-info/index",
+    "pages/common/visite-config/index",
+    "pages/common/introduce/index",
+    "pages/common/login/index",
+    "pages/common/login-select/index",
+    "pages/common/banned-visite/index",
+    "pages/common/detail/index",
+    "pages/common/search/index",
+    "pages/common/photo-date/index",
+    "pages/common/like/index",
+    "pages/common/visite/index",
+    "pages/common/webview/index",
+    "pages/common/user-guide/index",
+    "pages/common/make-page/index"
+  ],
+  "page": {
+    "pages/index/index.html": {
+      "window": {
+        "navigationBarTitleText": "映集",
+        "navigationStyle": "custom",
+        "backgroundColor": "#f5f5f5"
+      }
+    },
+    "pages/msg/index.html": {
+      "window": {
+        "navigationBarTitleText": "映集",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/visite/index.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/tab-page/pageIndex.html": {
+      "window": {
+        "navigationBarTitleText": "首页",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "onReachBottomDistance": 160
+      }
+    },
+    "pages/tab-page/page-work.html": {
+      "window": {
+        "navigationBarTitleText": "作品",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    "pages/tab-page/page-class.html": {
+      "window": {
+        "navigationBarTitleText": "分类",
+        "enablePullDownRefresh": true,
+        "onReachBottomDistance": 126,
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "pages/tab-page/page-about.html": {
+      "window": {
+        "navigationBarTitleText": "关于",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    "pages/tab-page/page-combo.html": {
+      "window": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "套餐",
+        "enablePullDownRefresh": true
+      }
+    },
+    "pages/sub-share/work-set/index.html": {
+      "window": {
+        "navigationBarTitleText": "我的作品集",
+        "navigationStyle": "custom",
+        "disableScroll": true
+      }
+    },
+    "pages/module-1/work-list.html": {
+      "window": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true,
+        "onReachBottomDistance": 126
+      }
+    },
+    "pages/module-1/about.html": {
+      "window": {
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    "pages/sub-index/user-example/index.html": {
+      "window": {
+        "navigationBarTitleText": "用户案例"
+      }
+    },
+    "pages/sub-index/index-room/index.html": {
+      "window": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "作品展示",
+        "navigationBarBackgroundColor": "#fff",
+        "backgroundColor": "#f5f5f5"
+      }
+    },
+    "pages/sub-index/wartermark/index.html": {
+      "window": {
+        "navigationBarTitleText": "水印设置"
+      }
+    },
+    "pages/sub-index/classify-manage/index.html": {
+      "window": {
+        "navigationBarTitleText": "分类管理"
+      }
+    },
+    "pages/sub-index/invite/index.html": {
+      "window": {
+        "navigationBarTitleText": "邀请好友"
+      }
+    },
+    "pages/sub-index/index-exclusive/index.html": {
+      "window": {
+        "navigationBarTitleText": "专属小程序"
+      }
+    },
+    "pages/sub-index/index-exclusive/liberal.html": {
+      "window": {
+        "navigationBarTitleText": "映集"
+      }
+    },
+    "pages/sub-index/index-exclusive/regForm.html": {
+      "window": {
+        "navigationBarTitleText": "注册小程序"
+      }
+    },
+    "pages/sub-index/index-exclusive/xcxData.html": {
+      "window": {
+        "navigationBarTitleText": "补充小程序信息"
+      }
+    },
+    "pages/sub-index/index-exclusive/xcxName.html": {
+      "window": {
+        "navigationBarTitleText": "小程序名称"
+      }
+    },
+    "pages/sub-index/index-exclusive/xcxRemark.html": {
+      "window": {
+        "navigationBarTitleText": "小程序介绍"
+      }
+    },
+    "pages/sub-index/index-exclusive/xcxHave.html": {
+      "window": {
+        "navigationBarTitleText": "授权小程序"
+      }
+    },
+    "pages/sub-index/index-exclusive/xcxShow.html": {
+      "window": {
+        "navigationBarTitleText": "专属小程序"
+      }
+    },
+    "pages/sub-index/index-exclusive/xcxQrCode.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/index-card/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页名片",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/module-select/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页模版"
+      }
+    },
+    "pages/sub-index/img-txt/index.html": {
+      "window": {
+        "navigationBarTitleText": "图文介绍",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/social/index.html": {
+      "window": {
+        "navigationBarTitleText": "社交媒体"
+      }
+    },
+    "pages/sub-index/social/xhs.html": {
+      "window": {
+        "navigationBarTitleText": "小红书"
+      }
+    },
+    "pages/sub-index/social/douyin.html": {
+      "window": {
+        "navigationBarTitleText": "抖音"
+      }
+    },
+    "pages/sub-index/navigator-name/index.html": {
+      "window": {
+        "navigationBarTitleText": "导航菜单"
+      }
+    },
+    "pages/sub-index/mul-menu/index.html": {
+      "window": {
+        "navigationBarTitleText": "多作品菜单",
+        "backgroundColor": "#f5f5f5"
+      }
+    },
+    "pages/sub-index/mul-menu/intro.html": {
+      "window": {
+        "navigationBarTitleText": "什么是多作品菜单？",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/edit-index/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页管理",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/sub-index/overview/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页概览",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/index-video/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页视频"
+      }
+    },
+    "pages/sub-index/index-info/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页信息",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/index-name/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页名称",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/contact-mobile/index.html": {
+      "window": {
+        "navigationBarTitleText": "联系电话",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/brand-intro/index.html": {
+      "window": {
+        "navigationBarTitleText": "品牌介绍",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/index-intro/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页简介"
+      }
+    },
+    "pages/sub-index/index-cover/index.html": {
+      "window": {
+        "navigationBarTitleText": "封面图",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/wx/index.html": {
+      "window": {
+        "navigationBarTitleText": "微信"
+      }
+    },
+    "pages/sub-index/service-combo/index.html": {
+      "window": {
+        "navigationBarTitleText": "服务套餐",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/sub-index/combo-sort/index.html": {
+      "window": {
+        "navigationBarBackgroundColor": "#fff",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/create-combo/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/sub-index/combo-desc/index.html": {
+      "window": {
+        "navigationBarTitleText": "补充说明",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/sub-index/combo-detail/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#fff",
+        "navigationStyle": "custom",
+        "backgroundColor": "#f5f5f5"
+      }
+    },
+    "pages/sub-index/share-timeline/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#fff",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-index/people-manage/index.html": {
+      "window": {
+        "navigationBarTitleText": "多人管理",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/sub-work/work-password/index.html": {
+      "window": {
+        "navigationBarTitleText": "访问密码",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/sub-work/work-list/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom",
+        "onReachBottomDistance": 126,
+        "enablePullDownRefresh": true
+      }
+    },
+    "pages/sub-work/black-list/index.html": {
+      "window": {
+        "navigationBarTitleText": "黑名单"
+      }
+    },
+    "pages/sub-work/visitor-detail/not-vip.html": {
+      "window": {
+        "navigationBarTitleText": "访客详情"
+      }
+    },
+    "pages/sub-work/visitor-detail/index.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-work/detail/index.html": {
+      "window": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "作品详情",
+        "onReachBottomDistance": 600,
+        "backgroundColor": "#111111"
+      }
+    },
+    "pages/sub-work/work-content/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom",
+        "onReachBottomDistance": 126,
+        "enablePullDownRefresh": true
+      }
+    },
+    "pages/sub-work/edit-work/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-work/edit-work/sp-video.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom",
+        "navigationBarBackgroundColor": "#f5f5f5",
+        "backgroundColor": "#f5f5f5"
+      }
+    },
+    "pages/sub-work/edit-cover/index.html": {
+      "window": {
+        "navigationBarTitleText": "编辑封面"
+      }
+    },
+    "pages/sub-work/work-desc/index.html": {
+      "window": {
+        "navigationBarTitleText": "作品描述"
+      }
+    },
+    "pages/sub-work/select-sort/index.html": {
+      "window": {
+        "navigationBarTitleText": "选择分类"
+      }
+    },
+    "pages/sub-work/work-detail/index.html": {
+      "window": {
+        "navigationBarTitleText": "作品明细",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-work/create-work/index.html": {
+      "window": {
+        "navigationBarTitleText": ""
+      }
+    },
+    "pages/sub-work/work-sort/index.html": {
+      "window": {
+        "navigationBarTitleText": "作品分类",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-work/search-work/index.html": {
+      "window": {
+        "navigationBarTitleText": "搜索",
+        "onReachBottomDistance": 126
+      }
+    },
+    "pages/sub-work/share-timeline/index.html": {
+      "window": {
+        "navigationBarTitleText": ""
+      }
+    },
+    "pages/sub-work/ad-intro/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    "pages/sub-work/work-config/index.html": {
+      "window": {
+        "navigationBarTitleText": "通用设置",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/sub-msg/notice/index.html": {
+      "window": {
+        "navigationBarTitleText": "通知"
+      }
+    },
+    "pages/sub-msg/change-mobile/index.html": {
+      "window": {
+        "navigationBarTitleText": "输入换绑手机号"
+      }
+    },
+    "pages/sub-msg/vip-center/index.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-msg/vip-center/more.html": {
+      "window": {
+        "navigationBarTitleText": "权益对比"
+      }
+    },
+    "pages/sub-msg/vip-center/show-board.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-msg/help-center/index.html": {
+      "window": {
+        "navigationBarTitleText": "帮助中心"
+      }
+    },
+    "pages/sub-msg/about-us/index.html": {
+      "window": {
+        "navigationBarTitleText": "关于我们"
+      }
+    },
+    "pages/sub-msg/forget-pwd/index.html": {
+      "window": {
+        "navigationBarTitleText": ""
+      }
+    },
+    "pages/sub-msg/account/index.html": {
+      "window": {
+        "navigationBarTitleText": "账号管理"
+      }
+    },
+    "pages/sub-msg/pwd-set/index.html": {
+      "window": {
+        "navigationBarTitleText": ""
+      }
+    },
+    "pages/sub-schedule/index.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-schedule/addSchedule.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationBarTitleText": "新建档期"
+      }
+    },
+    "pages/sub-schedule/searchSchedule.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationBarTitleText": "搜索"
+      }
+    },
+    "pages/sub-schedule/editType.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationBarTitleText": "编辑类型"
+      }
+    },
+    "pages/sub-schedule/remark.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationBarTitleText": "备注"
+      }
+    },
+    "pages/sub-schedule/detail.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationBarTitleText": "档期详情"
+      }
+    },
+    "pages/sub-schedule/config/index.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationBarTitleText": "档期设置",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/sub-schedule/sessions/index.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-schedule/online-appoint/index.html": {
+      "window": {
+        "onReachBottomDistance": 126,
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
+      }
+    },
+    "pages/sub-schedule/add-appoint/index.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#fff",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/sub-schedule/my-appoint/index.html": {
+      "window": {
+        "backgroundColor": "#ffffff",
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#fff",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/show/index.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/show/work-list.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/show/about.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/common/logoff/index.html": {
+      "window": {
+        "navigationBarTitleText": "注销账号"
+      }
+    },
+    "pages/common/no-public/index.html": {
+      "window": {
+        "navigationBarTitleText": "关联公众号"
+      }
+    },
+    "pages/common/path-list/index.html": {
+      "window": {
+        "navigationBarTitleText": "路径列表"
+      }
+    },
+    "pages/common/common-page/index.html": {
+      "window": {
+        "navigationBarTitleText": "注销账号"
+      }
+    },
+    "pages/common/base-info/index.html": {
+      "window": {
+        "navigationBarTitleText": "主页基本信息"
+      }
+    },
+    "pages/common/visite-config/index.html": {
+      "window": {
+        "navigationBarTitleText": "访客设置"
+      }
+    },
+    "pages/common/introduce/index.html": {
+      "window": {
+        "navigationBarTitleText": "映集",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/common/login/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/common/login-select/index.html": {
+      "window": {
+        "navigationBarTitleText": "",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/common/banned-visite/index.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/common/detail/index.html": {
+      "window": {
+        "disableScroll": true,
+        "navigationStyle": "custom",
+        "onReachBottomDistance": 600,
+        "backgroundColor": "#111111"
+      }
+    },
+    "pages/common/search/index.html": {
+      "window": {
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/common/photo-date/index.html": {
+      "window": {
+        "navigationBarTitleText": "摄影日历",
+        "navigationBarBackgroundColor": "#fff"
+      }
+    },
+    "pages/common/like/index.html": {
+      "window": {
+        "navigationBarBackgroundColor": "#fff",
+        "navigationBarTitleText": "我的喜欢",
+        "navigationStyle": "custom"
+      }
+    },
+    "pages/common/visite/index.html": {
+      "window": {}
+    },
+    "pages/common/webview/index.html": {
+      "window": {}
+    },
+    "pages/common/user-guide/index.html": {
+      "window": {}
+    },
+    "pages/common/make-page/index.html": {
+      "window": {
+        "navigationBarTitleText": "我也要制作",
+        "navigationBarBackgroundColor": "#fff",
+        "backgroundColor": "#f7f8fa"
+      }
+    },
+    "__plugin__/wx76a9a06e5b4e693e/pages/index/index.html": {
+      "window": {
+        "disableScroll": true,
+        "usingComponents": {
+          "header": "../../components/header/header",
+          "poi-list": "../../components/poi-list/poi-list"
+        },
+        "navigationStyle": "custom"
+      }
+    },
+    "__plugin__/wx76a9a06e5b4e693e/pages/search/search.html": {
+      "window": {
+        "usingComponents": {
+          "header": "../../components/header/header",
+          "status": "../../components/status/status"
+        },
+        "navigationStyle": "custom"
+      }
+    },
+    "__plugin__/wxb8b928431b8c56d8/pages/authorize-create/authorize-create.html": {
+      "window": {
+        "renderer": "webview",
+        "backgroundColor": "#FFFFFF",
+        "navigationBarBackgroundColor": "#FFFFFF",
+        "navigationBarTitleText": "",
+        "navigationStyle": "default"
+      }
+    },
+    "__plugin__/wxb8b928431b8c56d8/pages/trial-miniprogram/trial-miniprogram.html": {
+      "window": {
+        "renderer": "webview",
+        "navigationBarTitleText": "",
+        "backgroundColor": "#F6F6F6",
+        "navigationBarBackgroundColor": "#F6F6F6",
+        "navigationStyle": "default"
+      }
+    },
+    "__plugin__/wxb8b928431b8c56d8/pages/agreement/agreement.html": {
+      "window": {
+        "renderer": "webview",
+        "navigationBarTitleText": "微信公众平台"
+      }
+    },
+    "__plugin__/wxb8b928431b8c56d8/pages/choose-authorize-account/choose-authorize-account.html": {
+      "window": {
+        "renderer": "webview",
+        "navigationStyle": "custom"
+      }
+    },
+    "__plugin__/wxb8b928431b8c56d8/pages/authorize-confirm/authorize-confirm.html": {
+      "window": {
+        "renderer": "webview"
+      }
+    },
+    "__plugin__/wxb8b928431b8c56d8/pages/update-authorize/update-authorize.html": {
+      "window": {
+        "renderer": "webview"
+      }
+    },
+    "__plugin__/wxb8b928431b8c56d8/pages/authorize-result/authorize-result.html": {
+      "window": {
+        "renderer": "webview"
+      }
+    },
+    "__plugin__/wxb8b928431b8c56d8/pages/exist-authorize/exist-authorize.html": {
+      "window": {
+        "renderer": "webview"
+      }
+    }
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序定位"
+    }
+  },
+  "global": {
+    "window": {
+      "navigationBarTextStyle": "black",
+      "navigationBarBackgroundColor": "#F8F8F8",
+      "backgroundColor": "#111111"
+    }
+  },
+  "plugins": {
+    "chooseLocation": {
+      "version": "1.0.10",
+      "provider": "wx76a9a06e5b4e693e",
+      "subpackage": "__APP__"
+    },
+    "miniprogram-thirdparty-plugin": {
+      "version": "0.3.17",
+      "provider": "wxb8b928431b8c56d8",
+      "subpackage": "__APP__"
+    }
+  },
+  "renderer": {
+    "allUsed": [
+      "webview"
+    ],
+    "default": "webview"
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseAddress",
+    "chooseLocation"
+  ],
+  "componentFramework": {
+    "allUsed": [
+      "exparser"
+    ],
+    "default": "exparser"
+  }
+}

@@ -1,0 +1,18 @@
+<view class="classify-title data-v-2027772f" wx:if="{{a}}">
+    <label class="name data-v-2027772f">{{b}}</label>
+    <image class="image data-v-2027772f" mode="widthFix" src="https://vhome-test-1304556156.cos.ap-nanjing.myqcloud.com/1/homeCover/1718094444_BCfjxyCGPqRAbd09b8651801311ea2b01c6a631cd8bb.png"></image>
+</view>
+<sg-image bind:__l="__l" bindclick="{{d}}" class="data-v-2027772f" uI="2027772f-0" uP="{{e}}" wx:if="{{c}}"></sg-image>
+<view class="classify-work-list data-v-2027772f" wx:if="{{f}}">
+    <view bindtap="{{work.e}}" class="{{['data-v-2027772f','work-item',i]}}" wx:for="{{g}}" wx:for-item="work" wx:key="d">
+        <sg-image bind:__l="__l" class="data-v-2027772f" uI="{{work.a}}" uP="{{work.b}}" wx:if="{{work.b}}"></sg-image>
+        <label class="work-name data-v-2027772f" wx:if="{{h}}">{{work.c}}</label>
+    </view>
+</view>
+<view bindtap="{{l}}" class="more data-v-2027772f" wx:if="{{j}}">
+    <image class="data-v-2027772f" src="/static/common/expore-icon.png" style="width:32rpx;height:32rpx;margin-left:20rpx;margin-right:10rpx"></image>
+    <label class="explore-text data-v-2027772f">探索更多{{k}}</label>
+    <view class="enter-mul-wrap data-v-2027772f">
+        <image class="enter-mul data-v-2027772f" src="/static/common/enter-mul.png"></image>
+    </view>
+</view>

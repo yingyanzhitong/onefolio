@@ -1,0 +1,17 @@
+<view class="combo-list data-v-6f468f0f">
+    <view class="combo-list__item data-v-6f468f0f" wx:for="{{a}}" wx:key="h">
+        <item bind:__l="__l" class="data-v-6f468f0f" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></item>
+        <view class="do-items data-v-6f468f0f">
+            <pop-over bind:__l="__l" class="data-v-6f468f0f" uI="{{item.e}}" uS="{{['popover','d']}}">
+                <view class="dots data-v-6f468f0f">
+                    <view class="dot data-v-6f468f0f" wx:for="{{item.c}}" wx:key="a"></view>
+                </view>
+                <view bindtap="{{item.d}}" class="popover-txt data-v-6f468f0f" slot="popover">删除</view>
+            </pop-over>
+            <view class="do-btns data-v-6f468f0f">
+                <view bindtap="{{item.f}}" class="do-btn data-v-6f468f0f">编辑</view>
+                <button class="do-btn data-v-6f468f0f" data-combo="{{item.g}}" openType="share">分享</button>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,94 @@
+<view class="data-v-ddc84076" style="{{'width:'+'100%'+';'+'height:'+a}}"></view>
+<m-header bind:__l="__l" class="data-v-ddc84076" uI="ddc84076-0" uP="{{b}}" wx:if="{{b}}"></m-header>
+<view class="cover-wrap data-v-ddc84076">
+    <video autoplay loop class="video-item data-v-ddc84076" controls="{{false}}" id="coverVideo" objectFit="cover" showCenterPlayBtn="{{false}}" src="{{d}}" wx:if="{{c}}"></video>
+    <swiper autoplay bindchange="{{f}}" class="swiper data-v-ddc84076" interval="3000" wx:else>
+        <swiper-item class="swiper-item data-v-ddc84076" wx:for="{{e}}" wx:key="c">
+            <sg-image bind:__l="__l" class="data-v-ddc84076" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+        </swiper-item>
+    </swiper>
+</view>
+<image class="index-avatar data-v-ddc84076" mode="aspectFill" src="{{g}}"></image>
+<view class="index-name data-v-ddc84076">{{h}}</view>
+<view class="index-desc data-v-ddc84076">{{i}}</view>
+<view class="action-items data-v-ddc84076">
+    <view bindtap="{{j}}" class="action-item data-v-ddc84076">
+        <image class="data-v-ddc84076" src="/static/show/mobile-icon.png"></image>
+    </view>
+    <view bindtap="{{k}}" class="action-item data-v-ddc84076">
+        <image class="data-v-ddc84076" src="/static/show/wx-icon.png"></image>
+    </view>
+    <view bindtap="{{l}}" class="action-item data-v-ddc84076">
+        <image class="data-v-ddc84076" src="/static/common/location-icon.png"></image>
+    </view>
+    <button class="action-item share-btn data-v-ddc84076" openType="share">
+        <image class="data-v-ddc84076" src="/static/show/share-icon.png"></image>
+    </button>
+</view>
+<view class="split data-v-ddc84076"></view>
+<view class="classify data-v-ddc84076">
+    <view class="classify-title data-v-ddc84076">
+        <view class="title data-v-ddc84076">{{m}}</view>
+        <view class="title-sub data-v-ddc84076">
+            <label class="txt data-v-ddc84076">Works</label>
+        </view>
+    </view>
+    <scroll-view enableFlex scrollWithAnimation scrollX class="classify-list data-v-ddc84076" scrollLeft="{{s}}" wx:if="{{n}}">
+        <view bindtap="{{q}}" class="{{[p&&'active','classify-item','data-v-ddc84076']}}" wx:if="{{o}}">全部</view>
+        <view bindtap="{{item.e}}" class="{{['classify-item','data-v-ddc84076',item.d&&'active']}}" id="{{item.c}}" wx:for="{{r}}" wx:key="b">{{item.a}}</view>
+    </scroll-view>
+    <view class="work-list data-v-ddc84076" wx:if="{{t}}">
+        <view bindtap="{{item.d}}" class="{{['data-v-ddc84076','work-item',x]}}" wx:for="{{v}}" wx:key="c">
+            <image class="data-v-ddc84076" mode="aspectFill" src="{{item.a}}"></image>
+            <view class="name data-v-ddc84076" wx:if="{{w}}">{{item.b}}</view>
+        </view>
+    </view>
+    <view class="work-empty data-v-ddc84076" wx:else>
+        <image class="data-v-ddc84076" src="/static/show/empty-icon.png"></image>
+        <view class="empty-txt data-v-ddc84076">暂无相关作品</view>
+    </view>
+    <view bindtap="{{z}}" class="more-btn data-v-ddc84076" wx:if="{{y}}">查看更多</view>
+</view>
+<view class="split data-v-ddc84076" wx:if="{{A}}"></view>
+<view class="classify data-v-ddc84076" wx:if="{{B}}">
+    <view class="classify-title data-v-ddc84076">
+        <view class="title data-v-ddc84076">{{C}}</view>
+        <view class="title-sub data-v-ddc84076">
+            <label class="txt data-v-ddc84076">Service</label>
+        </view>
+    </view>
+    <view class="work-list data-v-ddc84076">
+        <view bindtap="{{item.g}}" class="work-item data-v-ddc84076" wx:for="{{D}}" wx:key="f">
+            <sg-image bind:__l="__l" class="data-v-ddc84076" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+            <view class="name data-v-ddc84076">{{item.c}}</view>
+            <view class="price data-v-ddc84076">
+                <label class="data-v-ddc84076" wx:if="{{item.d}}">￥</label>{{item.e}}</view>
+        </view>
+    </view>
+    <view bindtap="{{E}}" class="more-btn data-v-ddc84076">查看更多</view>
+</view>
+<block wx:if="{{F}}">
+    <view class="split data-v-ddc84076"></view>
+    <view class="classify data-v-ddc84076">
+        <view class="classify-title data-v-ddc84076">
+            <view class="title data-v-ddc84076">视频</view>
+            <view class="title-sub data-v-ddc84076">
+                <label class="txt data-v-ddc84076">Videos</label>
+            </view>
+        </view>
+        <view class="data-v-ddc84076" style="margin-top:70rpx">
+            <home-video-section bind:__l="__l" class="data-v-ddc84076" uI="ddc84076-3"></home-video-section>
+        </view>
+    </view>
+</block>
+<view class="split data-v-ddc84076"></view>
+<contact bind:__l="__l" class="data-v-ddc84076" uI="ddc84076-4"></contact>
+<m-tabbar bind:__l="__l" class="data-v-ddc84076" uI="ddc84076-5" uP="{{G}}" wx:if="{{G}}"></m-tabbar>
+<view class="m-tabbar__placeholder data-v-ddc84076" style="{{'height:'+H}}"></view>
+<popup bind:__l="__l" bindupdateVisible="{{N}}" class="data-v-ddc84076" uI="ddc84076-6" uP="{{O}}" uS="{{['d']}}" wx:if="{{O}}">
+    <image bindtap="{{I}}" class="close-icon data-v-ddc84076" src="/static/index/close-icon.png"></image>
+    <view class="code-title data-v-ddc84076">{{J}}</view>
+    <image class="wx-image data-v-ddc84076" showMenuByLongpress="{{true}}" src="{{L}}" wx:if="{{K}}"></image>
+    <image class="mask-wxcode data-v-ddc84076" src="https://image.toshow.cc/1/homeCover/1704962260_zwT8hqyH6tnUd9c52abc4470722d1a2cda3e89a3b7d4.png" wx:else></image>
+    <view class="wx-code data-v-ddc84076">微信号：{{M}}</view>
+</popup>

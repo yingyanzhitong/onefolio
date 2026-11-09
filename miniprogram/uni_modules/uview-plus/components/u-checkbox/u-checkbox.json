@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-icon": "../u-icon/u-icon",
+    "sg-image": "/components/sg-image/index"
+  }
+}

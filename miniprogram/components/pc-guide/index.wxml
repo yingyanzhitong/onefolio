@@ -1,0 +1,5 @@
+<view class="pc-dialog data-v-73bd7eb5">
+    <image class="data-v-73bd7eb5" mode="widthFix" src="https://image.toshow.cc/fore-end/static/pc-guide.png"></image>
+    <view class="pc-txt data-v-73bd7eb5">请在电脑浏览器打开<label class="link data-v-73bd7eb5">www.toshow.cc</label>，登录会员账号使用</view>
+</view>
+<image bindtap="{{a}}" class="close-icon data-v-73bd7eb5" src="/static/common/close-white.png"></image>

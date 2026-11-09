@@ -1,0 +1,30 @@
+<view style="{{'width:'+'100%'+';'+'height:'+a}}"></view>
+<m-header bind:__l="__l" uI="27a3b8c6-0" uP="{{b}}" wx:if="{{b}}"></m-header>
+<view class="cover-wrap">
+    <video autoplay loop class="video-item" controls="{{false}}" id="coverVideo" objectFit="cover" showCenterPlayBtn="{{false}}" src="{{d}}" wx:if="{{c}}"></video>
+    <swiper autoplay bindchange="{{f}}" class="swiper" interval="3000" wx:else>
+        <swiper-item class="swiper-item" wx:for="{{e}}" wx:key="c">
+            <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+        </swiper-item>
+    </swiper>
+</view>
+<view class="menu-items">
+    <view bindtap="{{item.d}}" class="menu-item" wx:for="{{g}}" wx:key="c">
+        <image src="{{item.a}}"></image>
+        <label style="white-space:nowrap;font-size:22rpx">{{item.b}}</label>
+    </view>
+</view>
+<view style="margin-bottom:100rpx" wx:for="{{h}}" wx:for-item="classify" wx:key="c">
+    <module5-work-item bind:__l="__l" uI="{{classify.a}}" uP="{{classify.b}}" wx:if="{{classify.b}}"></module5-work-item>
+</view>
+<popup bind:__l="__l" bindupdateVisible="{{n}}" uI="27a3b8c6-3" uP="{{o}}" uS="{{['d']}}" wx:if="{{o}}">
+    <image bindtap="{{i}}" class="close-icon" src="/static/index/close-icon.png"></image>
+    <view class="code-title">{{j}}</view>
+    <image class="wx-image" showMenuByLongpress="{{true}}" src="{{l}}" wx:if="{{k}}"></image>
+    <image class="mask-wxcode" src="https://image.toshow.cc/1/homeCover/1704962260_zwT8hqyH6tnUd9c52abc4470722d1a2cda3e89a3b7d4.png" wx:else></image>
+    <view class="wx-code">微信号：{{m}}</view>
+</popup>
+<view class="split"></view>
+<contact bind:__l="__l" uI="27a3b8c6-4"></contact>
+<m-tabbar bind:__l="__l" uI="27a3b8c6-5" uP="{{p}}" wx:if="{{p}}"></m-tabbar>
+<view class="m-tabbar__placeholder" style="{{'height:'+q}}"></view>

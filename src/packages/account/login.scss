@@ -1,0 +1,233 @@
+.account-login {
+.p-login {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding-bottom: 48rpx;
+    position: relative
+}
+
+.p-login .login-title {
+    color: #333;
+    font-size: 64rpx;
+    font-weight: 600;
+    margin: 148rpx 0 0 64rpx
+}
+
+.p-login .form-content {
+    margin: 134rpx auto 0;
+    width: 622rpx
+}
+
+.p-login .form-content .m-input {
+    margin-top: 42rpx
+}
+
+.p-login .form-content .get-code {
+    border-left: 2rpx solid #d8d8d8;
+    color: #417be4;
+    font-size: 30rpx;
+    line-height: 1;
+    padding-left: 26rpx;
+    width: 150rpx
+}
+
+.p-login .form-content .get-code.read-second {
+    color: #bdbdbd
+}
+
+.p-login .form-content .pwd-icon_hide {
+    height: 28rpx;
+    width: 40rpx
+}
+
+.p-login .form-content .pwd-icon_show {
+    height: 16rpx;
+    width: 40rpx
+}
+
+.p-login .login-protocal {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #999;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 26rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 194rpx;
+    text-align: center
+}
+
+.p-login .login-protocal.tips {
+    position: relative
+}
+
+.p-login .login-protocal.tips::before {
+    background-color: #3c72e2;
+    border-radius: 12rpx;
+    color: #fff;
+    content: "请勾选用户协议";
+    font-size: 26rpx;
+    height: 72rpx;
+    left: 30rpx;
+    line-height: 72rpx;
+    position: absolute;
+    text-align: center;
+    top: -88rpx;
+    width: 218rpx
+}
+
+.p-login .login-protocal.tips::after {
+    border: 12rpx solid transparent;
+    border-top-color: #3c72e2;
+    content: "";
+    height: 0;
+    left: 112rpx;
+    position: absolute;
+    top: -18rpx;
+    width: 0
+}
+
+.p-login .login-protocal .check-box {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    height: 56rpx;
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end;
+    padding-right: 24rpx;
+    width: 56rpx
+}
+
+.p-login .login-protocal .check-box wx-image {
+    height: 28rpx;
+    width: 28rpx
+}
+
+.p-login .login-protocal .tag {
+    color: #417be4
+}
+
+.p-login .global-btn {
+    margin: 50rpx auto 0
+}
+
+.p-login .global-btn.disabled {
+    opacity: .5
+}
+
+.p-login .buttom-area {
+    bottom: 0;
+    height: 758rpx;
+    left: 0;
+    position: absolute;
+    width: 750rpx;
+    z-index: -1
+}
+
+.p-login .buttom-area wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.p-login .switch-login {
+    color: #4482e5;
+    font-size: 26rpx;
+    margin-top: 50rpx;
+    text-align: center
+}
+
+.p-login .third-login {
+    margin-top: 72rpx
+}
+
+.p-login .third-login,.p-login .third-login .third-icon {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.p-login .third-login .third-icon {
+    background-color: #e8e8e8;
+    border-radius: 50%;
+    height: 72rpx;
+    padding: 2rpx;
+    width: 72rpx
+}
+
+.p-login .third-login .third-icon wx-image {
+    height: 34rpx;
+    width: 40rpx
+}
+
+.mask-authorize {
+    background-color: rgba(0,0,0,.6);
+    height: 100vh;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    z-index: 100
+}
+
+.mask-authorize .mask-content {
+    background-color: #fff;
+    border-radius: 16rpx;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    width: 500rpx
+}
+
+.mask-authorize .mask-content .title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    padding-top: 50rpx;
+    text-align: center
+}
+
+.mask-authorize .mask-content .info {
+    color: #333;
+    font-size: 26rpx;
+    margin: 40rpx auto 0;
+    width: 420rpx
+}
+
+.mask-authorize .mask-content .btns {
+    border-top: 1rpx solid #eee;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 40rpx
+}
+
+.mask-authorize .mask-content .btns .btn {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 700;
+    height: 100rpx;
+    line-height: 100rpx;
+    text-align: center;
+    width: 50%
+}
+
+.mask-authorize .mask-content .btns .btn.sure {
+    background-color: initial;
+    border-left: 1rpx solid #eee;
+    border-radius: 0;
+    box-shadow: none;
+    color: #dfae7c
+}
+
+.mask-authorize .mask-content .btns .btn.sure::after {
+    border: none
+}
+
+
+}

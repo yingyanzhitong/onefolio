@@ -1,0 +1,61 @@
+import { defineConfig, type UserConfigExport } from "@tarojs/cli";
+import {existsSync, readFileSync, writeFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {APP_NAME} from "../src/config/brand";
+
+// JSON项目文件不能直接引用常量，每次构建时只同步名称及公开描述。
+for (const filename of ["project.config.json", "project.private.config.json"]) {
+  const path = resolve(__dirname, "..", filename);
+  if (!existsSync(path)) continue;
+  const previous = readFileSync(path, "utf8"), project = JSON.parse(previous);
+  project.projectname = APP_NAME;
+  if (filename === "project.config.json") project.description = `${APP_NAME} · Taro 4 + React 18 + NutUI`;
+  const next = JSON.stringify(project, null, 2) + "\n";
+  if (next !== previous) writeFileSync(path, next);
+}
+
+const outputRoot = process.env.ONEFOLIO_WEAPP_OUTPUT_ROOT || "dist";
+const config: UserConfigExport = {
+  projectName: "yingji",
+  date: "2026-11-03",
+  designWidth: 750,
+  deviceRatio: { 640: 1.17, 750: 1, 828: 0.905 },
+  sourceRoot: "src",
+  outputRoot,
+  framework: "react",
+  compiler: { type: "webpack5", prebundle: { enable: false } },
+  defineConstants: {
+    "process.env.TARO_APP_VERSION": JSON.stringify(
+      JSON.parse(readFileSync(resolve(__dirname, "..", "package.json"), "utf8")).version,
+    ),
+    "process.env.TARO_APP_API_BASE_URL": JSON.stringify(
+      process.env.TARO_APP_API_BASE_URL ?? "http://43.142.59.122",
+    ),
+    "process.env.TARO_APP_LOCAL_API_BASE_URL": JSON.stringify(
+      process.env.TARO_APP_LOCAL_API_BASE_URL ??
+        (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8787" : ""),
+    ),
+  },
+  plugins: ["@tarojs/plugin-platform-weapp"],
+  copy: {
+    patterns: [
+      { from: "src/packages/schedule/assets", to: `${outputRoot}/packages/schedule/static` },
+      { from: "src/assets/original", to: `${outputRoot}/static`, ignore: ["**/reference/visitors-background.png"] },
+      { from: "src/assets/demo", to: `${outputRoot}/demo` },
+      { from: "src/packages/membership/assets", to: `${outputRoot}/packages/membership/static` },
+      { from: "src/packages/media/assets", to: `${outputRoot}/packages/media/static` },
+      { from: "src/packages/account/assets", to: `${outputRoot}/packages/account/static` },
+      { from: "src/packages/works/assets", to: `${outputRoot}/packages/works/static` },
+      { from: "src/packages/collaboration/assets", to: `${outputRoot}/packages/collaboration/static` },
+    ],
+    options: {},
+  },
+  mini: {
+    postcss: {
+      pxtransform: { enable: true },
+      url: { enable: false },
+      cssModules: { enable: false },
+    },
+  },
+};
+export default defineConfig(config);

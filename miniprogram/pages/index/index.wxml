@@ -1,0 +1,266 @@
+<view class="m-index">
+    <image class="header-bg" src="https://image.toshow.cc/fore-end/index-bg.png" style="{{'height:'+a}}"></image>
+    <view class="{{['m-index-header',f&&'is-scrolling']}}" style="{{'padding-top:'+g+';'+'height:'+h+';'+'padding-right:'+i}}">
+        <view bindtap="{{b}}" class="open-icon-wrap">
+            <image class="open-icon" src="/static/common/espa.png"></image>
+        </view>
+        <view bindtap="{{c}}" class="customer-warp">
+            <image class="customer" src="/static/customer.png"></image>
+        </view>
+        <view bindtap="{{e}}" class="open-app-btn">打开App<view class="open-app-dot" wx:if="{{d}}"></view>
+        </view>
+    </view>
+    <view class="m-index__header" style="{{j}}"></view>
+    <view class="user-info">
+        <view bindtap="{{t}}" class="user-baseinfo">
+            <view catchtap="{{m}}" class="m-avatar" wx:if="{{k}}">
+                <image class="avatar" mode="aspectFill" src="{{l}}"></image>
+            </view>
+            <view class="m-avatar" wx:else>
+                <image class="avatar" mode="aspectFill" src="https://image.toshow.cc/config/static/default-avatar.png"></image>
+            </view>
+            <view class="user-content">
+                <view class="name" wx:if="{{n}}">{{o}}</view>
+                <view class="name" wx:else>未登录</view>
+                <view catchtap="{{r}}" class="label">
+                    <vip-icon bind:__l="__l" uI="83826468-0" uP="{{p}}" wx:if="{{p}}"></vip-icon>{{q}}<image class="arrow-icon" src="/static/common/arrow-icon.png"></image>
+                </view>
+            </view>
+            <view class="user-index_entry">{{s}}<image src="/static/index/arraw-back.png"></image>
+            </view>
+        </view>
+        <view class="user-work">
+            <view bindtap="{{v}}" class="data-item">浏览量<image class="jump-icon" src="/static/common/jump-icon.png"></image>
+            </view>
+            <view bindtap="{{w}}" class="data-item">作品<image class="jump-icon" src="/static/common/jump-icon.png"></image>
+            </view>
+            <image bindtap="{{x}}" class="code-icon" src="/static/index/code-icon.png"></image>
+        </view>
+        <view class="my-btns" wx:if="{{y}}">
+            <view bindtap="{{z}}" class="my-index">我的主页</view>
+            <view bindtap="{{A}}" class="share-btn">
+                <image src="/static/share-icon__white.png"></image>
+                <label class="txt">分享主页</label>
+            </view>
+        </view>
+        <view bindtap="{{B}}" class="global-btn" wx:else>登录/注册</view>
+    </view>
+    <view bindtap="{{E}}" class="step-to" wx:if="{{C}}">
+        <image class="guide-img" src="{{D}}"></image>
+        <view class="step-txt">仅需3步，轻松打造品牌主页</view>
+        <image class="arrow-icon" src="/static/index/arraw-back.png"></image>
+    </view>
+    <view class="actions">
+        <view class="action-title">管理</view>
+        <view class="actions-wrap action-manage">
+            <view bindtap="{{F}}" class="action-item">
+                <image mode="heightFix" src="/static/index/edit.png"></image>
+                <label class="action-name">主页管理</label>
+            </view>
+            <view bindtap="{{G}}" class="action-item">
+                <image mode="heightFix" src="/static/index/work-show.png"></image>
+                <label class="action-name">作品管理</label>
+            </view>
+            <view bindtap="{{H}}" class="action-item">
+                <image mode="heightFix" src="/static/index/combo-icon.png"></image>
+                <label class="action-name">套餐管理</label>
+            </view>
+            <view bindtap="{{I}}" class="action-item">
+                <image mode="heightFix" src="/static/index/data.png"></image>
+                <label class="action-name">访客数据</label>
+            </view>
+            <view bindtap="{{J}}" class="action-item mgt30">
+                <image mode="heightFix" src="/static/index/schedule.png"></image>
+                <label class="action-name">档期管理</label>
+            </view>
+            <view bindtap="{{M}}" class="action-item mgt30">
+                <image mode="heightFix" src="/static/index/online-appoint.png"></image>
+                <label class="action-name">线上预约</label>
+                <view class="number" wx:if="{{K}}">{{L}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="actions">
+        <view class="action-title">工具</view>
+        <view class="actions-wrap action-manage">
+            <view bindtap="{{N}}" class="action-item">
+                <image mode="heightFix" src="/static/index/pc-tool.png"></image>
+                <label class="action-name">电脑端</label>
+            </view>
+            <view bindtap="{{O}}" class="action-item">
+                <image mode="heightFix" src="/static/index/xcx17.png"></image>
+                <label class="action-name" style="text-align:center">专属小程序</label>
+            </view>
+            <view bindtap="{{P}}" class="action-item">
+                <image mode="heightFix" src="https://vhome-test-1304556156.cos.ap-nanjing.myqcloud.com/1/homeCover/1719929694_5lOlYHLNuvxj07feba23c125137a4b270e3e3fc19703.png"></image>
+                <label class="action-name">在线选片</label>
+            </view>
+            <view bindtap="{{Q}}" class="action-item">
+                <image mode="heightFix" src="/static/index/wx-admin.png"></image>
+                <label class="action-name">微信提醒</label>
+            </view>
+            <view bindtap="{{R}}" class="action-item mgt30">
+                <image mode="heightFix" src="https://image.toshow.cc/config/static/common/uni-num.png"></image>
+                <label class="action-name">关联公众号</label>
+            </view>
+            <view bindtap="{{S}}" class="action-item mgt30">
+                <image mode="heightFix" src="/static/index/more-people.png"></image>
+                <label class="action-name">多人管理</label>
+            </view>
+            <view bindtap="{{T}}" class="action-item mgt30">
+                <image mode="heightFix" src="/static/index/date.png"></image>
+                <label class="action-name">摄影日历</label>
+            </view>
+        </view>
+    </view>
+    <view bindtap="{{V}}" class="m-module" wx:if="{{U}}">
+        <image class="guide-icon" src="https://image.toshow.cc/config/static/index/share-icon.png"></image>
+        <label class="info">推荐好友</label>
+        <label class="send-vip">得会员</label>
+        <image class="arrow" src="/static/index/arraw-back.png"></image>
+    </view>
+    <view class="m-recomm">
+        <view class="m-recomm__title">用户案例<view bindtap="{{W}}" class="view-more">查看更多<image src="/static/index/arraw-back.png"></image>
+            </view>
+        </view>
+        <scroll-view scrollX class="m-recomm__items">
+            <view bindtap="{{item.e}}" class="m-recomm__item" wx:for="{{X}}" wx:key="d">
+                <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                <view class="name">
+                    <view class="text">{{item.c}}</view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>
+<view bindtap="{{aa}}" class="video-play" wx:if="{{Y}}">
+    <view class="video-player">
+        <video-player bind:__l="__l" uI="83826468-2" uP="{{Z}}" wx:if="{{Z}}"></video-player>
+    </view>
+</view>
+<view class="add-mini" style="{{'top:'+ae}}" wx:if="{{ab}}">
+    <view class="add-info">点击···，添加到我的小程序↑</view>
+    <label catchtap="{{ac}}" class="act act-right">我知道了</label>
+    <label catchtap="{{ad}}" class="act">不再提醒</label>
+</view>
+<popup bind:__l="__l" bindupdateVisible="{{af}}" uI="83826468-3" uP="{{ag}}" uS="{{['d']}}" wx:if="{{ag}}">
+    <left-content bind:__l="__l" uI="83826468-4,83826468-3"></left-content>
+</popup>
+<view class="mask-popup" wx:if="{{ah}}">
+    <view class="popup-body pay-success">
+        <view class="success-txt">{{ai}}</view>
+        <view class="success-info">{{aj}}</view>
+        <view class="success-btns">
+            <view bindtap="{{ak}}" class="btn-item toindex">立即续费</view>
+        </view>
+        <image bindtap="{{al}}" class="close-icon" src="/static/common/close-white.png"></image>
+    </view>
+</view>
+<view class="mask-popup" wx:if="{{am}}">
+    <view class="popup-body pay-success">
+        <view class="success-txt">{{an}}</view>
+        <view class="success-info">{{ao}}</view>
+        <view class="success-btns">
+            <view bindtap="{{ap}}" class="btn-item know">不再提醒</view>
+            <view bindtap="{{aq}}" class="btn-item toindex">立即续费</view>
+        </view>
+        <image bindtap="{{ar}}" class="close-icon" src="/static/common/close-white.png"></image>
+    </view>
+</view>
+<view class="new-guide" wx:if="{{as}}">
+    <image bindtap="{{aw}}" class="guide-1" src="https://image.toshow.cc/qiniu/v_home/1/homeCover/9ea52732360946c29c89e42a0dfc620c.png" style="{{'top:'+av}}" wx:if="{{at}}"></image>
+    <image bindtap="{{az}}" class="guide-2" src="https://image.toshow.cc/qiniu/v_home/1/homeCover/0f9d5b77da4048b58e5addccf85c8a6f.png" style="{{'top:'+ay}}" wx:if="{{ax}}"></image>
+    <image bindtap="{{aC}}" class="guide-3" src="https://image.toshow.cc/qiniu/v_home/1/homeCover/805d0620f637471fa5815c84b4c88106.png" style="{{'top:'+aB}}" wx:if="{{aA}}"></image>
+</view>
+<popup bind:__l="__l" bindupdateVisible="{{aE}}" uI="83826468-5" uP="{{aF}}" uS="{{['d']}}" wx:if="{{aF}}">
+    <pc-guide bind:__l="__l" bindclose="{{aD}}" uI="83826468-6,83826468-5"></pc-guide>
+</popup>
+<popup bind:__l="__l" bindclose="{{aJ}}" bindupdateVisible="{{aK}}" uI="83826468-7" uP="{{aL}}" uS="{{['d']}}" wx:if="{{aG}}">
+    <view class="gift-wrapper">
+        <view class="gift-title">邀好友，得会员</view>
+        <image class="gift-img" src="https://image.toshow.cc/1/homeCover/1706256066_XwjCAXuwixTu6e9052fcf0d8fb658e7aa48133792183.png"></image>
+        <view catchtap="{{aH}}" class="gift-btn">查看详情</view>
+    </view>
+    <image catchtap="{{aI}}" class="close-icon__gift" src="/static/common/close-white.png"></image>
+</popup>
+<view bindtap="{{aU}}" class="show-share" wx:if="{{aM}}">
+    <view catchtap="{{aT}}" class="content">
+        <view class="logo">
+            <image class="logoimg" src="https://image.toshow.cc/fore-end/xcx9.png" wx:if="{{aN}}"></image>
+            <image class="logoimg" src="{{aO}}" wx:else></image>{{aP}}</view>
+        <view class="title">{{aQ}}</view>
+        <view class="img">
+            <view class="share-mask">
+                <view bindtap="{{aR}}" class="reset-cover">更换封面</view>
+            </view>
+            <view class="showimg">
+                <sg-image bind:__l="__l" uI="83826468-8" uP="{{aS}}" wx:if="{{aS}}"></sg-image>
+            </view>
+        </view>
+        <view class="line"></view>
+        <view class="bot">
+            <image class="logoimg" mode="aspectFit" src="/static/index/xcx19.png"></image>小程序</view>
+    </view>
+</view>
+<view class="{{bd}}" wx:if="{{aV}}">
+    <view class="top">
+        <view class="type">
+            <u-subsection bind:__l="__l" bindchange="{{aW}}" uI="83826468-9" uP="{{aX}}" wx:if="{{aX}}"></u-subsection>
+        </view>
+    </view>
+    <view class="types">
+        <view bindtap="{{aZ}}" class="box" wx:if="{{aY}}">
+            <view class="btnbox">
+                <button class="icon" style="opacity:0"></button>
+                <view class="subbtn">
+                    <image class="iconimg2" src="/static/index/xcx20.png"></image>
+                </view>
+            </view>
+            <view class="text">分享好友</view>
+        </view>
+        <view class="box" wx:else>
+            <view class="btnbox">
+                <button class="icon" data-type="show" openType="share" style="opacity:0">分享</button>
+                <view class="subbtn">
+                    <image class="iconimg2" src="/static/index/xcx20.png"></image>
+                </view>
+            </view>
+            <view class="text">分享好友</view>
+        </view>
+        <view catchtap="{{ba}}" class="box">
+            <view class="icon">
+                <image class="iconimg" src="/static/index/xcx23.png"></image>
+            </view>
+            <view class="text">小程序码</view>
+        </view>
+        <view catchtap="{{bb}}" class="box">
+            <view class="icon">
+                <image class="iconimg" src="/static/common/timeline.png"></image>
+            </view>
+            <view class="text">朋友圈海报</view>
+        </view>
+    </view>
+    <view class="line"></view>
+    <view catchtap="{{bc}}" class="bot">取消</view>
+</view>
+<view class="show-tip" wx:if="{{be}}">
+    <view class="content">
+        <image bindtap="{{bf}}" class="market-img" mode="widthFix" src="{{bg}}"></image>
+    </view>
+    <view class="bot-close">
+        <image bindtap="{{bh}}" class="close" src="/static/msg/close.png"></image>
+    </view>
+</view>
+<custom-tabbar bind:__l="__l" uI="83826468-10" uP="{{bj}}" wx:if="{{bi}}"></custom-tabbar>
+<popup bind:__l="__l" bindclose="{{bm}}" bindupdateVisible="{{bn}}" class="newinfo-dialog" uI="83826468-11" uP="{{bo}}" uS="{{['d']}}" wx:if="{{bk}}">
+    <view class="newinfo-body">
+        <view class="newinfo-title">新功能介绍</view>
+        <view class="item-title">新增【作品水印】功能</view>
+        <view class="item-content">进入主页管理-作品展示-作品水印，可开启作品水印</view>
+        <view bindtap="{{bl}}" class="newinfo-btn">知道了</view>
+    </view>
+</popup>
+<popup bind:__l="__l" bindclose="{{br}}" bindupdateVisible="{{bs}}" uI="83826468-12" uP="{{bt}}" uS="{{['d']}}" wx:if="{{bp}}">
+    <image class="download-wrapper" showMenuByLongpress="{{true}}" src="https://vhome-test-1304556156.cos.ap-nanjing.myqcloud.com/120/opusPic/1768876213991_UXxTN0q3ZO344cb4f7a7eded1ff83c288cd82efc593e.jpg"></image>
+    <image catchtap="{{bq}}" class="close-icon__download" src="/static/common/close-white.png"></image>
+</popup>

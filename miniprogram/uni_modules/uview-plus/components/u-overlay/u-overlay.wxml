@@ -1,0 +1,3 @@
+<u-transition bind:__l="__l" bindclick="{{a}}" class="data-v-292a19ea" uI="292a19ea-0" uP="{{b}}" uS="{{['d']}}" wx:if="{{b}}">
+    <slot></slot>
+</u-transition>

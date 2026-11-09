@@ -1,0 +1,20 @@
+<view class="{{['horitical-wrap','data-v-687c1a10',w&&'has-border']}}">
+    <view bindtap="{{t}}" class="horitical-item data-v-687c1a10">
+        <label class="{{['horitical-item__left','data-v-687c1a10',h&&'required']}}" wx:if="{{a}}">
+            <image class="icon data-v-687c1a10" mode="widthFix" src="{{c}}" wx:if="{{b}}"></image>{{d}}<label class="data-v-687c1a10" style="color:#dfad63" wx:if="{{e}}">（审核中 1-2天）</label>
+            <label class="data-v-687c1a10" style="color:#f44336" wx:if="{{f}}">（审核失败）</label>
+            <label class="data-v-687c1a10" style="color:#4caf50" wx:if="{{g}}">（审核成功）</label>
+        </label>
+        <slot name="left" wx:else></slot>
+        <view class="horitical-item__right data-v-687c1a10">
+            <input bindinput="{{n}}" class="input data-v-687c1a10" disabled="{{l}}" maxlength="{{q}}" placeholder="{{k}}" placeholderStyle="color: #999" style="{{'text-align:'+o+';'+'color:'+p}}" type="{{j}}" value="{{m}}" wx:if="{{i}}"></input>
+            <slot name="right"></slot>
+            <slot name="btn"></slot>
+            <image class="{{['jump-icon','data-v-687c1a10',s&&'isOpen']}}" src="/static/common/jump-icon.png" wx:if="{{r}}"></image>
+            <view class="jump-icon data-v-687c1a10" wx:else></view>
+        </view>
+    </view>
+    <view class="horitical-item__introduce data-v-687c1a10" wx:if="{{v}}">
+        <slot name="introduce"></slot>
+    </view>
+</view>

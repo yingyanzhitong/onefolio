@@ -1,0 +1,183 @@
+page {
+    background-color: #f5f5f5
+}
+
+.logo-wrap {
+    border-radius: 50%;
+    height: 70PX;
+    margin: 27PX auto 20PX;
+    overflow: hidden;
+    position: relative;
+    width: 70PX
+}
+
+.logo-wrap .logo {
+    border-radius: 50%;
+    height: 100%;
+    width: 100%
+}
+
+.logo-wrap .replace-icon {
+    background-color: rgba(0,0,0,.3);
+    bottom: 0;
+    color: #fff;
+    font-size: 11PX;
+    left: 0;
+    padding: 2PX 0;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}
+
+.p-indexinfo {
+    padding-bottom: 48rpx
+}
+
+.p-indexinfo .m-header {
+    background-color: #f5f5f5!important
+}
+
+.p-indexinfo .logo-content {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    height: 208rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 0 20rpx 0 28rpx;
+    width: 100%
+}
+
+.p-indexinfo .logo-content__left .brand-txt {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 600
+}
+
+.p-indexinfo .logo-content__left .brand-label {
+    color: #999;
+    font-size: 26rpx;
+    margin-top: 26rpx
+}
+
+.p-indexinfo .logo-content__right {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex
+}
+
+.p-indexinfo .logo-content__right .logo {
+    border-radius: 50%;
+    height: 130rpx;
+    width: 130rpx
+}
+
+.p-indexinfo .logo-content__right .jump-icon {
+    height: 32rpx;
+    margin-left: 16rpx;
+    width: 32rpx
+}
+
+.p-indexinfo .split-space {
+    height: 20rpx;
+    width: 100%
+}
+
+.p-indexinfo .area-wrap {
+    color: #333;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 26rpx;
+    min-width: 0;
+    width: auto
+}
+
+.p-indexinfo .field-value-wrap {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 0 0 492rpx;
+    flex: 0 0 492rpx;
+    overflow: hidden;
+    width: 492rpx
+}
+
+.p-indexinfo .clear-icon {
+    -webkit-flex: 0 0 28rpx;
+    flex: 0 0 28rpx;
+    height: 28rpx;
+    margin-left: 18rpx;
+    width: 28rpx
+}
+
+.p-indexinfo .section-title {
+    color: #999;
+    font-size: 30rpx;
+    line-height: 1;
+    margin: 20rpx 30rpx
+}
+
+.p-indexinfo .area-placeholder {
+    color: #999
+}
+
+.p-indexinfo .area-placeholder,.p-indexinfo .area-value {
+    display: block;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 26rpx;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: auto
+}
+
+.p-indexinfo .area-value {
+    color: #333
+}
+
+.p-indexinfo .placeholder-area {
+    color: #999;
+    display: block;
+    font-size: 26rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.p-indexinfo .placeholder-area.has-value {
+    color: #333
+}
+
+.p-indexinfo .social-icons-wrap {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 1;
+    flex: 1;
+    gap: 20rpx;
+    padding-left: 48rpx
+}
+
+.p-indexinfo .social-placeholder {
+    color: #999;
+    font-size: 26rpx;
+    white-space: nowrap
+}
+
+.p-indexinfo .social-icon-item {
+    border-radius: 50%;
+    height: 56rpx;
+    width: 56rpx
+}
+
+
+.p-indexinfo {background:#f5f5f5; min-height:100vh;} .p-indexinfo .brand-header {background:#f5f5f5;}

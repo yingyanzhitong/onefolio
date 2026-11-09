@@ -1,0 +1,3800 @@
+{
+  "version": 1,
+  "date": "2026-11-04",
+  "status": "not_accepted",
+  "objective": "保留Taro 4＋React 18＋NutUI及现有后端路线，将片刻留光按原版图秀主页的真实界面逐页、逐模板一比一复刻，并提供可复核的截图和操作证据。",
+  "decisionSource": "用户明确要求一比一复刻，并授权代理自行制定目标和验收标准。",
+  "scope": "当前有效47项功能，工具6项暂缓；优先主页管理、作品管理、上传内容、分享个人主页及游客浏览。仍登记原版112条业务和10条插件路由，但暂缓能力不纳入本次验收分母。仅后台微信开发工具，无需实机。",
+  "reference": {
+    "file": "evidence/visual-reference/original-home.jpg",
+    "source": "Mac微信中的原版图秀主页，当前显示叶净意VISION访客首页",
+    "imagePixels": [
+      828,
+      1560
+    ],
+    "templateId": "从布局与源码推断为3，待数据核验"
+  },
+  "criteria": [
+    {
+      "id": "V01",
+      "item": "页面覆盖",
+      "standard": "10套模板全部还原，管理与访客主流程完整；原版可见入口100%登记，缺失页、占位页不得标为完成。",
+      "evidence": "原版路由→新版路由映射及逐项覆盖表。"
+    },
+    {
+      "id": "V02",
+      "item": "布局与字体",
+      "standard": "同窗口、同内容、同滚动位置对比，区块顺序、宽高、对齐、留白、导航、图片裁剪一致。关键区块边界误差≤2 CSS px，字号误差≤1 CSS px，字重与换行一致。",
+      "evidence": "配对截图及关键区块测量。"
+    },
+    {
+      "id": "V03",
+      "item": "颜色与素材",
+      "standard": "采用原版素材与样式值，纯色色值每通道误差≤3；不使用默认NutUI外观替代原版，不自创卡片、标题或图标。对照截图使用相同图片和文字。",
+      "evidence": "素材来源、样式值和截图对照。"
+    },
+    {
+      "id": "V04",
+      "item": "截图相似度",
+      "standard": "对齐后业务区域SSIM≥0.99，颜色差阈值12/255下差异像素占比≤1%；人工复核无明显错位。仅允许显式遮罩系统时钟、系统胶囊及字体抗锯齿边缘，禁止遮罩业务内容。达不到同内容条件则记为未验收。",
+      "evidence": "原始截图、遮罩范围、计算参数、结果与差异记录。"
+    },
+    {
+      "id": "V05",
+      "item": "交互与状态",
+      "standard": "按钮、菜单、分类切换、返回、弹层与原版行为一致；覆盖加载、空数据、失败、登录/未登录状态。调试口令、云厂商信息、模板联调工作台不进入正常用户页面。",
+      "evidence": "主流程操作记录和关键状态截图。"
+    },
+    {
+      "id": "V06",
+      "item": "真实媒体闭环",
+      "standard": "在微信开发工具内实际选图和MP4、直传真实COS、发布，再进入列表/详情可查看；视频有可见画面与播放进度。退出撤销服务端会话。",
+      "evidence": "微信内操作截图、API/COS核对；Node HTTP测试仅作补充。"
+    },
+    {
+      "id": "V07",
+      "item": "多尺寸与运行质量",
+      "standard": "以原版当前窗口为主基准，另检查375、390、414 CSS px宽度；无横向溢出、遮挡、重叠或截断。编译通过，模拟器无未处理异常、业务请求错误及组件模板缺失警告。缺少原版基准的尺寸只标兼容检查。",
+      "evidence": "各尺寸截图、编译结果和运行日志。"
+    },
+    {
+      "id": "V08",
+      "item": "证据完整",
+      "standard": "每个验收页面/模板有原版截图、新版截图、同数据说明及差异记录；长页覆盖首屏、中段、底部，重要弹层另存。禁止用HTML重绘、设计稿、接口JSON或工具首页替代实际小程序截图。",
+      "evidence": "可打开的对照报告和未修改的原始图片。"
+    },
+    {
+      "id": "V09",
+      "item": "工程与操作约束",
+      "standard": "只编译微信小程序；腾讯轻量双Fastify/Pino Docker容器＋Cloudflare D1＋腾讯COS，CDN待备案。开发工具后台运行，不置顶；只用官方CLI/SDK，不使用wechatide/MCP/cli agent。不提交或推送Git，本轮不要求手机。",
+      "evidence": "工程配置、执行记录和限制清单。"
+    }
+  ],
+  "workItems": [
+    {
+      "id": "T1",
+      "task": "原版逐页取证、页面/状态清单与同内容基准",
+      "status": "pending"
+    },
+    {
+      "id": "T2",
+      "task": "恢复正常入口和管理/访客流程，隔离调试界面",
+      "status": "in_progress"
+    },
+    {
+      "id": "T3",
+      "task": "逐模板及共用组件还原样式布局",
+      "status": "pending"
+    },
+    {
+      "id": "T4",
+      "task": "列表、详情、关于、上传及交互状态还原",
+      "status": "pending"
+    },
+    {
+      "id": "T5",
+      "task": "微信模拟器操作、真实COS媒体闭环与运行问题修复",
+      "status": "pending"
+    },
+    {
+      "id": "T6",
+      "task": "截图差异测量、多尺寸回归和最终验收报告",
+      "status": "pending"
+    }
+  ],
+  "knownGaps": [
+    {
+      "id": "D01",
+      "priority": "P0",
+      "finding": "已将联调面板移至debug，正常首页移植原版工作台；管理入口仍不完整。",
+      "status": "partial"
+    },
+    {
+      "id": "D02",
+      "priority": "P0",
+      "finding": "已取得10套公开案例只读快照，并用还原代码与Taro新版配对采集；轮播/视频同帧、长页超差及原生微信同内容基准仍待完成。",
+      "status": "partial"
+    },
+    {
+      "id": "D03",
+      "priority": "P0",
+      "finding": "模板3已替换为原版Works Exhibition图片，仍需整页视觉验收。",
+      "status": "fixed_pending_acceptance"
+    },
+    {
+      "id": "D04",
+      "priority": "P0",
+      "finding": "导航高度、标题中心定位、浮动我的尺寸与收起行为已恢复；返回行为和底部导航细节待校准。",
+      "status": "partial"
+    },
+    {
+      "id": "D05",
+      "priority": "P1",
+      "finding": "112条业务路由中97条已有真实实现，15条仍缺业务源码。另10条插件路由。恢复源码不代表已迁移或验收。"
+    },
+    {
+      "id": "D06",
+      "priority": "P0",
+      "finding": "品牌介绍管理与图文编辑5组恢复代码配对达标，12项本机UI检查通过；真实MP4选择返回chooseVideo:fail [object Event]。访客文章详情源码缺失，现仅完成阅读功能接通。",
+      "status": "partial"
+    },
+    "作品详情已完成14组显式QA静态配对及真实COS静音视频可见进度，原版线上窗口读取仍超时；密码、水印、作品管理发布UI、混合视频、视频号及多尺寸继续未验收。",
+    "新手引导和分类显示设置新增2页、14项实际操作通过，9组配对8组达标。第二步GIF帧不同、原版线上、真实完成度显隐、分类编辑及素材自有COS/CDN迁移继续未验收，最终控制台2条Timeout未归因。",
+    "多人管理新增1页，3组恢复代码静态配对达标，其中2组前置菜单选择已模拟。真实原生点击测试失败，9项补充为模拟选择检查。会员升级、密码设置、App文章、正式分享及原版线上继续未验收。",
+    "用户案例新增1页及工作台横栏，9类43项公开目录、本机14项实际操作和3组恢复代码配对达标。43份本机只读主页快照中26份仅含前100条作品，原版线上、全内容、多尺寸、素材自有归档和正式分享继续未验收。",
+    "公众号新增2页与3条兼容入口，13项实际操作及4组恢复代码静态配对通过，游客与另一账号均能打开路径指定主页。说明图和备用网址仍为原版，正式公众号绑定、会员开通、原版线上、多尺寸及警告归因继续未验收。",
+    "作品列表新增独立分享页：17组本机QA配对达标、145项关键边界一致、12项UI检查通过；原版线上与独立旧页可见入口／冷启动未验证。恢复副本两份作品页修正body→page反编译残留并留存原始证据。当前0错误66警告、package.json编辑器1问题未归因；整款仍未验收。",
+    "普通作品页补齐源码三类主题覆盖，10个模板×4状态共40组本机QA配对达标、356项边界一致；不等于10套完整首页或原版线上通过。根目录切换及恢复曾发生rawPath／ReactiveCache错误，已保留故障并观察到官方后台编译后工作台恢复；当前0错误4警告，完整归因待完成。缓存4包哈希未变，44条缺源码业务路由仍未补齐。",
+    "2026-11-05主流程24项UI通过、4组静态配对达标；已补齐作品密码UI及后端，完整分类/媒体编辑/排序/权限组合仍未完成。"
+  ],
+  "completionRule": "全部条件满足、覆盖清单无未处置项、主流程可操作、截图差异达标才标记通过；当前未通过，不自动放宽阈值。",
+  "implementationProgress": {
+    "status": "not_accepted",
+    "workbench": "Original dashboard structure and styles imported; management actions incomplete.",
+    "debugRoute": "packages/account/debug",
+    "template3": "Original decorative title restored.",
+    "navigation": "Title uses menu center; template 3/4 bordered navigation, safe-area formula and active icons now follow source. Source and migrated contact popup open/close verified; visual metrics still pending refresh.",
+    "runtimeCapture": "evidence/taro-migration/runtime-capture.json",
+    "screenshots": 15,
+    "sameDataComparison": "Template 3 contact data and component geometry match; whole-page animation frames and other pages remain incomplete.",
+    "templateNames": "Verified all 10 names and cover ratios against original public template configuration.",
+    "template3Reference": "DIO美妆公开案例与还原代码在390×844模拟器运行并采集6张成对截图；不是线上微信实拍。",
+    "floatingPersonal": "Original view, dimensions and scroll-collapse behavior restored; about destination still awaits exact reproduction.",
+    "pairedCapture": "evidence/visual-reference/template3-paired-capture.json",
+    "pairedReport": "reports/2026-11-03/模板3_还原代码与新版对照.html",
+    "geometry": "Cover 390×390 at (0,91), title 390×18 at (0,533), categories 390×1348 at (0,593); both sides equal.",
+    "contact": "Original cover background, comma-separated phones, region formatting, member-status footer visibility and popup layout restored. Public case contact data now matches in local fixture.",
+    "contactCapture": "evidence/visual-reference/contact-capture.json",
+    "contactComparison": {
+      "file": "evidence/visual-reference/contact-comparison.json",
+      "scope": "contact component only",
+      "ssim": 0.9884757375210527,
+      "changedRatio": 0.021080849778493758,
+      "accepted": false
+    },
+    "contactPopup": "Source and Taro popup both 390×297 CSS px at (0,547); open and close passed in official simulator.",
+    "about": {
+      "status": "partial",
+      "report": "reports/2026-11-03/关于页_还原代码与新版对照.html",
+      "capture": "evidence/visual-reference/about-capture.json",
+      "screenshots": 8,
+      "topFrameSSIM": 1,
+      "topFrameChangedRatio": 0,
+      "geometryMatches": true,
+      "wholePageAccepted": false,
+      "remaining": "品牌介绍详情分包源码缺失；其他主题与异常状态未验收。"
+    },
+    "works": {
+      "status": "partial",
+      "capture": "evidence/visual-reference/works-capture.json",
+      "report": "reports/2026-11-03/作品列表_还原代码与新版对照.html",
+      "screenshots": 8,
+      "geometryMatches": true,
+      "topFrameSSIM": 0.9999999863489599,
+      "topFrameChangedRatio": 0,
+      "initialItems": 15,
+      "loadedItems": 21,
+      "filteredItems": 6,
+      "galleryEntryMatchesCategory": true,
+      "productionLoginVerified": false,
+      "wholePageAccepted": false,
+      "remaining": "搜索、点赞、个人账号及正式访客鉴权；其他布局/主题/异常状态；原生微信同内容实拍。"
+    },
+    "currentProjectRoot": "/Users/bigo/Desktop/workplace/onefolio",
+    "templateMatrix": {
+      "status": "partial",
+      "capture": "evidence/visual-reference/template-matrix-capture.json",
+      "report": "reports/2026-11-03/10套首页模板_还原代码与新版对照.html",
+      "templateScreenshots": 60,
+      "menuScreenshots": 8,
+      "referenceType": "restored-code-local-fixture",
+      "productionScreenshot": false,
+      "wholeAppAccepted": false
+    },
+    "template8Menu": {
+      "capture": "evidence/visual-reference/menu8-capture.json",
+      "comparison": "evidence/visual-reference/menu8-comparison.json",
+      "geometryMatches": true,
+      "categoryCounts": [
+        7,
+        0,
+        7
+      ],
+      "destinationCategory": "中式婚礼",
+      "filteredItems": 10,
+      "wholeTemplateAccepted": false
+    },
+    "functionalAudit": {
+      "ledger": "docs/feature-parity-ledger.json",
+      "featureGroups": 53,
+      "declaredRoutes": 122,
+      "additionalStaticRoutes": 0,
+      "status": "in_progress",
+      "allFeaturesAccepted": false,
+      "resolvedPluginReferences": 4,
+      "dynamicRoutePrefixes": 1
+    },
+    "services": {
+      "status": "partial",
+      "report": "reports/2026-11-03/套餐列表_还原代码与新版对照.html",
+      "capture": "evidence/visual-reference/services-capture.json",
+      "comparison": "evidence/visual-reference/services-comparison.json",
+      "screenshots": 18,
+      "cases": [
+        "light-list-via-tab",
+        "dark-list-via-drawer",
+        "direct-empty-state"
+      ],
+      "framesMeetingVisualThresholds": 9,
+      "wholeFeatureAccepted": false,
+      "remaining": "详情、搜索、非空分类、10项以上分页、预约、访客身份及原生微信同内容实测"
+    },
+    "cosUI": {
+      "file": "evidence/visual-reference/cos-ui-flow.json",
+      "status": "pending-native-file-selection",
+      "normalUploadEntryVerified": false,
+      "realWechatSelectionVerified": false,
+      "systemLocked": true,
+      "lastNativeState": "Mac locked; automatic unlock failed; manual unlock required"
+    },
+    "workbenchDrawer": {
+      "status": "isolated-build-passed-target-runtime-pending",
+      "note": "隔离副本已通过构建和官方编译；当前模拟器保留选图回调，未重新载入。"
+    },
+    "videoCover": {
+      "validation": "evidence/visual-reference/video-cover-validation.json",
+      "backendTestsPassed": 9,
+      "mockCOSOnly": true,
+      "frontEndTypesPassed": true,
+      "frontEndRuntimeVerified": false,
+      "realCOSVideoCoverVerified": false,
+      "frontEndIsolatedBuildPassed": true
+    },
+    "adminEntries": {
+      "status": "isolated-build-passed-target-runtime-pending",
+      "sourceCapture": "evidence/visual-reference/admin-entry-capture.json",
+      "sourceOnlyScreenshots": 3,
+      "restoredGuestDrawerOpenClose": true,
+      "sourceWorkbenchTabReturnFailed": true,
+      "newMessageRoute": "pages/messages/index",
+      "targetRuntimeVerified": false,
+      "remaining": "正常微信登录、通知数据与详情、会员中心、创建作品和主页管理目标分包、原生微信同状态对照",
+      "messageAuthenticatedWelcomeBranch": "source-restored; no message history or unread-count API"
+    },
+    "isolatedBuild": {
+      "validation": "evidence/visual-reference/isolated-build-validation.json",
+      "compiledBytes": 1758175,
+      "pages": 9,
+      "officialCompilerPassed": true,
+      "cssOrderWarnings": false,
+      "targetDistUnchanged": true,
+      "targetRuntimeVerified": false,
+      "typecheckPassed": true
+    },
+    "workLayouts": {
+      "validation": "evidence/visual-reference/work-layout-validation.json",
+      "originalJavaScriptOracleTests": 5,
+      "passed": 5,
+      "nativeGeometryStubbed": true,
+      "targetRuntimeVerified": false,
+      "remaining": "实际瀑布流图高/文字测量、滚动追加、分类切换和布局0至4逐帧配对"
+    },
+    "template8Scroll": {
+      "status": "source-fixed-isolated-build-passed-not-runtime-verified",
+      "changes": [
+        "Restore original page-meta overflow:hidden",
+        "Hide extra scroll indicator on migrated internal scroll view"
+      ],
+      "previousFailedComparisonRetained": true
+    },
+    "categoryDetail": {
+      "migration": "evidence/visual-reference/category-source-migration.json",
+      "route": "pages/category/index",
+      "status": "isolated-build-passed-target-runtime-pending",
+      "actualScreenshotCount": 0,
+      "wholeFeatureAccepted": false,
+      "remaining": "原版界面、子分类正向数据、会员权限、远端总数、分享/返回、私密访问及点赞"
+    },
+    "codeOnlyPhase": {
+      "file": "evidence/visual-reference/code-phase-implementation.json",
+      "backendTestsPassed": 12,
+      "clientTestsPassed": 8,
+      "nativeScreenshotsAdded": 0,
+      "runtimeScreenshotsPredateCurrentSource": true,
+      "status": "source-and-isolated-checks-passed-native-acceptance-pending",
+      "userDirective": "先做代码功能与样式布局一比一复刻，原生操作验收后续继续"
+    },
+    "visitors": {
+      "route": "pages/visitors/index",
+      "status": "source-and-backend-implemented-isolated-checks-passed",
+      "scope": "anonymous home views only",
+      "originalNativeVerified": false,
+      "targetNativeVerified": false
+    },
+    "homeVideoSection": {
+      "status": "source-restored-isolated-build-passed",
+      "posterField": "videoPoster",
+      "height": "426rpx",
+      "nativePlaybackVerified": false
+    },
+    "templatePicker": {
+      "status": "local-static-visual-gate-passed-full-acceptance-pending",
+      "route": "pages/templates/index",
+      "catalogOrder": [
+        2,
+        1,
+        3,
+        5,
+        8,
+        4,
+        6,
+        7,
+        9,
+        10
+      ],
+      "source": "evidence/visual-reference/2026-11-04/template-picker-source.json",
+      "userRejectedPreviousLayout": true,
+      "wholeFeatureAccepted": false,
+      "remaining": "正常主页管理入口、原版线上同账号操作、多尺寸及异常状态；原版公开预览素材与本机案例需要生产归档",
+      "localStaticVisualGatePassed": true,
+      "pairedFrames": 4,
+      "keyGeometryMaxError": 0,
+      "minSSIM": 0.9980671966287389,
+      "maxChangedPixelRatio": 0.001394490413360375,
+      "report": "reports/2026-11-04/主页模板选择页对照.html",
+      "functionalSteps": [
+        {
+          "action": "select-template-10",
+          "selectedOnly": true
+        },
+        {
+          "action": "apply-template-10",
+          "currentLabel": "使用中(预览)"
+        },
+        {
+          "action": "view-case",
+          "route": "pages/portfolio/index",
+          "home": "reference-3"
+        },
+        {
+          "action": "preview-own-home",
+          "route": "pages/portfolio/index",
+          "home": "demo",
+          "template": "3"
+        }
+      ]
+    },
+    "sourceRecovery20261104": {
+      "businessRoutes": 112,
+      "recoveredBusinessRoutes": 68,
+      "missingBusinessRoutes": 44,
+      "plugins": 10,
+      "evidence": "evidence/visual-reference/2026-11-04/admin-package-recovery.json",
+      "personalRecoveryEvidence": "evidence/visual-reference/2026-11-04/personal-package-recovery.json"
+    },
+    "cosImage20261104": {
+      "nativeSelection": true,
+      "normalUploadEntry": false,
+      "usedBytesBefore": 46212,
+      "usedBytesAfter": 46496,
+      "workCountBefore": 4,
+      "workCountAfter": 5,
+      "cdnConnected": false,
+      "videoSelection": "chooseMedia returns empty, chooseVideo fails with [object Event], no video published",
+      "evidence": "evidence/visual-reference/2026-11-04/cos-image-upload-result.json"
+    },
+    "accountCompatibility": {
+      "updatedAt": "2026-11-04T16:12:11.502076+00:00",
+      "status": "partial_not_accepted",
+      "sourcePages": 4,
+      "sourceFilesUnchanged": 20,
+      "targetPackage": "packages/account",
+      "pairedFrames": 10,
+      "pixelAndGeometryPassed": 10,
+      "sameStatePassed": 8,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "wholeFeatureAccepted": false,
+      "productionCompared": false,
+      "uiSteps": {
+        "normalLoginEntry": 8,
+        "passwordAndMedia": 4,
+        "finalSaveHistory": 3
+      },
+      "backendTestsPassed": 54,
+      "clientLogicTestsPassed": 5,
+      "regressionSteps": {
+        "sharedHome": 14,
+        "serviceManagement": 9,
+        "visitorPersonal": 10
+      },
+      "media": {
+        "realCosUploads": 3,
+        "bytesEach": 284,
+        "qaUsedBytes": 852,
+        "reservedBytes": 0,
+        "devtoolsAvatar": "chooseImage",
+        "deviceChooseAvatarVerified": false
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 80,
+        "allWarningsClassified": false,
+        "accepted": false
+      },
+      "gaps": [
+        "原版线上和真机",
+        "密码隐藏状态基准",
+        "短信注册和验证码发送",
+        "正式微信手机号授权与绑定",
+        "密码设置找回和账号管理退出入口",
+        "正式协议",
+        "生产Cloudflare CPU和免费套餐适用性",
+        "多尺寸"
+      ],
+      "report": "reports/2026-11-05/账号登录与基本资料联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-04/account-paired-comparison.json",
+        "evidence/visual-reference/2026-11-04/account-open-runtime.json",
+        "evidence/visual-reference/2026-11-04/account-finish-runtime.json",
+        "evidence/visual-reference/2026-11-04/account-history-finish.json",
+        "evidence/visual-reference/2026-11-04/account-final-state.json",
+        "evidence/visual-reference/2026-11-04/account-report-check.json"
+      ]
+    },
+    "totalBuiltPages": 57,
+    "workDetailCompatibility": {
+      "updatedAt": "2026-11-04T17:30:37.596Z",
+      "status": "partial_not_accepted",
+      "sourceFilesUnchanged": 57,
+      "targetPackage": "packages/works",
+      "pairedFrames": 14,
+      "visualGatesPassed": 14,
+      "minimumSSIM": 0.9950318535061587,
+      "maximumChangedRatio": 0.005424186854550719,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "sameContentVerified": true,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "uiSteps": 10,
+      "logicTestsPassed": 23,
+      "regressionSteps": {
+        "sharedHome": 14,
+        "serviceDetail": 13,
+        "workDisplay": 12
+      },
+      "media": {
+        "existingCosPhotoBytes": 284,
+        "nativePhotoSize": [
+          96,
+          64
+        ],
+        "renderedPhotoSize": [
+          390,
+          260
+        ],
+        "newNativeCosUploads": 1,
+        "newBytes": 112569,
+        "videoDurationSeconds": 8,
+        "audioStreams": 0,
+        "colorFramesVisible": true,
+        "visibleControlTimes": [
+          "00:01",
+          "00:04"
+        ],
+        "nativeNumericGetterVerified": false,
+        "qaVideoUsedBytes": 607201,
+        "reservedBytes": 0,
+        "retainedNewQaWorks": 2,
+        "homeVideoReferenceRestored": true,
+        "normalWorkPublishUiVerified": false
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 145,
+        "allWarningsClassified": false,
+        "accepted": false
+      },
+      "referenceAdapters": [
+        "显式本机QA及合成布局状态",
+        "原版水印响应为空",
+        "仅WebP元数据改用同尺寸JPEG，显示URL保留"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "多尺寸",
+        "作品及分类管理完整UI",
+        "密码访问及访客身份",
+        "水印与相册保存权限",
+        "作品真实浏览统计",
+        "混合视频和视频号",
+        "其余模板详情完整状态",
+        "正式分享发送",
+        "全局头图与单作品元数据联动"
+      ],
+      "report": "reports/2026-11-05/作品专用详情与图片排版联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/work-detail-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/work-detail-runtime.json",
+        "evidence/visual-reference/2026-11-05/work-detail-real-cos.json",
+        "evidence/visual-reference/2026-11-05/work-detail-silent-video-runtime.json",
+        "evidence/visual-reference/2026-11-05/work-detail-original-retry.json",
+        "evidence/visual-reference/2026-11-05/work-detail-final-state.json",
+        "evidence/visual-reference/2026-11-05/work-detail-report-check.json"
+      ]
+    },
+    "guideCompatibility": {
+      "updatedAt": "2026-11-04T18:06:14.795Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/guide",
+      "sourceFilesUnchanged": 17,
+      "pairedFrames": 9,
+      "visualGatesPassed": 8,
+      "fixedStaticFramesPassed": 6,
+      "animatedFramesFullyAccepted": false,
+      "minimumSSIM": 0.9666626124341655,
+      "maximumChangedRatio": 0.029405141073898917,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "sameContentVerified": true,
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "uiSteps": 14,
+      "backendTestsPassed": 55,
+      "sourceContentTestsPassed": 3,
+      "totalClientLogicRegressions": 26,
+      "regressionSteps": {
+        "sharedHome": 14,
+        "workDisplay": 12
+      },
+      "media": {
+        "sourceAssets": 11,
+        "sourceBytes": 7152451,
+        "gifBytes": 6590004,
+        "sourceHashesVerified": true,
+        "delivery": "original-public-image-domain",
+        "ownCosMigrated": false,
+        "animationsFrozen": false,
+        "newCosUploads": 0
+      },
+      "runtime": {
+        "errors": 2,
+        "warnings": 74,
+        "errorText": "开发工具内部堆栈Timeout，根因未确认",
+        "accepted": false
+      },
+      "referenceAdapters": [
+        "原始业务JS/WXML/WXSS保留，组件JSON sg-image路径修正",
+        "分类四种设置使用显式QA配置",
+        "正常入口使用合成登录用户、完成度50及已看过首次提示",
+        "GIF和Swiper继续原生播放"
+      ],
+      "gaps": [
+        "原版线上与真机",
+        "第二步GIF同帧及完整动画时序",
+        "多尺寸",
+        "完整分类新增删除排序",
+        "真实完成度和引导显隐",
+        "首次提示",
+        "素材自有COS/CDN迁移",
+        "加载失败状态视觉对照",
+        "运行质量"
+      ],
+      "report": "reports/2026-11-05/新手引导与分类显示设置联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/guide-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/guide-runtime.json",
+        "evidence/visual-reference/2026-11-05/guide-source-assets.json",
+        "evidence/visual-reference/2026-11-05/guide-testing-failures.json",
+        "evidence/visual-reference/2026-11-05/guide-original-retry.json",
+        "evidence/visual-reference/2026-11-05/guide-final-state.json",
+        "evidence/visual-reference/2026-11-05/guide-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/guide-report-check.json"
+      ]
+    },
+    "collaborationCompatibility": {
+      "updatedAt": "2026-11-04T19:05:32.796Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/collaboration",
+      "sourceFilesUnchanged": 10,
+      "pairedFrames": 3,
+      "visualGatesPassed": 3,
+      "unmockedEntryFrames": 1,
+      "mockedChoiceFrames": 2,
+      "minimumSSIM": 0.9990736836912523,
+      "maximumChangedRatio": 0.0044365087025061934,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "actualUiStepsPassed": 1,
+      "actualNativePanelTestPassed": false,
+      "actualNativePanelsAccepted": false,
+      "mockedBranchChecksPassed": 9,
+      "nativeChoicesMocked": true,
+      "backendTestsPassed": 58,
+      "clientLogicTestsPassed": 10,
+      "regressionSteps": {
+        "sharedHome": 14,
+        "guide": 14
+      },
+      "media": {
+        "bundledAssets": 5,
+        "bytes": 98663,
+        "nativeImageInfoVerified": 5,
+        "newCosUploads": 0
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 25,
+        "allWarningsClassified": false,
+        "accepted": false,
+        "earlierRootSwitchErrors": 89,
+        "earlierRootSwitchWarnings": 7
+      },
+      "qa": {
+        "newTenantsRetained": 2,
+        "homeContentsRestored": true,
+        "quotasUnchanged": true,
+        "originalSessionRestored": true,
+        "versionDeltas": {
+          "password": 0,
+          "noPassword": 4,
+          "basic": 0,
+          "expired": 0
+        },
+        "versionDeltaExplanation": "noPassword账号由本轮引导回归临时保存设置并恢复内容，版本保持递增"
+      },
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "gaps": [
+        "原版线上和真机",
+        "真实原生菜单及模态框点击",
+        "会员升级和密码设置确认入口",
+        "App文章完整链路",
+        "正式分享发送",
+        "真实多设备",
+        "多尺寸",
+        "运行警告归因"
+      ],
+      "report": "reports/2026-11-05/多人管理与账号共用分支联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/collaboration-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/collaboration-runtime.json",
+        "evidence/visual-reference/2026-11-05/collaboration-mocked-runtime.json",
+        "evidence/visual-reference/2026-11-05/collaboration-failures.json",
+        "evidence/visual-reference/2026-11-05/collaboration-original-observation.json",
+        "evidence/visual-reference/2026-11-05/collaboration-final-state.json",
+        "evidence/visual-reference/2026-11-05/collaboration-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/collaboration-report-check.json"
+      ]
+    },
+    "examplesCompatibility": {
+      "updatedAt": "2026-11-04T19:35:06.671Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/examples",
+      "sourceFilesUnchanged": 4,
+      "publicCategories": 9,
+      "publicEntries": 43,
+      "publicHomesReadable": 43,
+      "retainedLocalReadOnlySnapshotHomes": 43,
+      "sourceCategoryOrdersVerified": 9,
+      "workSnapshotsLimitedTo100": 26,
+      "pairedFrames": 3,
+      "visualGatesPassed": 3,
+      "minimumSSIM": 0.9999204333976504,
+      "maximumChangedRatio": 0.00012547051442910915,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "geometryBoundariesPerFrame": [
+        12,
+        12,
+        6
+      ],
+      "nativeMocksUsed": false,
+      "actualUiSteps": 14,
+      "backendTestsPassed": 60,
+      "clientStateTestsPassed": 3,
+      "existingTemplateConverterInputsVerified": 10,
+      "regressionSteps": {
+        "sharedHome": 14
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 57,
+        "allWarningsClassified": false,
+        "accepted": false
+      },
+      "data": {
+        "backend": "本机D1公开快照",
+        "media": "原版公开图片地址",
+        "newCosUploads": 0,
+        "newExampleLoginCredentials": 0,
+        "exampleQuotaConstraintPlaceholderBytes": 1,
+        "originalBusinessWrites": false
+      },
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "report": "reports/2026-11-05/用户案例目录与主页入口联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/examples-public-source.json",
+        "evidence/visual-reference/2026-11-05/examples-category-source-check.json",
+        "evidence/visual-reference/2026-11-05/examples-real-api.json",
+        "evidence/visual-reference/2026-11-05/examples-database-check.json",
+        "evidence/visual-reference/2026-11-05/examples-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/examples-runtime.json",
+        "evidence/visual-reference/2026-11-05/examples-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/examples-shared-regression.json",
+        "evidence/visual-reference/2026-11-05/examples-converter-check.json",
+        "evidence/visual-reference/2026-11-05/examples-failures.json",
+        "evidence/visual-reference/2026-11-05/examples-final-state.json",
+        "evidence/visual-reference/2026-11-05/examples-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/examples-report-check.json"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "多尺寸",
+        "其他42个案例主页完整交互",
+        "26个主页100项之后作品和内容分页",
+        "案例库更新机制",
+        "图片自有COS/CDN归档",
+        "空态和失败态视觉",
+        "正式分享发送",
+        "警告归因及运行质量"
+      ]
+    },
+    "officialAccountCompatibility": {
+      "updatedAt": "2026-11-04T20:22:41.304Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/official",
+      "newBusinessPages": 2,
+      "compatibilityEntries": [
+        "pages/tab-page/pageIndex",
+        "pages/tab-page/page-work",
+        "pages/tab-page/page-about"
+      ],
+      "sourceFilesUnchanged": 8,
+      "extractedViewsPreserved": 3,
+      "pairedFrames": 4,
+      "visualGatesPassed": 4,
+      "minimumSSIM": 1,
+      "maximumChangedRatio": 0,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 39,
+      "sameCopyTextsVerified": true,
+      "actualUiSteps": 13,
+      "nativeMocksUsed": false,
+      "clipboardChecks": 4,
+      "clipboardTextRestored": true,
+      "ownedPageOpenChecks": {
+        "guest": 3,
+        "otherAccount": 3
+      },
+      "backendTestsPassed": 62,
+      "clientRouteTestsPassed": 4,
+      "regressionSteps": {
+        "sharedHome": 14
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 62,
+        "allWarningsClassified": false,
+        "accepted": false,
+        "earlierNavigationTimeouts": 4,
+        "earlierTimeoutsFullyAttributed": false,
+        "isolatedModuleErrors": 0,
+        "isolatedModuleWarnings": 34
+      },
+      "media": {
+        "sourceImages": 3,
+        "sourceBytes": 384177,
+        "delivery": "original-public-image-addresses",
+        "ownCosMigrated": false,
+        "newCosUploads": 0
+      },
+      "retainedOriginalFallbackWebsite": "https://www.toshow.cc/",
+      "formalOfficialAccountBound": false,
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "report": "reports/2026-11-05/关联公众号与分享路径联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/official-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/official-runtime.json",
+        "evidence/visual-reference/2026-11-05/official-shared-regression.json",
+        "evidence/visual-reference/2026-11-05/official-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/official-guide-assets.json",
+        "evidence/visual-reference/2026-11-05/official-view-extraction.json",
+        "evidence/visual-reference/2026-11-05/official-failures.json",
+        "evidence/visual-reference/2026-11-05/official-final-state.json",
+        "evidence/visual-reference/2026-11-05/official-pre-isolation-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/official-isolated-module-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/official-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/official-report-check.json"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "多尺寸",
+        "自有小程序AppID、公众号权限和正式绑定",
+        "会员弹框真实取消及开通确认后续入口",
+        "说明素材与备用网址自有化",
+        "失败及加载态视觉",
+        "正式分享发送",
+        "历史超时及警告归因"
+      ]
+    },
+    "watermarkCompatibility": {
+      "updatedAt": "2026-11-04T21:17:30.192Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/watermark",
+      "compiledPages": 54,
+      "newBusinessPages": 1,
+      "sourceFilesUnchanged": 4,
+      "supportingSourceAssets": 2,
+      "pairedFrames": 5,
+      "visualGatesPassed": 5,
+      "minimumSSIM": 0.9975543222894081,
+      "maximumChangedRatio": 0.002917993758646205,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 50,
+      "actualUiSteps": 10,
+      "isolatedRepeatUiSteps": 10,
+      "nativeMocksUsed": false,
+      "normalEntryVerified": false,
+      "nativeImagePreviewVerified": false,
+      "cosDistributionChecks": 3,
+      "originalCosObjectUnchanged": true,
+      "backendTestsPassed": 67,
+      "clientImageTestsPassed": 4,
+      "regressionSteps": {
+        "workDetail": 10,
+        "sharedHome": 14
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 48,
+        "earlierErrors": 2,
+        "earlierTimeoutsFullyAttributed": false,
+        "allWarningsClassified": false,
+        "accepted": false
+      },
+      "media": {
+        "newQaAccounts": 1,
+        "newQaWorks": 1,
+        "newCosUploads": 1,
+        "newBytes": 14270,
+        "reservedBytes": 0,
+        "nativeFilePickerUsed": false,
+        "retainedAtEnd": true,
+        "watermarkDisabledAtEnd": true,
+        "previewDelivery": "original-public-image-addresses"
+      },
+      "expiryPolicy": "到期后保留已保存水印对公开图片的效果，管理端关闭并禁存；原版到期访客规则未核验",
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/作品水印设置与真实COS效果对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/watermark-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/watermark-runtime.json",
+        "evidence/visual-reference/2026-11-05/watermark-shared-regression.json",
+        "evidence/visual-reference/2026-11-05/watermark-detail-regression.json",
+        "evidence/visual-reference/2026-11-05/watermark-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/watermark-original-retry.json",
+        "evidence/visual-reference/2026-11-05/watermark-failures.json",
+        "evidence/visual-reference/2026-11-05/watermark-final-state.json",
+        "evidence/visual-reference/2026-11-05/watermark-pre-isolation-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/watermark-isolation-start-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/watermark-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/watermark-report-check.json",
+        "reports/2026-11-05/作品水印设置与真实COS效果对照.html"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "普通用户正常入口",
+        "多尺寸",
+        "非会员原生提示及会员开通",
+        "原生图片预览和保存权限",
+        "其他图片布局水印显示",
+        "会员到期访客规则",
+        "预览模板图片及处理域名自有化",
+        "失败及加载态视觉",
+        "历史超时及警告归因"
+      ]
+    },
+    "photoCalendarCompatibility": {
+      "updatedAt": "2026-11-04T22:22:47.056142+00:00",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/calendar",
+      "compiledPages": 55,
+      "newBusinessPages": 1,
+      "sourceFilesUnchanged": 10,
+      "lunarCopiedWithoutChanges": true,
+      "pairedFrames": 2,
+      "visualGatesPassed": 2,
+      "minimumSSIM": 0.999953397507638,
+      "maximumChangedRatio": 0.00009008139497474504,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 28,
+      "posterPairs": 2,
+      "nativePosterSize": [
+        1014,
+        1778
+      ],
+      "entirePosterCompared": true,
+      "posterPairsPixelIdentical": true,
+      "actualUiStepsPassed": 6,
+      "normalEntryVerified": true,
+      "nativeFilePickerUsed": true,
+      "nativeCropSize": [
+        522,
+        784
+      ],
+      "accountReturnIndependentPassed": true,
+      "combinedScriptPassed": false,
+      "combinedScriptFailure": "Uncaught [object Object]",
+      "nativeMocksUsed": false,
+      "pureLogicTestsUseNativeStubs": true,
+      "backendTestsPassed": 68,
+      "pureLogicTestsPassed": 6,
+      "regressionSteps": {
+        "sharedHome": 14
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 35,
+        "allWarningsClassified": false,
+        "historicalFailuresFullyAttributed": false,
+        "shareOverlaysClearedByCompile": true,
+        "nativeShareMenuCloseFlowVerified": false,
+        "accepted": false
+      },
+      "media": {
+        "newQaAccounts": 0,
+        "newCosUploads": 0,
+        "nativeShareSent": false,
+        "previewDelivery": "original-public-image-addresses",
+        "formalShareCodeAvailable": false
+      },
+      "backendQuoteSamples": 4,
+      "quoteCatalogueComplete": false,
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/摄影日历与原生海报导出对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/calendar-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/calendar-runtime.json",
+        "evidence/visual-reference/2026-11-05/calendar-functional-check.json",
+        "evidence/visual-reference/2026-11-05/calendar-account-return.json",
+        "evidence/visual-reference/2026-11-05/calendar-shared-regression.json",
+        "evidence/visual-reference/2026-11-05/calendar-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/calendar-original-observation.json",
+        "evidence/visual-reference/2026-11-05/calendar-failures.json",
+        "evidence/visual-reference/2026-11-05/calendar-regression-hang-observation.json",
+        "evidence/visual-reference/2026-11-05/calendar-final-state.json",
+        "evidence/visual-reference/2026-11-05/calendar-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/calendar-report-check.json"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "非空正式二维码及正式小程序AppID",
+        "多尺寸UI",
+        "原版完整文案库",
+        "真实摄影图片换图配对",
+        "原生分享或保存授权",
+        "分享菜单关闭后连续操作及完整组合脚本",
+        "摄像头及取消、失败、加载态",
+        "默认素材自有COS/CDN迁移",
+        "历史ReactiveCache错误及警告归因",
+        "帮助和客服其余功能"
+      ]
+    },
+    "onboardingCompatibility": {
+      "updatedAt": "2026-11-04T22:58:23.295663+00:00",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/onboarding",
+      "compiledPages": 56,
+      "newBusinessPages": 1,
+      "sourceFilesUnchanged": 12,
+      "pairedFrames": 4,
+      "visualGatesPassed": 4,
+      "minimumSSIM": 1,
+      "maximumChangedRatio": 0,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 32,
+      "sourceEntryChecksPassed": 7,
+      "targetEntryChecksPassed": 7,
+      "firstSharedEntryChecksPassed": 2,
+      "processColdStartVerified": false,
+      "swiperOperation": "official SwiperElement.swipeTo",
+      "physicalSwipeVerified": false,
+      "nativeMocksUsed": false,
+      "geometryMethod": "official SDK invokes native SelectorQuery.boundingClientRect; cross-component >>> query",
+      "sourceNonvisualSelectorClassAdded": true,
+      "selectorMarkerVisualChange": {
+        "ssim": 1,
+        "changedPixels": 0
+      },
+      "backendTestsPassed": 69,
+      "backendContentSource": "four-item original public response snapshot",
+      "runtime": {
+        "errors": 0,
+        "warnings": 28,
+        "allWarningsClassified": false,
+        "historicalReactiveCacheErrorsFullyAttributed": false,
+        "accepted": false
+      },
+      "projectAndPrivateConfigurationRestored": true,
+      "originalSessionRestored": true,
+      "newCloudUploads": 0,
+      "newQaAccounts": 0,
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/首次介绍轮播与正常启动流程对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/onboarding-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/onboarding-paired-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/onboarding-paired-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/onboarding-share-entry.json",
+        "evidence/visual-reference/2026-11-05/onboarding-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/onboarding-source-response.json",
+        "evidence/visual-reference/2026-11-05/onboarding-selector-marker-comparison.json",
+        "evidence/visual-reference/2026-11-05/onboarding-failures.json",
+        "evidence/visual-reference/2026-11-05/onboarding-final-state.json",
+        "evidence/visual-reference/2026-11-05/onboarding-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/onboarding-project-switch.json",
+        "evidence/visual-reference/2026-11-05/onboarding-report-check.json"
+      ],
+      "gaps": [
+        "原版线上及真实设备",
+        "微信进程级冷启动",
+        "首次登录与会员全状态",
+        "多尺寸与真实手势",
+        "失败和加载态视觉",
+        "原版介绍内容更新策略",
+        "原版宣传素材自有化及品牌替换",
+        "历史工具错误及警告归因"
+      ]
+    },
+    "workListCompatibility": {
+      "status": "local-fixture-visual-gate-passed-whole-feature-not-accepted",
+      "compiledPages": 57,
+      "newBusinessPages": 1,
+      "sourceFilesUnchanged": 40,
+      "sourceStyleCanonicalization": "两份作品页body后代选择器恢复为page，有官方编译器与原始编译CSS证据；不改原始提取目录",
+      "pairedFrames": 17,
+      "visualGatesPassed": 17,
+      "minimumSSIM": 0.9996184269615664,
+      "maximumChangedRatio": 0.007772737509249429,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 145,
+      "nativeUiChecksPassed": 12,
+      "backendTestsPassed": 70,
+      "contextTestsPassed": 2,
+      "sourceOracleLayoutTestsPassed": 5,
+      "nativeMocksUsed": false,
+      "sourceIndependentPageWarmup": true,
+      "sourceIndependentPageColdStartVerified": false,
+      "sourceIndependentPageVisibleEntryFound": false,
+      "normalTemplate1EntryPreserved": true,
+      "memberListLimit": "有效15项/页，未开通与到期3项且不追加；公开API全集返回，不代表私密鉴权",
+      "publicMembershipFlag": "服务端由会员等级和plan计算，覆盖存储中的伪造字段",
+      "shareMetadataContextVerified": true,
+      "realShareSent": false,
+      "nativeContactVerified": false,
+      "serviceEnableFallback": "显式servicePackagesEnabled优先；缺失时根据套餐非空回退，待原版确认",
+      "sourceReference": "恢复代码＋本机QA只读快照，两份作品页样式做编译还原适配",
+      "newQaAccounts": 3,
+      "newCloudUploads": 0,
+      "mediaSource": "本机D1写入现有原版公开图片URL，不是真实上传",
+      "projectAndPrivateConfigurationRestored": true,
+      "originalSessionRestored": true,
+      "qaHomeConfigurationAndQuotaRestored": true,
+      "qaConfigurationVersionsIncremented": true,
+      "runtime": {
+        "errors": 0,
+        "warnings": 66,
+        "allWarningsClassified": false,
+        "editorProblems": 1,
+        "accepted": false
+      },
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/作品列表与独立分享页对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/work-list-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/work-list-paired-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/work-list-paired-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/work-list-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/work-list-selector-roundtrip.json",
+        "evidence/visual-reference/2026-11-05/work-list-runtime.json",
+        "evidence/visual-reference/2026-11-05/work-list-final-state.json",
+        "evidence/visual-reference/2026-11-05/work-list-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/work-list-original-native-attempt.json",
+        "evidence/visual-reference/2026-11-05/work-list-project-switch.json",
+        "evidence/visual-reference/2026-11-05/work-list-report-check.json"
+      ],
+      "gaps": [
+        "原版线上与真机",
+        "独立旧页正常可见入口与冷启动",
+        "全部模板及会员状态组合",
+        "私密作品访问控制、预约与访客授权",
+        "真实联系菜单、复制、拨号与分享发送",
+        "多尺寸、加载与失败视觉",
+        "素材自有化及腾讯CDN",
+        "警告与编辑器问题归因"
+      ]
+    },
+    "workThemeCompatibility": {
+      "status": "local-fixture-visual-gate-passed-whole-feature-not-accepted",
+      "compiledPages": 57,
+      "newBusinessPages": 0,
+      "templates": 10,
+      "sourceThemeGroups": {
+        "1": [
+          1,
+          6,
+          8,
+          10
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          3,
+          4,
+          5,
+          7,
+          9
+        ]
+      },
+      "statesPerTemplate": [
+        "双列网格",
+        "瀑布流",
+        "纵向父子分类7项",
+        "15→21项后空分页页尾"
+      ],
+      "pairedFrames": 40,
+      "visualGatesPassed": 40,
+      "minimumSSIM": 0.992918780251404,
+      "maximumChangedRatio": 0.00787890486761252,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 356,
+      "sourceFilesUnchanged": 40,
+      "sourceStyleCanonicalization": "恢复副本两份作品页body→page；官方编译器往返及原始已编译样式证明；不修改原始提取目录",
+      "targetStyleScope": "普通作品页，显式排除standalone-work-list",
+      "sourceDataWarmup": "原始旧作品页按userId重新加载指定主页，再SDK进入普通作品页；未直接改store，不证明真实首页可见入口或冷启动",
+      "source": "恢复代码＋同一份本机QA快照",
+      "target": "Taro＋真实本机API",
+      "nativeMocksUsed": false,
+      "template8NoTabAndNoLegacyFooterVerified": true,
+      "otherTemplatesKeepTabVerified": true,
+      "matchedGeometryAliases": {
+        "m-header": "brand-header",
+        "m-tabbar": "site-nav"
+      },
+      "sourceAndTargetCountsVerified": true,
+      "backendChanged": false,
+      "frontendTypecheckPassed": true,
+      "officialWeappCompilePassed": true,
+      "newQaAccounts": 0,
+      "newCloudUploads": 0,
+      "originalSessionRestored": true,
+      "qaHomeAndQuotaRestored": true,
+      "qaConfigurationVersionsIncremented": true,
+      "projectAndPrivateConfigurationRestored": true,
+      "fixtureFlagsClosed": 11,
+      "cacheRecheck": {
+        "version": 217,
+        "packages": 4,
+        "allSameAsRecovered": true,
+        "newSubpackageFound": false
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 4,
+        "packageJsonEditorProblems": 1,
+        "allWarningsClassified": false,
+        "rootSwitchFailuresRetained": true,
+        "reactiveCacheFailureRetained": true,
+        "officialNativeCompileObservedRecovery": true,
+        "ideReopened": false,
+        "foregroundRequested": false,
+        "accepted": false
+      },
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "wholeAppAccepted": false,
+      "fullHomeTemplateMatrixAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/作品页十模板主题对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/work-theme-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/work-theme-paired-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/work-theme-paired-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/work-theme-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/work-theme-style-provenance.json",
+        "evidence/visual-reference/2026-11-05/work-theme-cache-recheck.json",
+        "evidence/visual-reference/2026-11-05/work-theme-first-root-switch-failure.json",
+        "evidence/visual-reference/2026-11-05/work-theme-first-final-state-failure.json",
+        "evidence/visual-reference/2026-11-05/work-theme-final-state.json",
+        "evidence/visual-reference/2026-11-05/work-theme-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/work-theme-project-switch.json",
+        "evidence/visual-reference/2026-11-05/work-theme-report-check.json"
+      ],
+      "gaps": [
+        "完整首页、真实可见入口与原版线上",
+        "微信进程冷启动与真实设备",
+        "未开通、过期和全部权限组合",
+        "展开、搜索及其他展示配置的完整交叉组合",
+        "多尺寸、加载和失败视觉",
+        "原版图片素材迁移到自有COS/CDN",
+        "缓存故障及警告完整归因",
+        "44条缺源码业务路由和其他未迁移功能"
+      ]
+    }
+  },
+  "renewedGoal": "2026-11-04 用户重设完整功能和样式一比一复刻目标",
+  "sharedHomepageRequirement": {
+    "date": "2026-11-04",
+    "source": "用户明确要求整个app功能外加分享的主页一比一复刻",
+    "reference": "evidence/visual-reference/2026-11-04/user-shared-home-entry.png",
+    "referenceSHA256": "02b74ccb21e84727e14053cc82313ddad34ebbb71b802f6bab2f6d28b35d6483",
+    "label": "图秀主页 · 叶净意VISION",
+    "scope": [
+      "分享卡片标题与封面",
+      "分享路径与主页/模板参数",
+      "未登录冷启动进入被分享主页",
+      "10套分享访客主页",
+      "作品/分类/套餐/关于/预约及详情",
+      "访客权限和返回导航",
+      "原版线上/还原基准/Taro三类证据"
+    ],
+    "status": "pending-full-acceptance",
+    "formalWechatShareRequiresOwnedAppId": true,
+    "shortLink": "#小程序://图秀主页/QSb7hIw8bDoFtnx",
+    "shortLinkSource": "用户于2026-11-04提供",
+    "shortLinkResolution": "已登记；尚未取得可核验的userId与原始页面参数",
+    "localProgress": {
+      "coldStartTemplates": 10,
+      "cases": 14,
+      "passed": true,
+      "formalCardSent": false,
+      "leafVisionCompared": false,
+      "evidence": "evidence/visual-reference/2026-11-04/shared-home-runtime.json"
+    }
+  },
+  "profileProgress": {
+    "newRoutes": 6,
+    "pairedPages": 5,
+    "localVisualGatePassed": true,
+    "nativeOriginalCompared": false,
+    "wholeFeatureAccepted": false,
+    "report": "reports/2026-11-04/主页管理与分享入口联调对照.html",
+    "limitations": [
+      "独立本机验收账号数据",
+      "地图空适配器未验收",
+      "二维码图片栏使用四色PNG",
+      "主页完成度口径未知",
+      "部分管理入口暂不可用"
+    ]
+  },
+  "navigationProgress": {
+    "targetPages": 4,
+    "pairedBusinessPages": 3,
+    "pairedFrames": 5,
+    "normalNativeFlows": 7,
+    "edgeNativeFlows": 5,
+    "localVisualGatePassed": true,
+    "originalOnlineCompared": false,
+    "wholeFeatureAccepted": false,
+    "report": "reports/2026-11-04/导航设置与作品集联调对照.html",
+    "remaining": [
+      "原版线上同状态",
+      "多尺寸",
+      "正式会员开通",
+      "App新增作品菜单",
+      "WebView授权桥接"
+    ],
+    "regression": {
+      "profileNativeCases": 8,
+      "sharedHomeCases": 14,
+      "passed": true,
+      "originalOwnerSessionRestored": true
+    }
+  },
+  "progress": {
+    "social": {
+      "status": "partial",
+      "compiledPages": 24,
+      "report": "reports/2026-11-04/社交媒体与访客二维码联调对照.html",
+      "comparison": "evidence/visual-reference/2026-11-04/social-paired-comparison.json",
+      "functionalSteps": 10,
+      "draftCases": 4,
+      "pairedFrames": 8,
+      "originalNativeCompared": false,
+      "wholeFeatureAccepted": false,
+      "minimumSSIM": 0.998023853495055,
+      "maximumChangedPixelRatio": 0.0006773239150607535,
+      "maximumMeasuredBoundaryErrorCSSPixels": 0,
+      "sameDataVerified": true,
+      "backendTests": 21,
+      "profileRegressionSteps": 7,
+      "sharedHomeRegressionCases": 14,
+      "sdkExceptions": 0,
+      "nativeConsoleErrors": 0,
+      "browserReportRendered": false,
+      "restoration": "evidence/visual-reference/2026-11-04/social-fixture-restoration.json"
+    },
+    "covers": {
+      "status": "partial",
+      "compiledPages": 25,
+      "pairedFrames": 5,
+      "localStaticVisualGatePassed": true,
+      "minimumSSIM": 0.9998544694327339,
+      "maximumChangedPixelRatio": 0.00015679984371425414,
+      "maximumMeasuredBoundaryErrorCSSPixels": 0,
+      "nativeCropVerified": false,
+      "originalNativeCompared": false,
+      "wholeFeatureAccepted": false,
+      "report": "reports/2026-11-04/主页封面管理联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-04/cover-runtime.json",
+        "evidence/visual-reference/2026-11-04/cover-share-controls-runtime.json",
+        "evidence/visual-reference/2026-11-04/cover-paired-comparison.json",
+        "evidence/visual-reference/2026-11-04/cover-native-crop-probe.json",
+        "reports/2026-11-04/主页封面管理联调对照.html"
+      ],
+      "backendTests": 25,
+      "sharingFunctionTests": 2,
+      "sharedHomeRegressionCases": 14,
+      "nativeConsoleErrors": 0,
+      "completeCoverFlowPassed": false,
+      "restoration": "evidence/visual-reference/2026-11-04/cover-final-restoration.json",
+      "browserReportRendered": false
+    },
+    "introduction": {
+      "updatedAt": "2026-11-04T07:19:55.128Z",
+      "status": "partial",
+      "localStaticVisualGatePassed": true,
+      "frames": 5,
+      "minSSIM": 0.9995447809328293,
+      "maxChangedRatio": 0.00037400618459711437,
+      "maxBoundaryError": 0,
+      "uiChecks": 12,
+      "backendTests": 30,
+      "compiledPages": 28,
+      "nativeImageUploads": 2,
+      "realCOSBytesAdded": 568,
+      "nativeVideoUploadPassed": false,
+      "originalProductionCompared": false,
+      "visitorArticleLayoutVerified": false,
+      "wholeFeatureAccepted": false,
+      "evidence": [
+        "evidence/visual-reference/2026-11-04/introduction-runtime.json",
+        "evidence/visual-reference/2026-11-04/introduction-controls-runtime.json",
+        "evidence/visual-reference/2026-11-04/introduction-paired-comparison.json",
+        "evidence/visual-reference/2026-11-04/introduction-video-native-runtime.json",
+        "reports/2026-11-04/品牌介绍与图文编辑联调对照.html"
+      ],
+      "sharedHomeRegressionCases": 14,
+      "sharingFunctionTests": 2,
+      "literalStaticAssetsVerified": 90,
+      "compiledBytes": 1932120,
+      "nativeConsoleErrors": 0,
+      "nativeWarnings": 8,
+      "browserReportRendered": false
+    },
+    "workDisplay": {
+      "checkedAt": "2026-11-04T10:34:19.158635+00:00",
+      "status": "partial",
+      "compiledPages": 29,
+      "compiledBytes": 1946346,
+      "literalStaticAssetsVerified": 94,
+      "uiChecks": 12,
+      "backendTests": 35,
+      "sourceLogicTests": 5,
+      "frames": 3,
+      "localEmptyCatalogVisualGatePassed": true,
+      "minSSIM": 0.9993171212284057,
+      "maxChangedRatio": 0.001517764746464298,
+      "maxBoundaryError": 0,
+      "namePositionOptionsVerified": false,
+      "representativeProductionStateVerified": false,
+      "originalUploadCompleted": false,
+      "wholeFeatureAccepted": false,
+      "evidence": [
+        "evidence/visual-reference/2026-11-04/work-display-runtime.json",
+        "evidence/visual-reference/2026-11-04/work-display-paired-comparison.json",
+        "evidence/visual-reference/2026-11-04/work-display-original-native-attempt.json",
+        "reports/2026-11-04/作品展示设置与访客效果对照.html",
+        "evidence/visual-reference/2026-11-04/home-work-titles-runtime.json",
+        "evidence/visual-reference/2026-11-04/home-work-titles-source.json",
+        "evidence/visual-reference/2026-11-04/work-display-shared-home-regression.json"
+      ],
+      "detailAndTitleLogicTests": 9,
+      "homepageTitleStateChecks": 12,
+      "homepageTitleConfiguredThrough": "local-api",
+      "nameOptionClicked": false,
+      "sharedHomeRegressionCases": 14,
+      "browserReportRendered": false,
+      "nativeConsoleErrorsAfterCompile": 0,
+      "nativeWarningsAfterCompile": 5,
+      "backgroundCompileAfterReactiveCacheError": true,
+      "allReportImageHashesVerified": 39,
+      "reportLocalLinksChecked": 68
+    },
+    "originalUpload": {
+      "status": "not_completed",
+      "sourcePersonalPageObserved": true,
+      "nativeClickSucceeded": true,
+      "reenterClosedWindow": true,
+      "latestWindowRead": "微信空白主窗口，小程序宿主连接超时",
+      "evidence": "evidence/visual-reference/2026-11-04/services-original-observation.json"
+    },
+    "serviceManagement": {
+      "status": "partial-not-accepted",
+      "sourceFixturePairs": 6,
+      "fixtureVisualGatePassed": true,
+      "sdkManagementChecks": 9,
+      "realCosUploadBytes": 568,
+      "backendTests": 42,
+      "formalShareSent": false,
+      "productionCompared": false,
+      "report": "reports/2026-11-04/服务套餐管理与发布联调对照.html",
+      "remaining": [
+        "原版工作台与真实上传",
+        "恢复代码搜索栏重叠的线上核对",
+        "预约、详情审核失败态及原生预览保存",
+        "管理搜索源码",
+        "分类、压缩、审核",
+        "会员、支付及多尺寸"
+      ]
+    },
+    "visitorPersonal": {
+      "status": "partial-not-accepted",
+      "sdkChecks": 10,
+      "pairedFrames": 7,
+      "visualGatePassed": true,
+      "backendTests": 46,
+      "sourceBusinessRoutes": 68,
+      "productionCompared": false,
+      "ordersImplemented": false,
+      "report": "reports/2026-11-04/访客个人中心与我的喜欢联调对照.html",
+      "minimumSSIM": 0.9990062236312816,
+      "maximumChangedPixelRatio": 0.009847826786346233,
+      "maximumMeasuredBoundaryError": 0,
+      "nativeCaptureScale": "50%"
+    },
+    "serviceDetail": {
+      "status": "partial-not-accepted",
+      "sdkChecks": 13,
+      "pairedFrames": 7,
+      "visualGatePassed": true,
+      "minimumSSIM": 0.9995863247083256,
+      "maximumChangedPixelRatio": 0,
+      "maximumMeasuredBoundaryError": 0,
+      "backendTests": 47,
+      "logicTests": 7,
+      "sharedLogicTests": 11,
+      "sharedHomeRegressionChecks": 14,
+      "managerRegressionChecks": 9,
+      "realCosNativeReadVerified": true,
+      "realCosImageDimensions": [
+        96,
+        64
+      ],
+      "nativeBodyDimensions": [
+        390,
+        260
+      ],
+      "newCosUpload": false,
+      "bookingImplemented": false,
+      "formalWechatLogin": false,
+      "formalCardSent": false,
+      "nativePreviewSaveVerified": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "report": "reports/2026-11-04/套餐专用详情与交互联调对照.html",
+      "nativePreviewOpenCloseVerified": true,
+      "nativePreviewSwitchVerified": false,
+      "nativeConsoleErrors": 0,
+      "nativeConsoleWarnings": 39
+    },
+    "homeVideo": {
+      "status": "partial-not-accepted",
+      "compiledPages": 39,
+      "pairedFrames": 5,
+      "visualGatePassed": true,
+      "minimumSSIM": 0.9994398930127438,
+      "maximumChangedPixelRatio": 0.00036997715793198857,
+      "maximumMeasuredBoundaryError": 0,
+      "backendTests": 50,
+      "controlChecks": 10,
+      "nativeVideoSelectionApi": "chooseMessageFile，仅devtools",
+      "deviceChooseVideoVerified": false,
+      "realCosNativeUploadBytes": 247316,
+      "realCosHttpUploadBytes": 247316,
+      "qaRetainedUsedBytes": 494632,
+      "originalProductionCompared": false,
+      "categoryAndWorkManagementMigrated": false,
+      "flowQuotaGateMigrated": false,
+      "professionalTeamHomeVideoLimitsProductionVerified": false,
+      "wholeFeatureAccepted": false,
+      "report": "reports/2026-11-04/主页概览与主页视频联调对照.html",
+      "originalRegionFormatMatched": true,
+      "sharedHomeRegressionChecks": 14,
+      "serviceManagerRegressionChecks": 9,
+      "visitorPersonalRegressionChecks": 10,
+      "nativeConsoleErrors": 0,
+      "nativeConsoleWarnings": 12,
+      "componentErrorsPreviouslyObserved": 14,
+      "componentErrorCauseVerified": false,
+      "independentControlsRetestPassed": true
+    },
+    "workDetail": {
+      "updatedAt": "2026-11-04T17:30:37.596Z",
+      "status": "partial_not_accepted",
+      "sourceFilesUnchanged": 57,
+      "targetPackage": "packages/works",
+      "pairedFrames": 14,
+      "visualGatesPassed": 14,
+      "minimumSSIM": 0.9950318535061587,
+      "maximumChangedRatio": 0.005424186854550719,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "sameContentVerified": true,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "uiSteps": 10,
+      "logicTestsPassed": 23,
+      "regressionSteps": {
+        "sharedHome": 14,
+        "serviceDetail": 13,
+        "workDisplay": 12
+      },
+      "media": {
+        "existingCosPhotoBytes": 284,
+        "nativePhotoSize": [
+          96,
+          64
+        ],
+        "renderedPhotoSize": [
+          390,
+          260
+        ],
+        "newNativeCosUploads": 1,
+        "newBytes": 112569,
+        "videoDurationSeconds": 8,
+        "audioStreams": 0,
+        "colorFramesVisible": true,
+        "visibleControlTimes": [
+          "00:01",
+          "00:04"
+        ],
+        "nativeNumericGetterVerified": false,
+        "qaVideoUsedBytes": 607201,
+        "reservedBytes": 0,
+        "retainedNewQaWorks": 2,
+        "homeVideoReferenceRestored": true,
+        "normalWorkPublishUiVerified": false
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 145,
+        "allWarningsClassified": false,
+        "accepted": false
+      },
+      "referenceAdapters": [
+        "显式本机QA及合成布局状态",
+        "原版水印响应为空",
+        "仅WebP元数据改用同尺寸JPEG，显示URL保留"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "多尺寸",
+        "作品及分类管理完整UI",
+        "密码访问及访客身份",
+        "水印与相册保存权限",
+        "作品真实浏览统计",
+        "混合视频和视频号",
+        "其余模板详情完整状态",
+        "正式分享发送",
+        "全局头图与单作品元数据联动"
+      ],
+      "report": "reports/2026-11-05/作品专用详情与图片排版联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/work-detail-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/work-detail-runtime.json",
+        "evidence/visual-reference/2026-11-05/work-detail-real-cos.json",
+        "evidence/visual-reference/2026-11-05/work-detail-silent-video-runtime.json",
+        "evidence/visual-reference/2026-11-05/work-detail-original-retry.json",
+        "evidence/visual-reference/2026-11-05/work-detail-final-state.json",
+        "evidence/visual-reference/2026-11-05/work-detail-report-check.json"
+      ]
+    },
+    "guide": {
+      "updatedAt": "2026-11-04T18:06:14.795Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/guide",
+      "sourceFilesUnchanged": 17,
+      "pairedFrames": 9,
+      "visualGatesPassed": 8,
+      "fixedStaticFramesPassed": 6,
+      "animatedFramesFullyAccepted": false,
+      "minimumSSIM": 0.9666626124341655,
+      "maximumChangedRatio": 0.029405141073898917,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "sameContentVerified": true,
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "uiSteps": 14,
+      "backendTestsPassed": 55,
+      "sourceContentTestsPassed": 3,
+      "totalClientLogicRegressions": 26,
+      "regressionSteps": {
+        "sharedHome": 14,
+        "workDisplay": 12
+      },
+      "media": {
+        "sourceAssets": 11,
+        "sourceBytes": 7152451,
+        "gifBytes": 6590004,
+        "sourceHashesVerified": true,
+        "delivery": "original-public-image-domain",
+        "ownCosMigrated": false,
+        "animationsFrozen": false,
+        "newCosUploads": 0
+      },
+      "runtime": {
+        "errors": 2,
+        "warnings": 74,
+        "errorText": "开发工具内部堆栈Timeout，根因未确认",
+        "accepted": false
+      },
+      "referenceAdapters": [
+        "原始业务JS/WXML/WXSS保留，组件JSON sg-image路径修正",
+        "分类四种设置使用显式QA配置",
+        "正常入口使用合成登录用户、完成度50及已看过首次提示",
+        "GIF和Swiper继续原生播放"
+      ],
+      "gaps": [
+        "原版线上与真机",
+        "第二步GIF同帧及完整动画时序",
+        "多尺寸",
+        "完整分类新增删除排序",
+        "真实完成度和引导显隐",
+        "首次提示",
+        "素材自有COS/CDN迁移",
+        "加载失败状态视觉对照",
+        "运行质量"
+      ],
+      "report": "reports/2026-11-05/新手引导与分类显示设置联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/guide-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/guide-runtime.json",
+        "evidence/visual-reference/2026-11-05/guide-source-assets.json",
+        "evidence/visual-reference/2026-11-05/guide-testing-failures.json",
+        "evidence/visual-reference/2026-11-05/guide-original-retry.json",
+        "evidence/visual-reference/2026-11-05/guide-final-state.json",
+        "evidence/visual-reference/2026-11-05/guide-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/guide-report-check.json"
+      ]
+    },
+    "collaboration": {
+      "updatedAt": "2026-11-04T19:05:32.796Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/collaboration",
+      "sourceFilesUnchanged": 10,
+      "pairedFrames": 3,
+      "visualGatesPassed": 3,
+      "unmockedEntryFrames": 1,
+      "mockedChoiceFrames": 2,
+      "minimumSSIM": 0.9990736836912523,
+      "maximumChangedRatio": 0.0044365087025061934,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "actualUiStepsPassed": 1,
+      "actualNativePanelTestPassed": false,
+      "actualNativePanelsAccepted": false,
+      "mockedBranchChecksPassed": 9,
+      "nativeChoicesMocked": true,
+      "backendTestsPassed": 58,
+      "clientLogicTestsPassed": 10,
+      "regressionSteps": {
+        "sharedHome": 14,
+        "guide": 14
+      },
+      "media": {
+        "bundledAssets": 5,
+        "bytes": 98663,
+        "nativeImageInfoVerified": 5,
+        "newCosUploads": 0
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 25,
+        "allWarningsClassified": false,
+        "accepted": false,
+        "earlierRootSwitchErrors": 89,
+        "earlierRootSwitchWarnings": 7
+      },
+      "qa": {
+        "newTenantsRetained": 2,
+        "homeContentsRestored": true,
+        "quotasUnchanged": true,
+        "originalSessionRestored": true,
+        "versionDeltas": {
+          "password": 0,
+          "noPassword": 4,
+          "basic": 0,
+          "expired": 0
+        },
+        "versionDeltaExplanation": "noPassword账号由本轮引导回归临时保存设置并恢复内容，版本保持递增"
+      },
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "gaps": [
+        "原版线上和真机",
+        "真实原生菜单及模态框点击",
+        "会员升级和密码设置确认入口",
+        "App文章完整链路",
+        "正式分享发送",
+        "真实多设备",
+        "多尺寸",
+        "运行警告归因"
+      ],
+      "report": "reports/2026-11-05/多人管理与账号共用分支联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/collaboration-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/collaboration-runtime.json",
+        "evidence/visual-reference/2026-11-05/collaboration-mocked-runtime.json",
+        "evidence/visual-reference/2026-11-05/collaboration-failures.json",
+        "evidence/visual-reference/2026-11-05/collaboration-original-observation.json",
+        "evidence/visual-reference/2026-11-05/collaboration-final-state.json",
+        "evidence/visual-reference/2026-11-05/collaboration-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/collaboration-report-check.json"
+      ]
+    },
+    "examples": {
+      "updatedAt": "2026-11-04T19:35:06.671Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/examples",
+      "sourceFilesUnchanged": 4,
+      "publicCategories": 9,
+      "publicEntries": 43,
+      "publicHomesReadable": 43,
+      "retainedLocalReadOnlySnapshotHomes": 43,
+      "sourceCategoryOrdersVerified": 9,
+      "workSnapshotsLimitedTo100": 26,
+      "pairedFrames": 3,
+      "visualGatesPassed": 3,
+      "minimumSSIM": 0.9999204333976504,
+      "maximumChangedRatio": 0.00012547051442910915,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "geometryBoundariesPerFrame": [
+        12,
+        12,
+        6
+      ],
+      "nativeMocksUsed": false,
+      "actualUiSteps": 14,
+      "backendTestsPassed": 60,
+      "clientStateTestsPassed": 3,
+      "existingTemplateConverterInputsVerified": 10,
+      "regressionSteps": {
+        "sharedHome": 14
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 57,
+        "allWarningsClassified": false,
+        "accepted": false
+      },
+      "data": {
+        "backend": "本机D1公开快照",
+        "media": "原版公开图片地址",
+        "newCosUploads": 0,
+        "newExampleLoginCredentials": 0,
+        "exampleQuotaConstraintPlaceholderBytes": 1,
+        "originalBusinessWrites": false
+      },
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "report": "reports/2026-11-05/用户案例目录与主页入口联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/examples-public-source.json",
+        "evidence/visual-reference/2026-11-05/examples-category-source-check.json",
+        "evidence/visual-reference/2026-11-05/examples-real-api.json",
+        "evidence/visual-reference/2026-11-05/examples-database-check.json",
+        "evidence/visual-reference/2026-11-05/examples-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/examples-runtime.json",
+        "evidence/visual-reference/2026-11-05/examples-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/examples-shared-regression.json",
+        "evidence/visual-reference/2026-11-05/examples-converter-check.json",
+        "evidence/visual-reference/2026-11-05/examples-failures.json",
+        "evidence/visual-reference/2026-11-05/examples-final-state.json",
+        "evidence/visual-reference/2026-11-05/examples-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/examples-report-check.json"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "多尺寸",
+        "其他42个案例主页完整交互",
+        "26个主页100项之后作品和内容分页",
+        "案例库更新机制",
+        "图片自有COS/CDN归档",
+        "空态和失败态视觉",
+        "正式分享发送",
+        "警告归因及运行质量"
+      ]
+    },
+    "officialAccount": {
+      "updatedAt": "2026-11-04T20:22:41.304Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/official",
+      "newBusinessPages": 2,
+      "compatibilityEntries": [
+        "pages/tab-page/pageIndex",
+        "pages/tab-page/page-work",
+        "pages/tab-page/page-about"
+      ],
+      "sourceFilesUnchanged": 8,
+      "extractedViewsPreserved": 3,
+      "pairedFrames": 4,
+      "visualGatesPassed": 4,
+      "minimumSSIM": 1,
+      "maximumChangedRatio": 0,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 39,
+      "sameCopyTextsVerified": true,
+      "actualUiSteps": 13,
+      "nativeMocksUsed": false,
+      "clipboardChecks": 4,
+      "clipboardTextRestored": true,
+      "ownedPageOpenChecks": {
+        "guest": 3,
+        "otherAccount": 3
+      },
+      "backendTestsPassed": 62,
+      "clientRouteTestsPassed": 4,
+      "regressionSteps": {
+        "sharedHome": 14
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 62,
+        "allWarningsClassified": false,
+        "accepted": false,
+        "earlierNavigationTimeouts": 4,
+        "earlierTimeoutsFullyAttributed": false,
+        "isolatedModuleErrors": 0,
+        "isolatedModuleWarnings": 34
+      },
+      "media": {
+        "sourceImages": 3,
+        "sourceBytes": 384177,
+        "delivery": "original-public-image-addresses",
+        "ownCosMigrated": false,
+        "newCosUploads": 0
+      },
+      "retainedOriginalFallbackWebsite": "https://www.toshow.cc/",
+      "formalOfficialAccountBound": false,
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "report": "reports/2026-11-05/关联公众号与分享路径联调对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/official-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/official-runtime.json",
+        "evidence/visual-reference/2026-11-05/official-shared-regression.json",
+        "evidence/visual-reference/2026-11-05/official-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/official-guide-assets.json",
+        "evidence/visual-reference/2026-11-05/official-view-extraction.json",
+        "evidence/visual-reference/2026-11-05/official-failures.json",
+        "evidence/visual-reference/2026-11-05/official-final-state.json",
+        "evidence/visual-reference/2026-11-05/official-pre-isolation-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/official-isolated-module-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/official-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/official-report-check.json"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "多尺寸",
+        "自有小程序AppID、公众号权限和正式绑定",
+        "会员弹框真实取消及开通确认后续入口",
+        "说明素材与备用网址自有化",
+        "失败及加载态视觉",
+        "正式分享发送",
+        "历史超时及警告归因"
+      ]
+    },
+    "watermark": {
+      "updatedAt": "2026-11-04T21:17:30.192Z",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/watermark",
+      "compiledPages": 54,
+      "newBusinessPages": 1,
+      "sourceFilesUnchanged": 4,
+      "supportingSourceAssets": 2,
+      "pairedFrames": 5,
+      "visualGatesPassed": 5,
+      "minimumSSIM": 0.9975543222894081,
+      "maximumChangedRatio": 0.002917993758646205,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 50,
+      "actualUiSteps": 10,
+      "isolatedRepeatUiSteps": 10,
+      "nativeMocksUsed": false,
+      "normalEntryVerified": false,
+      "nativeImagePreviewVerified": false,
+      "cosDistributionChecks": 3,
+      "originalCosObjectUnchanged": true,
+      "backendTestsPassed": 67,
+      "clientImageTestsPassed": 4,
+      "regressionSteps": {
+        "workDetail": 10,
+        "sharedHome": 14
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 48,
+        "earlierErrors": 2,
+        "earlierTimeoutsFullyAttributed": false,
+        "allWarningsClassified": false,
+        "accepted": false
+      },
+      "media": {
+        "newQaAccounts": 1,
+        "newQaWorks": 1,
+        "newCosUploads": 1,
+        "newBytes": 14270,
+        "reservedBytes": 0,
+        "nativeFilePickerUsed": false,
+        "retainedAtEnd": true,
+        "watermarkDisabledAtEnd": true,
+        "previewDelivery": "original-public-image-addresses"
+      },
+      "expiryPolicy": "到期后保留已保存水印对公开图片的效果，管理端关闭并禁存；原版到期访客规则未核验",
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/作品水印设置与真实COS效果对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/watermark-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/watermark-runtime.json",
+        "evidence/visual-reference/2026-11-05/watermark-shared-regression.json",
+        "evidence/visual-reference/2026-11-05/watermark-detail-regression.json",
+        "evidence/visual-reference/2026-11-05/watermark-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/watermark-original-retry.json",
+        "evidence/visual-reference/2026-11-05/watermark-failures.json",
+        "evidence/visual-reference/2026-11-05/watermark-final-state.json",
+        "evidence/visual-reference/2026-11-05/watermark-pre-isolation-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/watermark-isolation-start-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/watermark-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/watermark-report-check.json",
+        "reports/2026-11-05/作品水印设置与真实COS效果对照.html"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "普通用户正常入口",
+        "多尺寸",
+        "非会员原生提示及会员开通",
+        "原生图片预览和保存权限",
+        "其他图片布局水印显示",
+        "会员到期访客规则",
+        "预览模板图片及处理域名自有化",
+        "失败及加载态视觉",
+        "历史超时及警告归因"
+      ]
+    },
+    "photoCalendar": {
+      "updatedAt": "2026-11-04T22:22:47.056142+00:00",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/calendar",
+      "compiledPages": 55,
+      "newBusinessPages": 1,
+      "sourceFilesUnchanged": 10,
+      "lunarCopiedWithoutChanges": true,
+      "pairedFrames": 2,
+      "visualGatesPassed": 2,
+      "minimumSSIM": 0.999953397507638,
+      "maximumChangedRatio": 0.00009008139497474504,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 28,
+      "posterPairs": 2,
+      "nativePosterSize": [
+        1014,
+        1778
+      ],
+      "entirePosterCompared": true,
+      "posterPairsPixelIdentical": true,
+      "actualUiStepsPassed": 6,
+      "normalEntryVerified": true,
+      "nativeFilePickerUsed": true,
+      "nativeCropSize": [
+        522,
+        784
+      ],
+      "accountReturnIndependentPassed": true,
+      "combinedScriptPassed": false,
+      "combinedScriptFailure": "Uncaught [object Object]",
+      "nativeMocksUsed": false,
+      "pureLogicTestsUseNativeStubs": true,
+      "backendTestsPassed": 68,
+      "pureLogicTestsPassed": 6,
+      "regressionSteps": {
+        "sharedHome": 14
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 35,
+        "allWarningsClassified": false,
+        "historicalFailuresFullyAttributed": false,
+        "shareOverlaysClearedByCompile": true,
+        "nativeShareMenuCloseFlowVerified": false,
+        "accepted": false
+      },
+      "media": {
+        "newQaAccounts": 0,
+        "newCosUploads": 0,
+        "nativeShareSent": false,
+        "previewDelivery": "original-public-image-addresses",
+        "formalShareCodeAvailable": false
+      },
+      "backendQuoteSamples": 4,
+      "quoteCatalogueComplete": false,
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/摄影日历与原生海报导出对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/calendar-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/calendar-runtime.json",
+        "evidence/visual-reference/2026-11-05/calendar-functional-check.json",
+        "evidence/visual-reference/2026-11-05/calendar-account-return.json",
+        "evidence/visual-reference/2026-11-05/calendar-shared-regression.json",
+        "evidence/visual-reference/2026-11-05/calendar-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/calendar-original-observation.json",
+        "evidence/visual-reference/2026-11-05/calendar-failures.json",
+        "evidence/visual-reference/2026-11-05/calendar-regression-hang-observation.json",
+        "evidence/visual-reference/2026-11-05/calendar-final-state.json",
+        "evidence/visual-reference/2026-11-05/calendar-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/calendar-report-check.json"
+      ],
+      "gaps": [
+        "原版线上和真机",
+        "非空正式二维码及正式小程序AppID",
+        "多尺寸UI",
+        "原版完整文案库",
+        "真实摄影图片换图配对",
+        "原生分享或保存授权",
+        "分享菜单关闭后连续操作及完整组合脚本",
+        "摄像头及取消、失败、加载态",
+        "默认素材自有COS/CDN迁移",
+        "历史ReactiveCache错误及警告归因",
+        "帮助和客服其余功能"
+      ]
+    },
+    "onboarding": {
+      "updatedAt": "2026-11-04T22:58:23.295663+00:00",
+      "status": "partial_not_accepted",
+      "targetPackage": "packages/onboarding",
+      "compiledPages": 56,
+      "newBusinessPages": 1,
+      "sourceFilesUnchanged": 12,
+      "pairedFrames": 4,
+      "visualGatesPassed": 4,
+      "minimumSSIM": 1,
+      "maximumChangedRatio": 0,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 32,
+      "sourceEntryChecksPassed": 7,
+      "targetEntryChecksPassed": 7,
+      "firstSharedEntryChecksPassed": 2,
+      "processColdStartVerified": false,
+      "swiperOperation": "official SwiperElement.swipeTo",
+      "physicalSwipeVerified": false,
+      "nativeMocksUsed": false,
+      "geometryMethod": "official SDK invokes native SelectorQuery.boundingClientRect; cross-component >>> query",
+      "sourceNonvisualSelectorClassAdded": true,
+      "selectorMarkerVisualChange": {
+        "ssim": 1,
+        "changedPixels": 0
+      },
+      "backendTestsPassed": 69,
+      "backendContentSource": "four-item original public response snapshot",
+      "runtime": {
+        "errors": 0,
+        "warnings": 28,
+        "allWarningsClassified": false,
+        "historicalReactiveCacheErrorsFullyAttributed": false,
+        "accepted": false
+      },
+      "projectAndPrivateConfigurationRestored": true,
+      "originalSessionRestored": true,
+      "newCloudUploads": 0,
+      "newQaAccounts": 0,
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/首次介绍轮播与正常启动流程对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/onboarding-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/onboarding-paired-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/onboarding-paired-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/onboarding-share-entry.json",
+        "evidence/visual-reference/2026-11-05/onboarding-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/onboarding-source-response.json",
+        "evidence/visual-reference/2026-11-05/onboarding-selector-marker-comparison.json",
+        "evidence/visual-reference/2026-11-05/onboarding-failures.json",
+        "evidence/visual-reference/2026-11-05/onboarding-final-state.json",
+        "evidence/visual-reference/2026-11-05/onboarding-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/onboarding-project-switch.json",
+        "evidence/visual-reference/2026-11-05/onboarding-report-check.json"
+      ],
+      "gaps": [
+        "原版线上及真实设备",
+        "微信进程级冷启动",
+        "首次登录与会员全状态",
+        "多尺寸与真实手势",
+        "失败和加载态视觉",
+        "原版介绍内容更新策略",
+        "原版宣传素材自有化及品牌替换",
+        "历史工具错误及警告归因"
+      ]
+    },
+    "workList": {
+      "status": "local-fixture-visual-gate-passed-whole-feature-not-accepted",
+      "compiledPages": 57,
+      "newBusinessPages": 1,
+      "sourceFilesUnchanged": 40,
+      "sourceStyleCanonicalization": "两份作品页body后代选择器恢复为page，有官方编译器与原始编译CSS证据；不改原始提取目录",
+      "pairedFrames": 17,
+      "visualGatesPassed": 17,
+      "minimumSSIM": 0.9996184269615664,
+      "maximumChangedRatio": 0.007772737509249429,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 145,
+      "nativeUiChecksPassed": 12,
+      "backendTestsPassed": 70,
+      "contextTestsPassed": 2,
+      "sourceOracleLayoutTestsPassed": 5,
+      "nativeMocksUsed": false,
+      "sourceIndependentPageWarmup": true,
+      "sourceIndependentPageColdStartVerified": false,
+      "sourceIndependentPageVisibleEntryFound": false,
+      "normalTemplate1EntryPreserved": true,
+      "memberListLimit": "有效15项/页，未开通与到期3项且不追加；公开API全集返回，不代表私密鉴权",
+      "publicMembershipFlag": "服务端由会员等级和plan计算，覆盖存储中的伪造字段",
+      "shareMetadataContextVerified": true,
+      "realShareSent": false,
+      "nativeContactVerified": false,
+      "serviceEnableFallback": "显式servicePackagesEnabled优先；缺失时根据套餐非空回退，待原版确认",
+      "sourceReference": "恢复代码＋本机QA只读快照，两份作品页样式做编译还原适配",
+      "newQaAccounts": 3,
+      "newCloudUploads": 0,
+      "mediaSource": "本机D1写入现有原版公开图片URL，不是真实上传",
+      "projectAndPrivateConfigurationRestored": true,
+      "originalSessionRestored": true,
+      "qaHomeConfigurationAndQuotaRestored": true,
+      "qaConfigurationVersionsIncremented": true,
+      "runtime": {
+        "errors": 0,
+        "warnings": 66,
+        "allWarningsClassified": false,
+        "editorProblems": 1,
+        "accepted": false
+      },
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/作品列表与独立分享页对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/work-list-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/work-list-paired-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/work-list-paired-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/work-list-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/work-list-selector-roundtrip.json",
+        "evidence/visual-reference/2026-11-05/work-list-runtime.json",
+        "evidence/visual-reference/2026-11-05/work-list-final-state.json",
+        "evidence/visual-reference/2026-11-05/work-list-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/work-list-original-native-attempt.json",
+        "evidence/visual-reference/2026-11-05/work-list-project-switch.json",
+        "evidence/visual-reference/2026-11-05/work-list-report-check.json"
+      ],
+      "gaps": [
+        "原版线上与真机",
+        "独立旧页正常可见入口与冷启动",
+        "全部模板及会员状态组合",
+        "私密作品访问控制、预约与访客授权",
+        "真实联系菜单、复制、拨号与分享发送",
+        "多尺寸、加载与失败视觉",
+        "素材自有化及腾讯CDN",
+        "警告与编辑器问题归因"
+      ]
+    },
+    "workTheme": {
+      "status": "local-fixture-visual-gate-passed-whole-feature-not-accepted",
+      "compiledPages": 57,
+      "newBusinessPages": 0,
+      "templates": 10,
+      "sourceThemeGroups": {
+        "1": [
+          1,
+          6,
+          8,
+          10
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          3,
+          4,
+          5,
+          7,
+          9
+        ]
+      },
+      "statesPerTemplate": [
+        "双列网格",
+        "瀑布流",
+        "纵向父子分类7项",
+        "15→21项后空分页页尾"
+      ],
+      "pairedFrames": 40,
+      "visualGatesPassed": 40,
+      "minimumSSIM": 0.992918780251404,
+      "maximumChangedRatio": 0.00787890486761252,
+      "maximumMeasuredBoundaryCssPx": 0,
+      "measuredBoundaries": 356,
+      "sourceFilesUnchanged": 40,
+      "sourceStyleCanonicalization": "恢复副本两份作品页body→page；官方编译器往返及原始已编译样式证明；不修改原始提取目录",
+      "targetStyleScope": "普通作品页，显式排除standalone-work-list",
+      "sourceDataWarmup": "原始旧作品页按userId重新加载指定主页，再SDK进入普通作品页；未直接改store，不证明真实首页可见入口或冷启动",
+      "source": "恢复代码＋同一份本机QA快照",
+      "target": "Taro＋真实本机API",
+      "nativeMocksUsed": false,
+      "template8NoTabAndNoLegacyFooterVerified": true,
+      "otherTemplatesKeepTabVerified": true,
+      "matchedGeometryAliases": {
+        "m-header": "brand-header",
+        "m-tabbar": "site-nav"
+      },
+      "sourceAndTargetCountsVerified": true,
+      "backendChanged": false,
+      "frontendTypecheckPassed": true,
+      "officialWeappCompilePassed": true,
+      "newQaAccounts": 0,
+      "newCloudUploads": 0,
+      "originalSessionRestored": true,
+      "qaHomeAndQuotaRestored": true,
+      "qaConfigurationVersionsIncremented": true,
+      "projectAndPrivateConfigurationRestored": true,
+      "fixtureFlagsClosed": 11,
+      "cacheRecheck": {
+        "version": 217,
+        "packages": 4,
+        "allSameAsRecovered": true,
+        "newSubpackageFound": false
+      },
+      "runtime": {
+        "errors": 0,
+        "warnings": 4,
+        "packageJsonEditorProblems": 1,
+        "allWarningsClassified": false,
+        "rootSwitchFailuresRetained": true,
+        "reactiveCacheFailureRetained": true,
+        "officialNativeCompileObservedRecovery": true,
+        "ideReopened": false,
+        "foregroundRequested": false,
+        "accepted": false
+      },
+      "originalNativeCompared": false,
+      "productionCompared": false,
+      "wholeFeatureAccepted": false,
+      "wholeAppAccepted": false,
+      "fullHomeTemplateMatrixAccepted": false,
+      "deployed": false,
+      "cdnConnected": false,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/作品页十模板主题对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/work-theme-paired-comparison.json",
+        "evidence/visual-reference/2026-11-05/work-theme-paired-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/work-theme-paired-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/work-theme-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/work-theme-style-provenance.json",
+        "evidence/visual-reference/2026-11-05/work-theme-cache-recheck.json",
+        "evidence/visual-reference/2026-11-05/work-theme-first-root-switch-failure.json",
+        "evidence/visual-reference/2026-11-05/work-theme-first-final-state-failure.json",
+        "evidence/visual-reference/2026-11-05/work-theme-final-state.json",
+        "evidence/visual-reference/2026-11-05/work-theme-final-ide-observation.json",
+        "evidence/visual-reference/2026-11-05/work-theme-project-switch.json",
+        "evidence/visual-reference/2026-11-05/work-theme-report-check.json"
+      ],
+      "gaps": [
+        "完整首页、真实可见入口与原版线上",
+        "微信进程冷启动与真实设备",
+        "未开通、过期和全部权限组合",
+        "展开、搜索及其他展示配置的完整交叉组合",
+        "多尺寸、加载和失败视觉",
+        "原版图片素材迁移到自有COS/CDN",
+        "缓存故障及警告完整归因",
+        "44条缺源码业务路由和其他未迁移功能"
+      ]
+    },
+    "homeStatic": {
+      "checkedAt": "2026-11-05T01:49:58.384Z",
+      "status": "partial",
+      "source": "独立还原代码＋公开响应快照；访客身份与统计回执为明确标记的本机合成响应",
+      "target": "Taro＋本机公开案例API",
+      "templateIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "pairedStates": 24,
+      "passedStates": 24,
+      "failedStates": [],
+      "nativeMocksUsed": false,
+      "originalNativeCompared": false,
+      "wholeFeatureAccepted": false,
+      "wholeAppAccepted": false,
+      "shareMetadataChecks": 24,
+      "favoriteReopenChecks": 3,
+      "unitTests": 4,
+      "compiledPages": 57,
+      "newQaAccounts": 0,
+      "newCloudUploads": 0,
+      "originalSessionRestored": true,
+      "qaConfigurationsAndQuotasUnchanged": true,
+      "backendBusinessCodeChanged": false,
+      "localTemplate5ReferenceInputCorrected": true,
+      "browserRendered": false,
+      "report": "reports/2026-11-05/首页静态模板与收藏分享对照.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/home-current-comparison.json",
+        "evidence/visual-reference/2026-11-05/home-current-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/home-current-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/home-current-input-contract.json",
+        "evidence/visual-reference/2026-11-05/home-baseline-provenance.json",
+        "evidence/visual-reference/2026-11-05/home-baseline-integrity.json",
+        "evidence/visual-reference/2026-11-05/home-favorite-runtime.json",
+        "evidence/visual-reference/2026-11-05/home-favorite-source-test.log",
+        "evidence/visual-reference/2026-11-05/home-current-native-read-attempt.json",
+        "evidence/visual-reference/2026-11-05/home-current-cache-recheck.json",
+        "evidence/visual-reference/2026-11-05/home-template5-input-correction.json",
+        "evidence/visual-reference/2026-11-05/home-template5-assets.json",
+        "evidence/visual-reference/2026-11-05/home-share-metadata-comparison.json",
+        "evidence/visual-reference/2026-11-05/home-current-code-provenance.json",
+        "evidence/visual-reference/2026-11-05/home-current-ide-recovery.json",
+        "evidence/visual-reference/2026-11-05/home-current-final-state.json",
+        "evidence/visual-reference/2026-11-05/template5-layout-diagnosis.json",
+        "evidence/visual-reference/2026-11-05/template5-layout-after-fix-comparison.json",
+        "evidence/visual-reference/2026-11-05/template5-popup-comparison.json",
+        "evidence/visual-reference/2026-11-05/template5-interactions.json",
+        "evidence/visual-reference/2026-11-05/template5-placeholder-integrity.json",
+        "evidence/visual-reference/2026-11-05/template5-code-provenance.json",
+        "evidence/visual-reference/2026-11-05/template5-final-ide-state.json",
+        "evidence/visual-reference/2026-11-05/template5-failures.json",
+        "evidence/visual-reference/2026-11-05/template5-left-frame-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/template5-original-window-check.json"
+      ],
+      "gaps": [
+        "模板6视频与轮播时序，模板9空态与套餐分支",
+        "二维码已上传及微信号为空等其他数据状态",
+        "完整交互、权限、加载失败及其他尺寸组合",
+        "原版线上、真机与正式微信分享收藏",
+        "商家自定义分享封面真实鉴权与海报",
+        "工作台scroll-view padding提示、库API弃用、预加载警告与编辑器问题",
+        "44条缺源码业务路由和其他未完成功能"
+      ],
+      "popupPairedStates": 1,
+      "popupPassedStates": 1,
+      "template5InteractionChecks": 5,
+      "template5InteractionPassed": true,
+      "horizontalGestureVerified": true,
+      "arrowCapturePolicy": "采集原生CSS动画左端画面，完整PNG中箭头像素边界误差≤1 CSS px，整图像素门槛保持原定义",
+      "newlyCapturedHomeStates": 3,
+      "reusedImageHashVerifiedStates": 21,
+      "fullHomeTemplateMatrixAccepted": false
+    },
+    "homeNine": {
+      "checkedAt": "2026-11-05T02:28:43.463Z",
+      "status": "partial-not-accepted",
+      "pairedStates": 3,
+      "passedStates": 3,
+      "source": "独立还原代码与公开案例27410响应快照",
+      "carouselPresent": false,
+      "arrowAnimation": "原生CSS动画，采集并核对完整PNG中的同位置箭头",
+      "emptyStateCaptureCompleted": false,
+      "emptyStateFilesRestored": true,
+      "originalNativeCompared": false,
+      "wholeFeatureAccepted": false,
+      "report": "reports/总进度与截图对比报告.html",
+      "evidence": [
+        "evidence/visual-reference/2026-11-05/home-nine-comparison.json",
+        "evidence/visual-reference/2026-11-05/home-nine-input-contract.json",
+        "evidence/visual-reference/2026-11-05/home-nine-restored-capture.json",
+        "evidence/visual-reference/2026-11-05/home-nine-migrated-capture.json",
+        "evidence/visual-reference/2026-11-05/home-nine-empty-before-scenario.json"
+      ],
+      "gaps": [
+        "空分类和空作品状态",
+        "带套餐数据及展示上限",
+        "完整交互与权限、分享身份",
+        "原版线上、真机与多尺寸"
+      ]
+    },
+    "homeCard": {
+      "updatedAt": "2026-11-06T00:22:39.831Z",
+      "version": "0.4.12",
+      "status": "partial",
+      "runtimeChecks": 7,
+      "pairedStates": 3,
+      "passedStates": 3,
+      "backendTests": 124,
+      "realWechatCode": true,
+      "codeEnv": "develop",
+      "nativeScanTested": false,
+      "albumSaveTested": false,
+      "newCosObjects": 0,
+      "report": "reports/2026-11-06/主页名片与真实微信码验收.html",
+      "remaining": [
+        "本轮仅390×844的通用名片三个资料组合，没有替代多尺寸和完整异常场景",
+        "二维码为真实微信开发版码，尚未完成真实微信扫码、正式发布版本及分享身份验收",
+        "相册保存成功、权限拒绝和未开通/过期会员弹窗未进行原生交互，F008仍只标记部分完成",
+        "专属小程序码按已确认范围暂缓；本轮未实现朋友圈海报或工作台分享方式底部面板",
+        "登录隐藏密码及提示两张历史截图缺同状态基准，引导GIF第二步缺相位对齐，累计3项历史未达标保留",
+        "正式支付、预约、消息、帮助及其余有效功能继续推进；公网HTTPS、微信合法域名和CDN仍待接通"
+      ],
+      "browserRendered": true
+    },
+    "homeShare": {
+      "updatedAt": "2026-11-06T01:42:52.376Z",
+      "frontendVersion": "0.4.13",
+      "backendVersion": "0.4.12",
+      "status": "partial",
+      "shareUiChecks": 12,
+      "visitorUiChecks": 5,
+      "pairedStates": 7,
+      "passedStates": 7,
+      "metadataContracts": 3,
+      "nativeExportDimensions": [
+        1014,
+        1778
+      ],
+      "nativeExportSsim": 1,
+      "nativeExportChangedRatio": 0,
+      "nativeExportCached": true,
+      "nativeMocksUsed": false,
+      "newCosObjects": 0,
+      "backendDeployed": false,
+      "backendTestsRunThisBatch": 0,
+      "actualMessageSent": false,
+      "report": "reports/2026-11-06/分享主页与朋友圈海报验收.html",
+      "remaining": [
+        "本轮仅390×844；其他尺寸、加载失败、私有主页公开确认及更多封面/资料组合待继续验证",
+        "本地选图→5:4裁切→重新生成、图片下载失败及相册权限等分支未做完整原生UI验收",
+        "未向联系人发送微信消息，未进行手机扫码；本目标继续只用开发者工具，不要求用户提供实机",
+        "独立还原基准使用明确标记的离线QA接口；竖图图片服务响应为同一输入的无损5:4中心裁切，未对照真实CDN处理结果",
+        "原版保留图秀名称/图标，新版使用片刻留光；品牌差异保留在全图像素指标中，没有遮罩业务区域",
+        "历史两张密码相关截图缺同状态基准、引导第二步GIF相位未对齐，累计三项未达标仍保留",
+        "会员正式支付、档期、预约、消息、帮助等有效功能未完成；公网HTTPS、微信合法域名和CDN仍待接通"
+      ],
+      "browserRendered": true
+    },
+    "channelVideo": {
+      "updatedAt": "2026-11-06T02:20:51.987307+00:00",
+      "frontendVersion": "0.4.14",
+      "backendVersion": "0.4.13",
+      "status": "partial",
+      "uiChecks": 12,
+      "pairedStates": 4,
+      "passedStates": 3,
+      "backendTestsPassed": 128,
+      "nativeMenuMocked": true,
+      "nativeImagePickerMocked": true,
+      "nativeCropMocked": true,
+      "newCosObjects": 1,
+      "newCosBytes": 92235,
+      "backendDeployed": true,
+      "cloudflareDeployed": false,
+      "originalUserStorageRestored": true,
+      "nativeApisRestored": true,
+      "report": "reports/2026-11-06/视频号作品创建编辑与游客展示验收.html",
+      "remaining": [
+        "真实原生视频来源菜单未通过，本轮菜单结果显式预置；选图、16:9裁切为预置，不算原生验收",
+        "未打开有效视频号播放；用户要求只用后台开发工具，不要求实机",
+        "说明弹层原始全业务截图变化像素1.033%，超过1%门槛，系统胶囊底色差异未遮罩，保持失败",
+        "当前仅390×844；其他尺寸、失败上传、混合多视频及会员购买跳转待核验",
+        "整个小程序尚未验收；会员支付、档期预约、消息等有效范围及公网HTTPS/CDN仍待完成"
+      ],
+      "concurrentDesktopWechatChangesTested": false,
+      "concurrentWorktreeChangesPreserved": true,
+      "browserRendered": true
+    },
+    "privateSharePublishing": {
+      "updatedAt": "2026-11-06T02:58:08.484Z",
+      "frontendVersion": "0.4.15",
+      "observedBackendVersion": "0.4.13",
+      "status": "partial_not_accepted",
+      "flowChecks": 14,
+      "runtimeScreenshots": 7,
+      "pairedStates": 0,
+      "nativeModalMocked": true,
+      "actualNativeConfirmationPassed": false,
+      "sourceUiComparedThisBatch": false,
+      "backendDeployed": false,
+      "backendTestsRunThisBatch": 0,
+      "newCosObjects": 0,
+      "userStorageKeysRestored": 15,
+      "qaRowAndQuotaRestored": true,
+      "stylesUnchangedFromSharePairedBatch": true,
+      "report": "reports/2026-11-06/私有主页公开确认与分享流程验收.html",
+      "remaining": [
+        "真实原生确认/取消回调未通过；14项成功检查使用官方SDK预置弹窗结果，不能算原生交互通过",
+        "本轮没有独立运行原版公开确认同状态截图，7张仅为新版运行证据，不新增配对数量",
+        "空白画面与SDK响应超时的完整根因尚未确定；已修复测试清理原生API及取页面实例的脚本问题，末次完整流程通过且原生API恢复",
+        "仅390×844；其他尺寸、公开请求失败和跨账号切换等状态仍待验证",
+        "其他有效功能、会员支付、档期预约、消息以及公网HTTPS/CDN仍未完成；继续按用户要求后台工具验收，无需手机、不发消息"
+      ],
+      "browserRendered": true
+    },
+    "workAccessPassword": {
+      "updatedAt": "2026-11-06T03:27:58.128Z",
+      "frontendVersion": "0.4.16",
+      "status": "partial_not_accepted",
+      "flowChecks": 13,
+      "runtimeScreenshots": 11,
+      "pairedStates": 0,
+      "nativeWxMocked": false,
+      "sourceUiComparedThisBatch": false,
+      "backendDeployed": false,
+      "backendTestsRunThisBatch": 0,
+      "userStorageKeysRestored": 15,
+      "qaRowAndQuotaRestored": true,
+      "targetRuntimeRestored": false,
+      "report": "reports/2026-11-06/作品密码设置与游客解锁验收.html",
+      "remaining": [
+        "本轮独立原版还原代码未成功后台编译，11张均为新版截图，新增配对0组；布局按提取组件移植，尚未达到同状态像素验收",
+        "原版正确密码后的登录、访问记录及跨次免密记忆未核对；新版跨次免密记忆待实现/核实",
+        "已有密码按服务端哈希保留，留空保持；原版明文回填未照搬，需明确产品差异",
+        "后台换包后SDK仍可读取与恢复15个用户缓存键，但当前页面列表为空，未通过运行页面恢复；已恢复目标dist和项目配置，未通过打开窗口补救",
+        "仅390×844；其他尺寸、异常网络、会员购买等其余有效功能仍未验收；HTTPS/CDN未在本轮配置"
+      ]
+    },
+    "liveOriginalObservation": {
+      "checkedAt": "2026-11-06T03:35:12.961Z",
+      "frontendVersion": "0.4.16",
+      "originalOnlineScreenshots": 1,
+      "newPairedStates": 0,
+      "wholeAppAccepted": false,
+      "backgroundPageRestored": false,
+      "sourceReferenceRepaired": true,
+      "rawSourceUnchanged": true,
+      "report": "reports/2026-11-06/原版线上首页与后台模拟器诊断.html",
+      "evidence": [
+        "evidence/live-original/2026-11-06/observation.json",
+        "evidence/live-original/2026-11-06/background-diagnostics.json",
+        "evidence/work-password/2026-11-06/reference-repair-check.json"
+      ]
+    },
+    "workAccessPasswordPaired": {
+      "checkedAt": "2026-11-06T04:08:32.008Z",
+      "frontendVersion": "0.4.16",
+      "status": "partial_not_accepted",
+      "newSourceStates": 8,
+      "targetFramesReusedFromSameCompiledVersion": 0,
+      "pairedStates": 8,
+      "passedStates": 8,
+      "maxBoundaryErrorCssPx": 0,
+      "minSsim": 0.9979508746529024,
+      "maxChangedRatio": 0.0008042981694173664,
+      "newFlowChecks": 13,
+      "previousFlowChecks": 13,
+      "targetRuntimeRestored": true,
+      "postCaptureStorageVerificationPending": false,
+      "backendDeployed": false,
+      "report": "reports/2026-11-06/作品访问密码八状态截图对照.html",
+      "remaining": [
+        "原版使用访客登录与recordWork/getIsVisite访问记录；正确密码后的登录和跨次免密记忆未完成同路径复刻/验证",
+        "已有作品访问密码的原版明文回填与新版哈希留空保留存在差异，仍需完成产品行为对齐",
+        "仅390×844，其他尺寸、原版线上同内容对比、网络失败等仍待验收；本轮恢复后12项带界面操作的流程检查及1项独立限流接口检查通过，仍不是整款回归"
+      ],
+      "freshTargetFrames": 8,
+      "uiFlowChecks": 12,
+      "apiOnlyChecks": 1,
+      "userStorageRestoredKeys": 15,
+      "qaRowAndQuotaRestored": true,
+      "freshTargetRuntime": "evidence/work-password/2026-11-06/recovered-runtime/runtime.json",
+      "comparison": "evidence/work-password/2026-11-06/comparison-recovered.json",
+      "environmentRecoveryEvidence": "evidence/background-recovery/2026-11-06/final-runtime-check.json",
+      "archivedPriorPairs": "evidence/work-password/2026-11-06/paired-module-before-recovered-targets.json"
+    },
+    "contactActionsInProgress": {
+      "checkedAt": "2026-11-06T04:19:08.734Z",
+      "status": "partial_not_accepted",
+      "candidateFrontendVersion": "0.4.17",
+      "lastVerifiedCompiledFrontendVersion": "0.4.17",
+      "sourceContractChecks": 16,
+      "typecheckPassed": true,
+      "newUiChecks": 13,
+      "newPairedStates": 0,
+      "actualPhoneCalls": 0,
+      "actualMapOpened": false,
+      "evidence": "evidence/contact-actions/2026-11-06/contract.json",
+      "remaining": [
+        "号码菜单选择、取消、拨号确认和系统地图/授权均未进行真实平台操作，本轮不将预置回执当作原生交互通过",
+        "13项UI检查使用真实隔离QA资料和在线后端，号码/位置为合成数据；15项源代码对比与1项目标容错检查属于契约测试，不能替代UI验收",
+        "5张均为新版运行图，没有原版同状态截图，本轮新增配对0；历史367状态/363达标不是当前0.4.17全量回归",
+        "仅合法编辑表单0—3号码范围；异常历史CSV空段、其他尺寸及其余有效功能继续待核对"
+      ],
+      "report": "reports/2026-11-06/电话与地图入口核对报告.html"
+    },
+    "contactActions": {
+      "checkedAt": "2026-11-06T04:38:27.974Z",
+      "frontendVersion": "0.4.17",
+      "status": "partial_not_accepted",
+      "sourceComparedContracts": 15,
+      "targetOnlyChecks": 1,
+      "uiChecksWithControlledNativeReplies": 13,
+      "runtimeScreenshots": 5,
+      "newPairedStates": 0,
+      "controlledNativeApis": [
+        "showActionSheet",
+        "makePhoneCall",
+        "openLocation",
+        "chooseLocation"
+      ],
+      "showToastOriginalInvoked": true,
+      "actualPhoneCalls": 0,
+      "actualMapOpened": false,
+      "newCosObjects": 0,
+      "qaRowAndQuotaRestored": true,
+      "userStorageRestoredKeys": 15,
+      "projectConfigsRestored": true,
+      "staleGeneratedFilesQuarantined": 880,
+      "rawMainBytes": 2071705,
+      "officialMainBytes": 2095778,
+      "backendDeployed": false,
+      "report": "reports/2026-11-06/电话与地图入口核对报告.html",
+      "remaining": [
+        "号码菜单选择、取消、拨号确认和系统地图/授权均未进行真实平台操作，本轮不将预置回执当作原生交互通过",
+        "13项UI检查使用真实隔离QA资料和在线后端，号码/位置为合成数据；15项源代码对比与1项目标容错检查属于契约测试，不能替代UI验收",
+        "5张均为新版运行图，没有原版同状态截图，本轮新增配对0；历史367状态/363达标不是当前0.4.17全量回归",
+        "仅合法编辑表单0—3号码范围；异常历史CSV空段、其他尺寸及其余有效功能继续待核对"
+      ]
+    }
+  },
+  "updatedAt": "2026-11-06T11:08:13.536Z",
+  "reportingRequirements": {
+    "everyTurn": true,
+    "totalProgressRequired": true,
+    "cumulativeScreenshotReportRequired": true,
+    "report": "reports/总进度与截图对比报告.html",
+    "data": "reports/总进度与截图对比数据.json",
+    "policy": "每轮同时报告整款功能进度、截图对照累计结果及本轮变化，更新同一份总报告；局部通过不改写为整体验收。"
+  },
+  "totalProgress": {
+    "checkedAt": "2026-11-06T11:08:13.536Z",
+    "report": "reports/总进度与截图对比报告.html",
+    "data": "reports/总进度与截图对比数据.json",
+    "featureTotal": 53,
+    "featureAccepted": 0,
+    "featurePartial": 42,
+    "featurePending": 5,
+    "businessRouteTotal": 112,
+    "businessSourceImplemented": 108,
+    "businessSourceMissing": 4,
+    "businessRouteMapped": 74,
+    "pluginRouteTotal": 10,
+    "compiledTargetPages": 79,
+    "screenshotModules": 41,
+    "pairedStates": 370,
+    "localGatePassedStates": 366,
+    "failedStates": [
+      {
+        "name": "password-hidden",
+        "comparison": "evidence/visual-reference/2026-11-04/account-paired-comparison.json",
+        "failures": [
+          "同状态条件未满足"
+        ]
+      },
+      {
+        "name": "password-tip",
+        "comparison": "evidence/visual-reference/2026-11-04/account-paired-comparison.json",
+        "failures": [
+          "同状态条件未满足"
+        ]
+      },
+      {
+        "name": "step-2",
+        "comparison": "evidence/visual-reference/2026-11-05/guide-paired-comparison.json",
+        "failures": [
+          "像素门槛未通过"
+        ]
+      },
+      {
+        "name": "help",
+        "comparison": "evidence/channel-video/2026-11-06/comparison.json",
+        "failures": [
+          "像素门槛未通过"
+        ]
+      }
+    ],
+    "uniqueImagePairs": 361,
+    "localGatePassedUniquePairs": 357,
+    "onlineComparedModules": 0,
+    "historicalCaptureFilesReused": 734,
+    "recordedScreenshotHashesChecked": 740,
+    "actualPixelMetricsRecomputed": 361,
+    "wholeAppAccepted": false,
+    "browserRendered": false,
+    "reportingPolicy": "每轮先报告有效功能中部分完成/待推进的数量，再单列整项验收通过数；不把36项部分完成写成36项完成或77%完成，也不再单独将0/47称为总进度。截图累计结果和功能整项验收分开。",
+    "activeFeatureTotal": 47,
+    "featureDeferred": 6,
+    "latestBuildFullRegression": false,
+    "historicalPairedStates": 370,
+    "historicalPassedStates": 366,
+    "currentBatchPairedStates": 0,
+    "currentBatchPassedStates": 0,
+    "currentBatchUIChecks": 0,
+    "currentBatchRuntimeScreenshots": 0,
+    "recordedScreenshotUniqueFilesChecked": 740,
+    "cumulativePixelRecordsChecked": 370,
+    "cumulativeStaticAuditAt": "2026-11-06T10:25:03.669Z",
+    "cumulativeStaticAuditIsCurrentRuntimeRegression": false,
+    "currentBatchSupplementalScreenshots": 0,
+    "currentBatchRuntimeScreenshotsScope": "0.4.26只有20项受控代码检查；新增业务UI和有效配对均0。交接前只读确认工作台恢复，历史0.4.25的18项UI单列保留。",
+    "reportBrowserValidation": {
+      "checkedAt": null,
+      "background": true,
+      "detailAndCumulativeRendered": false
+    },
+    "currentBatchUnpassedDiagnostics": [
+      "evidence/schedule/2026-11-06/attempt-1/ui-runtime.json",
+      "evidence/schedule/2026-11-06/attempt-2/ui-runtime.json",
+      "evidence/schedule/2026-11-06/attempt-3/ui-runtime.json"
+    ],
+    "infrastructureRecheckedAt": "2026-11-06T01:56:50.434469+00:00",
+    "currentBatchPairedImagesLinked": 0,
+    "allCumulativePairedImagesLinked": 740,
+    "currentBatchCompiledSourceVerified": true,
+    "currentBatchNativeExportImages": 0,
+    "currentBatchNativeCanvasChecks": 0,
+    "currentBackendWorktreeChangedAfterChecks": false,
+    "currentBatchFlowChecks": 0,
+    "currentBatchOriginalOnlineScreenshots": 0,
+    "currentBatchSourceScreenshots": 0,
+    "currentBatchAPIChecks": 0,
+    "progressDisplay": {
+      "implementation": "47项有效：42项部分实现，5项待推进",
+      "acceptance": "完整验收尚待逐项确认（台账已确认0，不表示全部功能失败）",
+      "deferred": "6项暂缓",
+      "interpretation": "功能运行、历史样本视觉对照、完整功能组验收是三个不同层级，不互相替代。"
+    },
+    "previousBrowserValidation": {
+      "checkedAt": "2026-11-06T04:11:17.068412+00:00",
+      "background": true,
+      "standaloneEightCasesVisibleInAX": true,
+      "newUiFlowsSectionVisibleInAX": true,
+      "sourceTargetDifferenceColumnsVisuallyObserved": true,
+      "cumulativeSummaryShown": "0/47;363/367;355/359",
+      "environmentRestoredShownInAX": true,
+      "screenshots": [
+        "evidence/work-password/2026-11-06/paired-report-browser.jpg",
+        "evidence/work-password/2026-11-06/total-report-browser.jpg"
+      ]
+    },
+    "latestReportChange": {
+      "at": "2026-11-06T11:08:13.536Z",
+      "kind": "0.4.26备注控件及用户要求的完整任务交接",
+      "report": "docs/任务交接-当前总进度-2026-11-06.md"
+    },
+    "currentBatchCodeContractChecks": 20,
+    "currentBatchCurrentBuildUIChecks": 0,
+    "currentBatchCurrentBuildRuntimeScreenshots": 0,
+    "currentBatchDiagnosticScreenshots": 0,
+    "updatedAt": "2026-11-06T11:08:13.536Z",
+    "currentBatchBackendRegressionTests": 0,
+    "currentBatchRealCOSChecks": 0,
+    "currentBatchEntryChecks": 0,
+    "currentBackendVersion": "0.4.19",
+    "currentFrontVersion": "0.4.26",
+    "runtimeRecovered": true,
+    "userStorageRestoredKeys": 15,
+    "currentBatchRealCOSUploads": 0,
+    "currentBatchReportScreenshots": 0,
+    "lastVerifiedUserStorage": {
+      "keys": 15,
+      "at": "2026-11-06T11:05:58.300Z",
+      "currentReadPending": false
+    },
+    "currentBatchExcludedUnrestoredSourceScreenshots": 8,
+    "currentBatchEntryObservations": 1,
+    "currentBatchInfrastructureObservations": 4,
+    "runtimeRecoveryScope": "交接前只读确认后台工作台、App/Taro根节点及15项会话；业务与样式未复测"
+  },
+  "currentPriority": {
+    "updatedAt": "2026-11-05T03:33:46.582Z",
+    "reason": "用户要求先贯通主流程",
+    "flow": [
+      "套餐购买",
+      "主页设置",
+      "模板选择",
+      "上传图片及作品发布",
+      "分享个人主页",
+      "打开个人主页",
+      "浏览主页各个内容"
+    ],
+    "wholeObjectiveUnchanged": true,
+    "developerToolsAndOriginalMiniProgramBackgroundOnly": true
+  },
+  "sourceRecoveryMainFlow": {
+    "checkedAt": "2026-11-05T03:33:46.582Z",
+    "sourceRoot": "../wechat-replica/wxc53e069917cafc6a/recovery-main-flow-2026-11-05/restored",
+    "tool": "wedecode 0.10.6",
+    "networkDeniedDuringDecompilation": true,
+    "childEnvironmentCleared": true,
+    "personalFileContentReadRestricted": true,
+    "originalCacheModified": false,
+    "recoveredRoutes": [
+      "pages/sub-msg/notice/index",
+      "pages/sub-msg/change-mobile/index",
+      "pages/sub-msg/vip-center/index",
+      "pages/sub-msg/vip-center/more",
+      "pages/sub-msg/vip-center/show-board",
+      "pages/sub-msg/help-center/index",
+      "pages/sub-msg/about-us/index",
+      "pages/sub-msg/forget-pwd/index",
+      "pages/sub-msg/account/index",
+      "pages/sub-msg/pwd-set/index"
+    ],
+    "memberPage": {
+      "jsBytes": 19806,
+      "wxmlBytes": 9771,
+      "wxssBytes": 17578
+    },
+    "membershipPurchaseImplemented": false,
+    "workCreationSourceRecovered": false,
+    "originalScreenshotFacts": {
+      "basicStorageGB": 20,
+      "basicAnnualYuan": 249,
+      "source": "evidence/visual-reference/2026-11-05/main-flow-original/member-basic.png"
+    }
+  },
+  "currentIteration": {
+    "updatedAt": "2026-11-06T09:40:39.738Z",
+    "activeFeatures": 47,
+    "deferredFeatures": [
+      "F010",
+      "F046",
+      "F047",
+      "F048",
+      "F049",
+      "F050"
+    ],
+    "platform": "微信开发者工具",
+    "realDeviceRequired": false,
+    "priority": [
+      "主页管理",
+      "作品管理",
+      "上传内容",
+      "分享主页和游客浏览"
+    ],
+    "fullAcceptance": false,
+    "goalDocument": "docs/本轮主流程验收目标.md",
+    "reference": "独立运行的新反编译原版代码，明确标记QA适配；本轮不要求手机或Mac微信原版在线窗口",
+    "pixelGates": {
+      "ssim": 0.99,
+      "changedRatio": 0.01,
+      "rgbThreshold": 12,
+      "layoutErrorCssPx": 2
+    },
+    "workAccessRemembered": {
+      "checkedAt": "2026-11-06T08:53:19.078Z",
+      "frontVersion": "0.4.23",
+      "backendVersion": "0.4.18",
+      "report": "reports/2026-11-06/作品访问记录与重入验收.html",
+      "uiChecks": 11,
+      "targetScreenshots": 8,
+      "newPairedStates": 0,
+      "realAPIChecks": 13,
+      "sourceControlledChecks": 6,
+      "clientControlledChecks": 6,
+      "backendRegressionTests": 160,
+      "realCOSUploads": 2,
+      "realCOSReadbackChecks": 3,
+      "qaAccountsCleaned": 3,
+      "qaUploadRowsCleaned": 2,
+      "qaObjectKeysDeleted": 4,
+      "userStorageRestoredKeys": 15,
+      "wholeFeatureAccepted": false,
+      "remaining": [
+        "匿名正确密码后的访客登录接续、原版10003重登录语义仍未对齐",
+        "作者编辑已有密码时，原版明文回填与新版哈希留空保留仍有差异",
+        "仅当前模拟器尺寸；网络失败、其他尺寸、原版线上同内容及全量回归待验收",
+        "档期11页已补提取，但目标端档期/预约页尚未实现；正式支付与原生分享扫码仍待完成"
+      ],
+      "evidence": "evidence/work-access/2026-11-06"
+    },
+    "scheduleMigration": {
+      "checkedAt": "2026-11-06T09:39:49.145Z",
+      "frontVersion": "0.4.24",
+      "backendVersion": "0.4.19",
+      "report": "reports/2026-11-06/档期八页迁移与接口验收.html",
+      "implementedCandidatePages": 8,
+      "uiChecks": 0,
+      "productScreenshots": 0,
+      "diagnosticScreenshots": 1,
+      "newPairedStates": 0,
+      "backendRegressionTests": 165,
+      "realAPIChecks": 8,
+      "sourceLogicChecks": 18,
+      "qaAccountsCleaned": 2,
+      "qaUploads": 0,
+      "cloudflareGatewayDeployed": false,
+      "schemaChanged": false,
+      "simulatorRuntimeRecovered": false,
+      "latestStorageVerificationPending": true,
+      "source": "独立提取代码，未运行本轮原版页面；日历方法与目标JSX实际函数受控执行",
+      "remaining": [
+        "原项目模拟器持续报dist/app.json索引错误；最新界面流程、8页截图配对和当前用户缓存复核未完成",
+        "线上预约列表、访客预约表单、我的预约3页及预约容量冲突/身份/状态流转未迁移",
+        "原版日历分享userId分支与访客可见范围需继续核实，当前只向所属账号提供私有档期接口",
+        "备注视频、媒体会员上限全组合、真实位置/拨号、长按排序、原生日期与确认回调未验收",
+        "原版正式商品/微信支付、匿名密码访客登录接续、已有密码回填及多尺寸全量验收继续待完成"
+      ],
+      "evidence": "evidence/schedule/2026-11-06"
+    },
+    "scheduleRuntime": {
+      "checkedAt": "2026-11-06T10:25:03.669Z",
+      "frontVersion": "0.4.25",
+      "backendVersion": "0.4.19",
+      "report": "reports/2026-11-06/档期正常交互与编辑保存修复.html",
+      "uiChecks": 18,
+      "uiSegments": 3,
+      "singleUninterruptedUIRun": false,
+      "apiRegressionChecks": 2,
+      "productScreenshots": 26,
+      "flowScreenshots": 18,
+      "additionalTargetScenes": 8,
+      "newPairedStates": 0,
+      "newPassedPairedStates": 0,
+      "excludedUnrestoredReferenceFrames": 8,
+      "sourceStyleNormalizedFiles": 14,
+      "sourceStyleNormalizationRuntimeVerified": false,
+      "qaAccountsCleaned": 2,
+      "realUploadsAcrossAttempts": 3,
+      "cosObjectsCleaned": 6,
+      "sourceDataMockedOnlyInReference": true,
+      "targetBusinessAPIMocked": false,
+      "uploadMocked": false,
+      "platformRepliesPreselected": [
+        "chooseImage",
+        "picker.change",
+        "showModal"
+      ],
+      "userStorageRestoredKeys": 15,
+      "currentRuntimeRecovered": false,
+      "currentRuntimeFailure": "旧原版WXML索引残留；最新正常界面复核未通过",
+      "targetFilesByteRestored": 607,
+      "projectConfigsByteRestored": true,
+      "remaining": [
+        "原版WXSS机械还原后的8场景重新运行、同状态截图和像素/尺寸验收仍未通过；未还原选择器的8组图排除出累计验收",
+        "切换基准后开发工具再次出现旧WXML索引错误，最新目标界面恢复未通过；607个产物、两份项目配置及原用户15键已逐项恢复",
+        "线上预约、访客预约、我的预约3页及预约冲突、身份和状态流转仍待迁移",
+        "原版完整媒体上限、备注排序、原生选图/日期/确认全组合及多尺寸继续验收；本轮选图、picker change和删除确认使用预置平台回执",
+        "套餐真实支付、匿名密码访客登录接续及已有密码回填等主流程遗留项继续推进；默认HTTPS域名443当前未接通，本轮通过本机SSH转发访问腾讯双实例"
+      ]
+    },
+    "scheduleRemark": {
+      "checkedAt": "2026-11-06T11:08:13.536Z",
+      "frontVersion": "0.4.26",
+      "backendVersion": "0.4.19",
+      "sourceComparedChecks": 19,
+      "targetOnlyChecks": 1,
+      "controlledChecks": 20,
+      "uiChecks": 0,
+      "pairedStates": 0,
+      "codeContractPassed": true,
+      "evidence": "evidence/schedule-remark/2026-11-06/source-contract.json",
+      "runtimeObservation": {
+        "checkedAt": "2026-11-06T11:05:58.300Z",
+        "readOnly": true,
+        "passed": true,
+        "state": {
+          "appPresent": true,
+          "sourceReferencePresent": false,
+          "pages": [
+            {
+              "route": "pages/home/index",
+              "hasTaroRoot": true
+            }
+          ]
+        },
+        "currentPage": "pages/home/index",
+        "originalStorageKeysVerified": 15
+      },
+      "wholeFeatureAccepted": false
+    }
+  },
+  "workEditingSortingRemaining": [
+    "原版非公开作品仍有分享入口，独立链接的服务端访问语义待核实；新版当前拦截，未认定一致",
+    "原生16:9封面裁切与完整权限分支（入口与回退已实现）",
+    "混合视频实际播放、完整媒体编辑、外链及视频号",
+    "完整批量管理、长列表拖动自动滚动",
+    "更新时间字段与实际访问计数排序",
+    "多尺寸、权限组合、加载失败和完整十模板回归",
+    "原型上限100作品与home_json合并存储的大规模改造",
+    "公网HTTPS待备案、生产证书及微信合法域名，CDN待后续配置"
+  ],
+  "cropMixedRemaining": [
+    "首个上传按钮边框盒模型仍有局部像素差异；整体画面已达本轮门槛，精细对齐继续保留",
+    "开发工具回退到900×1200原图，16:9原生裁切尚未验收",
+    "单图＋静音MP4实际播放通过；其他媒体组合、音轨、网络异常待验收",
+    "视频号、外链、团队多视频与混合权限完整组合",
+    "混合编辑新增/删除媒体及长列表拖动、多尺寸对照",
+    "非公开作品独立分享链接权限语义待核实",
+    "封面衍生文件取消引用后的孤儿回收与大作品集拆表",
+    "其他全部有效功能、十模板、购买与预约等完整流程",
+    "公网HTTPS、微信合法域名与CDN待备案等接入条件"
+  ],
+  "categoryBranchesRemaining": [
+    "原生16:9封面裁切在开发工具仅验证原图回退，裁切结果仍待核验",
+    "混合媒体其他组合、音轨、网络异常、完整增删编辑和多尺寸",
+    "已有子分类之外的数据导入与跨端编辑；父分类是否汇总仅归属子分类的作品需真实数据核实",
+    "非公开作品独立分享链接权限语义",
+    "图片上传按钮盒模型精细差异、长列表拖动及批量操作",
+    "会员购买、预约、消息、其他全部有效入口及十模板全量回归",
+    "大作品集拆表、取消媒体引用后的孤儿回收",
+    "公网HTTPS、微信合法域名、CDN仍待备案等接入条件"
+  ],
+  "resolvedReferenceGaps": {
+    "workManagementPopups": "evidence/category-branches/2026-11-05/comparison.json",
+    "mixedSilentVideoPlayback": "evidence/category-branches/2026-11-05/video-visual-observation.json"
+  },
+  "workMetadataRemaining": [
+    "原版线上sortType=1与置顶组合的服务端具体排序尚无独立线上实测，本轮保留新版原有置顶优先规则",
+    "原版work_settings_cache设备偏好及CHECKGRAD跨次创建的记忆尚未迁移",
+    "完整批量操作、长列表拖动自动滚动、实际浏览量排序及其他权限组合",
+    "原生16:9裁切实际结果、其他混合媒体组合、音轨、网络异常和多尺寸",
+    "十模板全部状态、其余有效入口、正式会员支付和预约等整款验收",
+    "非公开作品独立分享语义、孤儿媒体回收及大作品集扩展",
+    "备案后公网HTTPS、微信合法域名及CDN接入"
+  ],
+  "workMetadataReportBrowserRendered": true,
+  "homeMatrixRemaining": [
+    "SDK连续重复reLaunch相同主页时曾出现停留加载中，未完成根因定位与修复；连续正常导航通过不能替代多次分享重进验收",
+    "十模板空内容、加载失败、不同媒体组合及全部展示设置交叉状态仍未完整验收",
+    "原版实际微信冷启动及卡片投递未验证；原版副本以明确的isShare=true访客初始状态对照，本轮未发送分享卡片",
+    "本轮图片为固定本机HTTP素材，原生COS上传与视频播放沿用独立历史证据，不能用本轮替代",
+    "模板6多张封面淡出切换及视频封面仍需更多独立交互和逐帧对照",
+    "原版work_settings_cache、批量操作、长列表拖动、非公开分享语义、大作品集及孤儿回收",
+    "其余有效功能、会员支付、预约与消息等整款功能验收",
+    "备案后的公网HTTPS、微信合法域名及CDN尚未启用"
+  ],
+  "homeMatrixReportBrowserRendered": true,
+  "workPreferencesRemaining": [
+    "布局菜单取消本轮未观察到关闭，未计通过；未保存改布局后的同次启动与真实冷启动仍需完整界面验证，当前仅有源码和存储适配器单测",
+    "本轮只是390×844作品设置页；作品其余多尺寸、长列表拖动、批量、权限和网络异常组合仍未完成",
+    "孤儿媒体：本QA有2个已上传未引用文件仍占配额，未实现退出即回收，不将退出成功当作空间释放",
+    "原生16:9实际裁切、其他图片/视频组合、音轨及完整游客权限仍待验收",
+    "十模板历史90组状态沿用前端0.4.8证据，前端0.4.9未重跑整款回归",
+    "会员正式支付、预约及其余有效47项整款验收仍未完成",
+    "备案后公网HTTPS、微信合法域名与腾讯CDN接入待完成"
+  ],
+  "workOrderLongRemaining": [
+    "原生CDP连续多手势后第25件长按未成功，独立取消前重置触点状态；这条原生连续操作仍未通过，不能由SDK Element测试替代",
+    "本轮仅390×844、60和100件合成作品；其他设备尺寸、更多网络和触点组合仍未完整验收",
+    "后端联调版100件作品上限尚未解除，不能把100件内验证当作任意规模完成",
+    "已提取相关分包未发现独立批量删除/全选入口，仍须核对其他分包或原版线上，未虚构该功能",
+    "排序失败、并发修改和快速连续操作尚缺全面界面覆盖",
+    "原生布局菜单取消、设备偏好的真实冷启动、真实16:9裁切及其余媒体/游客权限组合仍待完成",
+    "会员正式支付、预约及其余有效47项整款验收未完成",
+    "备案、公网HTTPS、微信合法域名和腾讯CDN仍待完成"
+  ],
+  "guideRoutingRemaining": [
+    "登录页隐藏密码与协议提示两张历史截图仍缺同状态基准，引导第二步GIF仍缺相位对齐，保留历史3项未达标",
+    "本轮仅390×844及2→3个合成分类、3件作品，未替代其他尺寸、更多分类和异常网络场景",
+    "三步管理提示已测完成、缓存记忆和重入；真实冷启动、存储写入失败及首次提示外部点击仍待完整验证",
+    "原版动态作品名称选项目录仍未获得成功鉴权数据，空目录适配不代表线上目录为空；本轮作品展示只验当前首屏和入口，不视为整页全部选项验收",
+    "长列表原生连续手势、分类层级组合、16:9真实裁切及其余媒体与游客权限分支仍待推进",
+    "会员正式支付、预约、消息、帮助等有效47项整款验收未完成；备案、公网HTTPS、微信合法域名和CDN继续待完成"
+  ],
+  "homeCardRemaining": [
+    "本轮仅390×844的通用名片三个资料组合，没有替代多尺寸和完整异常场景",
+    "二维码为真实微信开发版码，尚未完成真实微信扫码、正式发布版本及分享身份验收",
+    "相册保存成功、权限拒绝和未开通/过期会员弹窗未进行原生交互，F008仍只标记部分完成",
+    "专属小程序码按已确认范围暂缓；本轮未实现朋友圈海报或工作台分享方式底部面板",
+    "登录隐藏密码及提示两张历史截图缺同状态基准，引导GIF第二步缺相位对齐，累计3项历史未达标保留",
+    "正式支付、预约、消息、帮助及其余有效功能继续推进；公网HTTPS、微信合法域名和CDN仍待接通"
+  ],
+  "homeShareRemaining": [
+    "本轮仅390×844；其他尺寸、加载失败、私有主页公开确认及更多封面/资料组合待继续验证",
+    "本地选图→5:4裁切→重新生成、图片下载失败及相册权限等分支未做完整原生UI验收",
+    "未向联系人发送微信消息，未进行手机扫码；本目标继续只用开发者工具，不要求用户提供实机",
+    "独立还原基准使用明确标记的离线QA接口；竖图图片服务响应为同一输入的无损5:4中心裁切，未对照真实CDN处理结果",
+    "原版保留图秀名称/图标，新版使用片刻留光；品牌差异保留在全图像素指标中，没有遮罩业务区域",
+    "历史两张密码相关截图缺同状态基准、引导第二步GIF相位未对齐，累计三项未达标仍保留",
+    "会员正式支付、档期、预约、消息、帮助等有效功能未完成；公网HTTPS、微信合法域名和CDN仍待接通"
+  ],
+  "workOperations": {
+    "checkedAt": "2026-11-06T05:06:56.945Z",
+    "frontendVersion": "0.4.18",
+    "report": "reports/2026-11-06/作品置顶公开与删除核对报告.html",
+    "status": "partial_not_accepted",
+    "normalUiFlows": 6,
+    "runtimeChecks": 7,
+    "directApiChecks": 5,
+    "codeContractChecks": 6,
+    "newPairedStates": 0,
+    "runtimeScreenshots": 5,
+    "nativeCancelCallbackVerified": false,
+    "controlledConfirmation": true,
+    "actualCosGet": true,
+    "sharedMediaHashUnchanged": true,
+    "qaRestored": true,
+    "backendDeployed": false,
+    "remaining": [
+      "真实原生弹窗取消与确认回调",
+      "删除最后一个引用后的媒体回收和容量释放",
+      "本轮原版配对、更多尺寸及失败/并发分支"
+    ]
+  },
+  "membership": {
+    "checkedAt": "2026-11-06T05:37:42.339Z",
+    "frontendVersion": "0.4.19",
+    "report": "reports/2026-11-06/会员中心首轮与支付配置核对报告.html",
+    "status": "partial_not_accepted",
+    "uiChecksBeforeHeaderCorrection": 7,
+    "uiChecksAfterHeaderCorrection": 0,
+    "screenshotsBeforeHeaderCorrection": 7,
+    "newPairedStates": 0,
+    "originalQaFrames": 0,
+    "priceCatalogAvailable": false,
+    "realPaymentImplemented": false,
+    "paymentConfigurationAudit": {
+      "scope": "onefolio目录含本地配置及临时部署配置，排除第三方依赖与反编译示例",
+      "localLoginFile": "backend/.dev.vars",
+      "appIdMatches": true,
+      "appSecretPresent": true,
+      "payMerchantIdFound": false,
+      "payApiV3KeyFound": false,
+      "payMerchantPrivateKeyFound": false,
+      "merchantPlatformBindingVerified": false,
+      "secretValuesExposed": false
+    },
+    "latestUserStorageRestorationVerified": false,
+    "earlierUserStorageRestoredKeys": 15,
+    "latestStyleRuntimeVerified": false,
+    "routeLedgerSynchronization": {
+      "historicalMappingsAdded": [
+        {
+          "id": "R036",
+          "target": "packages/sharing/card",
+          "evidence": "reports/2026-11-06/主页名片与真实微信码验收.html"
+        },
+        {
+          "id": "R060",
+          "target": "packages/sharing/poster",
+          "evidence": "reports/2026-11-06/分享主页与朋友圈海报验收.html"
+        },
+        {
+          "id": "R070",
+          "target": "packages/works/channel-video",
+          "evidence": "reports/2026-11-06/视频号作品创建编辑与游客展示验收.html"
+        }
+      ],
+      "newMappings": [
+        "R083",
+        "R084"
+      ],
+      "mappedBusinessRoutes": 66
+    },
+    "remaining": [
+      "正式商品目录、价格、购买/升级/续费与支付回调",
+      "到期处理和实际到期日期展示",
+      "客服与更多原版权益数据",
+      "页头样式修正后的当前构建运行及全页配对",
+      "原版独立QA项目启动和同尺寸截图",
+      "最新测试后的会话恢复再次确认"
+    ]
+  },
+  "mediaRelease": {
+    "checkedAt": "2026-11-06T06:18:59.601902+00:00",
+    "scope": "本地150项回归及真实双容器、D1、COS接口验证；无新小程序界面截图",
+    "backendDeployedVersion": "0.4.16",
+    "backendCandidate": null,
+    "migrationAppliedRemotely": true,
+    "cloudObjectsDeleted": null,
+    "featureFlagDefault": "关闭；测试仅开放独立QA账号，结束后两实例均恢复关闭",
+    "newMediaTestsPassed": 14,
+    "backendTestsPassed": 150,
+    "backendTestsFailed": 0,
+    "typecheckPassed": true,
+    "workerBundlePassed": true,
+    "nodeBuildPassed": true,
+    "newUIChecks": 0,
+    "newScreenshotPairs": 0,
+    "tests": [
+      "媒体回收默认关闭，未灰度租户删除作品不改变用量或发布文件",
+      "删除最后引用：内容、额度及持久删除队列原子提交，定时任务清理对象且不重复释放",
+      "共用媒体只在最后一件作品删除后释放，隐藏作品同样保留引用",
+      "主页封面、电脑端独立记录或公开案例仍引用时不回收，其他未使用上传也不受影响",
+      "墓碑文件拒绝重复确认、重复上传标识和重新绑定；租户之间不能删除或回收文件",
+      "COS清理失败保持队列可重试，不恢复已释放额度；双清理并发不重复扣减额度",
+      "队列插入异常回滚作品删除、墓碑和容量；不触发物理删除",
+      "文件墓碑不可撤销或二次计费，已释放额度可用于新上传预占",
+      "自动采用首图的主页封面仍引用，删除作品后保留图片及容量",
+      "删除混合媒体作品释放独立图片、视频、封面与裁切图，不受业务文字中的UUID影响",
+      "并发删除共用媒体的两个作品，冲突重试后仅释放一次",
+      "对象路径不属于上传记录的账号前缀时保守保留，不排入删除队列",
+      "过期上传租约的复制迟到时重新排队，已释放额度不重复计算",
+      "旧清理任务的完成回执不能关闭较新一代删除任务"
+    ],
+    "sourceSha256": {
+      "backend/src/media-lifecycle.ts": "4e807258de7d86a8e6d668ea37c75caf2eb189f28d37ebe00b2638ddd8c825a1",
+      "backend/src/index.ts": "7353ae8b5f5a685b900800d1d9641c90fed08271e5905cb18780d4acd34ba692",
+      "backend/src/types.ts": "c682e2606c69fb5967e08a38ea161a0384d711f3aa1d369e68b72bbfcc75ae52",
+      "backend/src/server.ts": "a775881cc5d220c8c13ec306c329bdb881efa67f5a400ad178b9ec0b986124b0",
+      "backend/src/desktop.ts": "71de8ea675fced9621e3e8bdce286448546bee5cabd9c336e76331b60777ed98",
+      "backend/migrations/0008_media_release.sql": "c9c535d93699fec4f98a01d0a8d2220529e21b4ba2ee0af9f1956026cbf9a412",
+      "backend/test/api.test.mjs": "c0deacc18c4841cddcc4d6d75c4620df7c90a931d621cc049e0529675ab81faf"
+    },
+    "paymentConfig": {
+      "file": "backend/.dev.vars",
+      "appIdMatches": true,
+      "appSecretPresent": true,
+      "merchantIdFound": false,
+      "apiV3KeyFound": false,
+      "merchantPrivateKeyFound": false,
+      "merchantBindingVerified": false
+    },
+    "runtimeRecovery": {
+      "compilerChildRestartedWithoutWindowRestart": true,
+      "actualProjectStillFailsAppJson": true,
+      "devtoolsFocused": false,
+      "latestSessionRestoreVerified": false
+    },
+    "remaining": [
+      "微信界面删除、容量显示及原生确认/取消待验收",
+      "会员页头修正后的运行与配对未通过，最新会话恢复待核实",
+      "扩容与套餐购买尚未接通",
+      "其他账号媒体回收继续关闭，需后续灰度",
+      "15分钟自动触发未等待观察；本轮手动调用同一清理函数",
+      "图片/视频编辑替换后的历史孤立对象回收未纳入本次实现"
+    ],
+    "queuedQAObjectsDeleted": 3,
+    "userCloudObjectsDeleted": 0,
+    "realCOSChecks": 9,
+    "realCOSPassed": true,
+    "qaCleanupPassed": true,
+    "nginxEntryChecks": 3,
+    "bothContainersVerified": true,
+    "report": "reports/2026-11-06/作品删除与容量回收联调报告.html",
+    "evidence": "evidence/media-release/2026-11-06/real-cos-verification.json",
+    "browserValidation": {
+      "checkedAt": "2026-11-06T06:20:39.033457+00:00",
+      "background": true,
+      "progressShown": "40项部分完成、7项待推进；整项验收0项通过",
+      "detailAndCumulativeRendered": true,
+      "screenshots": [
+        "evidence/media-release/2026-11-06/detail-report-browser.png",
+        "evidence/media-release/2026-11-06/total-report-browser.png"
+      ],
+      "screenshotsAreReportsNotMiniappEvidence": true
+    }
+  },
+  "overviewRouting": {
+    "checkedAt": "2026-11-06T06:35:05.142180+00:00",
+    "frontVersion": "0.4.20",
+    "backendVersion": "0.4.16",
+    "backendChangedThisBatch": false,
+    "codeContractChecks": 14,
+    "sourceCallbackComparisons": 7,
+    "currentBuildUIChecks": 0,
+    "newProductScreenshots": 0,
+    "newScreenshotPairs": 0,
+    "diagnosticScreenshots": [
+      "evidence/runtime-recovery/2026-11-06/devtools-startup-diagnostic.png"
+    ],
+    "typecheckPassed": true,
+    "weappBuildPassed": true,
+    "officialCompilerPassed": true,
+    "independentOfficialPreviewPassed": true,
+    "actualProjectPreviewPassed": false,
+    "mainPackageLocalFileBytes": 2072029,
+    "mainPackageOfficialPreviewBytes": 2096103,
+    "officialMainBytesRemaining": 1049,
+    "compiledFiles": 567,
+    "changedCompiledFiles": [
+      "packages/media/overview.js",
+      "packages/services/edit.js",
+      "packages/watermark/index.js"
+    ],
+    "projectConfigsRestoredByteIdentical": true,
+    "officialPortsPreserved": [
+      35488,
+      9425
+    ],
+    "devtoolsFocused": false,
+    "windowReopened": false,
+    "userStorageChangedByThisBatch": false,
+    "latestUserSessionRestorationVerified": false,
+    "report": "reports/2026-11-06/主页概览与会员入口修复报告.html",
+    "contract": "evidence/overview-routing/2026-11-06/contract.json",
+    "scope": "受控代码回调及编译通过，不是当前微信界面验收",
+    "remaining": [
+      "原窗口启动和最新会话恢复未核实",
+      "修复后的入口需正常模拟器点击及多尺寸配对",
+      "会员商品及支付配置未补齐"
+    ],
+    "browserValidation": {
+      "checkedAt": "2026-11-06T06:36:50.050421+00:00",
+      "background": true,
+      "detailAndCumulativeRendered": true,
+      "progressShown": "40项部分完成、7项待推进；整项验收0项通过",
+      "screenshots": [
+        "evidence/overview-routing/2026-11-06/detail-report-browser.png",
+        "evidence/overview-routing/2026-11-06/total-report-browser.png"
+      ],
+      "screenshotsAreReportsNotMiniappEvidence": true
+    }
+  },
+  "scheduleSourceRecovery": {
+    "checkedAt": "2026-11-06T07:16:40.351776+00:00",
+    "businessPages": 11,
+    "referenceDoc": "docs/档期模块原版流程与接口.md",
+    "evidence": "evidence/schedule-source/2026-11-06/analysis.json",
+    "implementedTargetPages": 0,
+    "newSourceOnlineScreenshots": 1,
+    "newPairs": 0
+  },
+  "templateMembership": {
+    "checkedAt": "2026-11-06T07:48:41.647Z",
+    "frontVersion": "0.4.21",
+    "backendVersion": "0.4.17",
+    "report": "reports/2026-11-06/模板权限与档期取证报告.html",
+    "contract": "evidence/template-membership/2026-11-06/contract.json",
+    "controlledSourceComparisons": 140,
+    "targetOnlyChecks": 3,
+    "backendRegressionTests": 154,
+    "backendPermissionMatrixRequests": 400,
+    "realPermissionRequests": 24,
+    "liveCheckGroups": 26,
+    "entryCheckGroups": 3,
+    "rolloutSampleRequests": 17,
+    "rolloutSampleFailures": 0,
+    "uiCheckGroups": 15,
+    "uiScreenshots": 15,
+    "newPairedStates": 0,
+    "newOriginalOnlineScreenshots": 1,
+    "userStorageRestoredKeys": 15,
+    "originalUserDataModified": false,
+    "qaUiTenantCleaned": true,
+    "qaLiveTenantsCleaned": 6,
+    "cosOperationsThisBatch": 0,
+    "mediaReleaseEnabled": false,
+    "apiBase": "http://127.0.0.1:8788 → 既有SSH通道 → 腾讯Nginx → 两API实例",
+    "fullDomainRegression": false,
+    "sourceRecovery": {
+      "businessPages": 11,
+      "directApiEndpoints": 22,
+      "originalOnlineImage": "evidence/schedule-source/2026-11-06/original-calendar-online.jpg",
+      "sourceBusinessCoverage": "108/112",
+      "targetMappedRoutes": "66/112",
+      "targetCompiledPages": 71,
+      "targetCalendarImplemented": false
+    },
+    "independentEquityReference": {
+      "passed": false,
+      "frames": 0,
+      "reason": "切换编译根后还原基准未启动，显示引导页模板未找到；独立预览另报4MB源码上传上限。未作为原版配对。",
+      "evidence": "evidence/template-membership/2026-11-06/source-runtime.json"
+    },
+    "evidence": [
+      "evidence/template-membership/2026-11-06/ui/runtime.json",
+      "evidence/template-membership/2026-11-06/flows/runtime.json",
+      "evidence/template-membership/2026-11-06/backend-live.json",
+      "evidence/template-membership/2026-11-06/backend-entry.json",
+      "evidence/template-membership/2026-11-06/backend-final-state.json",
+      "evidence/template-membership/2026-11-06/ui-cleanup.json",
+      "evidence/template-membership/2026-11-06/final-runtime.json",
+      "evidence/template-membership/2026-11-06/final-compiled-verification.json",
+      "evidence/schedule-source/2026-11-06/analysis.json"
+    ],
+    "remaining": [
+      "正式会员商品/价格、商户配置与购买续费到期闭环",
+      "当前版独立原版配对及其余尺寸/异常分支",
+      "档期、预约目标页实现",
+      "上传/分享其余未通过分支与历史4个截图失败状态"
+    ],
+    "wholeFeatureAccepted": false,
+    "browserValidation": {
+      "checkedAt": "2026-11-06T07:50:11.041Z",
+      "background": true,
+      "detailAndCumulativeRendered": true,
+      "progressShown": "40项部分完成、7项待推进；整项验收0项通过",
+      "screenshots": [
+        "evidence/template-membership/2026-11-06/detail-report-browser.png",
+        "evidence/template-membership/2026-11-06/total-report-browser.png"
+      ],
+      "screenshotsAreReportsNotMiniappEvidence": true
+    }
+  },
+  "mediaMainflow": {
+    "checkedAt": "2026-11-06T08:22:33.330Z",
+    "frontVersion": "0.4.22",
+    "backendVersion": "0.4.17",
+    "report": "reports/2026-11-06/主流程真实COS与权益配对验收.html",
+    "uiChecks": 19,
+    "targetScreenshots": 17,
+    "sourceScreenshots": 3,
+    "pairedStates": 3,
+    "pairedPassed": 3,
+    "newUniquePairs": 2,
+    "minimumSSIM": 0.9999791737865041,
+    "maximumChangedRatio": 0.00009008139497474504,
+    "maximumBoundaryCssPx": 0,
+    "codeContractChecks": 6,
+    "sourceComparedCodeChecks": 4,
+    "backendChanged": false,
+    "backendDeployed": false,
+    "cosUploads": 4,
+    "cosReadbacks": [
+      {
+        "bytes": 92235,
+        "sha256": "b7e1e0e250acadfa7c18386053b1a46eebf8d490cfee04bd850b941702afc7ef",
+        "status": 200
+      },
+      {
+        "bytes": 92342,
+        "sha256": "937b074dc37d487e85edea0cdd261d12ed94c7f2142d9afd26ce04a2a23a52e7",
+        "status": 200
+      }
+    ],
+    "qaTenantsCleaned": 2,
+    "uploadRowsCleaned": 4,
+    "userStorageVerifiedKeys": 15,
+    "actualNativeDialogsVerified": false,
+    "actualPickerVerified": false,
+    "actualShareSent": false,
+    "actualScanVerified": false,
+    "membershipPurchased": false,
+    "boundariesPreselected": [
+      "chooseImage",
+      "chooseMedia",
+      "showModal"
+    ],
+    "wholeFeatureAccepted": false,
+    "evidence": [
+      "evidence/mainflow-acceptance/2026-11-06/media/runtime.json",
+      "evidence/mainflow-acceptance/2026-11-06/equity-comparison.json",
+      "evidence/mainflow-acceptance/2026-11-06/equity-source-provenance.json",
+      "evidence/mainflow-acceptance/2026-11-06/title-contract.json",
+      "evidence/mainflow-acceptance/2026-11-06/cleanup-final.json",
+      "evidence/mainflow-acceptance/2026-11-06/cleanup-attempt-1.json",
+      "evidence/mainflow-acceptance/2026-11-06/final-build.json",
+      "evidence/mainflow-acceptance/2026-11-06/backend-health.json",
+      "evidence/mainflow-acceptance/2026-11-06/storage-restoration.json"
+    ],
+    "remaining": [
+      "正式会员支付与续费到期闭环",
+      "原生选图、原生公开确认回调、实际发送和扫码",
+      "当前新增主流程其余同状态视觉配对、其余尺寸/异常/视频分支",
+      "档期和预约目标页仍待实现",
+      "历史4个未达标配对继续保留"
+    ],
+    "browserValidation": {
+      "checkedAt": "2026-11-06T08:24:43.921Z",
+      "background": true,
+      "detailAndCumulativeRendered": true,
+      "sideBySideSourceTargetAndDifferenceObserved": true,
+      "progressShown": "40项部分完成、7项待推进；0项完整验收；366/370态配对达标",
+      "screenshots": [
+        "evidence/mainflow-acceptance/2026-11-06/detail-report-browser.png",
+        "evidence/mainflow-acceptance/2026-11-06/pairs-report-browser.png",
+        "evidence/mainflow-acceptance/2026-11-06/total-report-browser.png"
+      ],
+      "screenshotsAreReportsNotMiniappEvidence": true
+    }
+  },
+  "workAccessRemembered": {
+    "checkedAt": "2026-11-06T08:53:19.078Z",
+    "frontVersion": "0.4.23",
+    "backendVersion": "0.4.18",
+    "report": "reports/2026-11-06/作品访问记录与重入验收.html",
+    "uiChecks": 11,
+    "targetScreenshots": 8,
+    "newPairedStates": 0,
+    "realAPIChecks": 13,
+    "sourceControlledChecks": 6,
+    "clientControlledChecks": 6,
+    "backendRegressionTests": 160,
+    "realCOSUploads": 2,
+    "realCOSReadbackChecks": 3,
+    "qaAccountsCleaned": 3,
+    "qaUploadRowsCleaned": 2,
+    "qaObjectKeysDeleted": 4,
+    "userStorageRestoredKeys": 15,
+    "wholeFeatureAccepted": false,
+    "remaining": [
+      "匿名正确密码后的访客登录接续、原版10003重登录语义仍未对齐",
+      "作者编辑已有密码时，原版明文回填与新版哈希留空保留仍有差异",
+      "仅当前模拟器尺寸；网络失败、其他尺寸、原版线上同内容及全量回归待验收",
+      "档期11页已补提取，但目标端档期/预约页尚未实现；正式支付与原生分享扫码仍待完成"
+    ],
+    "evidence": "evidence/work-access/2026-11-06",
+    "reportBrowserValidation": {
+      "checkedAt": "2026-11-06T08:55:06.913Z",
+      "background": true,
+      "detailAndCumulativeRendered": true,
+      "galleryVisuallyChecked": true,
+      "historicalSourceTargetDiffColumnsVisuallyChecked": true,
+      "reportScreenshots": [
+        {
+          "file": "evidence/work-access/2026-11-06/report-header.png",
+          "sha256": "02bcec4ce2d73044714f534a78c1c4cde230577b584726f87bf1f9cbc9f7a4c2",
+          "productScreenshot": false
+        },
+        {
+          "file": "evidence/work-access/2026-11-06/report-gallery.png",
+          "sha256": "a6cece41cf4855d7dc283390e52e9c3120cb0001ffde63d1e85b9985747a5a58",
+          "productScreenshot": false
+        },
+        {
+          "file": "evidence/work-access/2026-11-06/total-report-header.png",
+          "sha256": "68bfbdf9cca670acb2376c3bb9bc2c23da1e41627b89d0af6fe6e66f9dcf022e",
+          "productScreenshot": false
+        },
+        {
+          "file": "evidence/work-access/2026-11-06/total-report-paired.png",
+          "sha256": "6523f3dc62a3563da731b976ef23da4f34c8f1c4fcfbcc0a739c788c8ef8a4b0",
+          "productScreenshot": false
+        }
+      ]
+    }
+  },
+  "scheduleMigration": {
+    "checkedAt": "2026-11-06T09:39:49.145Z",
+    "frontVersion": "0.4.24",
+    "backendVersion": "0.4.19",
+    "report": "reports/2026-11-06/档期八页迁移与接口验收.html",
+    "implementedCandidatePages": 8,
+    "uiChecks": 0,
+    "productScreenshots": 0,
+    "diagnosticScreenshots": 1,
+    "newPairedStates": 0,
+    "backendRegressionTests": 165,
+    "realAPIChecks": 8,
+    "sourceLogicChecks": 18,
+    "qaAccountsCleaned": 2,
+    "qaUploads": 0,
+    "cloudflareGatewayDeployed": false,
+    "schemaChanged": false,
+    "simulatorRuntimeRecovered": false,
+    "latestStorageVerificationPending": true,
+    "source": "独立提取代码，未运行本轮原版页面；日历方法与目标JSX实际函数受控执行",
+    "remaining": [
+      "原项目模拟器持续报dist/app.json索引错误；最新界面流程、8页截图配对和当前用户缓存复核未完成",
+      "线上预约列表、访客预约表单、我的预约3页及预约容量冲突/身份/状态流转未迁移",
+      "原版日历分享userId分支与访客可见范围需继续核实，当前只向所属账号提供私有档期接口",
+      "备注视频、媒体会员上限全组合、真实位置/拨号、长按排序、原生日期与确认回调未验收",
+      "原版正式商品/微信支付、匿名密码访客登录接续、已有密码回填及多尺寸全量验收继续待完成"
+    ],
+    "evidence": "evidence/schedule/2026-11-06",
+    "reportBrowserValidation": {
+      "checkedAt": "2026-11-06T09:44:55.620Z",
+      "background": true,
+      "detailAndCumulativeRendered": true,
+      "screenshots": [
+        {
+          "path": "evidence/schedule/2026-11-06/report-detail-render.png",
+          "sha256": "11eb18756921b3cf032575cc424c3d06cff23acc1724af80266faa73f20bef8a",
+          "scope": "报告排版截图，不计产品UI或原版配对"
+        },
+        {
+          "path": "evidence/schedule/2026-11-06/report-total-render.png",
+          "sha256": "f799a74a9bd602e7def7fd519c3344abb8f1b22be5a7851a2975e9a562de13ac",
+          "scope": "报告排版截图，不计产品UI或原版配对"
+        },
+        {
+          "path": "evidence/schedule/2026-11-06/report-paired-render.png",
+          "sha256": "d649c1476161a70d987f9014ebf15083dce8802cef4cc7a54a72702a0e642740",
+          "scope": "报告排版截图，不计产品UI或原版配对"
+        }
+      ]
+    }
+  },
+  "scheduleRuntime": {
+    "checkedAt": "2026-11-06T10:25:03.669Z",
+    "frontVersion": "0.4.25",
+    "backendVersion": "0.4.19",
+    "report": "reports/2026-11-06/档期正常交互与编辑保存修复.html",
+    "uiChecks": 18,
+    "uiSegments": 3,
+    "singleUninterruptedUIRun": false,
+    "apiRegressionChecks": 2,
+    "productScreenshots": 26,
+    "flowScreenshots": 18,
+    "additionalTargetScenes": 8,
+    "newPairedStates": 0,
+    "newPassedPairedStates": 0,
+    "excludedUnrestoredReferenceFrames": 8,
+    "sourceStyleNormalizedFiles": 14,
+    "sourceStyleNormalizationRuntimeVerified": false,
+    "qaAccountsCleaned": 2,
+    "realUploadsAcrossAttempts": 3,
+    "cosObjectsCleaned": 6,
+    "sourceDataMockedOnlyInReference": true,
+    "targetBusinessAPIMocked": false,
+    "uploadMocked": false,
+    "platformRepliesPreselected": [
+      "chooseImage",
+      "picker.change",
+      "showModal"
+    ],
+    "userStorageRestoredKeys": 15,
+    "currentRuntimeRecovered": false,
+    "currentRuntimeFailure": "旧原版WXML索引残留；最新正常界面复核未通过",
+    "targetFilesByteRestored": 607,
+    "projectConfigsByteRestored": true,
+    "remaining": [
+      "原版WXSS机械还原后的8场景重新运行、同状态截图和像素/尺寸验收仍未通过；未还原选择器的8组图排除出累计验收",
+      "切换基准后开发工具再次出现旧WXML索引错误，最新目标界面恢复未通过；607个产物、两份项目配置及原用户15键已逐项恢复",
+      "线上预约、访客预约、我的预约3页及预约冲突、身份和状态流转仍待迁移",
+      "原版完整媒体上限、备注排序、原生选图/日期/确认全组合及多尺寸继续验收；本轮选图、picker change和删除确认使用预置平台回执",
+      "套餐真实支付、匿名密码访客登录接续及已有密码回填等主流程遗留项继续推进；默认HTTPS域名443当前未接通，本轮通过本机SSH转发访问腾讯双实例"
+    ],
+    "reportBrowserValidation": {
+      "checkedAt": "2026-11-06T10:26:47.848Z",
+      "background": true,
+      "detailAndCumulativeRendered": true,
+      "screenshots": [
+        {
+          "path": "evidence/schedule-runtime/2026-11-06/report-detail-render.png",
+          "sha256": "13baa424074fa20c08f483f50eb7559bce0c77c3df1abca93c2aed5151971093",
+          "scope": "报告排版核验，不计产品运行截图或原版配对"
+        },
+        {
+          "path": "evidence/schedule-runtime/2026-11-06/report-total-render.png",
+          "sha256": "c25732b8af2554d7ccbf589b05d40a7c22cb7f2d4ed881cf07f5301f30e3d371",
+          "scope": "报告排版核验，不计产品运行截图或原版配对"
+        },
+        {
+          "path": "evidence/schedule-runtime/2026-11-06/report-gallery-render.png",
+          "sha256": "02dcd1507866ce61e6be1ac1b69219881247a4dec3ac40837bc99ac0b9a8a46f",
+          "scope": "报告排版核验，不计产品运行截图或原版配对"
+        }
+      ]
+    }
+  },
+  "reportBrowserValidation": {
+    "checkedAt": "2026-11-06T10:26:47.848Z",
+    "background": true,
+    "detailAndCumulativeRendered": true,
+    "screenshots": [
+      {
+        "path": "evidence/schedule-runtime/2026-11-06/report-detail-render.png",
+        "sha256": "13baa424074fa20c08f483f50eb7559bce0c77c3df1abca93c2aed5151971093",
+        "scope": "报告排版核验，不计产品运行截图或原版配对"
+      },
+      {
+        "path": "evidence/schedule-runtime/2026-11-06/report-total-render.png",
+        "sha256": "c25732b8af2554d7ccbf589b05d40a7c22cb7f2d4ed881cf07f5301f30e3d371",
+        "scope": "报告排版核验，不计产品运行截图或原版配对"
+      },
+      {
+        "path": "evidence/schedule-runtime/2026-11-06/report-gallery-render.png",
+        "sha256": "02dcd1507866ce61e6be1ac1b69219881247a4dec3ac40837bc99ac0b9a8a46f",
+        "scope": "报告排版核验，不计产品运行截图或原版配对"
+      }
+    ]
+  },
+  "scheduleRemark": {
+    "checkedAt": "2026-11-06T11:08:13.536Z",
+    "frontVersion": "0.4.26",
+    "backendVersion": "0.4.19",
+    "sourceComparedChecks": 19,
+    "targetOnlyChecks": 1,
+    "controlledChecks": 20,
+    "uiChecks": 0,
+    "pairedStates": 0,
+    "codeContractPassed": true,
+    "evidence": "evidence/schedule-remark/2026-11-06/source-contract.json",
+    "runtimeObservation": {
+      "checkedAt": "2026-11-06T11:05:58.300Z",
+      "readOnly": true,
+      "passed": true,
+      "state": {
+        "appPresent": true,
+        "sourceReferencePresent": false,
+        "pages": [
+          {
+            "route": "pages/home/index",
+            "hasTaroRoot": true
+          }
+        ]
+      },
+      "currentPage": "pages/home/index",
+      "originalStorageKeysVerified": 15
+    },
+    "wholeFeatureAccepted": false
+  },
+  "handoff": {
+    "checkedAt": "2026-11-06T11:08:13.536Z",
+    "document": "docs/任务交接-当前总进度-2026-11-06.md",
+    "snapshot": "docs/任务交接-当前总进度-2026-11-06.json",
+    "entry": "HANDOFF.md",
+    "pauseRequested": true
+  }
+}

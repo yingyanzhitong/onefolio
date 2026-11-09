@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "作品",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "check": "../../components/check/index",
+    "work-list": "../../components/work-list/index",
+    "login": "../../components/login/index",
+    "pwd-with-visite": "../../components/lib-comp/pwd-with-visite/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

@@ -1,0 +1,35 @@
+<view class="composition-img data-v-64b60cfb" data-theme="{{c}}">
+    <view class="meta-loading data-v-64b60cfb" wx:if="{{a}}">
+        <view class="loading-shimmer data-v-64b60cfb"></view>
+    </view>
+    <block wx:else>
+        <block wx:for="{{b}}" wx:for-item="row" wx:key="n">
+            <view class="row row-double data-v-64b60cfb" style="{{row.c}}" wx:if="{{row.a}}">
+                <view class="double-cell data-v-64b60cfb" style="{{item.k}}" wx:for="{{row.b}}" wx:key="j">
+                    <view bindtap="{{item.b}}" class="audit-placeholder data-v-64b60cfb" wx:if="{{item.a}}">
+                        <image class="audit-icon data-v-64b60cfb" src="/static/audit.png"></image>
+                        <view class="audit-text audit-text-double data-v-64b60cfb">图片审核中，可以<label class="contact-customer data-v-64b60cfb">联系人工</label>催审</view>
+                    </view>
+                    <block wx:else>
+                        <view class="{{['img-placeholder','data-v-64b60cfb',item.c&&'img-placeholder--hidden']}}">
+                            <view class="placeholder-shimmer data-v-64b60cfb"></view>
+                        </view>
+                        <image binderror="{{item.h}}" bindload="{{item.g}}" bindtap="{{item.i}}" class="img-cell img-vertical data-v-64b60cfb" key="{{item.d}}" lazyLoad="{{true}}" mode="aspectFill" src="{{item.e}}" style="{{'opacity:'+item.f}}"></image>
+                    </block>
+                </view>
+            </view>
+            <view class="row row-single data-v-64b60cfb" style="{{row.m}}" wx:else>
+                <view bindtap="{{row.e}}" class="audit-placeholder audit-placeholder-single data-v-64b60cfb" wx:if="{{row.d}}">
+                    <image class="audit-icon data-v-64b60cfb" src="/static/audit.png"></image>
+                    <view class="audit-text data-v-64b60cfb">图片审核中，可以<label class="contact-customer data-v-64b60cfb">联系人工</label>催审</view>
+                </view>
+                <block wx:else>
+                    <view class="{{['img-placeholder','img-placeholder-single','data-v-64b60cfb',row.f&&'img-placeholder--hidden']}}">
+                        <view class="placeholder-shimmer data-v-64b60cfb"></view>
+                    </view>
+                    <image binderror="{{row.k}}" bindload="{{row.j}}" bindtap="{{row.l}}" class="img-cell img-single data-v-64b60cfb" key="{{row.g}}" lazyLoad="{{true}}" mode="widthFix" src="{{row.h}}" style="{{'opacity:'+row.i}}"></image>
+                </block>
+            </view>
+        </block>
+    </block>
+</view>

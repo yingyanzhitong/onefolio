@@ -1,0 +1,4 @@
+.weui-msg__icon-img {
+    height: 190rpx;
+    width: 190rpx
+}

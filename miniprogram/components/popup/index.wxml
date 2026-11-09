@@ -1,0 +1,6 @@
+<view class="{{g}}" wx:if="{{a}}">
+    <view catchtap="{{b}}" catchtouchmove="{{c}}" class="popup-mask" style="{{d}}"></view>
+    <view class="{{['m-popup__wrapper',e]}}" style="{{f}}">
+        <slot></slot>
+    </view>
+</view>

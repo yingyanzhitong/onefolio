@@ -1,0 +1,81 @@
+<view bindtap="{{t}}" class="work-item data-v-4fd17832">
+    <view class="img-wrapper data-v-4fd17832">
+        <view class="mask data-v-4fd17832"></view>
+        <sg-image bind:__l="__l" class="work-img data-v-4fd17832" uI="4fd17832-0" uP="{{a}}" wx:if="{{a}}"></sg-image>
+        <image class="video-icon data-v-4fd17832" src="/static/worklist/video-icon.png" wx:if="{{b}}"></image>
+        <view class="is-top data-v-4fd17832" wx:if="{{c}}">置顶</view>
+        <view class="view-wrap data-v-4fd17832">
+            <image class="eye-icon data-v-4fd17832" src="/static/worklist/eye-icon.png" wx:if="{{d}}"></image>{{e}}<image class="lock-icon data-v-4fd17832" src="/static/worklist/lock-icon.png" wx:if="{{f}}"></image>
+        </view>
+    </view>
+    <view class="work-name data-v-4fd17832">{{g}}</view>
+    <view class="work-date data-v-4fd17832">{{h}}次浏览<label catchtap="{{j}}" class="dots data-v-4fd17832" wx:if="{{i}}">
+            <label class="dot data-v-4fd17832"></label>
+            <label class="dot data-v-4fd17832"></label>
+            <label class="dot data-v-4fd17832"></label>
+        </label>
+    </view>
+    <view catchtap="{{s}}" class="work-do data-v-4fd17832" wx:if="{{k}}">
+        <image bindtap="{{l}}" class="close data-v-4fd17832" src="/static/common/del-icon.png"></image>
+        <view bindtap="{{m}}" class="do-item data-v-4fd17832">
+            <image class="share-icon data-v-4fd17832" src="/static/common/share-icon.png"></image>分享作品</view>
+        <view bindtap="{{n}}" class="do-item data-v-4fd17832">
+            <image class="share-icon data-v-4fd17832" src="/static/common/edit-work.png"></image>编辑作品</view>
+        <view catchtap="{{p}}" class="do-item data-v-4fd17832" wx:if="{{o}}">
+            <image class="edit-icon data-v-4fd17832" src="/static/common/untop.png"></image>取消置顶</view>
+        <view catchtap="{{q}}" class="do-item data-v-4fd17832" wx:else>
+            <image class="edit-icon data-v-4fd17832" src="/static/common/top.png"></image>置顶作品</view>
+        <view catchtap="{{r}}" class="do-item data-v-4fd17832">
+            <image class="delete-icon data-v-4fd17832" src="/static/common/delete-icon.png"></image>删除作品</view>
+    </view>
+</view>
+<view catchtap="{{w}}" class="mask-operate data-v-4fd17832" wx:if="{{v}}"></view>
+<view bindtap="{{E}}" class="show-share data-v-4fd17832" wx:if="{{x}}">
+    <view catchtap="{{D}}" class="content data-v-4fd17832">
+        <view class="logo data-v-4fd17832">
+            <image class="logoimg data-v-4fd17832" src="https://image.toshow.cc/fore-end/xcx9.png" wx:if="{{y}}"></image>
+            <image class="logoimg data-v-4fd17832" src="{{z}}" wx:else></image>{{A}}</view>
+        <view class="title data-v-4fd17832">{{B}}</view>
+        <view class="img data-v-4fd17832">
+            <image class="showimg data-v-4fd17832" mode="widthFix" src="{{C}}"></image>
+        </view>
+        <view class="line data-v-4fd17832"></view>
+        <view class="bot data-v-4fd17832">
+            <image class="logoimg data-v-4fd17832" mode="aspectFit" src="/static/index/xcx19.png"></image>小程序</view>
+    </view>
+</view>
+<view class="{{['data-v-4fd17832',N]}}" wx:if="{{F}}">
+    <view class="top data-v-4fd17832">
+        <view class="type data-v-4fd17832">
+            <u-subsection bind:__l="__l" bindchange="{{G}}" class="data-v-4fd17832" uI="4fd17832-1" uP="{{H}}" wx:if="{{H}}"></u-subsection>
+        </view>
+    </view>
+    <view class="types data-v-4fd17832">
+        <view bindtap="{{J}}" class="box data-v-4fd17832" wx:if="{{I}}">
+            <view class="btnbox data-v-4fd17832">
+                <button class="icon data-v-4fd17832" style="opacity:0"></button>
+                <view class="subbtn data-v-4fd17832">
+                    <image class="iconimg2 data-v-4fd17832" src="/static/index/xcx20.png"></image>
+                </view>
+            </view>
+            <view class="text data-v-4fd17832">分享好友</view>
+        </view>
+        <view class="box data-v-4fd17832" wx:else>
+            <view class="btnbox data-v-4fd17832">
+                <button class="icon data-v-4fd17832" data-obj="{{K}}" data-type="share_work" openType="share" style="opacity:0">分享</button>
+                <view class="subbtn data-v-4fd17832">
+                    <image class="iconimg2 data-v-4fd17832" src="/static/index/xcx20.png"></image>
+                </view>
+            </view>
+            <view class="text data-v-4fd17832">分享好友</view>
+        </view>
+        <view catchtap="{{L}}" class="box data-v-4fd17832">
+            <view class="icon data-v-4fd17832">
+                <image class="iconimg data-v-4fd17832" src="/static/common/timeline.png"></image>
+            </view>
+            <view class="text data-v-4fd17832">朋友圈海报</view>
+        </view>
+    </view>
+    <view class="line data-v-4fd17832"></view>
+    <view catchtap="{{M}}" class="bot data-v-4fd17832">取消</view>
+</view>

@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "m-header": "../../../components/m-header/index",
+    "module5-work-item": "ui/module5-work",
+    "popup": "../../../components/popup/index",
+    "contact": "../../../components/contact/index",
+    "m-tabbar": "../../../components/tabbar/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

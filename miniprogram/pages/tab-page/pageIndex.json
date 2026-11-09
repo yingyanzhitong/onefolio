@@ -1,0 +1,21 @@
+{
+  "navigationBarTitleText": "首页",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 160,
+  "usingComponents": {
+    "check": "../../components/check/index",
+    "module-index2": "index/module2",
+    "module-index3": "index/module3",
+    "module-index1": "index/module1",
+    "module-index5": "index/module5",
+    "module-index6": "index/module6",
+    "module-index7": "index/module7",
+    "module-index8": "index/module8",
+    "module-index9": "index/module9",
+    "module-index10": "index/module10",
+    "login": "../../components/login/index",
+    "pwd-with-visite": "../../components/lib-comp/pwd-with-visite/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

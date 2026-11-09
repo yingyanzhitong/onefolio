@@ -1,0 +1,1 @@
+export default definePageConfig({navigationBarTitleText: "分类", enablePullDownRefresh: true, onReachBottomDistance: 126, backgroundColor: "#ffffff", enableShareAppMessage: true, enableShareTimeline: true});

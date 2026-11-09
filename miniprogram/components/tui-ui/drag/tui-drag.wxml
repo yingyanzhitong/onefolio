@@ -1,0 +1,291 @@
+<view basedata="{{i}}" catch:touchmove="{{j}}" change:basedata="{{handler.baseDataObserver}}" change:list="{{handler.listObserver}}" class="tui-drag__wrap data-v-568e7e4e" list="{{g}}" style="{{'height:'+h}}">
+    <view bindlongpress="{{handler.longPress}}" bindmousedown="{{handler.mousedown}}" bindtouchend="{{handler.touchEnd}}" bindtouchmove="{{handler.touchMove}}" bindtouchstart="{{handler.touchStart}}" class="tui-drag__item data-v-568e7e4e" data-app="{{f}}" data-basedata="{{d}}" data-edit="{{e}}" data-id="{{item.e}}" data-index="{{item.d}}" style="{{'width:'+b+';'+'height:'+c}}" wx:for="{{a}}" wx:key="c">
+        <slot name="{{item.a}}"></slot>
+    </view>
+</view>
+
+<wxs module="handler">
+var _st = ({});
+
+function isPC() {
+  if (typeof navigator !== 'object') return (false);;
+  var userAgentInfo = navigator.userAgent;
+  var Agents = ['Android', 'iPhone', 'SymbianOS', 'Windows Phone', 'iPad', 'iPod'];
+  var flag = true;
+  for (var v = 0; v < Agents.length - 1; v++) {
+    if (userAgentInfo.indexOf(Agents[((nt_0 = (v), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))]) > 0) {
+      flag = false;
+      break
+    }
+  };
+  return (flag)
+};
+var isH5 = false;
+if (typeof window === 'object') isH5 = true;;
+var isOutRange = (function(x1, y1, x2, y2, x3, y3) {
+  return (x1 < 0 || x1 >= y1 || x2 < 0 || x2 >= y2 || x3 < 0 || x3 >= y3)
+});
+var isEdit = false;
+
+function bool(str) {
+  return (str === 'true' || str == true ? true : false)
+};
+var sortCore = (function(sKey, eKey, st) {
+  var _ = st.basedata;
+  var excludeFix = (function(cKey, type) {
+    if (st.list[((nt_1 = (cKey), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))].fixed) {
+      var _cKey = type ? --cKey : ++cKey;
+      return (excludeFix(cKey, type))
+    };
+    return (cKey)
+  });
+  var endRealKey = -1;
+  st.list.forEach((function(item) {
+    if (item.sortKey === eKey) endRealKey = item.realKey;
+  }));
+  return (st.list.map((function(item) {
+    if (item.fixed) return (item);;
+    var cKey = item.sortKey;
+    var rKey = item.realKey;
+    if (sKey < eKey) {
+      if (cKey > sKey && cKey <= eKey) {
+        --rKey;
+        cKey = excludeFix(--cKey, true)
+      } else if (cKey === sKey) {
+        rKey = endRealKey;
+        cKey = eKey
+      }
+    } else if (sKey > eKey) {
+      if (cKey >= eKey && cKey < sKey) {
+        ++rKey;
+        cKey = excludeFix(++cKey, false)
+      } else if (cKey === sKey) {
+        rKey = endRealKey;
+        cKey = eKey
+      }
+    };
+    if (item.sortKey !== cKey) {
+      item.tranX = (cKey % _.columns) * 100 + '%';
+      item.tranY = Math.floor(cKey / _.columns) * 100 + '%';
+      item.sortKey = cKey;
+      item.realKey = rKey
+    };
+    return (item)
+  })))
+});
+var triggerCustomEvent = (function(list, type, ins) {
+  if (!ins) return;;
+  var _list = [];
+  var listData = [];
+  list.forEach((function(item) {
+    _list[((nt_2 = (item.sortKey), null == nt_2 ? undefined : 'number' === typeof nt_2 ? nt_2 : "" + nt_2))] = item
+  }));
+  _list.forEach((function(item) {
+    listData.push(item.data)
+  }));
+  if (type == 'change') {
+    ins.callMethod('change', ({
+      listData: listData,
+    }))
+  } else {
+    ins.callMethod('sort_end', ({
+      listData: listData,
+    }))
+  }
+});
+var longPress = (function(event, ownerInstance) {
+  var ins = event.instance;
+  var dataset = ins.getDataset();
+  isEdit = bool(dataset.edit);
+  if (!isEdit) return;;
+  var st = ins.getState();
+  if (!st.basedata || st.basedata == 'undefined') {
+    st.basedata = JSON.parse(dataset.basedata)
+  };
+  var _ = st.basedata;
+  var sTouch = null;
+  if (isH5 && isPC()) {
+    sTouch = event
+  } else {
+    sTouch = event.changedTouches ? event.changedTouches[(0)] : st.sTouch
+  };
+  if (!sTouch) return;;
+  st.cur = +dataset.index;
+  st.app = +dataset.app == 1 ? true : false;
+  var item = st.list[((nt_4 = (st.cur), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))];
+  if (item && item.fixed) return;;
+  if (st.dragging) return;;
+  ownerInstance.callMethod('drag', ({
+    wxdrag: true,
+  }));
+  st.tranX = _.columns === 1 ? 0 : sTouch.pageX - (_.itemWidth / 2 + _.wrapLeft);
+  st.tranY = sTouch.pageY - (_.itemHeight / 2 + _.wrapTop);
+  st.sId = sTouch.identifier;
+  ins.setStyle(({
+    transform: 'translate3d(' + st.tranX + 'px, ' + st.tranY + 'px, 0)',
+  }));
+  st.itemsInstance.forEach((function(item, index) {
+    item.removeClass('tui-drag__transition').removeClass('tui-drag__current');
+    item.addClass(index == st.cur ? 'tui-drag__current' : 'tui-drag__transition')
+  }));
+  ownerInstance.callMethod('vibrate');
+  st.dragging = true;
+  var dataset = ins.getDataset();
+  ownerInstance.callMethod('onDragStart', ({
+    id: dataset.id,
+  }))
+});
+var touchStart = (function(event, ownerInstance) {
+  var ins = event.instance;
+  var state = ins.getState();
+  state.list = _st.list;
+  state.itemsInstance = _st.itemsInstance;
+  state.basedata = _st.basedata;
+  if (isH5 && isPC()) {
+    state.sTouch = event
+  } else {
+    state.sTouch = event.changedTouches[(0)] || event.touches[(0)]
+  };
+  var dataset = ins.getDataset();
+  isEdit = bool(dataset.edit);
+  ownerInstance.callMethod('drag', ({
+    wxdrag: false,
+  }))
+});
+var touchMove = (function(e, ownerInstance, pc_e) {
+  var ins = null;
+  var st = ({});
+  var mTouch = null;
+  if (isH5 && isPC()) {
+    mTouch = e;
+    st = pc_e.instance.getState();
+    ins = pc_e.instance
+  } else {
+    mTouch = e.changedTouches[(0)] || e.touches[(0)];
+    ins = e.instance;
+    st = ins.getState()
+  };
+  if (e.preventDefault && st.dragging) {
+    e.preventDefault()
+  };
+  if (st.app && st.dragging && event && event.preventDefault) {
+    event.preventDefault()
+  };
+  var _ = st.basedata;
+  if (!st.dragging || !isEdit || !mTouch) return;;
+  if (st.sId !== mTouch.identifier) return;;
+  var tranX = _.columns === 1 ? 0 : mTouch.pageX - (_.itemWidth / 2 + _.wrapLeft);
+  var tranY = mTouch.pageY - (_.itemHeight / 2 + _.wrapTop);
+  if (mTouch.clientY > _.windowHeight - _.itemHeight - _.realBottomSize) {
+    ownerInstance.callMethod('pageScroll', ({
+      scrollTop: mTouch.pageY + _.itemHeight - (_.windowHeight - _.realBottomSize),
+    }))
+  } else if (mTouch.clientY < _.itemHeight + _.realTopSize) {
+    ownerInstance.callMethod('pageScroll', ({
+      scrollTop: mTouch.pageY - _.itemHeight - _.realTopSize,
+    }))
+  };
+  ins.setStyle(({
+    transform: 'translate3d(' + tranX + 'px, ' + tranY + 'px, 0)',
+  }));
+  var startKey = st.list[((nt_9 = (st.cur), null == nt_9 ? undefined : 'number' === typeof nt_9 ? nt_9 : "" + nt_9))].sortKey;
+  var curX = Math.round(tranX / _.itemWidth);
+  var curY = Math.round(tranY / _.itemHeight);
+  var endKey = curX + _.columns * curY;
+  var item = st.list[((nt_10 = (endKey), null == nt_10 ? undefined : 'number' === typeof nt_10 ? nt_10 : "" + nt_10))];
+  if (item && item.fixed) return;;
+  if (isOutRange(curX, _.columns, curY, _.rows, endKey, st.list.length)) return;;
+  if (startKey === endKey || startKey === st.preStartKey) return;;
+  st.preStartKey = startKey;
+  var list = sortCore(startKey, endKey, st);
+  st.itemsInstance.forEach((function(itemIns, index) {
+    var item = list[((nt_11 = (index), null == nt_11 ? undefined : 'number' === typeof nt_11 ? nt_11 : "" + nt_11))];
+    if (index !== st.cur) {
+      itemIns.setStyle(({
+        transform: 'translate3d(' + item.tranX + ',' + item.tranY + ', 0)',
+      }))
+    }
+  }));
+  ownerInstance.callMethod('vibrate');
+  ownerInstance.callMethod('listChange', ({
+    list: list,
+  }));
+  triggerCustomEvent(list, 'change', ownerInstance)
+});
+var touchEnd = (function(event, ownerInstance, pc_e) {
+  var ins = null;
+  var st = ({});
+  if (isH5 && isPC()) {
+    ins = pc_e.instance;
+    st = pc_e.instance.getState()
+  } else {
+    st = event.instance.getState();
+    ins = event.instance
+  };
+  if (!st.dragging || !isEdit) return;;
+  triggerCustomEvent(st.list, 'sort_end', ownerInstance);
+  ins.addClass('tui-drag__transition');
+  ins.setStyle(({
+    transform: 'translate3d(' + st.list[((nt_12 = (st.cur), null == nt_12 ? undefined : 'number' === typeof nt_12 ? nt_12 : "" + nt_12))].tranX + ',' + st.list[((nt_13 = (st.cur), null == nt_13 ? undefined : 'number' === typeof nt_13 ? nt_13 : "" + nt_13))].tranY + ', 0)',
+  }));
+  st.itemsInstance.forEach((function(item, index) {
+    item.removeClass('tui-drag__transition')
+  }));
+  st.preStartKey = -1;
+  st.dragging = false;
+  ownerInstance.callMethod('drag', ({
+    wxdrag: false,
+  }));
+  st.cur = -1;
+  st.tranX = 0;
+  st.tranY = 0
+});
+var baseDataObserver = (function(newVal, oldVal, ownerInstance, ins) {
+  _st.basedata = newVal
+});
+var listObserver = (function(newVal, oldVal, ownerInstance, ins) {
+  _st.itemsInstance = ownerInstance.selectAllComponents('.tui-drag__item');
+  _st.list = newVal || [];
+  if (!_st.itemsInstance || _st.itemsInstance.length === 0) return;;
+  _st.list.forEach((function(item, index) {
+    var itemIns = _st.itemsInstance[((nt_14 = (index), null == nt_14 ? undefined : 'number' === typeof nt_14 ? nt_14 : "" + nt_14))];
+    if (item && itemIns) {
+      itemIns.setStyle(({
+        transform: 'translate3d(' + item.tranX + ',' + item.tranY + ', 0)',
+      }));
+      if (item.fixed) itemIns.addClass('tui-drag__fixed');
+    }
+  }))
+});
+var movable = false;
+
+function mousedown(e, ins) {
+  if (!isH5 || !isPC()) return;;
+  touchStart(e, ins);
+  longPress(e, ins);
+  movable = true;
+  window.onmousemove = (function(event) {
+    if (!isH5 || !isPC() || !movable) return;;
+    touchMove(event, ins, e)
+  });
+  window.onmouseup = (function(event) {
+    if (!isH5 || !isPC() || !movable) return;;
+    touchEnd(event, ins, e);
+    movable = false
+  })
+};
+
+function stopMove() {
+  return (true)
+};
+module.exports = ({
+  longPress: longPress,
+  touchStart: touchStart,
+  touchMove: touchMove,
+  touchEnd: touchEnd,
+  mousedown: mousedown,
+  baseDataObserver: baseDataObserver,
+  listObserver: listObserver,
+  stopMove: stopMove,
+});
+</wxs>

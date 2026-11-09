@@ -1,0 +1,23 @@
+// Geometry and colors from original contact/popup/about-profile components.
+.original-contact-popup, .original-social-popup {
+  .popup-mask { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 99998; }
+  .popup-wrapper { position: fixed; z-index: 99999; }
+}
+.original-contact-popup {
+  .popup-wrapper { background: white; bottom: 0; width: 100%; border-radius: 40rpx 40rpx 0 0; padding-bottom: 48rpx; color: #222; }
+  .close-icon { position: absolute; top: 40rpx; left: 32rpx; width: 24rpx; height: 24rpx; }
+  .code-title { padding-top: 44rpx; font-size: 30rpx; font-weight: 700; text-align: center; color: #000; }
+  &.profile-popup .code-title { font-weight: 600; }
+  .wx-image, .mask-wxcode { display: inline-block; width: 280rpx; height: 280rpx; margin: 72rpx 234rpx 0; }
+  .mask-wxcode { background: #f5f5f5; border-radius: 10rpx; }
+  .wx-code { color: #999; font-size: 24rpx; margin-top: 50rpx; text-align: center; }
+}
+.original-social-popup {
+  .popup-wrapper { left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; }
+  .qr-popup-image { width: 560rpx; height: 820rpx; }
+  .qr-popup-close { width: 26rpx; height: 26rpx; margin-top: 40rpx; }
+  &.qr-popup-enter { .popup-mask, .popup-wrapper { animation: original-qr-fade-in .3s; } }
+  &.qr-popup-leave { .popup-mask, .popup-wrapper { animation: original-qr-fade-out .3s; } }
+}
+@keyframes original-qr-fade-in { from { opacity: 0; } }
+@keyframes original-qr-fade-out { to { opacity: 0; } }

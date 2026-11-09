@@ -1,0 +1,10 @@
+<popup bind:__l="__l" bindupdateVisible="{{d}}" class="data-v-b01414aa" uI="b01414aa-0" uP="{{e}}" uS="{{['d']}}" wx:if="{{e}}">
+    <view class="m-content data-v-b01414aa">
+        <image class="placeholder data-v-b01414aa" src="/static/disable.png"></image>
+        <view class="title data-v-b01414aa">抱歉，商家小程序尚未开通</view>
+        <view class="title data-v-b01414aa">请<label catchtap="{{a}}" class="link data-v-b01414aa">联系商家</label>进行咨询</view>
+        <view class="title mspace data-v-b01414aa">
+            <label catchtap="{{b}}" class="info data-v-b01414aa">映集</label>提供技术支持</view>
+        <view catchtap="{{c}}" class="secret-area data-v-b01414aa"></view>
+    </view>
+</popup>

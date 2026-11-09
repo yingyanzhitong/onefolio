@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "video-player": "../video-player/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

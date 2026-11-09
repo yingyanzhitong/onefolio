@@ -1,0 +1,57 @@
+.wx-menu-button {
+    background-color: initial!important
+}
+
+.like-icon {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 50%;
+    bottom: 234rpx;
+    box-shadow: 2PX 2PX 6PX 1PX rgba(0,0,0,.1);
+    color: #666;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    font-size: 18rpx;
+    height: 92rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    position: fixed;
+    right: 38rpx;
+    transition: opacity .3s ease,-webkit-transform .3s ease;
+    transition: transform .3s ease,opacity .3s ease;
+    transition: transform .3s ease,opacity .3s ease,-webkit-transform .3s ease;
+    width: 92rpx;
+    z-index: 100
+}
+
+.like-icon.appoint-icon {
+    background: #e0be8c;
+    bottom: 356rpx;
+    color: #fff
+}
+
+.like-icon.collapse {
+    opacity: .4;
+    -webkit-transform: translateX(102rpx);
+    transform: translateX(102rpx)
+}
+
+.like-icon image {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.like-icon .num {
+    background-color: #fb5945;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 24rpx;
+    padding: 2rpx 14rpx;
+    position: absolute;
+    right: -6rpx;
+    top: -4rpx
+}
+

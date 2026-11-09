@@ -1,0 +1,1 @@
+<canvas canvasId="{{d}}" class="tui-poster__cv data-v-332702f4" id="{{e}}" style="{{'width:'+b+';'+'height:'+c}}" wx:if="{{a}}"></canvas>

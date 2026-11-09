@@ -1,0 +1,193 @@
+page {font-family:"PingFang SC";}
+.photo-calendar {font-family:"PingFang SC";
+&, view {box-sizing: content-box;}
+&.page {
+    background: #f5f5f5;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    padding: 0 24rpx
+}
+
+.card,&.page {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex
+}
+
+.card {
+    background-color: #fff;
+    height: 1132rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 30rpx auto 0;
+    overflow: hidden;
+    position: relative;
+    width: 650rpx
+}
+
+.card-bg {
+    background: inherit;
+    background-position: 50%;
+    background-size: cover;
+    bottom: -80rpx;
+    -webkit-filter: blur(60rpx);
+    filter: blur(60rpx);
+    left: -80rpx;
+    position: absolute;
+    right: -80rpx;
+    top: -80rpx;
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+    z-index: 0
+}
+
+.card-content {
+    background: #fff;
+    box-sizing: border-box;
+    height: 1052rpx;
+    padding: 24rpx;
+    position: relative;
+    width: 570rpx
+}
+
+.image-wrap {
+    height: 784rpx;
+    position: relative;
+    width: 522rpx
+}
+
+.hero-image {
+    height: 100%;
+    width: 100%
+}
+
+.overlay {
+    -webkit-align-items: center;
+    align-items: center;
+    bottom: 0;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.user-name {
+    color: #fff;
+    font-size: 16rpx;
+    left: 36rpx;
+    position: absolute;
+    top: auto
+}
+
+.change-btn {
+    background: rgba(0,0,0,.15);
+    border: 2rpx solid #fff;
+    border-radius: 200rpx;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 22rpx;
+    height: 62rpx;
+    width: 200rpx
+}
+
+.info-wrap {
+    -webkit-align-items: center;
+    align-items: center;
+    background: #fff;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 52rpx
+}
+
+.left {
+    height: auto;
+    position: relative;
+    text-align: left;
+    width: 80rpx
+}
+
+.left::before {
+    border-right: 2rpx solid #d8d8d8;
+    bottom: 0;
+    content: "";
+    height: 95%;
+    position: absolute;
+    right: -25rpx;
+    top: 10rpx
+}
+
+.day {
+    color: #111;
+    font-size: 80rpx;
+    line-height: 1;
+    text-align: right
+}
+
+.date {
+    color: #333;
+    font-size: 18rpx;
+    line-height: 1.3;
+    text-align: right;
+    white-space: pre-line
+}
+
+.center {
+    -webkit-flex: 1;
+    flex: 1;
+    margin-top: auto;
+    padding: 0 40rpx 0 50rpx
+}
+
+.desc {
+    color: #888;
+    font-size: 24rpx;
+    line-height: 1.4;
+    margin-top: 12rpx
+}
+
+.right {
+    height: auto;
+    line-height: 0;
+    margin-top: auto;
+    width: 128rpx
+}
+
+.qr {
+    border-radius: 12rpx;
+    height: 112rpx;
+    width: 112rpx
+}
+
+.generate-wrap {
+    margin-bottom: env(safe-area-inset-bottom);
+    margin-top: 132rpx
+}
+
+.generate-btn {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 98%);
+    border: none;
+    border-radius: 52rpx;
+    box-shadow: 0rpx 54rpx 45rpx -27rpx rgba(60,114,226,.3);
+    color: #fff;
+    font-size: 32rpx;
+    height: 104rpx;
+    left: 50%;
+    line-height: 104rpx;
+    position: fixed;
+    text-align: center;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    width: 548rpx
+}
+
+
+}
+page {background:#f5f5f5;padding-bottom:48rpx;}
+.photo-calendar .card-content {box-sizing:border-box;}
+.calendar-canvas {position:fixed;left:-9999PX;top:-9999PX;}
+.photo-calendar button::after {border:1PX solid rgba(0,0,0,.2);}

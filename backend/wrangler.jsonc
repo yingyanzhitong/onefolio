@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yingji-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-03",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "APP_ENV": "staging",
+    "DEFAULT_HOME_ID": "demo",
+    "COS_BUCKET": "onefolio-dev-1319909213",
+    "COS_REGION": "ap-shanghai",
+    "CDN_BASE_URL": "",
+    "API_VERSION": "0.4.0"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yingji-db",
+      "database_id": "a6bd1127-3936-4bda-8f48-1118959f0e23",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *",
+      "0 19 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1
+  }
+}

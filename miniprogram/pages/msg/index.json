@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "映集",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "m-header": "../../components/m-header/index",
+    "custom-tabbar": "../../components/tabbar-custom/index",
+    "popup": "../../components/popup/index",
+    "left-content": "../index/components/left-content",
+    "sg-image": "/components/sg-image/index"
+  }
+}

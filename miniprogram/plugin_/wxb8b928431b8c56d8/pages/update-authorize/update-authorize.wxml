@@ -1,0 +1,27 @@
+<view class="page">
+    <view class="content">
+        <view class="update-authorize-title">请选择授权给"{{name}}的权限",<text>查看权限说明</text>
+        </view>
+        <view class="authorize-list">
+            <view bindtap="changeCheck" class="authorize-list-item" mark:index="{{idx}}" wx:for="{{authList}}" wx:for-index="idx">
+                <view class="checkBox  {{item.checked?'checked':''}}">
+                    <i class="active" wx:if="{{item.checked}}"></i>
+                </view>
+                <view class="auth-item-contentBox">
+                    <text class="auth-item-name">{{item.name}}</text>
+                    <text class="auth-item-ext">{{item.ext}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="update-authorize-title">以下权限已授权给其他第三方平台：</view>
+        <view class="authorize-list">
+            <view class="authorize-list-item" wx:for="{{thirdAuthList}}" wx:for-index="idx">
+                <view class="auth-item-contentBox">
+                    <text class="auth-item-name">{{item.name}}</text>
+                    <text class="auth-item-ext">{{item.ext}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <mp-authorize-footer bind:customConfirm="onConfirm" showCancel="{{false}}"></mp-authorize-footer>
+</view>

@@ -1,0 +1,5 @@
+<view catchtap="{{k}}" class="m-video data-v-39bcd746">
+    <view class="mask data-v-39bcd746" hidden="{{!a}}"></view>
+    <video autoplay="{{e}}" bindended="{{h}}" bindpause="{{g}}" bindplay="{{f}}" class="video-item data-v-39bcd746" controls="{{b}}" id="{{c}}" objectFit="contain" showCenterPlayBtn="{{false}}" src="{{d}}"></video>
+    <image class="video-play data-v-39bcd746" hidden="{{!j}}" src="/static/index/play-icon.png" wx:if="{{i}}"></image>
+</view>

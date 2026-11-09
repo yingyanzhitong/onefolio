@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "mp-authorize-footer": "../../components/authorize-footer/authorize-footer"
+  }
+}

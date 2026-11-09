@@ -1,0 +1,153 @@
+@import "../../../../styles/weui.wxss";
+
+.page,page {
+    background: #fff;
+    height: 100%
+}
+
+.page {
+    position: relative;
+    width: 100%
+}
+
+.title-wrapper {
+    padding-top: 112rpx
+}
+
+.title-wrapper .title {
+    font-size: 22px;
+    font-weight: 500;
+    text-align: center
+}
+
+.title-wrapper .desc {
+    color: rgba(0,0,0,.5);
+    font-size: 14px;
+    padding: 16px 36px 0
+}
+
+.delimiter {
+    border-bottom: 1rpx solid #eee;
+    margin: 24px 32px
+}
+
+.permission-wrapper {
+    padding: 0 36px calc(145px + env(safe-area-inset-bottom))
+}
+
+.permission-desc {
+    color: rgba(0,0,0,.5);
+    font-size: 14px;
+    margin-bottom: 16px
+}
+
+.permission-item {
+    -webkit-align-items: center;
+    align-items: center;
+    color: rgba(0,0,0,.9);
+    display: -webkit-flex;
+    display: flex;
+    font-size: 14px;
+    margin-bottom: 16px
+}
+
+.permission-item .dot {
+    background-color: rgba(0,0,0,.9);
+    border-radius: 50%;
+    height: 2px;
+    margin-right: 8px;
+    width: 2px
+}
+
+.permission-more {
+    color: #576b95;
+    font-size: 14px;
+    line-height: 1;
+    margin-bottom: 20px;
+    padding: 0;
+    text-align: left
+}
+
+.footer-wrapper {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    bottom: 0;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    font-size: 28rpx;
+    left: 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    position: fixed;
+    width: 100%
+}
+
+.footer-wrapper .weui-agree {
+    font-size: 12px;
+    padding-right: 0
+}
+
+.footer-wrapper .tips-area {
+    padding: 10px 30rpx 0
+}
+
+.footer-wrapper .weui-agree__link {
+    color: var(--weui-LINK)
+}
+
+.footer-wrapper .tips-second-text-wrapper {
+    color: var(--weui-FG-1);
+    padding: 0 30rpx
+}
+
+.footer-wrapper .weui-btn {
+    margin-bottom: 10px;
+    margin-top: 16px
+}
+
+.half-screen-dialog {
+    font-weight: 300
+}
+
+.msg-view {
+    bottom: 0;
+    box-sizing: border-box;
+    height: 100%;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    left: 0;
+    padding: 0 80rpx;
+    position: fixed;
+    width: 100%
+}
+
+.msg-view,.msg-view .top-part {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column
+}
+
+.msg-view .top-part {
+    margin-top: 86rpx
+}
+
+.msg-view .title {
+    font-size: 22px;
+    font-weight: 500;
+    margin-top: 64rpx
+}
+
+.msg-view .desc {
+    font-size: 17px;
+    margin-top: 44rpx;
+    text-align: center
+}
+
+.msg-view wx-a {
+    margin-bottom: calc(164rpx + env(safe-area-inset-bottom))
+}

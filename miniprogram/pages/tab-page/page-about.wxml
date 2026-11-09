@@ -1,0 +1,5 @@
+<page-meta pageStyle="{{a}}"></page-meta>
+<profile-about bind:__l="__l" uI="e38056e4-0"></profile-about>
+<login bind:__l="__l" uI="e38056e4-1" uP="{{c}}" wx:if="{{b}}"></login>
+<pwd-with-visite bind:__l="__l" uI="e38056e4-2"></pwd-with-visite>
+<check bind:__l="__l" uI="e38056e4-3"></check>

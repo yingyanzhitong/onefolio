@@ -1,0 +1,62 @@
+<m-header bind:__l="__l" uI="2732fcbe-0" uP="{{a}}" wx:if="{{a}}"></m-header>
+<view class="content" style="{{'padding-top:'+v}}">
+    <scroll-view scrollX class="classify-list" wx:if="{{b}}">
+        <view bindtap="{{item.d}}" class="classify-item" wx:for="{{c}}" wx:key="c">
+            <view class="classify-mask">
+                <image class="classify-cover" mode="aspectFill" src="{{item.a}}"></image>
+            </view>
+            <view class="name">{{item.b}}</view>
+        </view>
+    </scroll-view>
+    <view bindtap="{{e}}" class="title work-title">{{d}}<image class="enter" src="/static/common/enter-icon.png"></image>
+    </view>
+    <block wx:if="{{f}}">
+        <view class="work-list">
+            <view bindtap="{{item.e}}" class="{{['work-item',i]}}" wx:for="{{g}}" wx:key="d">
+                <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                <view class="work-name" wx:if="{{h}}">{{item.c}}</view>
+            </view>
+        </view>
+        <view bindtap="{{j}}" class="more">
+            <image src="/static/common/expore-icon.png" style="width:32rpx;height:32rpx;margin-left:20rpx;margin-right:10rpx"></image>
+            <text>探索更多</text>
+            <view class="enter-mul-wrap">
+                <image class="enter-mul" src="/static/common/enter-mul.png"></image>
+            </view>
+        </view>
+    </block>
+    <view class="work-empty" wx:elif="{{k}}">
+        <image src="/static/show/empty-icon.png"></image>
+        <view class="empty-txt">暂无相关作品</view>
+    </view>
+    <view class="split-space" wx:if="{{l}}"></view>
+    <block wx:if="{{m}}">
+        <view bindtap="{{o}}" class="title combo-title">{{n}}<image class="enter" src="/static/common/enter-icon.png"></image>
+        </view>
+        <view class="combo-list">
+            <view bindtap="{{item.g}}" class="combo-item" wx:for="{{p}}" wx:key="f">
+                <sg-image bind:__l="__l" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                <view class="combo-name">{{item.c}}</view>
+                <view class="price">
+                    <label wx:if="{{item.d}}">￥</label>{{item.e}}</view>
+            </view>
+        </view>
+        <view bindtap="{{q}}" class="more has-bottom">
+            <image src="/static/common/expore-icon.png" style="width:32rpx;height:32rpx;margin-left:20rpx;margin-right:10rpx"></image>
+            <text>探索更多</text>
+            <view class="enter-mul-wrap">
+                <image class="enter-mul" src="/static/common/enter-mul.png"></image>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{r}}">
+        <view class="split-space" wx:if="{{s}}"></view>
+        <view class="title combo-title">视频</view>
+        <view style="margin-top:30rpx;margin-bottom:80rpx">
+            <home-video-section bind:__l="__l" uI="2732fcbe-3"></home-video-section>
+        </view>
+    </block>
+    <contact bind:__l="__l" uI="2732fcbe-4" wx:if="{{t}}"></contact>
+</view>
+<m-tabbar bind:__l="__l" uI="2732fcbe-5" uP="{{w}}" wx:if="{{w}}"></m-tabbar>
+<view class="m-tabbar__placeholder" style="{{'height:'+x}}"></view>

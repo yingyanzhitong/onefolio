@@ -1,0 +1,88 @@
+.tui-scroll__view.data-v-279bc750 {
+    height: 80rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.tui-tabs__fixed.data-v-279bc750 {
+    left: 0;
+    position: fixed
+}
+
+.tui-tabs__sticky.data-v-279bc750 {
+    left: 0;
+    position: -webkit-sticky;
+    position: sticky
+}
+
+.tui-tabs__wrap.data-v-279bc750 {
+    padding-bottom: 20rpx
+}
+
+.tui-tabs__list.data-v-279bc750 {
+    display: -webkit-flex;
+    display: flex;
+    height: 80rpx;
+    position: relative
+}
+
+.tui-tabs__scroll.data-v-279bc750 {
+    display: block!important;
+    white-space: nowrap!important
+}
+
+.tui-tabs__scroll .tui-tabs__item.data-v-279bc750 {
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    padding: 0 30rpx
+}
+
+.tui-tabs__scroll .tui-item__child.data-v-279bc750 {
+    display: block!important
+}
+
+.tui-tabs__item.data-v-279bc750 {
+    -webkit-align-items: center;
+    align-items: center;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 1;
+    flex: 1;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding: 0 10rpx;
+    position: relative;
+    text-align: center;
+    transition: color .3s ease-in-out;
+    z-index: 2
+}
+
+.tui-item__child.data-v-279bc750 {
+    display: inline-block;
+    -webkit-transform-origin: center center;
+    transform-origin: center center;
+    transition: -webkit-transform .3s;
+    transition: transform .3s;
+    transition: transform .3s,-webkit-transform .3s
+}
+
+.tui-tabs__line.data-v-279bc750 {
+    left: 0;
+    position: absolute;
+    width: 0;
+    z-index: 1
+}
+
+.tui-tabs__line.tui-transition.data-v-279bc750 {
+    transition: width .3s,-webkit-transform .3s;
+    transition: width .3s,transform .3s;
+    transition: width .3s,transform .3s,-webkit-transform .3s
+}
+
+.data-v-279bc750::-webkit-scrollbar {
+    color: transparent!important;
+    display: none;
+    height: 0!important;
+    width: 0!important
+}

@@ -1,0 +1,72 @@
+page {background-color:#e7f6ff;min-height:100vh;overflow:auto;padding-bottom:48rpx;}
+.onboarding-page {font-family:"PingFang SC";}
+.onboarding-page view {box-sizing:content-box;}
+.onboarding-page .m-header {box-sizing:border-box;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;font-size:17PX;font-weight:500;position:fixed;top:0;width:100%;z-index:99;}
+.onboarding-page .m-header .title {box-sizing:border-box;left:50%;max-width:230PX;text-align:center;transform:translate(-50%,-50%);width:60%;overflow:hidden;position:absolute;white-space:nowrap;text-overflow:ellipsis;}
+.onboarding-page {
+.p-introduce .m-swiper {
+    min-height: 976rpx
+}
+
+.p-introduce .m-swiper .swiper-item {
+    -webkit-align-items: center;
+    align-items: center;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center;
+    overflow: hidden
+}
+
+.p-introduce .m-swiper .swiper-item .title {
+    color: #3c72e2;
+    font-size: 48rpx;
+    font-weight: 700
+}
+
+.p-introduce .m-swiper .swiper-item .swiper-img {
+    height: 674rpx;
+    margin-top: 70rpx;
+    width: 560rpx
+}
+
+.p-introduce .m-swiper .swiper-item .sub-title {
+    color: #3596d4;
+    font-size: 28rpx;
+    margin-top: 68rpx;
+    text-align: center;
+    width: 600rpx
+}
+
+.p-introduce .indicator-dots {
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    height: 12rpx;
+    left: 50%;
+    margin: 64rpx auto 0;
+    position: relative;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%)
+}
+
+.p-introduce .indicator-dots .indicator-dot {
+    background-color: #fff;
+    border-radius: 6rpx;
+    height: 12rpx;
+    margin: 0 4rpx;
+    width: 32rpx
+}
+
+.p-introduce .indicator-dots .indicator-dot.active-dot {
+    background-color: #3f78e3
+}
+
+.p-introduce .global-btn {
+    margin: 30rpx auto 0
+}
+
+.global-btn {background:linear-gradient(101deg,#3c72e2,#64bdf2 99%);border-radius:50rpx;box-shadow:4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);color:#fff;font-size:34rpx;height:104rpx;line-height:104rpx;text-align:center;width:556rpx;}
+}

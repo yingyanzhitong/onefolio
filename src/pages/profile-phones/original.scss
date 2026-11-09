@@ -1,0 +1,72 @@
+page {
+    background-color: #f5f5f5
+}
+
+.p-contact-mobile {
+    box-sizing: border-box;
+    min-height: 100vh
+}
+
+.p-contact-mobile .m-header {
+    background-color: #f5f5f5!important;
+    border-bottom: 1rpx solid #f2f2f2
+}
+
+.p-contact-mobile .phone-card {
+    background-color: #fff;
+    border-radius: 16rpx;
+    margin: 20rpx 30rpx 0;
+    overflow: hidden;
+    padding: 0 28rpx
+}
+
+.p-contact-mobile .add-row,.p-contact-mobile .phone-row {
+    -webkit-align-items: center;
+    align-items: center;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 28rpx;
+    height: 96rpx
+}
+
+.p-contact-mobile .add-row {
+    color: #5289e8
+}
+
+.p-contact-mobile .add-row.bordered {
+    border-bottom: 1rpx solid #ededed
+}
+
+.p-contact-mobile .action-icon {
+    height: 32rpx;
+    margin-right: 14rpx;
+    width: 32rpx
+}
+
+.p-contact-mobile .phone-row + .phone-row {
+    border-top: 1rpx solid #ededed
+}
+
+.p-contact-mobile .phone-input {
+    color: #333;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 28rpx;
+    min-width: 0
+}
+
+.p-contact-mobile .limit-tip {
+    color: #aaa;
+    font-size: 24rpx;
+    margin: 24rpx 50rpx 0
+}
+
+.p-contact-mobile .button-wrap {
+    bottom: 0;
+    left: 0;
+    padding: 20rpx 97rpx calc(48rpx + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0
+}
+

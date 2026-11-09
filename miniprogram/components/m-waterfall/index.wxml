@@ -1,0 +1,30 @@
+<view class="waterfall data-v-4db69456" data-theme="{{e}}">
+    <view class="column data-v-4db69456" id="left-column">
+        <view bindtap="{{item.o}}" class="waterfall-item data-v-4db69456" style="{{'width:'+item.m+';'+'height:'+item.n+';'+'margin-bottom:'+b}}" wx:for="{{a}}" wx:key="l">
+            <view bindtap="{{item.c}}" class="audit-placeholder data-v-4db69456" style="{{'height:'+item.b}}" wx:if="{{item.a}}">
+                <image class="audit-icon data-v-4db69456" src="/static/audit.png"></image>
+                <view class="audit-text data-v-4db69456">图片审核中，可以<label class="contact-customer data-v-4db69456">联系人工</label>催审</view>
+            </view>
+            <block wx:else>
+                <view class="img-placeholder data-v-4db69456" hidden="{{!item.d}}" style="{{'height:'+item.e}}">
+                    <view class="placeholder-shimmer data-v-4db69456"></view>
+                </view>
+                <image binderror="{{item.k}}" bindload="{{item.j}}" class="{{['waterfall-image','data-v-4db69456',item.f&&'image-loaded']}}" lazyLoad="{{true}}" mode="aspectFill" src="{{item.i}}" style="{{'width:'+item.g+';'+'height:'+item.h}}"></image>
+            </block>
+        </view>
+    </view>
+    <view class="column data-v-4db69456" id="right-column">
+        <view bindtap="{{item.o}}" class="waterfall-item data-v-4db69456" style="{{'width:'+item.m+';'+'height:'+item.n+';'+'margin-bottom:'+d}}" wx:for="{{c}}" wx:key="l">
+            <view bindtap="{{item.c}}" class="audit-placeholder data-v-4db69456" style="{{'height:'+item.b}}" wx:if="{{item.a}}">
+                <image class="audit-icon data-v-4db69456" src="/static/audit.png"></image>
+                <view class="audit-text data-v-4db69456">图片审核中，可以<label class="contact-customer data-v-4db69456">联系人工</label>催审</view>
+            </view>
+            <block wx:else>
+                <view class="img-placeholder data-v-4db69456" hidden="{{!item.d}}" style="{{'height:'+item.e}}">
+                    <view class="placeholder-shimmer data-v-4db69456"></view>
+                </view>
+                <image binderror="{{item.k}}" bindload="{{item.j}}" class="{{['waterfall-image','data-v-4db69456',item.f&&'image-loaded']}}" lazyLoad="{{true}}" mode="aspectFill" src="{{item.i}}" style="{{'width:'+item.g+';'+'height:'+item.h}}"></image>
+            </block>
+        </view>
+    </view>
+</view>

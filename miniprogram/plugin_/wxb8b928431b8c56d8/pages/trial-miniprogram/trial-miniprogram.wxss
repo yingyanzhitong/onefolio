@@ -1,0 +1,97 @@
+.page,page {
+    height: 100%
+}
+
+.page {
+    background: #f6f6f6;
+    padding: 0 48rpx
+}
+
+.platform-info {
+    color: #000;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 400;
+    padding-top: 46rpx
+}
+
+.platform-headimg {
+    border-radius: 50%;
+    height: 24px;
+    width: 24px
+}
+
+.platform-name {
+    margin: 0 16rpx
+}
+
+.tips {
+    color: #000;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 18px 0
+}
+
+.app-list {
+    margin-top: 12rpx
+}
+
+.app-wrapper {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 12rpx;
+    display: -webkit-flex;
+    display: flex;
+    margin-bottom: 32rpx;
+    padding: 36rpx 32rpx
+}
+
+.app-headimg {
+    border-radius: 50%;
+    -webkit-flex: none;
+    flex: none;
+    height: 96rpx;
+    margin-right: 20rpx;
+    width: 96rpx
+}
+
+.app-content {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: auto;
+    flex: auto;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: space-between;
+    justify-content: space-between
+}
+
+.app-name {
+    color: #000;
+    font-size: 34rpx;
+    font-weight: 400;
+    margin-bottom: 4rpx
+}
+
+.app-desc {
+    color: rgba(0,0,0,.5);
+    font-size: 28rpx
+}
+
+.app-arrow {
+    background-color: rgba(0,0,0,.3);
+    color: rgba(0,0,0,.3);
+    height: 24px;
+    margin-left: 20rpx;
+    -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='12' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m2.454 6.58 1.06-1.06 5.78 5.779a.996.996 0 0 1 0 1.413l-5.78 5.779-1.06-1.061 5.425-5.425-5.425-5.424z' fill='%23B2B2B2' fill-rule='evenodd'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='12' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m2.454 6.58 1.06-1.06 5.78 5.779a.996.996 0 0 1 0 1.413l-5.78 5.779-1.06-1.061 5.425-5.425-5.425-5.424z' fill='%23B2B2B2' fill-rule='evenodd'/%3E%3C/svg%3E");
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100%;
+    mask-size: 100%;
+    width: 12px
+}

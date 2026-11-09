@@ -1,0 +1,7 @@
+<view class="video-player-wrapper data-v-2a24b4a6">
+    <video-player bind:__l="__l" bindplay="{{b}}" class="r data-v-2a24b4a6" uI="2a24b4a6-0" uP="{{c}}" uR="videoPlayerRef" wx:if="{{c}}"></video-player>
+    <view class="video-cover data-v-2a24b4a6" wx:if="{{d}}">
+        <image class="data-v-2a24b4a6" mode="aspectFit" src="{{e}}"></image>
+        <image bindtap="{{f}}" class="play-btn data-v-2a24b4a6" src="/static/index/play-icon.png"></image>
+    </view>
+</view>

@@ -1,0 +1,78 @@
+.account-base-info {
+position:relative;z-index:0;min-height:100vh;overflow:hidden;.p-baseinfo .m-avatar {
+    margin: 132rpx auto 0;
+    width: 280rpx
+}
+
+.p-baseinfo .m-avatar .avatar-img {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #f2f2f2;
+    border-radius: 50%;
+    display: -webkit-flex;
+    display: flex;
+    height: 280rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+    width: 280rpx
+}
+
+.p-baseinfo .m-avatar .avatar-img::after {
+    border: none
+}
+
+.p-baseinfo .m-avatar .avatar-img .un-avatar {
+    height: 68rpx;
+    width: 80rpx
+}
+
+.p-baseinfo .m-avatar .avatar-img .avatar {
+    height: 100%;
+    width: 100%
+}
+
+.p-baseinfo .m-avatar .label-txt {
+    color: #bdbdbd;
+    font-size: 26rpx;
+    margin-top: 38rpx;
+    text-align: center
+}
+
+.p-baseinfo .form-content {
+    margin: 72rpx auto 0;
+    width: 622rpx
+}
+
+.p-baseinfo .form-content .input-prefix {
+    color: #333;
+    font-size: 34rpx;
+    font-weight: 600;
+    margin-right: 34rpx
+}
+
+.p-baseinfo .form-content .m-input {
+    margin-top: 42rpx
+}
+
+.p-baseinfo .global-btn {
+    margin: 358rpx auto 0
+}
+
+.p-baseinfo .bottom-area {
+    bottom: 0;
+    height: 758rpx;
+    left: 0;
+    position: absolute;
+    width: 750rpx;
+    z-index: -1
+}
+
+.p-baseinfo .bottom-area wx-image {
+    height: 100%;
+    width: 100%
+}
+
+
+}

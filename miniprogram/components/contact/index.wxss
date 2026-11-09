@@ -1,0 +1,314 @@
+.m-contact.data-v-249074c3 {
+    background-color: #111;
+    bottom: 0;
+    position: fixed;
+    width: 100%
+}
+
+.single-theme.data-v-249074c3 {
+    background-color: initial!important;
+    padding-bottom: 52rpx
+}
+
+.single-theme .toshow-txt.data-v-249074c3 {
+    color: #576b95!important
+}
+
+.single-theme .arrow-icon.data-v-249074c3 {
+    display: none!important
+}
+
+.single-theme .theme2.data-v-249074c3 {
+    display: block!important;
+    font-weight: 700
+}
+
+.single-theme .theme1.data-v-249074c3 {
+    display: none!important
+}
+
+.single-theme .contact-space.data-v-249074c3 {
+    background-color: initial!important;
+    height: 54rpx!important
+}
+
+.single-theme .toshow.data-v-249074c3 {
+    background-color: initial!important
+}
+
+.contact-space.data-v-249074c3 {
+    background-color: #f5f5f5;
+    height: 20rpx;
+    width: 100%
+}
+
+.contact-module.data-v-249074c3 {
+    position: relative
+}
+
+.contact-module .contact-split.data-v-249074c3 {
+    height: 60rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60rpx;
+    z-index: 10
+}
+
+.contact.data-v-249074c3 {
+    background-color: #262626;
+    background-position: 50%;
+    background-size: 100% auto;
+    box-sizing: border-box;
+    padding: 80rpx 46rpx;
+    position: relative;
+    width: 100%
+}
+
+.contact-wrap.data-v-249074c3 {
+    padding-bottom: 50rpx;
+    position: relative;
+    z-index: 10
+}
+
+.contact .mask.data-v-249074c3 {
+    -webkit-backdrop-filter: blur(8rpx);
+    backdrop-filter: blur(8rpx);
+    background-color: rgba(1,1,1,.85);
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 9
+}
+
+.contact-icon.data-v-249074c3 {
+    height: 24rpx;
+    margin-right: 12rpx;
+    width: 24rpx
+}
+
+.contact-val.data-v-249074c3 {
+    margin-left: 66rpx
+}
+
+.contact-txt.data-v-249074c3 {
+    color: #bbb;
+    font-size: 36rpx;
+    font-weight: 700;
+    margin-bottom: 36rpx
+}
+
+.contact-item.data-v-249074c3 {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #999;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 22rpx;
+    margin-top: 20rpx
+}
+
+.contact-item .add-btn.data-v-249074c3 {
+    color: #80d1c2;
+    font-size: 22rpx;
+    margin-left: 16rpx;
+    vertical-align: 2rpx
+}
+
+.contact .socials.data-v-249074c3 {
+    display: -webkit-flex;
+    display: flex;
+    position: relative;
+    z-index: 10
+}
+
+.contact .socials .social-item.data-v-249074c3 {
+    -webkit-align-items: center;
+    align-items: center;
+    border: 2rpx solid hsla(0,0%,40%,.8);
+    border-radius: 50%;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 0;
+    height: 80rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-right: 30rpx;
+    width: 80rpx
+}
+
+.contact .socials .social-item.red-icon wx-image.data-v-249074c3 {
+    height: 14rpx;
+    width: 40rpx
+}
+
+.contact .socials .social-item.wb-icon wx-image.data-v-249074c3 {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.contact .socials .social-item.dy-icon wx-image.data-v-249074c3 {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.contact .socials .social-item.sph-icon wx-image.data-v-249074c3 {
+    height: 26rpx;
+    width: 32rpx
+}
+
+.toshow.data-v-249074c3 {
+    background-color: #111;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 114rpx;
+    position: relative;
+    z-index: 10
+}
+
+.toshow .toshow-txt.data-v-249074c3,.toshow.data-v-249074c3 {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.toshow .toshow-txt.data-v-249074c3 {
+    color: #999;
+    font-size: 20rpx
+}
+
+.toshow .toshow-txt .theme1.data-v-249074c3 {
+    display: block
+}
+
+.toshow .toshow-txt .theme2.data-v-249074c3 {
+    display: none
+}
+
+.toshow .toshow-txt wx-image.data-v-249074c3 {
+    height: 20rpx;
+    width: 20rpx
+}
+
+.toshow .toshow-label.data-v-249074c3 {
+    color: hsla(0,0%,60%,.6);
+    font-size: 18rpx;
+    margin-top: 12rpx
+}
+
+.toshow--hidden.data-v-249074c3 {
+    visibility: hidden
+}
+
+.code-title.data-v-249074c3 {
+    color: #000;
+    font-size: 30rpx;
+    font-weight: 700;
+    padding-top: 44rpx;
+    text-align: center
+}
+
+.wx-image.data-v-249074c3 {
+    height: 280rpx;
+    margin: 72rpx 234rpx 0;
+    width: 280rpx
+}
+
+.wx-code.data-v-249074c3 {
+    color: #999;
+    font-size: 24rpx;
+    margin-top: 50rpx;
+    text-align: center
+}
+
+.close-icon.data-v-249074c3 {
+    height: 24rpx;
+    left: 32rpx;
+    position: absolute;
+    top: 40rpx;
+    width: 24rpx
+}
+
+.phone-item.data-v-249074c3 {
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+    display: -webkit-flex;
+    display: flex
+}
+
+.ellipsis--l2.data-v-249074c3 {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.global-btn.data-v-249074c3 {
+    background: linear-gradient(101deg,#3c72e2,#64bdf2 99%);
+    border-radius: 50rpx;
+    box-shadow: 4rpx 8rpx 16rpx 0rpx rgba(92,174,239,.75);
+    color: #fff;
+    font-size: 34rpx;
+    height: 104rpx;
+    line-height: 104rpx;
+    text-align: center;
+    width: 556rpx
+}
+
+.required.data-v-249074c3 {
+    padding-right: 28rpx;
+    position: relative
+}
+
+.required.data-v-249074c3::after {
+    color: red;
+    content: "*";
+    font-size: 28rpx;
+    font-weight: 700;
+    position: absolute;
+    right: 0;
+    top: 4rpx
+}
+
+.slide-bottom-enter-active.data-v-249074c3,.slide-bottom-leave-active.data-v-249074c3 {
+    transition: all .3s ease-in-out
+}
+
+.slide-bottom-enter-from.data-v-249074c3 {
+    -webkit-transform: translateY(-100%);
+    transform: translateY(-100%)
+}
+
+.share-button.data-v-249074c3 {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: hsla(0,0%,100%,.6);
+    border: 1rpx solid rgba(0,0,0,.08);
+    border-radius: 50%;
+    bottom: 16rpx;
+    display: -webkit-flex;
+    display: flex;
+    height: 64rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-left: 0;
+    padding: 0;
+    position: absolute;
+    width: 64rpx
+}
+
+.share-button.data-v-249074c3::after {
+    border: none
+}
+
+.share-button wx-image.data-v-249074c3 {
+    height: 40rpx;
+    width: 40rpx
+}

@@ -1,0 +1,95 @@
+wx-scroll-view.data-v-59a9dad8,wx-swiper-item.data-v-59a9dad8,wx-view.data-v-59a9dad8 {
+    -webkit-align-content: flex-start;
+    align-content: flex-start;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-basis: auto;
+    flex-basis: auto;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-flex-grow: 0;
+    flex-grow: 0;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0
+}
+
+@font-face {
+    font-family:uicon-iconfont;src:url("https://at.alicdn.com/t/font_2225171_8kdcwk4po24.ttf") format("truetype")
+}
+
+.u-icon.data-v-59a9dad8 {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex
+}
+
+.u-icon--left.data-v-59a9dad8 {
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-flex-direction: row-reverse;
+    flex-direction: row-reverse
+}
+
+.u-icon--right.data-v-59a9dad8 {
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-flex-direction: row;
+    flex-direction: row
+}
+
+.u-icon--top.data-v-59a9dad8 {
+    -webkit-flex-direction: column-reverse;
+    flex-direction: column-reverse;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.u-icon--bottom.data-v-59a9dad8 {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.u-icon__icon.data-v-59a9dad8 {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    font-family: uicon-iconfont;
+    position: relative
+}
+
+.u-icon__icon--primary.data-v-59a9dad8 {
+    color: #3c9cff
+}
+
+.u-icon__icon--success.data-v-59a9dad8 {
+    color: #5ac725
+}
+
+.u-icon__icon--error.data-v-59a9dad8 {
+    color: #f56c6c
+}
+
+.u-icon__icon--warning.data-v-59a9dad8 {
+    color: #f9ae3d
+}
+
+.u-icon__icon--info.data-v-59a9dad8 {
+    color: #909399
+}
+
+.u-icon__img.data-v-59a9dad8 {
+    height: auto;
+    will-change: transform
+}
+
+.u-icon__label.data-v-59a9dad8 {
+    line-height: 1
+}

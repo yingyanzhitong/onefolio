@@ -1,0 +1,35 @@
+<page-meta class="data-v-74c5813f" pageStyle="{{a}}"></page-meta>
+<view class="page-mask data-v-74c5813f" wx:if="{{b}}"></view>
+<block wx:if="{{c}}">
+    <module-index5 bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-0" uP="{{e}}" wx:if="{{d}}"></module-index5>
+    <module-index2 bind:__l="__l" class="r data-v-74c5813f" uI="74c5813f-1" uP="{{h}}" uR="moduleIndex2Ref" wx:elif="{{f}}"></module-index2>
+    <module-index3 bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-2" uP="{{j}}" wx:elif="{{i}}"></module-index3>
+    <module-index1 bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-3" wx:elif="{{k}}"></module-index1>
+    <module-index6 bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-4" wx:elif="{{l}}"></module-index6>
+    <module-index7 bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-5" wx:elif="{{m}}"></module-index7>
+    <module-index8 bind:__l="__l" bindcontentScroll="{{o}}" class="data-v-74c5813f" uI="74c5813f-6" wx:elif="{{n}}"></module-index8>
+    <module-index9 bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-7" wx:elif="{{p}}"></module-index9>
+    <module-index10 bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-8" wx:elif="{{q}}"></module-index10>
+</block>
+<login bind:__l="__l" class="r data-v-74c5813f" uI="74c5813f-9" uP="{{t}}" uR="loginRef" wx:if="{{r}}"></login>
+<block wx:if="{{v}}">
+    <view bindtap="{{y}}" class="{{['appoint-icon','like-icon','data-v-74c5813f',x&&'collapse']}}" wx:if="{{w}}">
+        <image class="data-v-74c5813f" src="/static/show/appoint-icon.png"></image>
+        <view class="like-txt data-v-74c5813f">预约</view>
+    </view>
+    <view bindtap="{{A}}" class="{{['like-icon','data-v-74c5813f',z&&'collapse']}}">
+        <image class="data-v-74c5813f" src="/static/brand/user-icon.png"></image>
+        <view class="like-txt data-v-74c5813f">我的</view>
+    </view>
+</block>
+<view class="add-mini data-v-74c5813f" style="{{'top:'+E}}" wx:if="{{B}}">
+    <view class="add-info data-v-74c5813f">点击···，转发好友或朋友圈↑</view>
+    <label catchtap="{{C}}" class="act act-right data-v-74c5813f">我知道了</label>
+    <label catchtap="{{D}}" class="act data-v-74c5813f">不再提醒</label>
+</view>
+<view class="tip data-v-74c5813f" wx:if="{{F}}">
+    <view class="row-2 data-v-74c5813f">
+        <image class="icon data-v-74c5813f" src="/static/bottom.png"></image>点击前往小程序查看</view>
+</view>
+<check bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-10"></check>
+<pwd-with-visite bind:__l="__l" class="data-v-74c5813f" uI="74c5813f-11"></pwd-with-visite>

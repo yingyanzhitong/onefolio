@@ -1,0 +1,61 @@
+<view class="module-6 data-v-dd57846e">
+    <view class="box data-v-dd57846e">
+        <m-header bind:__l="__l" class="data-v-dd57846e" uI="dd57846e-0" uP="{{a}}" wx:if="{{a}}"></m-header>
+        <view class="swiper-container data-v-dd57846e">
+            <video autoplay loop class="video-item data-v-dd57846e" controls="{{false}}" id="coverVideo" objectFit="cover" showCenterPlayBtn="{{false}}" src="{{c}}" wx:if="{{b}}"></video>
+            <swiper-fade bind:__l="__l" class="data-v-dd57846e" uI="dd57846e-1" uP="{{d||''}}" wx:else></swiper-fade>
+            <view class="classify-mask data-v-dd57846e"></view>
+            <view class="bottom-info data-v-dd57846e">
+                <view class="index-name data-v-dd57846e">{{e}}</view>
+                <image animation="{{f}}" class="down-icon data-v-dd57846e" mode="aspectFill" src="/static/index/down-icon.png"></image>
+            </view>
+        </view>
+        <block wx:if="{{g}}">
+            <view bindtap="{{i}}" class="title work-mg data-v-dd57846e">
+                <view class="title-text data-v-dd57846e">{{h}}</view>
+                <image class="arrow-back data-v-dd57846e" src="/static/index/jump-icon.png"></image>
+            </view>
+            <view class="list-wrap data-v-dd57846e">
+                <view bindtap="{{item.e}}" class="{{['data-v-dd57846e','work-item item',l]}}" wx:for="{{j}}" wx:key="d">
+                    <sg-image bind:__l="__l" class="data-v-dd57846e" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                    <view class="name center data-v-dd57846e" wx:if="{{k}}">{{item.c}}</view>
+                </view>
+            </view>
+            <view bindtap="{{m}}" class="more-btn data-v-dd57846e">查看更多</view>
+            <view class="split-block mgtop mgbottom data-v-dd57846e"></view>
+        </block>
+        <block wx:if="{{n}}">
+            <view bindtap="{{p}}" class="title data-v-dd57846e">
+                <view class="title-text data-v-dd57846e">{{o}}</view>
+                <image class="arrow-back data-v-dd57846e" src="/static/index/jump-icon.png"></image>
+            </view>
+            <view class="list-wrap data-v-dd57846e">
+                <view bindtap="{{item.g}}" class="combo-item item data-v-dd57846e" wx:for="{{q}}" wx:key="f">
+                    <sg-image bind:__l="__l" class="data-v-dd57846e" uI="{{item.a}}" uP="{{item.b}}" wx:if="{{item.b}}"></sg-image>
+                    <view class="name data-v-dd57846e">{{item.c}}</view>
+                    <view class="price data-v-dd57846e">
+                        <label class="data-v-dd57846e" wx:if="{{item.d}}">￥</label>{{item.e}}</view>
+                </view>
+            </view>
+            <view bindtap="{{r}}" class="more-btn data-v-dd57846e">查看更多</view>
+            <view class="split-block mgtop data-v-dd57846e"></view>
+        </block>
+        <view class="data-v-dd57846e" style="margin-bottom:100rpx" wx:if="{{s}}">
+            <view class="title work-mg data-v-dd57846e">
+                <view class="title-text data-v-dd57846e">视频</view>
+            </view>
+            <home-video-section bind:__l="__l" class="data-v-dd57846e" uI="dd57846e-4" uP="{{t}}" wx:if="{{t}}"></home-video-section>
+        </view>
+    </view>
+    <view class="about-userinfo data-v-dd57846e" wx:if="{{v}}">
+        <view class="userinfo-content data-v-dd57846e">
+            <image class="userinfo-avatar data-v-dd57846e" mode="aspectFill" src="{{w}}"></image>
+            <view class="userinfo-intro data-v-dd57846e">
+                <view class="name data-v-dd57846e">{{x}}</view>
+                <view class="intro data-v-dd57846e">{{y}}</view>
+            </view>
+        </view>
+    </view>
+    <contact bind:__l="__l" class="data-v-dd57846e" uI="dd57846e-5"></contact>
+    <tabbar bind:__l="__l" class="data-v-dd57846e" uI="dd57846e-6" uP="{{z}}" wx:if="{{z}}"></tabbar>
+</view>

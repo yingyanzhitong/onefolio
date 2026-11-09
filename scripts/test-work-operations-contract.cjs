@@ -1,0 +1,22 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),ts=require('typescript'),{createHash}=require('crypto');
+const dir=process.env.WORK_OPERATIONS_EVIDENCE_DIR||'evidence/work-operations/2026-11-06';fs.mkdirSync(dir,{recursive:true});
+const paths={target:'src/packages/works/manage.tsx',item:'.priority-reference-weapp/components/work-item/index.js',list:'.priority-reference-weapp/pages/sub-work/work-show/index.js',dialog:'.priority-reference-weapp/utils/dialog.js'};
+const texts=Object.fromEntries(Object.entries(paths).map(([k,p])=>[k,fs.readFileSync(p,'utf8')]));
+function ast(key){return ts.createSourceFile(paths[key],texts[key],ts.ScriptTarget.Latest,true,key==='target'?ts.ScriptKind.TSX:ts.ScriptKind.JS)}
+function extract(key,predicate){const tree=ast(key);let found;function walk(n){if(predicate(n,tree))found=n;ts.forEachChild(n,walk)}walk(tree);assert(found,'缺少直接代码节点 '+key);return found.getText(tree)}
+const change=extract('target',n=>ts.isFunctionDeclaration(n)&&n.name?.text==='change');
+const pin=extract('item',n=>ts.isVariableDeclaration(n)&&n.name.getText()==='g');
+const unpin=extract('item',n=>ts.isVariableDeclaration(n)&&n.name.getText()==='m');
+const remove=extract('list',n=>ts.isVariableDeclaration(n)&&n.name.getText()==='Ce');
+const plain=x=>JSON.parse(JSON.stringify(x));
+function source(work,confirm,fail,trace){
+ const index={showToast:o=>trace.push({api:'toast',...plain(o)}),showModal(o){const{success,...fields}=o;trace.push({api:'modal',...plain(fields)});success({confirm,cancel:!confirm})}};
+ const exports={};vm.runInNewContext(texts.dialog,{exports,require:()=>({index})});
+ const t={opusTopOrCancel:async(id,cancel)=>{trace.push({api:'write',operation:'pin',id,pinned:!cancel});if(fail)throw Error('QA_WRITE_FAILURE');return{code:200}},opusRemove:async id=>{trace.push({api:'write',operation:'delete',id});if(fail)throw Error('QA_WRITE_FAILURE')}};
+ const context={e:{index},s:{info:work},u:{value:true},t,l:exports,g:{value:[work]}};
+ return {pin:vm.runInNewContext('('+pin.slice(pin.indexOf('=')+1)+')',context),unpin:vm.runInNewContext('('+unpin.slice(unpin.indexOf('=')+1)+')',context),delete:vm.runInNewContext('('+remove.slice(remove.indexOf('=')+1)+')',context)}
+}
+function target(work,confirm,fail,trace){const context={setMenu(){},retry(){},profileFailure(){trace.push({api:'error'})},Taro:{showModal:async o=>{trace.push({api:'modal',...plain(o)});return{confirm,cancel:!confirm}},showToast:o=>trace.push({api:'toast',...plain(o)})},api:async(path,method,data)=>{trace.push({api:'write',operation:method==='DELETE'?'delete':'pin',id:decodeURIComponent(path.split('/').at(-1)),...(data||{})});if(fail)throw Error('QA_WRITE_FAILURE')}};const js=ts.transpileModule(change,{compilerOptions:{target:ts.ScriptTarget.ES2020}}).outputText;return vm.runInNewContext(js+';change',context)}
+(async()=>{const results=[];for(const s of [{name:'置顶成功',operation:'pin',pinned:false,confirm:true},{name:'取消置顶成功',operation:'pin',pinned:true,confirm:true},{name:'取消删除',operation:'delete',pinned:false,confirm:false},{name:'确认删除',operation:'delete',pinned:false,confirm:true}]){const traces={source:[],target:[]},outcomes={};for(const which of ['source','target']){const work={id:'qa-contract-work',isTop:s.pinned,pinned:s.pinned};try{if(which==='source'){const fn=source(work,s.confirm,false,traces.source);await fn[s.operation==='pin'?(s.pinned?'unpin':'pin'):'delete'](work.id)}else await target(work,s.confirm,false,traces.target)(work,s.operation);outcomes[which]='resolved'}catch(e){outcomes[which]='rejected'}}assert.deepEqual(traces.target,traces.source);results.push({...s,passed:true,traces,outcomes})}
+for(const operation of ['pin','delete']){const trace=[];await target({id:'qa-contract-work',pinned:false},true,true,trace)({id:'qa-contract-work',pinned:false},operation);assert(!trace.some(x=>x.api==='toast'));assert(trace.some(x=>x.api==='error'));results.push({name:'接口失败不误报成功：'+operation,passed:true,targetOnly:true,trace})}
+const result={checkedAt:new Date().toISOString(),sourceMode:'直接提取业务函数及原版dialog包装器，依赖回执受控；非原生弹窗/UI验收',checks:results,pairedBusinessChecks:4,targetOnlyFailureChecks:2,sourceFiles:Object.fromEntries(Object.entries(paths).map(([k,file])=>[k,{file,sha256:createHash('sha256').update(texts[k]).digest('hex')}])),passed:true};fs.writeFileSync(dir+'/contract.json',JSON.stringify(result,null,2)+'\n');console.log('4项原版业务调用对比、2项新版失败检查通过')})().catch(e=>{console.error(e);process.exitCode=1});

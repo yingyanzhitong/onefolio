@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "contact": "../../../components/contact/index",
+    "m-waterfall": "../../../components/m-waterfall/m-waterfall",
+    "pwd-with-visite": "../../../components/lib-comp/pwd-with-visite/index",
+    "sg-image": "/components/sg-image/index"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "m-header": "../m-header/index",
+    "contact": "../contact/index",
+    "m-tabbar": "../tabbar/index",
+    "service-combo": "service-combo",
+    "m-waterfall": "../m-waterfall/m-waterfall",
+    "sg-image": "/components/sg-image/index"
+  }
+}

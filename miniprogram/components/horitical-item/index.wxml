@@ -1,0 +1,18 @@
+<view class="{{['data-v-e47e2d10',w,x]}}">
+    <view bindtap="{{t}}" class="horitical-item data-v-e47e2d10">
+        <label class="{{['horitical-item__left','data-v-e47e2d10',g&&'required']}}" wx:if="{{a}}">
+            <image class="icon data-v-e47e2d10" mode="widthFix" src="{{c}}" wx:if="{{b}}"></image>{{d}}<label class="sub data-v-e47e2d10" wx:if="{{e}}">（将于{{f}}号过期）</label>
+        </label>
+        <slot name="left" wx:else></slot>
+        <view class="horitical-item__right data-v-e47e2d10">
+            <input bindinput="{{m}}" class="input data-v-e47e2d10" disabled="{{k}}" maxlength="{{q}}" placeholder="{{j}}" placeholderStyle="color: #999" style="{{'text-align:'+n+';'+'width:'+o+';'+'color:'+p}}" type="{{i}}" value="{{l}}" wx:if="{{h}}"></input>
+            <slot name="right"></slot>
+            <slot name="btn"></slot>
+            <image class="{{['jump-icon','data-v-e47e2d10',s&&'isOpen']}}" src="/static/common/jump-icon.png" wx:if="{{r}}"></image>
+            <view class="jump-icon data-v-e47e2d10" wx:else></view>
+        </view>
+    </view>
+    <view class="horitical-item__introduce data-v-e47e2d10" wx:if="{{v}}">
+        <slot name="introduce"></slot>
+    </view>
+</view>

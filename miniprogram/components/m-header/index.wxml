@@ -1,0 +1,13 @@
+<view class="{{['m-header','data-v-96f3ab80',p]}}" style="{{o}}">
+    <block wx:if="{{a}}">
+        <image bindtap="{{c}}" class="rounded-icon data-v-96f3ab80" src="/static/rounded-arrow.png" wx:if="{{b}}"></image>
+        <image bindtap="{{e}}" class="rounded-icon data-v-96f3ab80" src="/static/rounded-home.png" wx:elif="{{d}}"></image>
+        <image bindtap="{{g}}" class="home-icon data-v-96f3ab80" src="/static/common/home-icon__white.png" wx:elif="{{f}}"></image>
+        <image bindtap="{{i}}" class="home-icon data-v-96f3ab80" src="/static/home-icon.png" wx:elif="{{h}}"></image>
+        <image bindtap="{{k}}" class="back-icon data-v-96f3ab80" src="/static/common/back-white.png" wx:elif="{{j}}"></image>
+        <image bindtap="{{m}}" class="back-icon data-v-96f3ab80" src="/static/common/back-icon.png" wx:elif="{{l}}"></image>
+        <label class="title data-v-96f3ab80">{{n}}</label>
+        <slot name="right"></slot>
+    </block>
+    <slot></slot>
+</view>

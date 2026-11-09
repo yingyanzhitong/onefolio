@@ -1,0 +1,60 @@
+page {
+    background-color: #f5f5f5
+}
+
+.p-index-name {
+    box-sizing: border-box;
+    min-height: 100vh
+}
+
+.p-index-name .m-header {
+    background-color: #f5f5f5!important;
+    border-bottom: 1rpx solid #f2f2f2
+}
+
+.p-index-name .input-card {
+    -webkit-align-items: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    height: 96rpx;
+    margin: 20rpx 30rpx 0;
+    padding: 0 26rpx
+}
+
+.p-index-name .name-input {
+    color: #333;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 28rpx;
+    min-width: 0
+}
+
+.p-index-name .counter {
+    color: #bdbdbd;
+    font-size: 24rpx;
+    margin-left: 20rpx
+}
+
+.p-index-name .tips {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1.8;
+    margin: 26rpx 50rpx 0
+}
+
+.p-index-name .link {
+    color: #1677ff
+}
+
+.p-index-name .button-wrap {
+    bottom: 0;
+    left: 0;
+    padding: 20rpx 97rpx calc(48rpx + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0
+}
+

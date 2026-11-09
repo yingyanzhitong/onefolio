@@ -1,0 +1,195 @@
+{
+  "entryPagePath": "pages/index/index",
+  "pages": [
+    "pages/index/index",
+    "pages/msg/index",
+    "pages/visite/index",
+    "pages/tab-page/pageIndex",
+    "pages/tab-page/page-work",
+    "pages/tab-page/page-class",
+    "pages/tab-page/page-about",
+    "pages/tab-page/page-combo",
+    "plugin_/wx76a9a06e5b4e693e/pages/index/index",
+    "plugin_/wx76a9a06e5b4e693e/pages/search/search",
+    "plugin_/wxb8b928431b8c56d8/pages/authorize-create/authorize-create",
+    "plugin_/wxb8b928431b8c56d8/pages/trial-miniprogram/trial-miniprogram",
+    "plugin_/wxb8b928431b8c56d8/pages/agreement/agreement",
+    "plugin_/wxb8b928431b8c56d8/pages/choose-authorize-account/choose-authorize-account",
+    "plugin_/wxb8b928431b8c56d8/pages/authorize-confirm/authorize-confirm",
+    "plugin_/wxb8b928431b8c56d8/pages/update-authorize/update-authorize",
+    "plugin_/wxb8b928431b8c56d8/pages/authorize-result/authorize-result",
+    "plugin_/wxb8b928431b8c56d8/pages/exist-authorize/exist-authorize"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序定位"
+    }
+  },
+  "plugins": {},
+  "renderer": "webview",
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseAddress",
+    "chooseLocation"
+  ],
+  "componentFramework": "exparser",
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#111111"
+  },
+  "subPackages": [
+    {
+      "root": "pages/sub-share/",
+      "name": "share",
+      "pages": [
+        "work-set/index"
+      ]
+    },
+    {
+      "root": "pages/module-1/",
+      "name": "module1",
+      "pages": [
+        "work-list",
+        "about"
+      ]
+    },
+    {
+      "root": "pages/sub-index/",
+      "name": "index",
+      "pages": [
+        "user-example/index",
+        "index-room/index",
+        "wartermark/index",
+        "classify-manage/index",
+        "invite/index",
+        "index-exclusive/index",
+        "index-exclusive/liberal",
+        "index-exclusive/regForm",
+        "index-exclusive/xcxData",
+        "index-exclusive/xcxName",
+        "index-exclusive/xcxRemark",
+        "index-exclusive/xcxHave",
+        "index-exclusive/xcxShow",
+        "index-exclusive/xcxQrCode",
+        "index-card/index",
+        "module-select/index",
+        "img-txt/index",
+        "social/index",
+        "social/xhs",
+        "social/douyin",
+        "navigator-name/index",
+        "mul-menu/index",
+        "mul-menu/intro",
+        "edit-index/index",
+        "overview/index",
+        "index-video/index",
+        "index-info/index",
+        "index-name/index",
+        "contact-mobile/index",
+        "brand-intro/index",
+        "index-intro/index",
+        "index-cover/index",
+        "wx/index",
+        "service-combo/index",
+        "combo-sort/index",
+        "create-combo/index",
+        "combo-desc/index",
+        "combo-detail/index",
+        "share-timeline/index",
+        "people-manage/index"
+      ]
+    },
+    {
+      "root": "pages/sub-work/",
+      "name": "work-list",
+      "pages": [
+        "work-password/index",
+        "work-list/index",
+        "black-list/index",
+        "visitor-detail/not-vip",
+        "visitor-detail/index",
+        "detail/index",
+        "work-content/index",
+        "edit-work/index",
+        "edit-work/sp-video",
+        "edit-cover/index",
+        "work-desc/index",
+        "select-sort/index",
+        "work-detail/index",
+        "create-work/index",
+        "work-sort/index",
+        "search-work/index",
+        "share-timeline/index",
+        "ad-intro/index",
+        "work-config/index"
+      ]
+    },
+    {
+      "root": "pages/sub-msg/",
+      "name": "msg",
+      "pages": [
+        "notice/index",
+        "change-mobile/index",
+        "vip-center/index",
+        "vip-center/more",
+        "vip-center/show-board",
+        "help-center/index",
+        "about-us/index",
+        "forget-pwd/index",
+        "account/index",
+        "pwd-set/index"
+      ]
+    },
+    {
+      "root": "pages/sub-schedule/",
+      "name": "schedule",
+      "pages": [
+        "index",
+        "addSchedule",
+        "searchSchedule",
+        "editType",
+        "remark",
+        "detail",
+        "config/index",
+        "sessions/index",
+        "online-appoint/index",
+        "add-appoint/index",
+        "my-appoint/index"
+      ]
+    },
+    {
+      "root": "pages/show/",
+      "name": "show",
+      "pages": [
+        "index",
+        "work-list",
+        "about"
+      ]
+    },
+    {
+      "root": "pages/common/",
+      "name": "common",
+      "pages": [
+        "logoff/index",
+        "no-public/index",
+        "path-list/index",
+        "common-page/index",
+        "base-info/index",
+        "visite-config/index",
+        "introduce/index",
+        "login/index",
+        "login-select/index",
+        "banned-visite/index",
+        "detail/index",
+        "search/index",
+        "photo-date/index",
+        "like/index",
+        "visite/index",
+        "webview/index",
+        "user-guide/index",
+        "make-page/index"
+      ]
+    }
+  ]
+}

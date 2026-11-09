@@ -1,0 +1,10 @@
+<view class="zb-tooltip data-v-40b94032" style="{{'--theme-bg-color:'+h}}">
+    <view catchtap="{{g}}" class="zb_tooltip_content data-v-40b94032">
+        <slot></slot>
+        <view catchtap="{{d}}" class="zb_tooltip__popper data-v-40b94032" style="{{e+';'+f}}">
+            <slot name="content" wx:if="{{$slots.content}}"></slot>
+            <block wx:else>{{a}}</block>
+            <view class="{{['zb_popper__icon','data-v-40b94032',c]}}" style="{{b}}"></view>
+        </view>
+    </view>
+</view>

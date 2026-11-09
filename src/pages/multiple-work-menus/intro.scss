@@ -1,0 +1,36 @@
+.multiple-work-guide {font-family:"PingFang SC";
+&.container {
+    background: linear-gradient(180deg,#616572,#454853);
+    height: 100vh;
+    width: 100vw
+}
+
+.image {
+    margin: 68rpx calc((100vw - 498rpx) / 2) 0;
+    width: 498rpx
+}
+
+.txt {
+    color: #ccc;
+    font-size: 22rpx;
+    margin: 60rpx auto 0;
+    text-align: center;
+    width: 470rpx
+}
+
+.btn {
+    box-sizing: content-box;
+    border: 2rpx solid #fff;
+    color: #fff;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 70rpx;
+    line-height: 70rpx;
+    margin: 128rpx auto 0;
+    text-align: center;
+    width: 224rpx
+}
+
+
+.brand-header {position:relative; background:transparent;}
+}
