@@ -44,11 +44,11 @@
         </view>
         <view bindtap="{{s}}" class="{{['toshow','data-v-249074c3',r&&'toshow--hidden']}}" wx:if="{{q}}">
             <view class="toshow-txt data-v-249074c3">
-                <label class="theme1 data-v-249074c3">映集小程序</label>
+                <label class="theme1 data-v-249074c3">片刻留光小程序</label>
                 <label class="theme2 data-v-249074c3">TOSHOW</label>
                 <image class="arrow-icon data-v-249074c3" src="/static/show/gray-arrow.png"></image>
             </view>
-            <view class="toshow-label data-v-249074c3">映集提供技术支持</view>
+            <view class="toshow-label data-v-249074c3">片刻留光提供技术支持</view>
         </view>
     </view>
 </view>

@@ -1,6 +1,6 @@
 {
-  "name": "yingji-api",
-  "version": "0.4.31",
+  "name": "folio-api",
+  "version": "0.4.32",
   "private": true,
   "type": "module",
   "scripts": {

@@ -11,7 +11,7 @@ export const demoHome: HomePage = {
   coverVideo: "",
   videoUrl: "",
   phone: "",
-  wechat: "yingji_demo",
+  wechat: "folio_demo",
   qrCode: "",
   district: "上海",
   address: "示例工作室 · 上海",

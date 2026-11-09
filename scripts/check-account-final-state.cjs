@@ -15,7 +15,7 @@ const directory = 'evidence/visual-reference/2026-11-04';
   for (const file of provenance.files) assert.equal(createHash('sha256').update(await fs.readFile(path.join(sourceRoot, file.file))).digest('hex'), file.sha256);
   const response = await fetch('http://127.0.0.1:8787/v1/me', {headers: {Authorization: `Bearer ${qa.token}`}});
   assert.equal(response.status, 200); const account = await response.json();
-  assert.equal(account.home.name, '映集登录验收');
+  assert.equal(account.home.name, '片刻留光登录验收');
   assert(account.home.logo); assert.equal(account.quota.usedBytes, 852); assert.equal(account.quota.reservedBytes, 0);
   const privateFiles = ['account-qa-credentials.json', 'account-qa-session.json', 'account-original-session.json', 'account-history-original-session.json'];
   for (const file of privateFiles) assert.equal((await fs.stat(`backend/.tmp/${file}`)).mode & 0o777, 0o600);

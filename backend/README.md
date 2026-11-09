@@ -1,4 +1,4 @@
-# 映集 API：腾讯轻量 Docker 双实例＋Cloudflare D1，媒体保留腾讯COS＋CDN
+# 片刻留光 API：腾讯轻量 Docker 双实例＋Cloudflare D1，媒体保留腾讯COS＋CDN
 
 业务API使用 Fastify 5.12.8＋Pino 10.4.0，已部署到 `43.142.59.122` 的两个Docker容器，经Nginx分流；数据库继续使用原Cloudflare D1，受鉴权保护的数据库网关为 `onefolio-db.xyyamsz.cn`。当前小程序服务器构建直连 `http://43.142.59.122`，本地构建仅在模拟器连接本机，真机仍连接服务器IP。HTTP IP用于调试，公网 `https://api.one-folio.cloud` 待备案及HTTPS配置后启用。部署、更新和故障测试见 [Docker部署说明](deploy/README.md)。
 
@@ -128,7 +128,7 @@ cf.py只在本机从用户全局AGENTS配置加载授权的Cloudflare凭据，�
 测试使用本机workerd、真实D1 SQL语义及模拟COS，覆盖一次性口令并发、租户隔离、并发配额、幂等授权/确认、大小/类型校验、签名、套餐限制和未配置失败。另有scripts/smoke.mjs验证实际HTTP链路，结果在evidence/cloudflare。小程序已编译，尚未在微信模拟器/真机中完成交互和播放验收。
 
 
-## OneFolio PC接口兼容层
+## folio PC接口兼容层
 
 新增 `/v1/desktop/*`，沿用原版1.2.8客户端的接口名称和 `{code,data,msg}` 返回结构。密码登录 `/v1/desktop/user/login` 接受原版的 `loginType=0`、`phone`、`passWord` 字段，复用现有密码账号、限流和普通会话。其余业务接口使用Bearer会话确定租户，不采信请求中的userId。
 

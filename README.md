@@ -1,8 +1,10 @@
 # 片刻留光
 
-小程序对外名称统一在 [src/config/brand.ts](src/config/brand.ts) 的 `APP_NAME` 设置，当前为“片刻留光”；构建时同步导航栏、开发者工具项目名称与描述，界面和默认分享文案直接引用该常量。
+软件中文名为“片刻留光”，英文名为`folio`，集中定义在[src/config/brand.ts](src/config/brand.ts)的`APP_NAME`与`APP_NAME_EN`。构建时同步导航栏、开发者工具项目名称与描述，界面和默认分享文案引用中文名，npm包名及服务日志标识使用英文名。
 
-当前代码版本为前端0.4.35、后端0.4.31：Taro 4.2.1＋React 18.3.1＋NutUI 3.0.20，只编译微信小程序。业务后端采用 Fastify＋Pino，已部署到腾讯轻量服务器的两个Docker容器，Nginx分流；数据库保留Cloudflare D1，通过 `onefolio-db.xyyamsz.cn` 鉴权网关连接。媒体使用腾讯COS，CDN待备案通过接入。详见 [部署说明](backend/deploy/README.md)。
+部署配置中的数据库名、存储桶名、COS对象路径、域名、接口标头与历史缓存键包含早期项目标识，这些标识用于连接已部署资源和读取已有数据。
+
+当前代码版本为前端0.4.36、后端0.4.32：Taro 4.2.1＋React 18.3.1＋NutUI 3.0.20，只编译微信小程序。业务后端采用 Fastify＋Pino，已部署到腾讯轻量服务器的两个Docker容器，Nginx分流；数据库保留Cloudflare D1，通过 `onefolio-db.xyyamsz.cn` 鉴权网关连接。媒体使用腾讯COS，CDN待备案通过接入。详见 [部署说明](backend/deploy/README.md)。
 
 小程序AppID统一为 `wx50a91719f65ddb53`（片刻留光），原始ID为 `gh_2c2c29ae7ea5`。标准微信登录通过wx.login兑换服务端会话，首次登录原子创建基础账号和未发布主页；不依赖尚未接通的手机号授权。AppSecret仅保存在后端忽略配置与腾讯服务器环境文件，不进入前端。AppSecret已在私有后端配置并完成腾讯服务器到微信的凭证兑换验证；iPhone实际登录及服务端有效会话已核验。登录页已使用用户提供的片刻留光透明圆角图标，方形原图保留于docs/branding；构建与后台模拟器验证通过。开发者工具已恢复后台，自动化端口9425；此前退出原因尚未定位。
 

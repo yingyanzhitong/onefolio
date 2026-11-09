@@ -8,7 +8,7 @@ const listening = spawnSync("lsof", ["-nP", "-iTCP:8787", "-sTCP:LISTEN"], {enco
 if (listening.status === 0) throw new Error("请先停止本机8787服务，避免同时打开持久数据库");
 const homeId = "qa-profile-20261104";
 const references = JSON.parse(await readFile(".tmp/reference-homes.json", "utf8"));
-const home = {...references["reference-3"], id: homeId, name: "映集验证工作室"};
+const home = {...references["reference-3"], id: homeId, name: "片刻留光验证工作室"};
 const mf = new Miniflare(convertV4MiniflareOptions({
   modules: true, scriptPath: ".tmp/index.js", compatibilityDate: "2026-11-03",
   d1Databases: ["DB"], resourcePersistencePath: ".wrangler/state/local-cos",

@@ -94,7 +94,7 @@ const s = () => "../../../components/horitical-item/index.js",
       } : {}, {
         t: e.o((e => c("about-us"))),
         v: e.p({
-          title: "关于图秀",
+          title: "关于片刻留光",
           "hide-input": !0,
           icon: "https://image.toshow.cc/config/static/common/about-icon.png"
         })

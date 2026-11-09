@@ -119,7 +119,7 @@ const s = () => "../../components/vip-icon/index.js",
           vipInfo: l
         } = a.store.state;
         if ([3, 4].includes(l) && 1 === t || 0 === t)
-          if (0 === t) F.value = t, ne.value = "", ue.value = "映集";
+          if (0 === t) F.value = t, ne.value = "", ue.value = "片刻留光";
           else {
             let a = null == (n = re.value.data) ? void 0 : n.items[0];
             if (2 == (null == a ? void 0 : a.codeReviewStatus) && 1 == (null == a ? void 0 : a.releaseStatus)) F.value = t, ne.value = null == (i = null == (u = ee.value) ? void 0 : u.head_image_info) ? void 0 : i.head_image_url, ue.value = null == (r = ee.value) ? void 0 : r.nickname;
@@ -177,7 +177,7 @@ const s = () => "../../components/vip-icon/index.js",
           } = a.store.state;
           [3, 4].includes(e) && Z(1)
         }
-      }, te = e.ref({}), ne = e.ref(""), ue = e.ref("映集");
+      }, te = e.ref({}), ne = e.ref(""), ue = e.ref("片刻留光");
       e.onShow((async () => {
         if (C.value && M.value) return l.doLogout(), void a.store.commit("setIsTmpUser", !1);
         if (await Ee(), !O.value) return void(c.value = {});

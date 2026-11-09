@@ -1,6 +1,6 @@
 {
-  "name": "yingji",
-  "version": "0.4.35",
+  "name": "folio",
+  "version": "0.4.36",
   "private": true,
   "description": "Taro 4 + React 18 + NutUI 摄影作品集微信小程序",
   "scripts": {

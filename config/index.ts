@@ -1,7 +1,7 @@
 import { defineConfig, type UserConfigExport } from "@tarojs/cli";
 import {existsSync, readFileSync, writeFileSync} from "node:fs";
 import {resolve} from "node:path";
-import {APP_NAME} from "../src/config/brand";
+import {APP_NAME, APP_NAME_EN} from "../src/config/brand";
 
 // JSON项目文件不能直接引用常量，每次构建时只同步名称及公开描述。
 for (const filename of ["project.config.json", "project.private.config.json"]) {
@@ -16,7 +16,7 @@ for (const filename of ["project.config.json", "project.private.config.json"]) {
 
 const outputRoot = process.env.ONEFOLIO_WEAPP_OUTPUT_ROOT || "dist";
 const config: UserConfigExport = {
-  projectName: "yingji",
+  projectName: APP_NAME_EN,
   date: "2026-11-03",
   designWidth: 750,
   deviceRatio: { 640: 1.17, 750: 1, 828: 0.905 },
