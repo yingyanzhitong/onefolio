@@ -93,6 +93,11 @@ export default function Workbench() {
   const openOverview = () => account ? void Taro.navigateTo({url: "/packages/media/overview"}) : login();
   const openWorks = () => account ? void Taro.navigateTo({url: "/packages/works/manage"}).catch(profileFailure) : login();
   const createWork = () => account ? void Taro.navigateTo({url: "/packages/works/create"}).catch(profileFailure) : login();
+  const createSchedule = () => {
+    if (!account) return login();
+    setActiveTab("schedule");
+    void Taro.navigateTo({url: "/packages/schedule/edit"}).catch(profileFailure);
+  };
   const openExample = (item: ExampleEntry) => void Taro.navigateTo({url: `/pages/portfolio/index?home=${encodeURIComponent(item.homeId)}&isShare=1`}).catch(profileFailure);
   const openCard = () => account ? void publishForShare("/packages/sharing/card") : login();
   const openInvite = () => account ? void Taro.navigateTo({url: "/packages/membership/invite"}).catch(profileFailure) : login();
@@ -122,7 +127,7 @@ export default function Workbench() {
     </View>
     </ScrollView>
     <ScheduleCalendar active={activeTab === "schedule"} />
-    {!shareOpen && <WorkbenchTabbar current={activeTab} authenticated={authenticated} onLogin={login} onManage={openManagement} onCreate={createWork} onTabChange={setActiveTab} />}
+    {!shareOpen && <WorkbenchTabbar current={activeTab} authenticated={authenticated} onLogin={login} onCreateSchedule={createSchedule} onCreate={createWork} onTabChange={setActiveTab} />}
     {shareOpen && account && <WorkbenchShare account={account} publishing={sharing} onPublish={destination => void publishForShare(destination)} onClose={() => setShareOpen(false)} />}
   </View>;
 }

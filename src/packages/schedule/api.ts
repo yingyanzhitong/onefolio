@@ -1,7 +1,10 @@
 import Taro, {useDidShow} from "@tarojs/taro";
 import {useEffect,useRef, useState} from "react";
 import {api, session} from "../../services/api";
-export type Schedule = {id?: string | number; customerName: string; phone: string; typeId: string | number; typeName: string; servicePackageId: string | number; servicePackageName: string; servicePlace: string; lat: string; lon: string; startTime: string; isPending: 0 | 1; amount: number; paidAmount: number; unpaidAmount: number; isSettle: 0 | 1; remark: string; remarkImages: string[]};
+export type ScheduleStatus = "confirmed" | "reserved" | "blocked";
+export type TimeSlot = "morning" | "noon" | "afternoon" | "evening" | "all-day" | "specific";
+export type ScheduleContact = {role: string; name: string; phone: string};
+export type Schedule = {id?: string | number; customerName: string; phone: string; typeId: string | number; typeName: string; servicePackageId: string | number; servicePackageName: string; servicePlace: string; lat: string; lon: string; startTime: string; isPending: 0 | 1; amount: number; paidAmount: number; unpaidAmount: number; isSettle: 0 | 1; remark: string; remarkImages: string[]; status?: ScheduleStatus; timeSlot?: TimeSlot; company?: string; contacts?: ScheduleContact[]; reservedDays?: number};
 export type ScheduleType = {id: string | number; name: string; orderNumber?: number};
 export type Settings = {openSchedule: string; dailySingleQuantity: number; onlineBooking: 0 | 1; cusSessions: {id?: string | number; startTime: string; maxQuantity: number}[]};
 export const root = "/v1/me/schedules";
@@ -24,8 +27,8 @@ export function useScheduleData<T>(load: () => Promise<T>, active?: boolean) {
   useDidShow(() => {if (active !== false) void reload();});
   return {value: token.current === session()?.token ? value : null, setValue, error, reload};
 }
-export const emptySchedule = (): Schedule => ({customerName:"",phone:"",typeId:"",typeName:"",servicePackageId:"",servicePackageName:"",servicePlace:"",lat:"",lon:"",startTime:today()+" 00:00:00",isPending:0,amount:0,paidAmount:0,unpaidAmount:0,isSettle:0,remark:"",remarkImages:[]});
+export const emptySchedule = (): Schedule => ({customerName:"",phone:"",typeId:"",typeName:"",servicePackageId:"",servicePackageName:"",servicePlace:"",lat:"",lon:"",startTime:today()+" 12:00:00",isPending:0,amount:0,paidAmount:0,unpaidAmount:0,isSettle:0,remark:"",remarkImages:[],status:"confirmed",timeSlot:"noon",company:"",contacts:[],reservedDays:3});
 export const payload = (row: Schedule) => {
   const {customerName,phone,typeId,typeName,servicePackageId,servicePackageName,servicePlace,lat,lon,startTime,isPending,amount,paidAmount,unpaidAmount,isSettle,remark,remarkImages}=row;
-  return {customerName,phone,typeId,typeName,servicePackageId,servicePackageName,servicePlace,lat,lon,startTime,isPending,amount,paidAmount,unpaidAmount,isSettle,remark,remarkPic:remarkImages.map(url=>url.split("?")[0]).join(",")};
+  return {customerName,phone,typeId,typeName,servicePackageId,servicePackageName,servicePlace,lat,lon,startTime,isPending,amount,paidAmount,unpaidAmount,isSettle,remark,remarkPic:remarkImages.map(url=>url.split("?")[0]).join(","),status:row.status||"confirmed",timeSlot:row.timeSlot||"specific",company:row.company||"",contacts:row.contacts||[],reservedDays:row.reservedDays||3};
 };

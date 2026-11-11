@@ -1,0 +1,20 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
+function load(file,dependencies={}){const exports={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:name=>dependencies[name]||{},Date,Map});return exports;}
+const api=load('src/packages/schedule/api.ts');
+const model=load('src/packages/schedule/model.ts',{'./lunar-calendar':require('../src/packages/schedule/lunar-calendar.js')});
+const poster=load('src/packages/schedule/card-poster.ts',{'./model':model});
+const row=(id,startTime,extra={})=>({...api.emptySchedule(),id,startTime,...extra});
+const items=[row(1,'2026-12-01 09:00:00',{amount:0.1}),row(2,'2026-11-24 12:08:00',{amount:0.2,timeSlot:'specific',customerName:'私有客户',phone:'13812345678',company:'私有公司',servicePlace:'私有地点'}),row(3,'2026-11-01 00:00:00',{status:'blocked',amount:500}),row(4,'2026-11-20 12:00:00',{status:'reserved',amount:0.1}),row(5,'',{isPending:1,amount:500})];
+const groups=model.groupSchedules(items);assert.equal(groups.length,2);assert.deepEqual(Array.from(groups[0].rows,r=>r.id),[3,4,2]);assert.equal(groups[0].amount,0.3);assert.equal(items[0].id,1);
+assert.equal(model.timeLabel(items[1]),'12:08');assert.equal(model.timeLabel(items[2]),'不接单');assert.equal(model.timeLabel(items[4]),'日期待定');assert.equal(model.dateInfo('2026-11-24').week,'周二');
+for(const [slot,label] of [['morning','上午'],['afternoon','下午'],['all-day','全天']])assert.equal(model.timeLabel(row('start','2026-11-24 08:35:00',{timeSlot:slot})),label+' 08:35');
+const summary=model.yearSummary(items,2026);assert.equal(summary[10].count,1);assert.equal(summary[10].amount,0.2);assert.equal(summary[11].count,1);assert.equal(model.yearSummary(items,2027).every(x=>!x.count),true);
+const hidden=JSON.stringify(poster.cardRows([items[1]],{location:false,contact:false,price:false}));for(const secret of ['私有客户','13812345678','私有公司','私有地点','0.20'])assert(!hidden.includes(secret));
+const shown=JSON.stringify(poster.cardRows([items[1]],{location:true,contact:true,price:true}));for(const secret of ['私有客户','13812345678','私有公司','私有地点','¥0.20'])assert(shown.includes(secret));
+const payload=api.payload({...items[1],orderNumber:999,remarkImages:['https://media.test/image.png?signature=secret']});assert(!('id'in payload));assert(!('orderNumber'in payload));assert(!('remarkImages'in payload));assert.equal(payload.remarkPic,'https://media.test/image.png');assert.equal(payload.timeSlot,'specific');
+console.log('通过：跨月排序、待定分组、整数分金额、年度统计口径、农历星期、卡片隐私和白名单提交');
+assert.equal((poster.cardRows([items[2]],{location:false,contact:false,price:false})[0][0].match(/不接单/g)||[]).length,1);
+assert.deepEqual(Array.from(poster.cardNoteLines('第一行\n\n最后一行')),['第一行','','最后一行']);
+assert.equal(poster.cardNoteLines('字'.repeat(80)).length,3);
+assert.equal(poster.cardNoteLines('\n'.repeat(79)).length,80);
+console.log('通过：不接单文案去重、附言换行及最长输入的行数');

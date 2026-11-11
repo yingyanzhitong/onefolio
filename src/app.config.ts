@@ -37,7 +37,7 @@ export default defineAppConfig({
     "pages/tab-page/page-about",
   ],
   subPackages: [
-    {root: "packages/schedule", pages: ["index", "edit", "detail", "search", "types", "remark", "settings", "sessions"]},
+    {root: "packages/schedule", pages: ["index", "edit", "detail", "search", "types", "remark", "settings", "sessions", "statistics", "card"]},
     {root: "packages/membership", pages: ["index", "equity", "display", "checkout", "show-board", "invite", "storage"]},
     {root: "packages/services", pages: ["index", "edit", "description", "sort", "search", "detail"]},
     {root: "packages/visitor", pages: ["index", "likes", "settings", "blacklist", "login"]},
