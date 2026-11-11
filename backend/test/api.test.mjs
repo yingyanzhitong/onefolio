@@ -67,7 +67,7 @@ test("PC会员显示真实到期状态及中文等级，目录读取不修改会
 });
 
 const scheduleFixture=()=>({customerName:"档期测试客户",phone:"13800001111",isPending:0,startTime:"2026-11-06 10:30:00",amount:1000,paidAmount:300,isSettle:0,remark:"只用于测试",remarkPic:"",typeId:"",servicePackageId:""});
-test("小程序档期CRUD与原数据共用，姓名手机号检索、日期待定及账号隔离",async t=>{const s=await setup();t.after(()=>s.mf.dispose());const call=async(path,method="GET",data,tenant="a",status=200)=>{const r=await s.request("/v1/me/schedules"+path,{method,data,tenant});assert.equal(r.status,status,await r.clone().text());return r.json()};assert.deepEqual(await call("/types"),[]);const row=await call("","POST",scheduleFixture());assert.equal(row.unpaidAmount,700);const pc=await(await s.request("/v1/desktop/schedule/getById?id="+row.id)).json();assert.equal(pc.data.customerName,row.customerName);assert.equal((await call("?keyword=1111")).items.length,1);assert.equal((await call("?keyword=档期测试")).items.length,1);assert.equal((await call("?keyword=不存在")).items.length,0);assert.equal((await call("?day=2026-11-07")).items.length,0);assert.equal((await call("",undefined,undefined,"b")).items.length,0);await call("/"+row.id,"GET",undefined,"b",404);await call("/"+row.id,"PATCH",{remark:"越权"},"b",404);await call("/"+row.id,"PATCH",{isPending:1});assert.equal((await call("?pending=1")).items[0].startTime,"");await call("/"+row.id,"PATCH",{isPending:0,startTime:"2026-11-07 09:00:00",isSettle:1});assert.equal((await call("/"+row.id)).unpaidAmount,0);await call("/"+row.id,"DELETE");await call("/"+row.id,"GET",undefined,"a",404);assert.equal((await call("")).items.length,0);assert.equal((await s.request("/v1/me/schedules",{token:""})).status,401);});
+test("小程序档期CRUD与原数据共用，姓名手机号检索、日期待定及账号隔离",async t=>{const s=await setup();t.after(()=>s.mf.dispose());const call=async(path,method="GET",data,tenant="a",status=200)=>{const r=await s.request("/v1/me/schedules"+path,{method,data,tenant});assert.equal(r.status,status,await r.clone().text());return r.json()};assert.deepEqual((await call("/types")).map(item=>item.name),["婚礼","领证","亲子"]);const row=await call("","POST",scheduleFixture());assert.equal(row.unpaidAmount,700);const pc=await(await s.request("/v1/desktop/schedule/getById?id="+row.id)).json();assert.equal(pc.data.customerName,row.customerName);assert.equal((await call("?keyword=1111")).items.length,1);assert.equal((await call("?keyword=档期测试")).items.length,1);assert.equal((await call("?keyword=不存在")).items.length,0);assert.equal((await call("?day=2026-11-07")).items.length,0);assert.equal((await call("",undefined,undefined,"b")).items.length,0);await call("/"+row.id,"GET",undefined,"b",404);await call("/"+row.id,"PATCH",{remark:"越权"},"b",404);await call("/"+row.id,"PATCH",{isPending:1});assert.equal((await call("?pending=1")).items[0].startTime,"");await call("/"+row.id,"PATCH",{isPending:0,startTime:"2026-11-07 09:00:00",isSettle:1});assert.equal((await call("/"+row.id)).unpaidAmount,0);await call("/"+row.id,"DELETE");await call("/"+row.id,"GET",undefined,"a",404);assert.equal((await call("")).items.length,0);assert.equal((await s.request("/v1/me/schedules",{token:""})).status,401);});
 test("档期字段、真实日期、金额和媒体归属失败不写入",async t=>{const s=await setup();t.after(()=>s.mf.dispose());for(const change of[{customerName:""},{startTime:"2026-02-30 12:00:00"},{startTime:"2026-11-06 25:00:00"},{isPending:2},{amount:-1},{paidAmount:1001},{amount:0.001},{isSettle:2},{remarkPic:"https://other.example.com/photo.png"},{typeId:999},{servicePackageId:"other"},{tenant_id:"b"},{lat:"100"},{phone:"test"}]){const r=await s.request("/v1/me/schedules",{method:"POST",data:{...scheduleFixture(),...change}});assert.equal(r.status,400,JSON.stringify(change));}assert.equal((await(await s.request("/v1/me/schedules")).json()).items.length,0);});
 test("档期类型新建编辑删除排序完整验证，删除类型保留已建档期快照",async t=>{const s=await setup();t.after(()=>s.mf.dispose());const call=async(path,method="GET",data,status=200)=>{const r=await s.request("/v1/me/schedules"+path,{method,data});assert.equal(r.status,status,await r.clone().text());return r.json()};const type=await call("/types","POST",{name:"婚礼"}),row=await call("","POST",{...scheduleFixture(),typeId:type.id,typeName:"伪造名称"});assert.equal(row.typeName,"婚礼");await call("/types/"+type.id,"PATCH",{name:"纪实"});const list=await call("/types");await call("/types/order","PATCH",{ids:list.map(x=>x.id).reverse()});assert.deepEqual((await call("/types")).map(x=>x.id),list.map(x=>x.id).reverse());await call("/types/order","PATCH",{ids:[type.id,type.id]},400);await call("/types","POST",{name:"超过八个字的类型名称"},400);await call("/types/"+type.id,"DELETE");assert.equal((await call("/"+row.id)).typeName,"婚礼");});
 test("开放星期、单量、会员预约权限与自定义场次按原版字段持久化",async t=>{const s=await setup({plan:"basic"});t.after(()=>s.mf.dispose());const path="/v1/me/schedules/settings";assert.equal((await(await s.request(path)).json()).dailySingleQuantity,10);assert.equal((await s.request(path,{method:"PATCH",data:{onlineBooking:1}})).status,403);for(const data of[{openSchedule:"1;1"},{openSchedule:"8"},{dailySingleQuantity:100},{cusSessions:[{startTime:"25:00",maxQuantity:1}]},{cusSessions:[{startTime:"10:00",maxQuantity:1},{startTime:"10:00",maxQuantity:2}]}])assert.equal((await s.request(path,{method:"PATCH",data})).status,400);const valid={openSchedule:"1;3;7",dailySingleQuantity:99,cusSessions:[{id:1,startTime:"10:00",maxQuantity:3}]};assert.equal((await s.request(path,{method:"PATCH",data:valid})).status,200);assert.equal((await(await s.request(path)).json()).cusSessions[0].maxQuantity,3);assert.equal((await(await s.request("/v1/desktop/scheduleSetting/getCurrentLogin")).json()).data.openSchedule,"1;3;7");});
@@ -2853,4 +2853,76 @@ test("匿名访问记录无法伪装为可拉黑账号，删除访客账号级�
   assert.equal((await s.db.prepare('SELECT COUNT(*) n FROM visitor_accounts').first()).n,0);
   assert.equal((await s.db.prepare('SELECT COUNT(*) n FROM visitor_blocks').first()).n,0);
   assert.equal((await s.db.prepare('SELECT COUNT(*) n FROM visitor_settings').first()).n,0);
+});
+
+const agendaFixture=(change={})=>({customerName:"档期客户",phone:"13800000000",typeId:"",typeName:"",servicePackageId:"",servicePackageName:"",servicePlace:"西湖宴会厅",lat:"",lon:"",startTime:"2026-11-24 12:00:00",isPending:0,amount:1000.25,paidAmount:300.1,isSettle:0,remark:"摄影",remarkPic:"",...change});
+
+async function agendaContext(t) {
+  const s = await setup();
+  t.after(() => s.mf.dispose());
+  const call = async (path = "", method = "GET", data, tenant = "a", status = 200) => {
+    const response = await s.request("/v1/me/schedules" + path, {method, data, tenant});
+    assert.equal(response.status, status, await response.clone().text());
+    return response.json();
+  };
+  return {...s, call};
+}
+async function seedAgendaType(db, tenant, collection, id, value) {
+  await db.prepare("INSERT INTO desktop_records(tenant_id,collection,row_id,data) VALUES(?,?,?,?)")
+    .bind(tenant, collection, String(id), JSON.stringify(value)).run();
+}
+test("档期列表扩展保留旧记录与PC接口，支持多联系人和公司地点检索",async t=>{
+ const s=await agendaContext(t);
+ const legacy=await s.call("","POST",agendaFixture());assert.equal(legacy.status,"confirmed");assert.equal(legacy.timeSlot,"specific");assert.deepEqual(legacy.contacts,[]);assert.equal(legacy.unpaidAmount,700.15);
+ const row=await s.call("","POST",agendaFixture({status:"reserved",timeSlot:"morning",company:"婚语合作公司",contacts:[{role:"新娘",name:"林女士",phone:"13900001111"}],reservedDays:7}));
+ for(const word of ["婚语合作公司","西湖宴会厅","林女士","13900001111"])assert((await s.call("?keyword="+encodeURIComponent(word))).items.some(item=>item.id===row.id));
+ assert.equal((await s.call("/"+row.id)).reservedDays,7);await s.call("/"+row.id,"PATCH",{reservedDays:14});await s.call("/"+row.id,"PATCH",{status:"confirmed"});assert.equal((await s.call("/"+row.id)).status,"confirmed");
+ const pc=await(await s.request("/v1/desktop/schedule/getById?id="+row.id)).json();assert.equal(pc.data.company,"婚语合作公司");assert.equal(pc.data.customerName,row.customerName);
+ await s.call("/"+row.id,"GET",undefined,"b",404);await s.call("/"+row.id,"PATCH",{status:"confirmed"},"b",404);
+ assert.equal((await s.request("/v1/me/schedules",{token:""})).status,401);
+});
+
+test("不接单可以无联系人，金额归零且必须有明确日期",async t=>{
+ const s=await agendaContext(t),row=await s.call("","POST",agendaFixture({status:"blocked",customerName:"",amount:8888,paidAmount:100,isSettle:1,timeSlot:"all-day"}));
+ assert.equal(row.amount,0);assert.equal(row.paidAmount,0);assert.equal(row.unpaidAmount,0);assert.equal(row.isSettle,0);
+ await s.call("","POST",agendaFixture({status:"blocked",customerName:"",isPending:1}),"a",400);
+ await s.call("/"+row.id,"DELETE");await s.call("/"+row.id,"GET",undefined,"a",404);
+});
+
+test("档期新增字段失败不写入，拒绝非法状态、联系人、预留天数和日期",async t=>{
+ const s=await agendaContext(t),row=await s.call("","POST",agendaFixture());
+ for(const change of [{status:"unknown"},{timeSlot:"night"},{contacts:[null]},{contacts:[{role:"新娘",name:"",phone:"1"}]},{contacts:[{role:"新郎",name:"客户",phone:"bad"}]},{contacts:[{role:"其它",name:"客户",tenantId:"b"}]},{contacts:Array.from({length:21},()=>({role:"其它",name:"客户"}))},{reservedDays:0},{reservedDays:366},{reservedDays:1.5},{company:"a".repeat(201)},{amount:1.001},{startTime:"2026-02-30 12:00:00"}])await s.call("/"+row.id,"PATCH",change,"a",400);
+ assert.equal((await s.call()).items.length,1);assert.equal((await s.call("/"+row.id)).status,"confirmed");assert.equal((await s.call("/"+row.id)).amount,1000.25);
+});
+
+test("默认婚礼领证亲子可选择、改名、排序和删除，清空后不再补回",async t=>{
+ const s=await agendaContext(t);
+ const defaults=await s.call("/types");
+ assert.deepEqual(defaults.map(item=>item.name),["婚礼","领证","亲子"]);
+ const row=await s.call("","POST",agendaFixture({typeId:defaults[0].id,typeName:"伪造",timeSlot:"all-day",startTime:"2026-11-24 08:35:00"}));
+ assert.equal(row.typeName,"婚礼");assert.equal(row.startTime,"2026-11-24 08:35:00");
+ await s.call("/types/"+defaults[0].id,"PATCH",{name:"生日"});
+ assert.equal((await s.call("/types"))[0].name,"生日");
+ await s.call("/types/order","PATCH",{ids:defaults.map(item=>item.id).reverse()});
+ assert.deepEqual((await s.call("/types")).map(item=>item.id),defaults.map(item=>item.id).reverse());
+ for(const type of defaults)await s.call("/types/"+type.id,"DELETE");
+ assert.deepEqual(await s.call("/types"),[]);
+ await s.call("/"+row.id,"PATCH",{remark:"分类删除后保留档期快照"});
+ assert.deepEqual(await s.call("/types"),[]);
+ assert.equal((await s.call("/"+row.id)).typeName,"婚礼");
+ const custom=await s.call("/types","POST",{name:"纪实"});
+ assert.deepEqual((await s.call("/types")).map(item=>item.id),[custom.id]);
+ assert.deepEqual((await s.call("/types","GET",undefined,"b")).map(item=>item.name),["婚礼","领证","亲子"]);
+});
+
+test("已有个人分类保留并补齐默认项，同名分类复用且开始时间兼容",async t=>{
+ const s=await agendaContext(t);
+ await seedAgendaType(s.db,"a","scheduleType",42,{id:42,name:"商业拍摄",orderNumber:0});
+ await seedAgendaType(s.db,"a","scheduleType",43,{id:43,name:"婚礼",orderNumber:1});
+ const types=await s.call("/types");
+ assert.deepEqual(types.map(item=>item.name),["商业拍摄","婚礼","领证","亲子"]);
+ assert.equal(types.find(item=>item.name==="婚礼").id,43);
+ const row=await s.call("","POST",agendaFixture({typeId:42,timeSlot:"afternoon",startTime:"2026-11-24 14:20:00"}));
+ assert.equal(row.typeName,"商业拍摄");
+ assert.equal((await s.call("/"+row.id)).startTime,"2026-11-24 14:20:00");
 });
