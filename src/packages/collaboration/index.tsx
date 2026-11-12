@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from "react";
 import {Button, Image, View} from "@tarojs/components";
-import Taro, {useDidShow, useShareAppMessage} from "@tarojs/taro";
+import Taro, {useShareAppMessage} from "@tarojs/taro";
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {session} from "../../services/api";
 import {getCollaboration} from "../../services/collaboration";
 import {profileFailure} from "../../services/profile";
@@ -12,11 +13,11 @@ export default function PeopleManagement() {
   const [rendered, setRendered] = useState(false);
   const status = useRef<{token: string; info: CollaborationInfo} | null>(null), busy = useRef(false), version = useRef(0);
   const activeToken = useRef<string>();
-  useDidShow(() => {
+  useRefreshOnShow(["account", "collaboration"], () => {
     const current = ++version.current, owner = session();
     if (activeToken.current !== owner?.token) {setPopup(false); setPhone("");}
     activeToken.current = owner?.token; status.current = null;
-    if (owner) void getCollaboration().then(info => {
+    if (owner) return getCollaboration().then(info => {
       if (version.current === current && session()?.token === owner.token) status.current = {token: owner.token, info};
     }).catch(() => {});
   });

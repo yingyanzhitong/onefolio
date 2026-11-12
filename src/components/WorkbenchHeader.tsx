@@ -37,7 +37,7 @@ export default function WorkbenchHeader({account, scrolling = false, onLogin}: {
       const routes = {
         overview: "/packages/media/overview", member: "/packages/membership/index",
         storage: "/packages/membership/storage", invite: "/packages/membership/invite",
-        account: "/packages/account/manage", help: "/packages/account/help", about: "/packages/account/about",
+        help: "/packages/account/help", about: "/packages/account/about",
       };
       void Taro.navigateTo({url: routes[action]}).catch(profileFailure);
     }} />

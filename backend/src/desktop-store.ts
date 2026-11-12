@@ -1,3 +1,15 @@
+import { membershipHome } from "./membership";
+import {
+  releaseUnreferencedMedia,
+  workMediaIds,
+  mediaReleaseEnabled,
+} from "./media-lifecycle";
+import { loadPortfolio, writePortfolio } from "./portfolio-store";
+import {
+  desktopEntities,
+  encodeDesktopEntity,
+  decodeDesktopEntity,
+} from "./desktop-entities";
 import { navigationMenus } from "../../src/domain/navigation";
 import {
   ApiError,
@@ -19,7 +31,10 @@ export type Workspace = {
 
 export class DesktopRepository {
   dirty = false;
-  constructor(public state: Workspace) {}
+  constructor(
+    public state: Workspace,
+    private readonly idFloors: Record<string, number> = {},
+  ) {}
   save() {
     this.dirty = true;
   }
@@ -32,7 +47,7 @@ export class DesktopRepository {
     const now = new Date().toISOString();
     const nextId =
       Math.max(
-        0,
+        this.idFloors[table] || 0,
         ...rows.map((row) => Number(row.id)).filter(Number.isSafeInteger),
       ) + 1;
     const next = {
@@ -42,6 +57,11 @@ export class DesktopRepository {
       id: existing?.id ?? (input.id !== "" ? input.id : null) ?? nextId,
       updateTime: now,
     };
+    if (Number.isSafeInteger(Number(next.id)))
+      this.idFloors[table] = Math.max(
+        this.idFloors[table] || 0,
+        Number(next.id),
+      );
     if (existing) rows[rows.indexOf(existing)] = next;
     else rows.unshift(next);
     this.save();
@@ -186,14 +206,14 @@ export function workRow(work: HomePage["works"][number], extra: Row = {}): Row {
     cutUrl: work.cutCover || work.cover,
     coverAspectRatio: work.coverAspectRatio || "1.5",
     collectionId: work.collectionId ?? 1,
-    isOpen: work.published === false ? 0 : 1,
+    isOpen: work.published === false ? 1 : 0,
     isTop: work.pinned ? 1 : 0,
     type: work.videoUrl ? 1 : 0,
     pageView: work.detail?.viewCount || 0,
     showCreateTime: work.date || "",
     picLayout: String(work.detail?.layout || 0),
-    isAllowSave: work.detail?.imageSavingAllowed === false ? 0 : 1,
-    isShowCreateTime: work.detail?.showCreatedAt === false ? 0 : 1,
+    isAllowSave: work.detail?.imageSavingAllowed === false ? 1 : 0,
+    isShowCreateTime: work.detail?.showCreatedAt === false ? 1 : 0,
     accessPasswordEnabled: visible.accessPasswordEnabled,
     opusClassifyInfo: (
       work.categoryIds || (work.categoryId ? [work.categoryId] : [])
@@ -233,27 +253,118 @@ export async function loadDesktop(
       "updateShootingTime",
       "remove",
     ].includes(input.__action);
-  const detailFilter = detailWrite
-    ? "1=1"
-    : projectRead
-      ? "(CAST(json_extract(data,'$.selectPhotoId') AS TEXT)=? OR json_extract(data,'$.selectPhotoId')=?)"
-      : "0=1";
-  const result = await env.DB.prepare(
-    `SELECT collection,row_id,data FROM desktop_records WHERE tenant_id=? AND
-    (collection<>'selectPhotoDetail' OR ${detailFilter})`,
-  )
-    .bind(
-      tenant.id,
-      ...(projectRead
-        ? [
-            String(input.id ?? ""),
-            String(Number(input.id)) === String(input.id)
-              ? Number(input.id)
-              : String(input.id),
-          ]
-        : []),
+  const read = async (db: Env["DB"]) => {
+    const account = await db
+      .prepare(
+        "SELECT version,business_settings,status,auth_version FROM tenants WHERE id=?",
+      )
+      .bind(tenant.id)
+      .first<{
+        version: number;
+        business_settings: Row;
+        status: string;
+        auth_version: number;
+      }>();
+    if (
+      !account ||
+      account.status !== "active" ||
+      (tenant.auth_version !== undefined &&
+        account.auth_version !== tenant.auth_version)
     )
-    .all<{ collection: string; row_id: string; data: string }>();
+      throw new ApiError(401, "UNAUTHORIZED", "登录状态已变化，请重新登录");
+    if (account.version !== tenant.version) {
+      const current = await loadPortfolio(db, tenant.id);
+      if (!current) throw new ApiError(401, "UNAUTHORIZED", "账号不可用");
+      Object.assign(tenant, current, {
+        home_json: JSON.stringify(membershipHome(current)),
+      });
+    }
+    const records: { collection: string; row_id: string; data: string }[] = [];
+    for (const [collection, rows] of Object.entries(
+      account.business_settings,
+    )) {
+      if (!Array.isArray(rows)) continue;
+      for (const row of rows)
+        records.push({
+          collection,
+          row_id: String(row.id ?? "1"),
+          data: JSON.stringify(row),
+        });
+    }
+    const collections = await db
+      .prepare("SELECT collections FROM home_settings WHERE tenant_id=?")
+      .bind(tenant.id)
+      .first<{ collections: Row[] }>();
+    if (collections?.collections.length) {
+      for (let index = records.length - 1; index >= 0; index--)
+        if (records[index].collection === "opusCollection")
+          records.splice(index, 1);
+      for (const row of collections.collections)
+        records.push({
+          collection: "opusCollection",
+          row_id: String(row.id),
+          data: JSON.stringify(row),
+        });
+    }
+    for (const [collection, name] of Object.entries(desktopEntities)) {
+      if (collection === "selectPhotoDetail" && !projectRead && !detailWrite)
+        continue;
+      const filter =
+        collection === "selectPhotoDetail" && projectRead
+          ? " AND project_id=$2"
+          : "";
+      const customer = collection === "userCustomer" ? " AND deleted_at=0" : "";
+      const rows = (
+        await db.query<Row>(
+          `SELECT * FROM ${name} WHERE tenant_id=$1${filter}${customer}`,
+          [tenant.id, ...(filter ? [String(input.id ?? "")] : [])],
+        )
+      ).results;
+      for (const row of rows)
+        records.push({
+          collection,
+          row_id: row.id,
+          data: JSON.stringify(decodeDesktopEntity(collection, row)),
+        });
+    }
+    for (const [collection, name] of [
+      ["opus", "works"],
+      ["servicePackage", "service_packages"],
+    ]) {
+      const rows = (
+        await db.query<Row>(
+          `SELECT id,metadata->'desktop' data FROM ${name} WHERE tenant_id=$1 AND metadata ? 'desktop'`,
+          [tenant.id],
+        )
+      ).results;
+      for (const row of rows)
+        records.push({
+          collection,
+          row_id: row.id,
+          data: JSON.stringify(row.data),
+        });
+    }
+    const totals = (
+      await db.query<Row>(
+        `SELECT project_id project,COUNT(*) FILTER (WHERE type=0) originals,
+      COUNT(*) FILTER (WHERE type=2) retouched,COUNT(*) FILTER (WHERE selected=1) selected FROM selection_photos WHERE tenant_id=$1 GROUP BY project_id`,
+        [tenant.id],
+      )
+    ).results;
+    const floor = await db.query<{ value: number }>(
+      "SELECT COALESCE(MAX(CASE WHEN id~'^[0-9]{1,15}$' THEN id::bigint END),0) value FROM customers WHERE tenant_id=$1",
+      [tenant.id],
+    );
+    return {
+      records,
+      totals,
+      idFloors: { userCustomer: floor.results[0].value },
+    };
+  };
+  const snapshot = env.DB.inTransaction
+    ? await read(env.DB)
+    : await env.DB.transaction(read, { readOnly: true, repeatableRead: true });
+  const result = { results: snapshot.records };
   const stored = new Map<string, string>();
   const state: Workspace = { schema: 1, profile: {}, tables: {}, settings: {} };
   for (const entry of result.results) {
@@ -351,15 +462,7 @@ export async function loadDesktop(
       sort: 0,
     });
   if (table === "selectPhoto" && !projectRead && !detailWrite) {
-    const totals = await env.DB.prepare(
-      `SELECT CAST(json_extract(data,'$.selectPhotoId') AS TEXT) project,
-      SUM(CASE WHEN json_extract(data,'$.type')=0 THEN 1 ELSE 0 END) originals,
-      SUM(CASE WHEN json_extract(data,'$.type')=2 THEN 1 ELSE 0 END) retouched,
-      SUM(CASE WHEN json_extract(data,'$.isSelected')=1 THEN 1 ELSE 0 END) selected
-      FROM desktop_records WHERE tenant_id=? AND collection='selectPhotoDetail' GROUP BY project`,
-    )
-      .bind(tenant.id)
-      .all<Row>();
+    const totals = { results: snapshot.totals };
     for (const project of state.tables.selectPhoto) {
       const counts = totals.results.find(
         (row) =>
@@ -401,6 +504,11 @@ export async function loadDesktop(
         content: home.brandIntroduction.synopsis || "",
         imageUrl: home.brandIntroduction.cover,
         subtitle: home.brandIntroduction.subtitle,
+        synopsis: home.brandIntroduction.synopsis || "",
+        coverImage: home.brandIntroduction.cover || "",
+        coverCutImage: "",
+        images: home.brandIntroduction.images || [],
+        imageTextDetailsInfos: (home.brandIntroduction.images || []).map((url, index) => ({id: index + 1, url})),
       },
     ];
   Object.assign(state.settings, {
@@ -411,7 +519,7 @@ export async function loadDesktop(
     opus_classify_show_all: home.workDisplay?.hideAll ? "1" : "0",
     service_package_sort: String(home.serviceSort || 0),
   });
-  const repo = new DesktopRepository(state);
+  const repo = new DesktopRepository(state, snapshot.idFloors);
   const persistedKeys = new Set(stored.keys());
   stored.clear();
   for (const [name, rows] of Object.entries(state.tables))
@@ -434,6 +542,7 @@ export async function commitDesktop(
   repo: DesktopRepository,
   stored: Map<string, string>,
   home: HomePage,
+  extraStatements: Statement[] = [],
 ) {
   const records = new Map<string, string>();
   for (const [table, rows] of Object.entries(repo.state.tables))
@@ -446,55 +555,127 @@ export async function commitDesktop(
       );
   records.set("$settings/1", JSON.stringify(repo.state.settings));
   records.set("$profile/1", JSON.stringify(repo.state.profile));
-  const statements: Statement[] = [
-    env.DB.prepare(
-      "INSERT OR REPLACE INTO desktop_commits(tenant_id,expected_version) VALUES(?,?)",
-    ).bind(tenant.id, tenant.version),
-    env.DB.prepare(
-      "UPDATE tenants SET home_json=?,version=version+1,published=? WHERE id=? AND version=?",
-    ).bind(
-      JSON.stringify(home),
-      Number(repo.state.profile.isOpen ?? tenant.published),
-      tenant.id,
-      tenant.version,
-    ),
-  ];
-  for (const [key, data] of records) {
-    if (stored.get(key) === data) continue;
-    const separator = key.indexOf("/");
-    statements.push(
-      env.DB.prepare(
-        "INSERT INTO desktop_records(tenant_id,collection,row_id,data) VALUES(?,?,?,?) ON CONFLICT(tenant_id,collection,row_id) DO UPDATE SET data=excluded.data",
-      ).bind(
-        tenant.id,
-        key.slice(0, separator),
-        key.slice(separator + 1),
-        data,
-      ),
-    );
-  }
-  const deleted = new Map<string, string[]>();
-  for (const key of stored.keys()) {
-    if (records.has(key)) continue;
-    const separator = key.indexOf("/"),
-      collection = key.slice(0, separator);
-    const ids = deleted.get(collection) || [];
-    ids.push(key.slice(separator + 1));
-    deleted.set(collection, ids);
-  }
-  for (const [collection, ids] of deleted)
-    statements.push(
-      env.DB.prepare(
-        "DELETE FROM desktop_records WHERE tenant_id=? AND collection=? AND row_id IN (SELECT value FROM json_each(?))",
-      ).bind(tenant.id, collection, JSON.stringify(ids)),
-    );
-  requireValue(statements.length <= 64, "单次最多修改50条记录，请分批操作");
   try {
-    await env.DB.batch(statements);
+    await env.DB.transaction(async (db) => {
+      await db
+        .prepare(
+          `INSERT INTO desktop_commits(tenant_id,expected_version) VALUES(?,?)
+        ON CONFLICT(tenant_id) DO UPDATE SET expected_version=excluded.expected_version`,
+        )
+        .bind(tenant.id, tenant.version)
+        .run();
+      await writePortfolio(
+        db,
+        tenant,
+        home,
+        Number(repo.state.profile.isOpen ?? tenant.published),
+      );
+      const account = await db
+        .prepare("SELECT business_settings FROM tenants WHERE id=?")
+        .bind(tenant.id)
+        .first<{ business_settings: Row }>();
+      const settings = account!.business_settings;
+      const configChanges = new Set<string>();
+      for (const [key, data] of records) {
+        if (stored.get(key) === data) continue;
+        const separator = key.indexOf("/"),
+          collection = key.slice(0, separator),
+          id = key.slice(separator + 1),
+          row = JSON.parse(data);
+        if (collection === "opus" || collection === "servicePackage") {
+          const name = collection === "opus" ? "works" : "service_packages";
+          await db.query(
+            `UPDATE ${name} SET metadata=jsonb_set(metadata,'{desktop}',$3::jsonb) WHERE tenant_id=$1 AND id=$2`,
+            [tenant.id, id, data],
+          );
+        } else if (desktopEntities[collection]) {
+          const entity = encodeDesktopEntity(collection, tenant.id, id, row),
+            name = desktopEntities[collection],
+            columns = Object.keys(entity);
+          const updates = columns
+            .filter((key) => !["tenant_id", "id"].includes(key))
+            .map((key) => `"${key}"=excluded."${key}"`);
+          if (
+            collection !== "customerLedger" &&
+            collection !== "selectPhotoDetail"
+          )
+            updates.push(`version=${name}.version+1`);
+          const result = await db.query(
+            `INSERT INTO ${name}(${columns.join(",")}) SELECT ${columns.join(",")}
+            FROM jsonb_populate_record(NULL::${name},$1::jsonb) ON CONFLICT(tenant_id,id) DO UPDATE SET ${updates.join(",")}
+            ${collection === "userCustomer" ? "WHERE customers.deleted_at=0" : ""}`,
+            [JSON.stringify(entity)],
+          );
+          if (!result.meta.changes)
+            throw new ApiError(
+              409,
+              "RECORD_REMOVED",
+              "记录已删除，请刷新后重试",
+            );
+        } else configChanges.add(collection);
+      }
+      const deleted = new Map<string, string[]>();
+      for (const key of stored.keys()) {
+        if (records.has(key)) continue;
+        const separator = key.indexOf("/"),
+          collection = key.slice(0, separator),
+          ids = deleted.get(collection) || [];
+        ids.push(key.slice(separator + 1));
+        deleted.set(collection, ids);
+      }
+      for (const [collection, ids] of deleted) {
+        if (collection === "opus" || collection === "servicePackage") continue;
+        const name = desktopEntities[collection];
+        if (name)
+          await db.query(
+            collection === "userCustomer"
+              ? "UPDATE customers SET deleted_at=$3 WHERE tenant_id=$1 AND id=ANY($2::text[])"
+              : `DELETE FROM ${name} WHERE tenant_id=$1 AND id=ANY($2::text[])`,
+            [
+              tenant.id,
+              ids,
+              ...(collection === "userCustomer"
+                ? [Math.floor(Date.now() / 1000)]
+                : []),
+            ],
+          );
+        else configChanges.add(collection);
+      }
+      for (const collection of configChanges) {
+        settings[collection] =
+          collection === "$settings"
+            ? [repo.state.settings]
+            : collection === "$profile"
+              ? [repo.state.profile]
+              : repo.rows(collection);
+        if (collection === "opusCollection") {
+          await db.query(
+            "UPDATE home_settings SET collections=$2 WHERE tenant_id=$1",
+            [tenant.id, JSON.stringify(repo.rows(collection))],
+          );
+          delete settings[collection];
+        }
+      }
+      if (configChanges.size)
+        await db.query("UPDATE tenants SET business_settings=$2 WHERE id=$1", [
+          tenant.id,
+          JSON.stringify(settings),
+        ]);
+      if (mediaReleaseEnabled(env, tenant.id)) {
+        const currentIds = new Set(home.works.map((work) => work.id)),
+          previous = JSON.parse(tenant.home_json) as HomePage;
+        await releaseUnreferencedMedia(
+          db,
+          tenant.id,
+          previous.works
+            .filter((work) => !currentIds.has(work.id))
+            .flatMap(workMediaIds),
+        );
+      }
+      await db.batch(extraStatements);
+    });
   } catch (error) {
-    const reason =
-      String(error) + (error instanceof Error ? String(error.cause) : "");
-    if (reason.includes("DESKTOP_VERSION_CONFLICT"))
+    if (String(error).includes("DESKTOP_VERSION_CONFLICT"))
       throw new ApiError(409, "VERSION_CONFLICT", "内容已更新，请刷新后重试");
     throw error;
   }

@@ -1,0 +1,34 @@
+{
+  "envId": "live-raven-d3g1uj3v29f48b29d",
+  "region": "ap-shanghai",
+  "functions": [
+    {
+      "name": "onefolio-relay",
+      "dir": ".",
+      "type": "HTTP",
+      "runtime": "Nodejs20.19",
+      "handler": "index.main",
+      "memorySize": 128,
+      "timeout": 20,
+      "installDependency": false,
+      "envVariables": {
+        "ONEFOLIO_ORIGIN": "http://10.0.0.14:8082"
+      },
+      "vpc": {
+        "vpcId": "vpc-6g0am12e",
+        "subnetId": "subnet-itb8f4mt"
+      },
+      "publicNetConfig": {
+        "publicNetStatus": "DISABLE",
+        "eipConfig": {
+          "eipStatus": "DISABLE"
+        }
+      },
+      "ignore": [
+        "cloudbaserc.json"
+      ],
+      "public": true,
+      "gatewayPath": "/"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {imageUrl} from "../../domain/image-url";
 import { useEffect, useRef, useState } from "react";
 import { Button, Image, ScrollView, Text, View } from "@tarojs/components";
-import Taro, { useDidShow, useRouter } from "@tarojs/taro";
+import Taro, { useRouter } from "@tarojs/taro";
 import OriginalTooltip from "../../components/OriginalTooltip";
 import { blockVisitor, getVisitors, mergeVisitorGroups } from "../../services/visitors";
 import {profileFailure} from "../../services/profile";
@@ -42,7 +43,7 @@ export default function Visitors() {
       if (request === sequence.current) {failedReset.current = reset; setError(session() ? "浏览数据暂时无法加载，请重试" : "请先登录后查看浏览数据");}
     } finally {if (request === sequence.current) {inFlight.current = false; setLoading(false);}}
   }
-  useDidShow(() => {void fetchPage(true);});
+  useRefreshOnShow(["visitor-blocks", "visitor-settings"], () => fetchPage(true));
   useEffect(() => () => {sequence.current++;}, []);
   function showPhone(record: VisitorRecord) {
     if (!record.visitorVo.phone) return;

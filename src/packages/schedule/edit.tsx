@@ -1,11 +1,11 @@
 import {useEffect, useRef, useState} from "react";
-import {Button, Input, Picker, Switch, Text, View} from "@tarojs/components";
+import {Button, Image, Input, Picker, Text, View} from "@tarojs/components";
 import Taro, {useDidShow, useRouter} from "@tarojs/taro";
 import PageState from "../../components/PageState";
-import {api, getAccount, session} from "../../services/api";
+import {api, dataRevision, getAccount, session} from "../../services/api";
 import {beginRemark, clearRemark, readRemark} from "./draft";
-import {emptySchedule, failure, getSchedule, getTypes, go, notice, payload, root, today, type Schedule, type ScheduleContact, type ScheduleType, type ScheduleStatus, type TimeSlot} from "./api";
-import {contactRoles, dateInfo, money, statuses, timeSlots} from "./model";
+import {emptySchedule, failure, getSchedule, getTypes, go, notice, payload, root, today, type Schedule, type ScheduleContact, type ScheduleType, type TimeSlot} from "./api";
+import {contactRoles, dateInfo, timeSlots} from "./model";
 import DateSlotSheet from "./DateSlotSheet";
 import "./manage.scss";
 
@@ -13,32 +13,37 @@ export default function ScheduleEditor() {
   const {params} = useRouter();
   const [row,setRow] = useState<Schedule>(emptySchedule), [ready,setReady] = useState(false), [error,setError] = useState(""), [attempt,setAttempt] = useState(0), [saving,setSaving] = useState(false);
   const [amount,setAmount] = useState(""), [paid,setPaid] = useState(""), [types,setTypes] = useState<ScheduleType[]>([]), [services,setServices] = useState<{id:string;name:string;amount:number|null}[]>([]);
-  const [choosingDate, setChoosingDate] = useState(false), [dateChosen, setDateChosen] = useState(!!params.id);
+  const [choosingDate, setChoosingDate] = useState(false);
+  const [stage, setStage] = useState<"type" | "date" | "form">(params.id ? "form" : "type");
   const [roleTarget, setRoleTarget] = useState<number | null>(null);
   const busy = useRef(false), token = useRef(session()?.token), draft = useRef(`schedule-${Date.now()}-${Math.random().toString(36).slice(2)}`).current;
+  const typesRevision = useRef(dataRevision("schedules/types"));
   useEffect(()=>{
     let active=true;setReady(false);setError("");
+    const owner = token.current, revision = dataRevision("schedules/types");
     void Promise.all([params.id?getSchedule(params.id):Promise.resolve({...emptySchedule(),startTime:(params.startTime||today())+" 12:00:00"}),getTypes(),getAccount()]).then(([value,categories,account])=>{
-      if(!active || token.current!==session()?.token)return;
-      const initialType = !params.id ? categories[0] : undefined;
-      setRow(initialType ? {...value, typeId: initialType.id, typeName: initialType.name} : value);
+      if(!active || owner!==session()?.token)return;
+      setRow(value);
       setAmount(value.amount?String(value.amount):"");setPaid(value.paidAmount?String(value.paidAmount):"");setTypes(categories);
       setServices(account.home.services.map(item=>({id:item.id,name:item.name,amount:item.amount??null})));
       beginRemark(draft,value.remark,value.remarkImages);setReady(true);
-      setDateChosen(!!params.id);setChoosingDate(!params.id);
-      void Taro.setNavigationBarTitle({title:params.id?"编辑档期":"新建档期"});
+      typesRevision.current = revision;
+      setStage(params.id ? "form" : "type");setChoosingDate(false);setRoleTarget(null);
     }).catch(reason=>{if(active)setError(reason.message);});
     return()=>{active=false;};
   },[attempt,params.id]);
+  useEffect(() => {
+    if (ready) void Taro.setNavigationBarTitle({title: params.id ? "编辑档期" : stage === "form" ? "添加档期" : "档期类型"});
+  }, [ready, params.id, stage]);
   useEffect(()=>()=>clearRemark(draft),[]);
   useDidShow(()=>{
     if(token.current!==session()?.token){token.current=session()?.token;clearRemark(draft);setReady(false);setAttempt(value=>value+1);return;}
     const remark=readRemark(draft);if(remark)setRow(value=>({...value,remark:remark.content,remarkImages:remark.images}));
-    if(ready) {
-      const owner=session()?.token;
+    if(ready&&typesRevision.current!==dataRevision("schedules/types")) {
+      const revision=dataRevision("schedules/types"), owner=session()?.token;
       void getTypes().then(value=>{
         if(owner!==session()?.token)return;
-        setTypes(value);
+        typesRevision.current=revision;setTypes(value);
         setRow(current=>{
           const selected=value.find(item=>String(item.id)===String(current.typeId));
           if(selected)return {...current,typeName:selected.name};
@@ -50,17 +55,19 @@ export default function ScheduleEditor() {
   });
   function patch(value:Partial<Schedule>){setRow(current=>({...current,...value}));}
   function contact(index:number,value:Partial<ScheduleContact>){patch({contacts:(row.contacts||[]).map((item,i)=>i===index?{...item,...value}:item)});}
-  function changeStatus(status:ScheduleStatus){patch({status,...(status==="blocked"?{isPending:0 as const,startTime:row.startTime||today()+" 00:00:00"}:{})});}
+  function selectType(status: "confirmed" | "reserved") {
+    patch({status});setStage("date");setChoosingDate(true);
+  }
   function selectDate(day: string, timeSlot: TimeSlot) {
     patch({timeSlot, isPending: 0, startTime: day + " " + (row.startTime.slice(11,16) || "12:00") + ":00"});
-    setDateChosen(true);setChoosingDate(false);
+    setStage("form");setChoosingDate(false);
+  }
+  function selectPendingDate() {
+    patch({isPending: 1, startTime: ""});setStage("form");setChoosingDate(false);
   }
   function cancelDate() {
     setChoosingDate(false);
-    if (!dateChosen) {
-      const exit = Taro.getCurrentPages().length > 1 ? Taro.navigateBack() : Taro.reLaunch({url:"/pages/home/index?tab=schedule"});
-      void exit.catch(failure);
-    }
+    if (stage === "date") setStage("type");
   }
   function chooseRole(role: string) {
     if (roleTarget === null) return;
@@ -74,7 +81,7 @@ export default function ScheduleEditor() {
   }
   async function save(){
     if(busy.current)return;
-    if(row.status!=="blocked"&&!row.customerName.trim())return notice("请填写联系人姓名");
+    if(row.status==="confirmed"&&!row.customerName.trim())return notice("请填写联系人姓名");
     if(!row.isPending&&!row.startTime)return notice("请选择档期日期");
     const total=Number(amount),received=Number(paid);
     if(row.status!=="blocked"&&(!/^\d*(?:\.\d{1,2})?$/.test(amount)||!/^\d*(?:\.\d{1,2})?$/.test(paid)||!Number.isFinite(total)||!Number.isFinite(received)))return notice("金额最多保留两位小数");
@@ -92,58 +99,80 @@ export default function ScheduleEditor() {
   if(!ready)return <PageState error={error} retry={()=>setAttempt(value=>value+1)}/>;
   const day=row.startTime.slice(0,10)||today(),time=row.startTime.slice(11,16)||"12:00",blocked=row.status==="blocked";
   const date = dateInfo(day), slot = timeSlots.find(item => item.value === (row.timeSlot || "specific"));
-  const field=(label:string,input:React.ReactNode)=><View className="manage-field"><Text className="manage-label">{label}</Text><View className="manage-value">{input}</View></View>;
-  return <View className="schedule-manage">
-    <View className="manage-section"><View className="manage-status">{statuses.map(item=><Button key={item.value} className={row.status===item.value?"selected":""} onClick={()=>changeStatus(item.value)}>{item.label}</Button>)}</View>
+  const categories = [{id:"", name:"未选择"}, ...types];
+  if (row.typeId && !types.some(item => String(item.id) === String(row.typeId))) categories.push({id: row.typeId, name: row.typeName || "原分类"});
+  const dateSheet = choosingDate && <DateSlotSheet day={day} timeSlot={row.timeSlot || "specific"} onCancel={cancelDate} onConfirm={selectDate} onPending={blocked ? undefined : selectPendingDate}/>;
+  if (stage !== "form") return <View className="schedule-manage schedule-create-type">
+    <View className="manage-create-options">
+      <Text className="manage-create-prompt">请选择档期类型</Text>
+      <Button className="manage-create-confirmed" onClick={() => selectType("confirmed")}>已定档期</Button>
+      <Button className="manage-create-reserved" onClick={() => selectType("reserved")}>档期预留</Button>
+    </View>
+    {dateSheet}
+  </View>;
+  return <View className="schedule-manage schedule-editor">
+    <View className="manage-section">
       <View className="manage-date-row">
-        <Button className="manage-date-button" onClick={()=>setChoosingDate(true)} aria-label="选择日期与时段">
-          <View className="manage-date-title">{row.isPending ? "日期待定" : day + (blocked ? "" : "　" + slot?.label)}</View>
-          {!row.isPending && <View className="manage-date-lunar">{date.lunar} {date.week}</View>}
+        <Button className="manage-date-button" onClick={() => setChoosingDate(true)} aria-label="选择日期与时段">
+          <Image className="manage-date-icon" src="/static/index/schedule.png"/>
+          <View>
+            <View className="manage-date-title">{row.isPending ? "日期待定" : day + (blocked ? "" : "　" + slot?.label)}</View>
+            {!row.isPending && <View className="manage-date-lunar">{date.lunar} {date.week}</View>}
+          </View>
         </Button>
-        {!blocked && !row.isPending && <Picker className="manage-start-time-picker" mode="time" value={time} onChange={event=>patch({startTime:day+" "+event.detail.value+":00"})}>
+        {!blocked && !row.isPending && <Picker className="manage-start-time-picker" mode="time" value={time} onChange={event => patch({startTime:day+" "+event.detail.value+":00"})}>
           <View className="manage-start-time"><View className="manage-time-label">开始时间</View><View className="manage-time-value">{time}</View></View>
         </Picker>}
       </View>
-      {!blocked&&field("日期待定",<Switch className="manage-pending" checked={!!row.isPending} color="#3c72e2" onChange={event=>patch({isPending:event.detail.value?1:0,startTime:event.detail.value?"":today()+" "+time+":00"})}/>)}
-      {row.status==="reserved"&&field("预留天数",<Picker range={Array.from({length:365},(_,index)=>`${index+1}天`)} value={(row.reservedDays||3)-1} onChange={event=>patch({reservedDays:Number(event.detail.value)+1})}><View className="manage-picker">{row.reservedDays||3}天</View></Picker>)}
+      {!blocked && <View className="manage-date-options">
+        <Picker className="manage-category-picker" range={[...categories.map(item => item.name), "管理分类"]} value={Math.max(0, categories.findIndex(item => String(item.id) === String(row.typeId)))} onChange={event => {
+          const index = Number(event.detail.value);
+          if (index === categories.length) {go("types"); return;}
+          const item = categories[index];patch({typeId:item.id,typeName:index === 0 ? "" : item.name});
+        }}><View className="manage-option-text">分类 · {row.typeName || "未选择"}</View></Picker>
+        {(services.length > 0 || row.servicePackageId) && <Picker className="manage-service-picker" range={["未选择",...services.map(item => item.name)]} value={Math.max(0,services.findIndex(item => String(item.id) === String(row.servicePackageId))+1)} onChange={event => {
+          const item = services[Number(event.detail.value)-1];
+          patch({servicePackageId:item?.id||"",servicePackageName:item?.name||""});
+          if (item?.amount != null) setAmount(String(item.amount));
+        }}><View className="manage-option-text">套餐 · {row.servicePackageName || "未选择"}</View></Picker>}
+        {services.length === 0 && !row.servicePackageId && <Button className="manage-service-empty manage-option-text" onClick={() => notice("暂无套餐，请先到套餐管理添加")}>套餐 · 未选择</Button>}
+      </View>}
     </View>
-    {!blocked&&<>
-    <View className="manage-section manage-classification">
-      <View className="manage-type-header"><Text>类型</Text><Button className="manage-type-manager" onClick={()=>go("types")}>管理分类</Button></View>
-      <View className="manage-type-options">
-        <Button className={!row.typeId?"selected":""} onClick={()=>patch({typeId:"",typeName:""})}>无</Button>
-        {types.map(item=><Button key={item.id} className={String(item.id)===String(row.typeId)?"selected":""} onClick={()=>patch({typeId:item.id,typeName:item.name})}>{item.name}</Button>)}
-        {!!row.typeId && !types.some(item=>String(item.id)===String(row.typeId)) && <Button className="selected">{row.typeName || "原分类"}</Button>}
+    {!blocked && <>
+      <View className="manage-section">
+        <View className="manage-compact-row">
+          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-home.svg" mode="aspectFit"/><Input className="schedule-company" value={row.company||""} maxlength={200} placeholder="公司" onInput={event => patch({company:event.detail.value})}/></View>
+          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-location.svg" mode="aspectFit"/><Input className="schedule-place" value={row.servicePlace} maxlength={200} placeholder="地点" onInput={event => patch({servicePlace:event.detail.value,lat:"",lon:""})}/></View>
+        </View>
+        <View className="manage-compact-row">
+          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-user.svg" mode="aspectFit"/><Input className="schedule-customerName" value={row.customerName} maxlength={100} placeholder="联系人" onInput={event => patch({customerName:event.detail.value})}/></View>
+          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-phone.svg" mode="aspectFit"/><Input className="schedule-phone" type="number" value={row.phone} maxlength={20} placeholder="电话" onInput={event => patch({phone:event.detail.value})}/></View>
+        </View>
+        {(row.contacts || []).map((item,index) => <View className="manage-contact" key={index}>
+          <Button className="manage-contact-role" onClick={() => openRoles(index)}>{item.role}</Button>
+          <Input className="schedule-contact-name" value={item.name} maxlength={100} placeholder="姓名" onInput={event => contact(index,{name:event.detail.value})}/>
+          <Input className="schedule-contact-phone" type="number" value={item.phone} maxlength={20} placeholder="电话" onInput={event => contact(index,{phone:event.detail.value})}/>
+          <Button className="manage-remove" aria-label={`移除${item.role}`} onClick={() => patch({contacts:row.contacts!.filter((_,i) => i!==index)})}>移除</Button>
+        </View>)}
+        <Button className="manage-add-contact" disabled={(row.contacts?.length||0)>=20} onClick={() => openRoles(-1)}>＋添加联系人</Button>
       </View>
+      <View className="manage-section manage-price-row">
+        <View className="manage-inline-field"><Text className="manage-currency">¥</Text><Input className="schedule-amount" type="digit" value={amount} placeholder="总价" onInput={event => setAmount(event.detail.value)}/></View>
+        <View className="manage-inline-field"><Text className="manage-price-label">已付</Text><Input className="schedule-paid" type="digit" value={paid} placeholder="0.00" onInput={event => setPaid(event.detail.value)}/></View>
+        <Button className="manage-settled" aria-label={row.isSettle ? "已结清，点击标记为未结清" : "未结清，点击标记为已结清"} onClick={() => patch({isSettle:row.isSettle?0:1})}><View className={`manage-check ${row.isSettle ? "checked" : ""}`}>{row.isSettle ? "✓" : ""}</View><Text>已结清</Text></Button>
+      </View>
+    </>}
+    <View className="manage-section manage-remark-row">
+      <Image className="manage-field-image" src="/static/common/edit.png" mode="aspectFit"/>
+      <Button className="manage-remark" onClick={() => go("remark?draft="+draft)}><Text className="manage-remark-preview">{row.remark || "档期备注"}{row.remarkImages.length > 0 ? `（${row.remarkImages.length}张图片）` : ""}</Text><Image className="manage-field-image" src="/static/index/index-cover.png" mode="aspectFit"/></Button>
     </View>
-    <View className="manage-section">
-      {field("公司",<Input className="schedule-company" value={row.company||""} maxlength={200} placeholder="婚庆公司或合作方" onInput={event=>patch({company:event.detail.value})}/>)}
-      {field("地点",<Input className="schedule-place" value={row.servicePlace} maxlength={200} placeholder="酒店、宴会厅或拍摄地点" onInput={event=>patch({servicePlace:event.detail.value,lat:"",lon:""})}/>)}
-      {field("联系人 *",<Input className="schedule-customerName" value={row.customerName} maxlength={100} placeholder="填写联系人姓名" onInput={event=>patch({customerName:event.detail.value})}/>)}
-      {field("电话",<Input className="schedule-phone" type="number" value={row.phone} maxlength={20} placeholder="填写联系电话" onInput={event=>patch({phone:event.detail.value})}/>)}
-    </View>
-    <View className="manage-section"><View className="manage-section-heading">其他联系人</View>{(row.contacts||[]).map((item,index)=><View className="manage-contact" key={index}>
-      <Button className="manage-contact-role" onClick={()=>openRoles(index)}>{item.role}</Button>
-      <Input className="schedule-contact-name" value={item.name} maxlength={100} placeholder="姓名" onInput={event=>contact(index,{name:event.detail.value})}/><Input className="schedule-contact-phone" type="number" value={item.phone} maxlength={20} placeholder="电话" onInput={event=>contact(index,{phone:event.detail.value})}/>
-      <Button className="manage-remove" aria-label={`移除${item.role}`} onClick={()=>patch({contacts:row.contacts!.filter((_,i)=>i!==index)})}>移除</Button>
-    </View>)}<Button className="manage-add-contact" disabled={(row.contacts?.length||0)>=20} onClick={()=>openRoles(-1)}>添加联系人</Button></View>
-    <View className="manage-section">
-      {field("总价",<Input className="schedule-amount" type="digit" value={amount} placeholder="0.00" onInput={event=>setAmount(event.detail.value)}/>)}
-      {field("已付",<Input className="schedule-paid" type="digit" value={paid} placeholder="0.00" onInput={event=>setPaid(event.detail.value)}/>)}
-      {field("已结清",<Switch className="manage-settled" checked={!!row.isSettle} color="#3c72e2" onChange={event=>patch({isSettle:event.detail.value?1:0})}/>)}
-      <View className="manage-hint">{row.isSettle?"该档期已结清":`待收 ¥${money(Math.max(0,Number(amount)-Number(paid)))}`}</View>
-    </View>
-    <View className="manage-section">
-      {field("服务套餐",<Picker range={["无",...services.map(item=>item.name)]} value={Math.max(0,services.findIndex(item=>String(item.id)===String(row.servicePackageId))+1)} onChange={event=>{const item=services[Number(event.detail.value)-1];patch({servicePackageId:item?.id||"",servicePackageName:item?.name||""});if(item?.amount!=null)setAmount(String(item.amount));}}><View className="manage-picker">{row.servicePackageName||"选择套餐（可选）"}</View></Picker>)}
-    </View></>}
-    <View className="manage-section">{field("图文备注",<Button className="manage-remark" onClick={()=>go("remark?draft="+draft)}>{row.remark||"填写备注"}{row.remarkImages.length>0?`（${row.remarkImages.length}张图片）`:""}</Button>)}</View>
-    <View className="manage-footer"><Button className="manage-primary schedule-save" loading={saving} disabled={saving} onClick={()=>void save()}>保存档期</Button></View>
-    {choosingDate && <DateSlotSheet day={day} timeSlot={row.timeSlot || "specific"} onCancel={cancelDate} onConfirm={selectDate}/>}
-    {roleTarget !== null && <View className="manage-overlay" catchMove onClick={()=>setRoleTarget(null)}>
-      <View className="manage-sheet manage-role-sheet" onClick={event=>event.stopPropagation()}>
+    <View className="manage-footer"><Button className="manage-primary schedule-save" loading={saving} disabled={saving} onClick={() => void save()}>保存</Button></View>
+    {dateSheet}
+    {roleTarget !== null && <View className="manage-overlay" catchMove onClick={() => setRoleTarget(null)}>
+      <View className="manage-sheet manage-role-sheet" onClick={event => event.stopPropagation()}>
         <View className="manage-role-title">选择联系人角色</View>
-        <View className="manage-role-grid">{contactRoles.map(role=><Button key={role} onClick={()=>chooseRole(role)}>{role}</Button>)}</View>
-        <Button className="manage-role-cancel" onClick={()=>setRoleTarget(null)}>取消</Button>
+        <View className="manage-role-grid">{contactRoles.map(role => <Button key={role} onClick={() => chooseRole(role)}>{role}</Button>)}</View>
+        <Button className="manage-role-cancel" onClick={() => setRoleTarget(null)}>取消</Button>
       </View>
     </View>}
   </View>;

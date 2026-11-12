@@ -1,10 +1,12 @@
-import { useRef, useState } from "react";
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
+import { useEffect, useRef, useState } from "react";
 import { Image, Input, Label, ScrollView, View } from "@tarojs/components";
-import Taro, { useDidShow, useReachBottom, useShareAppMessage } from "@tarojs/taro";
+import Taro, { useReachBottom, useShareAppMessage } from "@tarojs/taro";
 import PageState from "../../components/PageState";
 import { navigationMenus } from "../../domain/navigation";
 import { profileFailure, useAccount } from "../../services/profile";
 import { getServices, setServiceSort, type ServiceList } from "../../services/service-packages";
+import {session} from "../../services/api";
 import ServiceRows from "./ServiceRows";
 import "./index.scss";
 
@@ -14,20 +16,24 @@ export default function ServiceManagement() {
   const [list, setList] = useState<ServiceList | null>(null), [sortPopup, setSortPopup] = useState(false);
   const [listError, setListError] = useState("");
   const page = useRef(1), busy = useRef(false), generation = useRef(0);
+  const identity = useRef(session()?.token);
   async function load(reset = false) {
+    const token = session()?.token;
+    if (identity.current !== token) {identity.current = token; generation.current++; setList(null);}
     if (!reset && (busy.current || !list || list.items.length >= list.total)) return;
     const current = reset ? ++generation.current : generation.current;
     const nextPage = reset ? 1 : page.current + 1;
     busy.current = true; setListError("");
     try {
       const response = await getServices(nextPage);
-      if (current !== generation.current) return;
+      if (current !== generation.current || token !== session()?.token) return;
       page.current = nextPage;
       setList(previous => ({...response, items: reset ? response.items : [...previous?.items || [], ...response.items]}));
     } catch (failure) {if (current === generation.current) setListError((failure as Error).message);}
     finally {if (current === generation.current) busy.current = false;}
   }
-  useDidShow(() => {void load(true);});
+  useRefreshOnShow(["services", "service-settings"], () => load(true), true, "");
+  useEffect(() => () => {generation.current++;}, []);
   useReachBottom(() => {void load();});
   useShareAppMessage(event => {
     const id = (event.target as {dataset?: {id?: string}})?.dataset?.id;

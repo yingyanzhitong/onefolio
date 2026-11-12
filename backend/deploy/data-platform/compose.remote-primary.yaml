@@ -1,0 +1,6 @@
+# 只绑定VPN/专线地址。TLS证书须包含PG_PRIMARY_HOST对应的SAN。
+services:
+  postgres-primary:
+    ports: ['${PG_PRIVATE_IP:?需要受限内网IP}:5432:5432']
+    command: [postgres, -c, shared_buffers=128MB, -c, work_mem=2MB, -c, max_connections=30, -c, wal_level=replica, -c, max_wal_senders=4, -c, max_replication_slots=4, -c, max_slot_wal_keep_size=1GB, -c, wal_keep_size=256MB, -c, archive_mode=on, -c, archive_timeout=60, -c, 'archive_command=/etc/folio/archive-wal.sh %p %f', -c, ssl=on, -c, ssl_cert_file=/etc/folio/tls/server.crt, -c, ssl_key_file=/etc/folio/tls/server.key, -c, ssl_min_protocol_version=TLSv1.2]
+    volumes: ['./tls:/etc/folio/tls:ro']

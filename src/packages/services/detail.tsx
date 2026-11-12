@@ -1,7 +1,8 @@
 import {originalImageUrl} from "../../domain/image-url";
 import { useEffect, useRef, useState } from "react";
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import { Button, Image, Label, View } from "@tarojs/components";
-import Taro, { useDidShow, useRouter, useShareAppMessage, useShareTimeline } from "@tarojs/taro";
+import Taro, { useRouter, useShareAppMessage, useShareTimeline } from "@tarojs/taro";
 import PageState from "../../components/PageState";
 import { MediaImage } from "../../components/home";
 import { callPhone, notice } from "../../components/home/actions";
@@ -24,15 +25,17 @@ export default function ServiceDetail() {
   const service = home?.services.find(item => item.id === params.id);
   const [liked, setLiked] = useState(false), [changing, setChanging] = useState(false);
   const generation = useRef(0), busy = useRef(false);
+  const likeIdentity = useRef("");
   function refreshLike() {
     const current = ++generation.current, token = session()?.token;
-    setLiked(false);
-    if (home && token) void getLikeStates(home.id).then(value => {
+    const key = JSON.stringify([token, home?.id, params.id]);
+    if (likeIdentity.current !== key) {likeIdentity.current = key; setLiked(false);}
+    if (home && token) return getLikeStates(home.id).then(value => {
       if (current === generation.current && token === session()?.token) setLiked(value.services.includes(params.id || ""));
     }).catch(error => {if (current === generation.current) notice((error as Error).message);});
   }
-  useDidShow(refreshLike);
-  useEffect(() => {refreshLike(); return () => {generation.current++;};}, [home?.id, params.id]);
+  useRefreshOnShow(["likes"], refreshLike, !!home, `${home?.id}:${params.id}`);
+  useEffect(() => () => {generation.current++;}, [home?.id, params.id]);
   useEffect(() => {if (service) void Taro.setNavigationBarTitle({title: service.name});}, [service?.name]);
   const sharePath = `/packages/services/detail?home=${encodeURIComponent(home?.id || params.home || "demo")}&id=${encodeURIComponent(params.id || "")}&isShare=1`;
   const shareImage = service ? serviceImage(service.cover, "?imageView2/1/w/500/h/400/q/85") : "";

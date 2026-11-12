@@ -18,6 +18,7 @@ body wx-scroll-view ::-webkit-scrollbar {
 }
 
 .p-overview .heaader-bg {
+    background-color: #3c72e2;
     background-size: 100% auto;
     height: 296rpx;
     width: 100%;
@@ -478,10 +479,12 @@ body wx-scroll-view ::-webkit-scrollbar {
 }
 
 
-.overview-header {box-sizing:border-box;position:fixed;top:0;width:100%;z-index:99;background-size:100% auto;color:#fff;font-size:17PX;font-weight:500;}
+.overview-header {box-sizing:border-box;position:fixed;top:0;width:100%;z-index:99;background-color:#3c72e2;background-size:100% auto;color:#fff;font-size:17PX;font-weight:500;}
 .overview-header .back-icon {position:absolute;left:10PX;top:var(--nav-menu-center);width:22PX;height:22PX;transform:translateY(-50%);z-index:2;}
 .overview-header .title {position:absolute;left:50%;top:var(--nav-menu-center);transform:translate(-50%,-50%);width:60%;max-width:230PX;text-align:center;}
 .vip-icon {width:44rpx;height:44rpx;}
 }
 .home-overview .video-wrap video {width:100%;height:100%;}
 .home-overview .video-wrap .video-play {height:60rpx;width:60rpx;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;}
+
+.home-overview .personal-account-entry {margin:20rpx 32rpx;background:#fff;border-radius:16rpx;overflow:hidden;}

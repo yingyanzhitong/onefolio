@@ -5,7 +5,7 @@ import {session, type Account} from "../services/api";
 import {APP_NAME} from "../config/brand";
 import {membershipLabel} from "../domain/membership";
 import "./WorkbenchDrawer.scss";
-type Action = "overview" | "member" | "storage" | "account" | "help" | "feedback" | "invite" | "about";
+type Action = "overview" | "member" | "storage" | "help" | "feedback" | "invite" | "about";
 export default function WorkbenchDrawer({visible, account, onClose, onAction}: {visible: boolean; account: Account | null; onClose: () => void; onAction: (action: Action) => void}) {
   const [rendered, setRendered] = useState(visible);
   useEffect(() => {
@@ -40,7 +40,6 @@ export default function WorkbenchDrawer({visible, account, onClose, onAction}: {
         </View>
         <View className="action-list">
           {account && row("storage", "存储空间", "/static/index/data.png")}
-          {row("account", "账号管理", "/static/reference/workbench-user.png")}
           {row("help", "帮助中心", "/static/common/help-icon.png")}
           {row("feedback", "")}
           {account && row("invite", "推荐好友", "/static/reference/workbench-invite.png", "得会员")}

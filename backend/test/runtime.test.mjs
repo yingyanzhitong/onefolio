@@ -2,57 +2,33 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
-import {HttpDatabase} from '../.tmp/node/d1-http.mjs';
+import {nativeContext,nativeHome} from './native-context.mjs';
+import {seedHome} from './native-model.mjs';
+
 import {createApiServer} from '../.tmp/node/server.mjs';
 import {signMediaResponse} from '../.tmp/node/node-media.mjs';
 
-const secret='runtime-test-token-'.repeat(4), hash=value=>createHash('sha256').update(value).digest('hex');
-async function setup(t){
-  const mf=new Miniflare(convertV4MiniflareOptions({modules:true,scriptPath:'.tmp/node/db-gateway.mjs',compatibilityDate:'2026-11-05',d1Databases:['DB'],bindings:{D1_GATEWAY_TOKEN:secret}}));
-  t.after(()=>mf.dispose());
-  const native=await mf.getD1Database('DB');
-  const transport=(url,init)=>mf.dispatchFetch(url,init);
-  const db=new HttpDatabase('https://db.test/query',secret,transport);
-  return {mf,native,db,transport};
-}
-test('D1网关拒绝未授权、DDL、非法参数及超大请求',async t=>{
-  const s=await setup(t);
-  assert.equal((await s.mf.dispatchFetch('https://db.test/query',{method:'POST'})).status,401);
-  const post=body=>s.mf.dispatchFetch('https://db.test/query',{method:'POST',headers:{authorization:'Bearer '+secret,'content-type':'application/json'},body:JSON.stringify(body)});
-  assert.equal((await post({statements:[{sql:'DROP TABLE tenants',params:[]}]})).status,400);
-  assert.equal((await post({statements:[{sql:'SELECT ?',params:[{}]}]})).status,400);
-  assert.equal((await post({statements:[]})).status,400);
-  assert.equal((await post({padding:'x'.repeat(262145)})).status,413);
+const hash=value=>createHash('sha256').update(value).digest('hex');
+async function setup(t){const context=await nativeContext({seed:false});t.after(()=>context.dispose());return {...context,native:context.db};}
+test('原生数据库参数绑定、查询元信息和批次回滚',async t=>{
+ const s=await setup(t);await seedHome(s.db,'one',nativeHome('one'));
+ const value="值';DELETE FROM tenants;--";
+ const written=await s.db.prepare('UPDATE tenants SET phone=? WHERE id=?').bind(value,'one').run();assert.equal(written.meta.changes,1);
+ assert.equal(await s.db.prepare('SELECT phone FROM tenants WHERE id=?').bind('one').first('phone'),value);
+ assert.equal(await s.db.prepare('SELECT * FROM tenants WHERE id=?').bind('missing').first(),null);
+ await assert.rejects(s.db.batch([s.db.prepare("UPDATE tenants SET phone='second' WHERE id='one'"),s.db.prepare("INSERT INTO tenants(id,plan,quota_bytes) VALUES('one','basic',1)")]));
+ assert.equal(await s.db.prepare("SELECT phone FROM tenants WHERE id='one'").first('phone'),value);
 });
-test('D1 HTTP适配保持参数绑定、查询元信息和批次失败回滚',async t=>{
+test('两个Node实例通过同一PostgreSQL和Redis并发兑换口令，仅一次成功且会话跨实例可用',async t=>{
   const s=await setup(t);
-  await s.native.prepare('CREATE TABLE items(id TEXT PRIMARY KEY,value TEXT NOT NULL)').run();
-  const written=await s.db.prepare('INSERT INTO items VALUES(?,?)').bind('one',"值';DELETE FROM items;--").run();
-  assert.equal(written.meta.changes,1);
-  assert.equal(await s.db.prepare('SELECT value FROM items WHERE id=?').bind('one').first('value'),"值';DELETE FROM items;--");
-  assert.equal(await s.db.prepare('SELECT * FROM items WHERE id=?').bind('missing').first(),null);
-  await assert.rejects(s.db.batch([
-    s.db.prepare('INSERT INTO items VALUES(?,?)').bind('two','second'),
-    s.db.prepare('INSERT INTO items VALUES(?,?)').bind('one','duplicate'),
-  ]));
-  assert.equal(await s.db.prepare('SELECT count(*) AS total FROM items').first('total'),1);
-  const other=new HttpDatabase('https://db.test/query',secret,s.transport);
-  await assert.rejects(s.db.batch([other.prepare('SELECT 1')]),/FOREIGN_STATEMENT/);
-});
-test('两个Node实例通过同一D1网关并发兑换口令，仅一次成功且会话跨实例可用',async t=>{
-  const s=await setup(t);
-  for(const file of (await readdir('migrations')).filter(x=>x.endsWith('.sql')).sort()){
-    for(const sql of (await readFile('migrations/'+file,'utf8')).split(/;\n(?=CREATE|PRAGMA)/))if(sql.trim())await s.native.prepare(sql).run();
-  }
   const home={id:'runtime',name:'runtime',synopsis:'',logo:'',covers:[],coverVideo:'',videoUrl:'',phone:'',wechat:'',qrCode:'',address:'',latitude:null,longitude:null,templateId:2,categories:[],works:[],services:[],showWorkNames:true};
-  await s.native.prepare('INSERT INTO tenants(id,plan,home_json,published,quota_bytes) VALUES(?,?,?,?,?)').bind('runtime','advanced',JSON.stringify(home),1,100000).run();
+  await seedHome(s.db,'runtime',home,{plan:'advanced',published:1,quota_bytes:100000});
   const code='c'.repeat(64);
-  await s.native.prepare('INSERT INTO access_codes VALUES(?,?,?,NULL)').bind(hash(code),'runtime',Math.floor(Date.now()/1000)+600).run();
-  const env={DB:s.db,APP_ENV:'test',API_VERSION:'0.3.0',DEFAULT_HOME_ID:'runtime',COS_BUCKET:'onefolio-test-1234567890',COS_REGION:'ap-shanghai',CDN_BASE_URL:'https://media.test'};
+  await s.state.put('access-code',hash(code),{tenant_id:'runtime',auth_version:1,expires_at:Math.floor(Date.now()/1000)+600},600);
+  const env={...s.env,DB:s.db,APP_ENV:'test',API_VERSION:'0.3.0',DEFAULT_HOME_ID:'runtime',COS_BUCKET:'onefolio-test-1234567890',COS_REGION:'ap-shanghai',CDN_BASE_URL:'https://media.test'};
   const nodes=[];
   for(const id of ['api-1','api-2']){
-    const server=createApiServer({...env,DB:new HttpDatabase('https://db.test/query',secret,s.transport)},{instanceId:id,cdnConfigured:true});
+    const server=createApiServer({...env,DB:s.db},{instanceId:id,cdnConfigured:true});
     await server.listen({port:0,host:'127.0.0.1'});t.after(()=>server.close());
     nodes.push('http://127.0.0.1:'+server.server.address().port);
   }
@@ -75,15 +51,8 @@ test('私有COS只签发当前主页发布区，保留其他租户与暂存对�
   assert.deepEqual(await signMediaResponse(data,'/v1/me','',env,true),data);
 });
 
-test("PC接口经Fastify和D1网关跨实例保存，版本冲突不产生半写入", async (t) => {
+test("PC接口经Fastify和PostgreSQL跨实例保存，版本冲突不产生半写入", async (t) => {
   const s = await setup(t);
-  for (const file of (await readdir("migrations"))
-    .filter((file) => file.endsWith(".sql"))
-    .sort())
-    for (const sql of (await readFile("migrations/" + file, "utf8")).split(
-      /;\n(?=CREATE|PRAGMA)/,
-    ))
-      if (sql.trim()) await s.native.prepare(sql).run();
   const home = {
     id: "desktop",
     name: "PC运行时",
@@ -104,22 +73,14 @@ test("PC接口经Fastify和D1网关跨实例保存，版本冲突不产生半写
     services: [],
     showWorkNames: true,
   };
-  await s.native
-    .prepare(
-      "INSERT INTO tenants(id,plan,home_json,published,quota_bytes) VALUES(?,?,?,?,?)",
-    )
-    .bind("desktop", "advanced", JSON.stringify(home), 1, 100000)
-    .run();
-  const token = "e".repeat(64);
-  await s.native
-    .prepare("INSERT INTO sessions VALUES(?,?,?)")
-    .bind(hash(token), "desktop", Math.floor(Date.now() / 1000) + 3600)
-    .run();
+  await seedHome(s.db,'desktop',home,{plan:'advanced',published:1,quota_bytes:100000});
+  const token='e'.repeat(64);
+  await s.db.query('INSERT INTO sessions(token_hash,tenant_id,expires_at) VALUES($1,$2,$3)',[hash(token),'desktop',Math.floor(Date.now()/1000)+3600]);
   const nodes = [];
   for (const id of ["pc-api-1", "pc-api-2"]) {
     const server = createApiServer(
       {
-        DB: new HttpDatabase("https://db.test/query", secret, s.transport),
+        ...s.env,DB:s.db,
         APP_ENV: "test",
         DEFAULT_HOME_ID: "desktop",
         COS_BUCKET: "",
@@ -202,7 +163,7 @@ test('访客记忆访问只签目标主页COS路径，不把当前登录账号�
 
 test('访客记录与黑名单签发关联访客的发布区头像，其他字段和暂存图保持权限边界', async () => {
   const origin='https://onefolio-test-1234567890.cos.ap-shanghai.myqcloud.com';
-  const env={COS_BUCKET:'onefolio-test-1234567890',COS_REGION:'ap-shanghai',COS_SECRET_ID:'test',COS_SECRET_KEY:'test',DB:{prepare:()=>({bind:()=>({first:async()=>({tenant_id:'owner'})})})}};
+  const env={COS_BUCKET:'onefolio-test-1234567890',COS_REGION:'ap-shanghai',COS_SECRET_ID:'test',COS_SECRET_KEY:'test',DB:{query:async()=>({results:[{id:'owner'}]})}};
   const avatar=origin+'/yingji/published/visitor/logo.jpg';
   const data={items:[{avatarUrl:avatar,other:avatar},{avatarUrl:origin+'/yingji/staging/visitor/logo.jpg'}]};
   for (const path of ['/v1/me/visitors?page=1','/v1/me/visitor-blocks']) {
@@ -212,4 +173,43 @@ test('访客记录与黑名单签发关联访客的发布区头像，其他字�
     assert.equal(signed.items[1].avatarUrl,data.items[1].avatarUrl);
   }
   assert.deepEqual(await signMediaResponse(data,'/v1/me','Bearer '+'a'.repeat(64),env,false),data);
+});
+
+test('教程只签自有演示目录，匿名教程响应不会签其他账号或暂存文件',async()=>{
+  const origin='https://onefolio-test-1234567890.cos.ap-shanghai.myqcloud.com';
+  const env={COS_BUCKET:'onefolio-test-1234567890',COS_REGION:'ap-shanghai',COS_SECRET_ID:'test',COS_SECRET_KEY:'test'};
+  const data={sample:origin+'/yingji/published/_guide/20261110/brand.jpg',other:origin+'/yingji/published/private/photo.jpg',staging:origin+'/yingji/staging/_guide/photo.jpg'};
+  const output=await signMediaResponse(data,'/v1/public/guide','',env,false);
+  assert(new URL(output.sample).searchParams.has('q-signature'));
+  assert.equal(output.other,data.other);
+  assert.equal(output.staging,data.staging);
+  assert(new URL((await signMediaResponse(data,'/v1/public/guide','',env,true)).sample).searchParams.has('q-signature'));
+  assert.deepEqual(await signMediaResponse(data,'/v1/public/other','',env,false),data);
+});
+
+
+test('管理员账号头像按各账号目录签发，其他字段与跨账号路径保持权限边界',async()=>{
+  const origin='https://onefolio-test-1234567890.cos.ap-shanghai.myqcloud.com';
+  const env={COS_BUCKET:'onefolio-test-1234567890',COS_REGION:'ap-shanghai',COS_SECRET_ID:'test',COS_SECRET_KEY:'test'};
+  const own=origin+'/yingji/published/a/avatar.jpg';
+  const data={items:[
+    {id:'a',avatarUrl:own,name:own},
+    {id:'b',avatarUrl:origin+'/yingji/published/b/avatar.jpg'},
+    {id:'c',avatarUrl:own},
+    {id:'d',avatarUrl:origin+'/yingji/staging/d/avatar.jpg'},
+    {id:'e',avatarUrl:origin+'/yingji/published/e/../a/avatar.jpg'},
+    {id:'f',avatarUrl:origin+'/yingji/published/f/%2e%2e/a/avatar.jpg'},
+    {id:'g',avatarUrl:''},
+    {id:'h',avatarUrl:'https://avatars.example/h.jpg'},
+  ]};
+  for(const cdnConfigured of [false,true]) {
+    const output=await signMediaResponse(data,'/v1/admin/accounts?page=1','',env,cdnConfigured);
+    assert(new URL(output.items[0].avatarUrl).searchParams.has('q-signature'));
+    assert(new URL(output.items[1].avatarUrl).searchParams.has('q-signature'));
+    assert.equal(output.items[0].name,own);
+    for(let i=2;i<data.items.length;i++)assert.deepEqual(output.items[i],data.items[i]);
+  }
+  const updated=await signMediaResponse({account:data.items[1]},'/v1/admin/accounts/b','',env,false);
+  assert(new URL(updated.account.avatarUrl).searchParams.has('q-signature'));
+  assert.deepEqual(await signMediaResponse(data,'/v1/public/admin/accounts','',env,false),data);
 });

@@ -1,6 +1,7 @@
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {useEffect, useRef, useState} from "react";
 import {Button, Text, View} from "@tarojs/components";
-import Taro, {useDidShow, usePullDownRefresh, useShareAppMessage} from "@tarojs/taro";
+import Taro, {usePullDownRefresh, useShareAppMessage} from "@tarojs/taro";
 import PageState from "../../components/PageState";
 import {APP_NAME} from "../../config/brand";
 import {getReferrals, type ReferralInfo} from "../../services/referrals";
@@ -21,7 +22,7 @@ export default function InviteFriends() {
     catch (failure) {if (version.current === current) setError((failure as Error).message);}
     finally {void Taro.stopPullDownRefresh();}
   }
-  useDidShow(() => {void refresh();});
+  useRefreshOnShow(["referrals"], refresh);
   usePullDownRefresh(() => {void refresh();});
   useEffect(() => () => {version.current++;}, []);
   useShareAppMessage(() => ({

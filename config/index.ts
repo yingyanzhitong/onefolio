@@ -29,7 +29,7 @@ const config: UserConfigExport = {
       JSON.parse(readFileSync(resolve(__dirname, "..", "package.json"), "utf8")).version,
     ),
     "process.env.TARO_APP_API_BASE_URL": JSON.stringify(
-      process.env.TARO_APP_API_BASE_URL ?? "http://43.142.59.122",
+      process.env.TARO_APP_API_BASE_URL ?? "https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com",
     ),
     "process.env.TARO_APP_LOCAL_API_BASE_URL": JSON.stringify(
       process.env.TARO_APP_LOCAL_API_BASE_URL ??

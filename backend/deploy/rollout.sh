@@ -8,7 +8,7 @@ root=${2:?缺少服务目录}
 cd "$root/deploy"
 compose() { docker compose --env-file .env.server -f compose.yaml "$@"; }
 health_url=${ONEFOLIO_DEPLOY_HEALTH_URL:-http://127.0.0.1:8080/health}
-files=(Dockerfile .dockerignore package.json package-lock.json .tmp/node/server.mjs .tmp/node/server.mjs.map)
+files=(Dockerfile .dockerignore package.json package-lock.json .tmp/node migrations-postgres scripts)
 
 current_version() {
   python3 - <<'PY'
@@ -59,6 +59,7 @@ PY
 preflight() {
   command -v flock >/dev/null
   compose config --quiet
+  grep -qx DATA_BACKEND=postgresql .env.server || { echo "数据后端切换必须使用冻结迁移流程" >&2; return 1; }
   current=$(current_version)
   docker image inspect "onefolio-api:$current" >/dev/null
   check_instance api-1 "$current"
@@ -94,14 +95,21 @@ mkdir -p "$backup"
 cp -p .env.server "$backup/env.server"
 for file in "${files[@]}"; do
   mkdir -p "$backup/$(dirname "$file")"
-  cp -p "$root/$file" "$backup/$file"
+  cp -a "$root/$file" "$backup/$file"
 done
 echo "构建镜像onefolio-api:${target}，备份目录${backup}"
 docker build -t "onefolio-api:$target" "$staging"
+image_id=$(docker image inspect "onefolio-api:$target" --format '{{.Id}}')
+[[ "$image_id" =~ ^sha256:[a-f0-9]{64}$ ]] || exit 1
+# Validate additive schema changes before rolling either API. Data backend rollback is a separate operation.
+docker run --rm --network onefolio-data --env-file .env.server \
+  -e PGHOST=postgres-primary -e PGUSER=folio_admin -e PGDATABASE=folio -e PGPASSWORD_FILE=/run/secrets/pg_admin \
+  -v "$root/deploy/data-platform/secrets/pg_admin:/run/secrets/pg_admin:ro" "$image_id" node scripts/migrate-postgres.mjs
 
 rollback_first=api-1
 rollback() {
   cp -p "$backup/env.server" .env.server || return 1
+  compose stop worker || return 1
   local service other=api-2
   [[ "$rollback_first" = api-2 ]] && other=api-1
   for service in "$rollback_first" "$other"; do
@@ -109,7 +117,8 @@ rollback() {
     check_instance "$service" "$current" || return 1
     check_ingress "$current" "$service" || return 1
   done
-  for file in "${files[@]}"; do cp -p "$backup/$file" "$root/$file" || return 1; done
+  compose up -d --no-deps --wait --wait-timeout 120 worker || return 1
+  for file in "${files[@]}"; do cp -a "$backup/$file/." "$root/$file/" 2>/dev/null || cp -p "$backup/$file" "$root/$file" || return 1; done
 }
 failed() {
   local status=$1
@@ -125,13 +134,17 @@ trap 'failed 130' INT
 trap 'failed 143' TERM
 trap 'failed 129' HUP
 
-for file in "${files[@]}"; do cp "$staging/$file" "$root/$file"; done
-python3 - "$target" <<'PY'
+for file in "${files[@]}"; do
+  if [[ -d "$staging/$file" ]]; then mkdir -p "$root/$file"; cp -a "$staging/$file/." "$root/$file/";
+  else cp "$staging/$file" "$root/$file"; fi
+done
+python3 - "$target" "$image_id" <<'PY'
 import os, re, sys, tempfile
 from pathlib import Path
 p = Path('.env.server')
 info = p.stat()
 updated = re.sub(r'^API_VERSION=.*$', 'API_VERSION=' + sys.argv[1], p.read_text(), flags=re.M)
+updated = re.sub(r'^API_IMAGE=.*$', 'API_IMAGE=' + sys.argv[2], updated, flags=re.M)
 with tempfile.NamedTemporaryFile(mode='w', dir='.', prefix='.env.server.', delete=False) as tmp:
     tmp.write(updated)
     os.fchmod(tmp.fileno(), 0o600)
@@ -144,9 +157,10 @@ for service in api-1 api-2; do
   compose up -d --no-deps --wait --wait-timeout 60 "$service"
   check_instance "$service" "$target"
   container=$(compose ps -q "$service")
-  [[ "$(docker exec "$container" sha256sum /app/server.mjs | cut -d ' ' -f 1)" = "$checksum" ]]
+  [[ "$(docker exec "$container" sha256sum /app/.tmp/node/server.mjs | cut -d ' ' -f 1)" = "$checksum" ]]
   check_ingress "$target" "$service"
 done
 check_ingress "$target" api-1 api-2
+compose up -d --no-deps --wait --wait-timeout 120 worker
 trap - ERR INT TERM HUP
 echo "部署完成，两个实例及Nginx入口已确认版本$target"

@@ -4,15 +4,15 @@
 
 部署配置中的数据库名、存储桶名、COS对象路径、域名、接口标头与历史缓存键包含早期项目标识，这些标识用于连接已部署资源和读取已有数据。
 
-当前代码版本为小程序1.0.0、后端1.0.0：Taro 4.2.1＋React 18.3.1＋NutUI 3.0.20，只编译微信小程序。业务后端采用 Fastify＋Pino，已部署到腾讯轻量服务器的两个Docker容器，Nginx分流；数据库保留Cloudflare D1，通过 `onefolio-db.xyyamsz.cn` 鉴权网关连接。媒体使用腾讯COS，CDN待备案通过接入。详见 [部署说明](backend/deploy/README.md)。
+当前代码版本为小程序1.0.4、后端1.1.15。小程序使用Taro 4.2.1、React 18.3.1和NutUI 3.0.20。后端使用Fastify和Pino，由腾讯云双API实例、独立Worker和Nginx提供服务，数据保存在PostgreSQL，Redis用于会话状态与缓存，媒体使用腾讯COS。详见[部署说明](backend/deploy/README.md)。
 
 小程序AppID统一为 `wx50a91719f65ddb53`（片刻留光），原始ID为 `gh_2c2c29ae7ea5`。标准微信登录通过wx.login兑换服务端会话，首次登录原子创建基础账号和未发布主页；不依赖尚未接通的手机号授权。AppSecret仅保存在后端忽略配置与腾讯服务器环境文件，不进入前端。AppSecret已在私有后端配置并完成腾讯服务器到微信的凭证兑换验证；iPhone实际登录及服务端有效会话已核验。登录页已使用用户提供的片刻留光透明圆角图标，方形原图保留于docs/branding；构建与后台模拟器验证通过。开发者工具已恢复后台，自动化端口9425；此前退出原因尚未定位。
 
-接口已区分本地与服务器：`npm run dev:weapp` / `npm run dev:weapp:local` 的模拟器连接 `http://127.0.0.1:8787`；同一调试包在iOS、Android真机上连接 `http://43.142.59.122`。`npm run build:weapp` / `npm run build:weapp:server` 与 `npm run dev:weapp:server` 在模拟器和真机上都连接该服务器IP，不依赖Mac或SSH隧道。当前 `dist/` 使用服务器构建。
+接口已区分本地与服务器：`npm run dev:weapp` / `npm run dev:weapp:local` 的模拟器连接 `http://127.0.0.1:8787`，同一调试包在真机上连接 `https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com`。`npm run build:weapp` / `npm run build:weapp:server` 与 `npm run dev:weapp:server` 在模拟器和真机上均连接该 HTTPS 域名。
 
-服务器地址由 `TARO_APP_API_BASE_URL` 配置，暂用公网HTTP IP；本地地址由 `TARO_APP_LOCAL_API_BASE_URL` 配置，仅在开发者工具模拟器生效。需通过SSH隧道调试时，运行 `npm run backend:server:tunnel` 和 `npm run build:weapp:tunnel`，仅模拟器连接 `http://127.0.0.1:8788`，真机仍走服务器IP。本地与服务器的数据独立，切换后需重新登录。
+服务器地址由 `TARO_APP_API_BASE_URL` 配置，默认为 `https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com`；本地地址由 `TARO_APP_LOCAL_API_BASE_URL` 配置，仅在开发者工具模拟器生效。需通过 SSH 隧道调试时，运行 `npm run backend:server:tunnel` 和 `npm run build:weapp:tunnel`，模拟器连接 `http://127.0.0.1:8788`，真机继续使用服务器域名。
 
-IP + HTTP用于当前真机调试：开发者工具本机配置已关闭域名校验，手机也须开启小程序调试。微信正式发布仍需备案、HTTPS和服务器合法域名配置；完成后用 `TARO_APP_API_BASE_URL=https://api.one-folio.cloud npm run build:weapp:server` 切换。
+正式环境需在微信公众平台「开发管理 → 开发设置 → 服务器域名」的 request 合法域名中添加 `https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com`。
 
 Taro已经完成转译，`project.config.json` 的 `setting.enhance` 必须保持false；再次启用微信增强编译会触发iOS启动递归溢出及白屏。`verify:weapp` 已检查该设置。当前大包调试只用于开发，正式发布前仍需解决实际上传的主包大小。真机启动、工作台到登录页跳转及访客主页渲染已在iPhone 16 Pro通过，未据此认定整款或一键登录已验收。
 
@@ -23,11 +23,11 @@ npm run backend:local
 npm run dev:weapp:local
 ```
 
-或npm run build:weapp:local一次构建，模拟器读取127.0.0.1:8787，真机读取服务器IP；口令在backend/.owner-access.local.json，只用一次，不能用于服务器登录。本地D1和模拟媒体数据重启清空，上传小样请小于10MiB。
+或npm run build:weapp:local一次构建，模拟器读取127.0.0.1:8787，真机读取服务器域名；口令在backend/.owner-access.local.json，只用一次，不能用于服务器登录。本地服务需要配置PostgreSQL和Redis连接，配置方法见后端说明。默认模拟媒体传输，上传小样请小于10MiB。
 
-真实COS联调已通过，本地COS模式使用：npm run backend:local:cos。API/D1在本机，图片/视频直传私有COS，无CDN域名时使用短时签名读取。受限密钥已存本机backend/.dev.vars；重启保留数据库，口令在backend/.owner-access.local-cos.json。此模式会产生COS实际用量，尚未经过CDN。详见后端说明。
+真实COS联调已通过，本地COS模式使用：npm run backend:local:cos。API在本机并连接验收数据库，图片/视频直传私有COS，无CDN域名时使用短时签名读取。受限密钥已存本机backend/.dev.vars；重启保留数据库，口令在backend/.owner-access.local-cos.json。此模式会产生COS实际用量，尚未经过CDN。详见后端说明。
 
-默认 `npm run build:weapp` 指向 `http://43.142.59.122`；`https://api.one-folio.cloud` 的DNS已解析到腾讯轻量服务器，公网HTTPS尚未启用。业务API已迁至腾讯双容器，Cloudflare仅承载D1鉴权网关。私有COS已配置，CDN等待备案。
+默认 `npm run build:weapp` 指向 `https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com`，CloudBase 中转通过上海云联网连接腾讯云后端私网地址 `10.0.0.14:8082`。原 `folio.xyyamsz.cn` 的公网访问受到腾讯云备案校验拦截。
 
 ```sh
 npm run check
@@ -35,7 +35,7 @@ npm run verify:weapp
 npm run backend:test
 ```
 
-当前编译65个微信页面，保留10套首页模板，业务API为腾讯轻量双Fastify容器、Cloudflare D1与腾讯COS。原版112条业务路由中97条已取得实现源码、15条仍缺源码，另有10条插件路由。作品列表已完成17组本机QA配对及12项交互检查，普通作品页另完成10模板×4状态共40组配对；这些结果不代表完整首页、原版线上、真机或整款功能已验收。原始还原材料与旧miniprogram保留。本轮只构建前端及后台模拟器验收，未提交、推送或部署后端。
+当前编译65个微信页面，保留10套首页模板，业务API为腾讯轻量双Fastify容器、PostgreSQL、Redis与腾讯COS。原版112条业务路由中97条已取得实现源码、15条仍缺源码，另有10条插件路由。作品列表已完成17组本机QA配对及12项交互检查，普通作品页另完成10模板×4状态共40组配对；这些结果不代表完整首页、原版线上、真机或整款功能已验收。原始还原材料与旧miniprogram保留。本轮只构建前端及后台模拟器验收，未提交、推送或部署后端。
 
 - [2026-11-06：十模板60项流程与90组多尺寸配对](reports/2026-11-06/十模板分享主页与多尺寸验收.html)
 - [2026-11-05：首页八模板24组、二维码空态与6项初见交互](reports/2026-11-05/首页静态模板与收藏分享对照.html)
