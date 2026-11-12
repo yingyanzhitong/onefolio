@@ -1,0 +1,595 @@
+scripts/test-schedule-public.cjs
+  s_4e4d1fbeed8160::t_e0905eff3dbbe7 1-21,23,25-36,38-40,42-43,45-49,51-63,66-74,76-94,96-98,128
+  s_4e4d1fbeed8160::t_ee33426b4a9b1a 65
+  s_4e4d1fbeed8160::t_1fdfb19ce26024 22,24,37,41,44,50,64,75,99-127
+  s_4e4d1fbeed8160::t_2753780ef0a012 95
+src/packages/works/manage.scss
+  s_4e4d1fbeed8160::t_e132c6d5326849 371-372,374-376
+src/services/payments.ts
+  s_4e4d1fbeed8160::t_1c14a7c5227570 22-54
+  s_4e4d1fbeed8160::t_60a4946e666cdf 1-21,55-66
+src/packages/services/detail.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 3,5,28,31-33,37-38
+scripts/test-login-membership-weapp.cjs
+  s_4e4d1fbeed8160::t_e3840f7503c522 58
+  s_4e4d1fbeed8160::t_8281070aa7ccbe 65
+backend/src/index.ts
+  s_4e4d1fbeed8160::t_f79f4a4928b0f1 47,67,137-143,146-150,159,170,184-185,188-189,191,208,297-301,421,523-524,535-536,913-914,916,994,1010-1013,1019
+  s_4e4d1fbeed8160::t_e87b3845bae120 1-6,13,18,21-24,1014-1018,1020-1028,1039-1045,1063-1067,1070-1090,1100,1243,1267
+src/services/use-refresh-on-show.ts
+  s_4e4d1fbeed8160::t_e132c6d5326849 1-27
+src/packages/account/notifications.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1,4,41
+scripts/verify-weapp.py
+  s_4e4d1fbeed8160::t_dbbba2934854aa 42,44-45
+  s_4e4d1fbeed8160::t_cda491b467f673 30-38
+src/services/likes.ts
+  s_4e4d1fbeed8160::t_e132c6d5326849 2-3,25,28-30,34-35
+src/config/features.ts
+  s_4e4d1fbeed8160::t_8b56b53994d96f 7
+src/packages/tools/desktop.tsx
+  s_4e4d1fbeed8160::t_8b56b53994d96f 1-77
+src/domain/membership.ts
+  s_4e4d1fbeed8160::t_81b1a9053cadb7 4,6
+  s_4e4d1fbeed8160::t_e3840f7503c522 5
+backend/src/likes.ts
+  s_4e4d1fbeed8160::t_f79f4a4928b0f1 1-3,12,14-29,31
+  s_4e4d1fbeed8160::t_f45fc3f65456d5 33,42,45-47
+src/packages/works/manage.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 61
+src/services/api.ts
+  s_4e4d1fbeed8160::t_ff49f27b49ec0c 109-114
+  s_4e4d1fbeed8160::t_e132c6d5326849 47-54,56,115-122,150,152-162
+  s_4e4d1fbeed8160::t_c649f23cf051f8 24,70-72
+src/packages/visitor/likes.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 4-5,27,34-38,48-49,52,55
+src/packages/schedule/detail.tsx
+  s_4e4d1fbeed8160::t_10866312015ff1 8,32-50,52-78
+  s_4e4d1fbeed8160::t_a6b4642c22e397 2
+  s_4e4d1fbeed8160::t_92e9acb1e79cd0 7
+package.json
+  s_4e4d1fbeed8160::t_9779a2e37cb928 3
+src/services/profile.ts
+  s_4e4d1fbeed8160::t_e132c6d5326849 5,11,14,16-17,19-20,25,27
+backend/src/storage.ts
+  s_4e4d1fbeed8160::t_c66ee4720e1e9f 6
+  s_4e4d1fbeed8160::t_a30bc69f2d9a74 1-2,7-8,28,30-32,46-52,54-56,71-89
+src/packages/schedule/public.scss
+  s_4e4d1fbeed8160::t_f79f4a4928b0f1 1-10
+src/packages/membership/checkout.tsx
+  s_4e4d1fbeed8160::t_349385220331c9 31
+  s_4e4d1fbeed8160::t_178296006e8afe 2,5-7,14-30,32-34,37-38,42-44
+backend/deploy/compose.cloudbase.yaml
+  s_4e4d1fbeed8160::t_725786d237f652 1-6,8-16
+  s_4e4d1fbeed8160::t_5bf33676d67fa1 7
+src/packages/media/overview.scss
+  s_4e4d1fbeed8160::t_6592639517fd25 21,482,489-490
+src/services/use-account.ts
+  s_4e4d1fbeed8160::t_e132c6d5326849 12
+src/packages/works/order.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 3,22
+src/packages/schedule/assets/field-home.svg
+  s_4e4d1fbeed8160::t_a6b4642c22e397 1
+src/packages/works/detail.scss
+  s_4e4d1fbeed8160::t_e59e865f5b6fb9 1618-1623
+scripts/test-schedule-editor.cjs
+  s_4e4d1fbeed8160::t_21a3cdd802aa75 123,135,147,175-215
+  s_4e4d1fbeed8160::t_a90f62f5a344ef 217-229
+  s_4e4d1fbeed8160::t_16402fff5b709f 1-122,124-134,136-146,148-174,216
+src/components/ScheduleCalendar.scss
+  s_4e4d1fbeed8160::t_4acaf543ab09a4 6-8
+  s_4e4d1fbeed8160::t_008acdee20e4f0 31,34-35
+  s_4e4d1fbeed8160::t_87638b05adebf0 2
+src/packages/schedule/manage.scss
+  s_4e4d1fbeed8160::t_15878de0ee6f22 47,51-78,83-95
+  s_4e4d1fbeed8160::t_10866312015ff1 96-103
+  s_4e4d1fbeed8160::t_a6b4642c22e397 80-81
+  s_4e4d1fbeed8160::t_6270b60c4738cf 79,82
+src/packages/account/manage.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1,23
+backend/cloudbase-relay/scf_bootstrap
+  s_4e4d1fbeed8160::t_725786d237f652 1-3
+backend/cloudbase-relay/index.mjs
+  s_4e4d1fbeed8160::t_725786d237f652 1-45
+config/index.ts
+  s_4e4d1fbeed8160::t_8b56b53994d96f 32
+src/packages/schedule/assets/field-location.svg
+  s_4e4d1fbeed8160::t_a6b4642c22e397 1
+scripts/test-notifications-state.cjs
+  s_4e4d1fbeed8160::t_e132c6d5326849 31
+src/packages/collaboration/index.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 3-4,16,20
+src/packages/visitor/blacklist.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1,26
+src/packages/account/base-info.tsx
+  s_4e4d1fbeed8160::t_2a9d475cb84fea 3,6,14-17,22,25,38-46,48,51-53
+  s_4e4d1fbeed8160::t_acea233d467d05 36,50
+src/services/notifications.ts
+  s_4e4d1fbeed8160::t_e132c6d5326849 17,29,32,36
+backend/src/schedule.ts
+  s_4e4d1fbeed8160::t_7c4ccbf4f1a919 118-136
+  s_4e4d1fbeed8160::t_f79f4a4928b0f1 7,41,45
+  s_4e4d1fbeed8160::t_80ab7725f70703 47
+  s_4e4d1fbeed8160::t_a6b4642c22e397 93
+src/templates/Template1.tsx
+  s_4e4d1fbeed8160::t_f99d6fdd5f1ab5 4,21
+src/packages/works/list.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1,3,6,18,20,23
+src/packages/tools/accounts.tsx
+  s_4e4d1fbeed8160::t_c66ee4720e1e9f 15,140
+  s_4e4d1fbeed8160::t_8b56b53994d96f 1-14,16-139,141-397
+src/packages/works/detail.tsx
+  s_4e4d1fbeed8160::t_e59e865f5b6fb9 169
+  s_4e4d1fbeed8160::t_92e9acb1e79cd0 8,172
+  s_4e4d1fbeed8160::t_e132c6d5326849 3,114,117-119,123,137
+  s_4e4d1fbeed8160::t_f79f4a4928b0f1 166
+backend/test/schedule-public.test.mjs
+  s_4e4d1fbeed8160::t_caac202194341c 26-31
+  s_4e4d1fbeed8160::t_9f0b834510fa93 1-25,32-69
+src/packages/membership/invite.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1,4,25
+src/packages/tools/accounts.config.ts
+  s_4e4d1fbeed8160::t_8b56b53994d96f 1-4
+src/app.config.ts
+  s_4e4d1fbeed8160::t_92e9acb1e79cd0 41
+  s_4e4d1fbeed8160::t_8b56b53994d96f 40
+src/types/home.ts
+  s_4e4d1fbeed8160::t_92e9acb1e79cd0 104
+scripts/test-personal-center.cjs
+  s_4e4d1fbeed8160::t_43a40185ebbfee 47,56-58
+  s_4e4d1fbeed8160::t_86f8559fde6c85 1-46,48-55,59-61
+backend/src/types.ts
+  s_4e4d1fbeed8160::t_8b56b53994d96f 10
+  s_4e4d1fbeed8160::t_1e23cbdc733dea 2-3,6-8,20-21,24-27,33-35
+src/packages/services/search.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 3-4,14-15,18-19,24,30-33
+backend/cloudbase-relay/cloudbaserc.json
+  s_4e4d1fbeed8160::t_78190c9c899aff 2-4,6-31,33
+src/packages/schedule/DateSlotSheet.tsx
+  s_4e4d1fbeed8160::t_15878de0ee6f22 11,14,49
+src/packages/schedule/public.config.ts
+  s_4e4d1fbeed8160::t_f79f4a4928b0f1 1
+scripts/test-schedule-detail.cjs
+  s_4e4d1fbeed8160::t_5ace4c4da6a8f2 1-58
+src/packages/media/overview.tsx
+  s_4e4d1fbeed8160::t_6592639517fd25 6,34,39
+CHANGELOG.md
+  s_4e4d1fbeed8160::t_80ab7725f70703 50-54
+  s_4e4d1fbeed8160::t_81b1a9053cadb7 18-22
+  s_4e4d1fbeed8160::t_e8a79e3d617479 43-49
+  s_4e4d1fbeed8160::t_6d042a0b3f690d 63-69
+  s_4e4d1fbeed8160::t_9779a2e37cb928 1-7,9-10
+  s_4e4d1fbeed8160::t_6592639517fd25 30-35
+  s_4e4d1fbeed8160::t_66033b4781f474 94
+  s_4e4d1fbeed8160::t_95b9f02771f1e6 78
+  s_4e4d1fbeed8160::t_acea233d467d05 8
+  s_4e4d1fbeed8160::t_5ace4c4da6a8f2 36-42
+  s_4e4d1fbeed8160::t_040383ee48e34c 86-93,95
+  s_4e4d1fbeed8160::t_c66ee4720e1e9f 23-29
+  s_4e4d1fbeed8160::t_d5aac15fd99227 11-13,15-17
+  s_4e4d1fbeed8160::t_f1bae33b0ef4d8 55-57,60-62
+  s_4e4d1fbeed8160::t_f8aa5a4800d168 79-81,83-85
+  s_4e4d1fbeed8160::t_ece1a76f254043 14,58-59,82
+src/components/home/public-schedule.scss
+  s_4e4d1fbeed8160::t_f79f4a4928b0f1 1
+src/packages/schedule/api.ts
+  s_4e4d1fbeed8160::t_4acaf543ab09a4 10,18-19,21,24
+  s_4e4d1fbeed8160::t_e132c6d5326849 1-2,29
+  s_4e4d1fbeed8160::t_01bb7185bba786 20
+src/packages/schedule/public.tsx
+  s_4e4d1fbeed8160::t_f79f4a4928b0f1 1-56
+src/components/ScheduleCalendar.tsx
+  s_4e4d1fbeed8160::t_ee33426b4a9b1a 13,33,45
+  s_4e4d1fbeed8160::t_07f50664845e29 51
+  s_4e4d1fbeed8160::t_87638b05adebf0 26-29,40,44
+  s_4e4d1fbeed8160::t_1091a804b5ddde 24
+  s_4e4d1fbeed8160::t_4acaf543ab09a4 1-2,6-7,12,14,21-23,25,30-32,34
+src/packages/schedule/assets/field-phone.svg
+  s_4e4d1fbeed8160::t_a6b4642c22e397 1
+src/components/Workbench.tsx
+  s_4e4d1fbeed8160::t_8b56b53994d96f 127-131
+  s_4e4d1fbeed8160::t_a5af413db8d45b 3
+  s_4e4d1fbeed8160::t_2a9d475cb84fea 43,49,79,81-82,88-95
+  s_4e4d1fbeed8160::t_6592639517fd25 120
+  s_4e4d1fbeed8160::t_656862a2cddf1d 1,35,40-42,44-48,50-51
+src/packages/schedule/assets/field-user.svg
+  s_4e4d1fbeed8160::t_a6b4642c22e397 1
+src/packages/services/index.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1-2,4,9,19,21-22,29,35-36
+src/components/WorkbenchHeader.tsx
+  s_4e4d1fbeed8160::t_6592639517fd25 40
+src/domain/membership-period.ts
+  s_4e4d1fbeed8160::t_c66ee4720e1e9f 1-21
+src/components/home/index.tsx
+  s_4e4d1fbeed8160::t_92e9acb1e79cd0 19,29,492
+src/packages/visitor/settings.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1,26
+scripts/test-account-auth.cjs
+  s_4e4d1fbeed8160::t_8b56b53994d96f 240
+  s_4e4d1fbeed8160::t_2a9d475cb84fea 157
+  s_4e4d1fbeed8160::t_acea233d467d05 158,161,164
+  s_4e4d1fbeed8160::t_e132c6d5326849 7,21,32-33,43,112-113,173,188,190-238
+  s_4e4d1fbeed8160::t_0b6d9104afa9f2 109-111
+  s_4e4d1fbeed8160::t_f193c0c21f6dc1 104-108
+src/packages/tools/desktop.config.ts
+  s_4e4d1fbeed8160::t_8b56b53994d96f 1-4
+backend/src/server.ts
+  s_4e4d1fbeed8160::t_8b56b53994d96f 83
+  s_4e4d1fbeed8160::t_b580fc7f6cd1a7 5-6,16,56,59,67,78-82,84
+backend/test/schedule-reservation.test.mjs
+  s_4e4d1fbeed8160::t_21a3cdd802aa75 1-12,14-20
+  s_4e4d1fbeed8160::t_8dd4eea43fd09b 13
+src/packages/media/overview.config.ts
+  s_4e4d1fbeed8160::t_6592639517fd25 1
+backend/test/api.test.mjs
+  s_4e4d1fbeed8160::t_9779a2e37cb928 1-2,8,12-13,25,29,52,55-56,63,68-71,73,76,81,92-93,99,102-103,108-109,113-114,116,122,135-137,159,163-164,176,182,184-185,188,191,193,199,220,222,233,239,248,260,262-263,266,273,276,282,284,303,318,329,349,360,398,448-449,458,473,475,477,483,485,488-490,492,500,523,542,549,564,566,570,575,578,601,646,660,699,730,782,793,816,855,888,909,930,951,959,970,981,983,995,1006,1012-1013,1031,1035,1066,1094,1096,1109,1137,1153,1156,1179,1195,1199,1210,1220,1223,1230,1248,1261,1282,1296,1317,1319,1333,1352,1360,1365,1367,1387,1400,1414,1416,1433,1435,1441,1447,1449,1455,1460,1462,1471,1473,1478,1484,1493,1498,1514,1523,1538,1540,1546,1557,1564,1573,1579,1581,1588,1600,1603,1608,1620,1623,1633-1634,1692,1761,1799,1812,1880,1931,1952,1977,2004,2039,2103,2121,2158,2202,2220,2279,2285,2316,2324,2334,2345,2353,2363,2372,2379-2393,2403,2409,2418,2426,2431,2434,2440,2449,2457-2458,2467,2469,2473,2476,2478,2485-2486,2488,2497,2501,2503,2505,2510-2512,2515,2520,2531,2533,2535,2539-2540,2542,2547,2551,2555,2558,2562-2563,2566,2572,2575,2579-2582,2584,2588,2596,2600,2607,2609,2611,2614-2615,2621,2633,2641,2645,2649,2657-2674,2679,2699,2708,2711,2720,2734,2755,2780,2796-2892
+  s_4e4d1fbeed8160::t_e3840f7503c522 35
+src/packages/schedule/edit.tsx
+  s_4e4d1fbeed8160::t_a7dd63c12086bc 131
+  s_4e4d1fbeed8160::t_a01270a7d88c1e 162
+  s_4e4d1fbeed8160::t_a7c39ad816bcf8 5,20,42-43,46
+  s_4e4d1fbeed8160::t_9bf35abb02a0ba 2,7-8,16-17,23,25,30-31,35-37,58-60,63-66,70
+  s_4e4d1fbeed8160::t_a6b4642c22e397 26,84,102,132-133,138,144-145,148-149
+  s_4e4d1fbeed8160::t_f444d0eadbaff7 103-114,116-121,123,127-130,134-137,139,141-143,146-147,150-157,159,161,163-165,169-172,174-175
+  s_4e4d1fbeed8160::t_eafb709b073589 160,166-167
+src/components/home/actions.ts
+  s_4e4d1fbeed8160::t_92e9acb1e79cd0 49-52
+src/components/WorkbenchDrawer.tsx
+  s_4e4d1fbeed8160::t_6592639517fd25 8
+scripts/test-visitor-settings.cjs
+  s_4e4d1fbeed8160::t_e132c6d5326849 50
+src/packages/membership/storage.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1,4,8,23
+  s_4e4d1fbeed8160::t_328617cbf956e9 73,75
+  s_4e4d1fbeed8160::t_de06e785f750fb 27-28,34-43,76-77
+scripts/test-workbench-sharing.cjs
+  s_4e4d1fbeed8160::t_8b56b53994d96f 113-115,121,130-137,153,165-185
+  s_4e4d1fbeed8160::t_6cbfe8bbda1b36 21,24-31,45,47-48,54-55,98-112,116-120,122-129,138-152,154-164
+  s_4e4d1fbeed8160::t_a5af413db8d45b 39,49,83-97
+src/packages/tools/tools.scss
+  s_4e4d1fbeed8160::t_8b56b53994d96f 1-59
+src/services/home.ts
+  s_4e4d1fbeed8160::t_92e9acb1e79cd0 24-27,53
+  s_4e4d1fbeed8160::t_e132c6d5326849 6,21,54,57-59,65
+README.md
+  s_4e4d1fbeed8160::t_0aaa463eb51c0a 7,11,13,15,26,28,30,38
+src/packages/tools/accounts.scss
+  s_4e4d1fbeed8160::t_8b56b53994d96f 1-116
+backend/deploy/nginx-cloudbase.conf
+  s_4e4d1fbeed8160::t_5bf33676d67fa1 28
+  s_4e4d1fbeed8160::t_725786d237f652 1-3,14-27,29-44
+  s_4e4d1fbeed8160::t_13e0ecb20669e8 4-13
+  s_4e4d1fbeed8160::t_e4133f7492db10 45-56
+scripts/test-service-detail.cjs
+  s_4e4d1fbeed8160::t_e132c6d5326849 46
+scripts/test-page-refresh.cjs
+  s_4e4d1fbeed8160::t_e132c6d5326849 1-105
+  s_4e4d1fbeed8160::t_8b56b53994d96f 106-175
+src/pages/visitors/index.tsx
+  s_4e4d1fbeed8160::t_e132c6d5326849 1,5,46
+scripts/test-membership-period.cjs
+  s_4e4d1fbeed8160::t_a1ecee172915be 1-48
+src/services/auth.ts
+  s_4e4d1fbeed8160::t_2a9d475cb84fea 17
+.gitignore
+  s_4e4d1fbeed8160::t_631f7effb42a78 38-41
+backend/.dev.vars.example
+  s_4e4d1fbeed8160::t_fa514e4d1c5899 2,12-14,17,19-22
+backend/.dockerignore
+  s_4e4d1fbeed8160::t_b8e972b22be5a5 7-18
+backend/Dockerfile
+  s_4e4d1fbeed8160::t_1fe96d6b8f5902 6-8,11
+backend/README.md
+  s_4e4d1fbeed8160::t_74f0745323f0e0 1,3,5,8-12,15,17,19,21,23,26-28,31,33,35-39,41,43,45
+backend/assets/guide/20261110/provenance.json
+  s_4e4d1fbeed8160::t_f428353a9c6a8f 1-149
+backend/deploy/.env.server.example
+  s_4e4d1fbeed8160::t_ca870d9668c5e5 1-4,7-15,24-28
+backend/deploy/README.md
+  s_4e4d1fbeed8160::t_6b26cca9f79304 1-40,51,274-281
+backend/deploy/compose.ip.yaml
+  s_4e4d1fbeed8160::t_788ac337efd988 6-7
+backend/deploy/compose.public.yaml
+  s_4e4d1fbeed8160::t_aaa0ec9c32c1c8 8
+backend/deploy/compose.yaml
+  s_4e4d1fbeed8160::t_e573c4800bedd1 3,6-13,32,35-47,52,60-67
+backend/deploy/data-platform/README.md
+  s_4e4d1fbeed8160::t_5650966bc63df4 1-97
+backend/deploy/data-platform/archive-wal.sh
+  s_4e4d1fbeed8160::t_82d8ea4d4a0087 1-15
+backend/deploy/data-platform/base-backup.sh
+  s_4e4d1fbeed8160::t_df8c2e832a2a33 1-16
+backend/deploy/data-platform/compose.qa.yaml
+  s_4e4d1fbeed8160::t_319dbfc3964c0b 1-13
+backend/deploy/data-platform/compose.remote-primary.yaml
+  s_4e4d1fbeed8160::t_72a4bfb02d7352 1-6
+backend/deploy/data-platform/compose.remote-replica.yaml
+  s_4e4d1fbeed8160::t_49a4d7f9a2386e 1-11
+backend/deploy/data-platform/compose.yaml
+  s_4e4d1fbeed8160::t_73a9c7d752877f 1-137
+backend/deploy/data-platform/health.py
+  s_4e4d1fbeed8160::t_a7331f25753575 1-35
+backend/deploy/data-platform/init-primary.sh
+  s_4e4d1fbeed8160::t_97c9516eff4c75 1-18
+backend/deploy/data-platform/install-services.sh
+  s_4e4d1fbeed8160::t_d3b23047957511 1-9
+backend/deploy/data-platform/onefolio-data-base.service
+  s_4e4d1fbeed8160::t_8e437be062b839 1-9
+backend/deploy/data-platform/onefolio-data-base.timer
+  s_4e4d1fbeed8160::t_b0af9ae5767f23 1-7
+backend/deploy/data-platform/onefolio-data-health.service
+  s_4e4d1fbeed8160::t_f3a00a11d11d69 1-9
+backend/deploy/data-platform/onefolio-data-health.timer
+  s_4e4d1fbeed8160::t_dde4b992cb50ce 1-8
+backend/deploy/data-platform/onefolio-data-wal.service
+  s_4e4d1fbeed8160::t_effe5654a3077f 1-9
+backend/deploy/data-platform/onefolio-data-wal.timer
+  s_4e4d1fbeed8160::t_72e734d67a55fd 1-8
+backend/deploy/data-platform/prepare-host.py
+  s_4e4d1fbeed8160::t_e8d5ffc8935a03 1-47
+backend/deploy/data-platform/redis-entrypoint.sh
+  s_4e4d1fbeed8160::t_c975d147b9e426 1-16
+backend/deploy/data-platform/replica-entrypoint.sh
+  s_4e4d1fbeed8160::t_7f709216e7e184 1-31
+backend/deploy/data-platform/restore-drill.py
+  s_4e4d1fbeed8160::t_7aa4510bb4f82f 1-137
+backend/deploy/data-platform/run-backups.py
+  s_4e4d1fbeed8160::t_51b7271698cb36 1-67
+backend/deploy/feedback-lifecycle.json
+  s_4e4d1fbeed8160::t_863133c4a32818 6-21
+backend/deploy/nginx-ip-tls.conf
+  s_4e4d1fbeed8160::t_a74c6f327bc948 1-135
+backend/deploy/nginx-public.conf
+  s_4e4d1fbeed8160::t_a6e50a27c0c4f4 28-30,44-54
+backend/deploy/nginx.conf
+  s_4e4d1fbeed8160::t_74390670a3bb3f 26
+backend/deploy/rollout.sh
+  s_4e4d1fbeed8160::t_71dac19761f16f 11,62,98,102-107,112,120-121,137-141,147,160,164
+backend/migrations-postgres/0001_domain.sql
+  s_4e4d1fbeed8160::t_dad03711e79d09 1-5,9-56,58,60,62-80,82-107,109-117,119-224,226-233,235-251,259,265-267,269-415
+backend/migrations-postgres/0002_integrity.sql
+  s_4e4d1fbeed8160::t_7d1c1c62b5eaf6 1-3,5-74
+backend/migrations-postgres/0003_rewards.sql
+  s_4e4d1fbeed8160::t_d723b662c13a67 1-17,19
+backend/migrations-postgres/0004_customer_retention.sql
+  s_4e4d1fbeed8160::t_bf8dd878cd1377 1-3
+backend/migrations-postgres/0005_membership_events.sql
+  s_4e4d1fbeed8160::t_e0053caad5edd0 1-17
+backend/migrations-postgres/0006_feedback_binding.sql
+  s_4e4d1fbeed8160::t_b52bee5ae540c5 1-21
+backend/migrations-postgres/0007_account_administration.sql
+  s_4e4d1fbeed8160::t_b71e884b2bf3d8 1-16
+backend/migrations-postgres/0008_abandoned_uploads.sql
+  s_4e4d1fbeed8160::t_2ad54be914fe6c 1-4
+backend/migrations-postgres/0009_virtual_payments.sql
+  s_4e4d1fbeed8160::t_f58450fa9d058b 1,3,5-22,25-50
+backend/package-lock.json
+  s_4e4d1fbeed8160::t_13808bfe648612 3,9,12-14,18,20,592-601,604-607,610-615,617,619-621,623-629,632-636,638,640-641,644-648,650,652-653,656-665,668-671,673-675,678-681,683-687,690-694,696-706,708-709,712-726,729-741,1020-1058,1061-1082,1084-1099,1101-1109,1146-1184,1213-1228,1389-1392,1395
+backend/package.json
+  s_4e4d1fbeed8160::t_56a4137fb8b9ce 3,7,9-13,16-17,21,23,27-29
+backend/scripts/backup-cos.mjs
+  s_4e4d1fbeed8160::t_177659ff5124ab 1-106
+backend/scripts/build-node.mjs
+  s_4e4d1fbeed8160::t_bc14f60f60d9f1 1-3,5-43
+backend/scripts/configure-wechat-reminders.py
+  s_4e4d1fbeed8160::t_771273e0606d7a 1-66
+backend/scripts/deploy-server.mjs
+  s_4e4d1fbeed8160::t_3946db93be8e96 67
+backend/scripts/extract-legacy.py
+  s_4e4d1fbeed8160::t_d56c2ac65176d4 1-49
+backend/scripts/feedback.mjs
+  s_4e4d1fbeed8160::t_995e18cd822d37 1-24
+backend/scripts/import-legacy-postgres.mjs
+  s_4e4d1fbeed8160::t_4321626ab424d7 1-539
+backend/scripts/import-transient.mjs
+  s_4e4d1fbeed8160::t_c47844405ebe3b 1-166
+backend/scripts/local-context.mjs
+  s_4e4d1fbeed8160::t_07d1f8b9331dc8 1-24
+backend/scripts/local.mjs
+  s_4e4d1fbeed8160::t_df33a12b7fc338 1,6,35-36,41,56,58,62,64-67,71,90,93,113,219,224
+backend/scripts/migrate-postgres.mjs
+  s_4e4d1fbeed8160::t_18ffaff6461ff8 1-39
+backend/scripts/provision.mjs
+  s_4e4d1fbeed8160::t_84f8780922d673 2-8,10-26,28-33,35
+backend/scripts/seed-account-qa.mjs
+  s_4e4d1fbeed8160::t_32dacf0b89059d 4,19,21,23-24,26,34
+backend/scripts/seed-collaboration-qa.mjs
+  s_4e4d1fbeed8160::t_ffd6d586708728 4,12,14,19,27
+backend/scripts/seed-examples.mjs
+  s_4e4d1fbeed8160::t_537b99a5829779 3,15,17,24,36,42
+backend/scripts/seed-home-video-qa.mjs
+  s_4e4d1fbeed8160::t_19aaf0daa5f329 4,10,12,14,20
+backend/scripts/seed-navigation-qa.mjs
+  s_4e4d1fbeed8160::t_9d9208135be4f2 4,10,12,35,37,43
+backend/scripts/seed-profile-qa.mjs
+  s_4e4d1fbeed8160::t_170d4d84529557 5,12,14,16,18,23
+backend/scripts/seed-service-detail-qa.mjs
+  s_4e4d1fbeed8160::t_904f2d246d7ef7 4,16,18,20,25
+backend/scripts/seed-services-qa.mjs
+  s_4e4d1fbeed8160::t_09937cc828b6c7 4,9,11,20,22,28
+backend/scripts/seed-visitor-qa.mjs
+  s_4e4d1fbeed8160::t_36e220f37380ee 4,9,11,17,26
+backend/scripts/seed-watermark-qa.mjs
+  s_4e4d1fbeed8160::t_539b7ad77b59a5 4,10,12-13,19
+backend/scripts/seed-work-detail-qa.mjs
+  s_4e4d1fbeed8160::t_4e8495cf8bd306 4,34,36,40,48
+backend/scripts/seed-work-list-qa.mjs
+  s_4e4d1fbeed8160::t_c163f557a69896 4,16,18,23,30
+backend/scripts/smoke.mjs
+  s_4e4d1fbeed8160::t_f9650cea06dc44 144
+backend/scripts/storage-expansion.mjs
+  s_4e4d1fbeed8160::t_cf15e149a23890 1-57
+backend/scripts/sync-public-examples.mjs
+  s_4e4d1fbeed8160::t_88c6a2a8f4d3e1 1-80
+backend/src/account-security.ts
+  s_4e4d1fbeed8160::t_e1da6770cbb605 1-4,13-17,19-24,26-33,37,39-43,46-62,64-79,81-96,107-120,122-154,157-247
+backend/src/admin-accounts.ts
+  s_4e4d1fbeed8160::t_0076d7550da7d0 1-268
+backend/src/auth-store.ts
+  s_4e4d1fbeed8160::t_8adc5038fbe774 1-444
+backend/src/collaboration.ts
+  s_4e4d1fbeed8160::t_337f9e215508ab 6
+backend/src/cos.ts
+  s_4e4d1fbeed8160::t_c789f4510c5f7a 72-73,84-86,93-104,108,124-137,165,168-171
+backend/src/database.ts
+  s_4e4d1fbeed8160::t_1e4ce866b33a1a 2-6,10-11,17
+backend/src/desktop-contract.ts
+  s_4e4d1fbeed8160::t_68947c919dcafb 86-89,386
+backend/src/desktop-downloads.ts
+  s_4e4d1fbeed8160::t_4f155b78f24f8b 1-46
+backend/src/desktop-entities.ts
+  s_4e4d1fbeed8160::t_93da72fb2ada77 1-140
+backend/src/desktop-store.ts
+  s_4e4d1fbeed8160::t_674e0397c286b8 1-12,34-37,50,60-64,209,215-216,256-272,274-367,465,507-511,522,545,559-676,678
+backend/src/desktop-wechat.ts
+  s_4e4d1fbeed8160::t_bcfe2a2bb77660 1-3,5-14,17-21,23-25,27-31,33
+backend/src/desktop.ts
+  s_4e4d1fbeed8160::t_66aef7d007bb17 1-5,53,194,201-202,244,286,377-388,396-403,415,417,419,426,430,529,542-551,601-614,884-908
+backend/src/domain-codec.ts
+  s_4e4d1fbeed8160::t_aeaa9729462741 1-325
+backend/src/examples.ts
+  s_4e4d1fbeed8160::t_40c4f845210480 13,15
+backend/src/feedback-images.ts
+  s_4e4d1fbeed8160::t_76a29f55c035f8 1-15,17-33,35-39,41-61,63-71,74-178,180-192,195-263
+backend/src/feedback.ts
+  s_4e4d1fbeed8160::t_b101110ee51085 1-16,19-22,24-27,36-42,46-61,64-75,77-97,99-111,113,115-118,121-125,128-140,142-145,147-154,156-164,166-170,172-291
+backend/src/guide.ts
+  s_4e4d1fbeed8160::t_48dac99e032c8a 1-2,6-8,10-11,13-14
+backend/src/home-code.ts
+  s_4e4d1fbeed8160::t_3456b9305de9f7 7,15,30-36,43,45,72,76-80,85,95-98
+backend/src/media-lifecycle.ts
+  s_4e4d1fbeed8160::t_b32d1e42931cba 1-12,15-18,26-28,30-38,45-47,50-108,111-139,144-150,152-156,158-168,172-180,182-186,189-238
+backend/src/node-media.ts
+  s_4e4d1fbeed8160::t_0c75b646ae4f83 1,6-8,11,17-19,21,23-24,28-32,34-36
+backend/src/notifications.ts
+  s_4e4d1fbeed8160::t_7d580ae60f493e 9,18-28,33-34,47-48,53,64-65
+backend/src/observation.ts
+  s_4e4d1fbeed8160::t_92e40f2ac6baf8 14,49
+backend/src/password-auth.ts
+  s_4e4d1fbeed8160::t_558cb190bd7f61 1-5,7-27,29-36,38-68
+backend/src/payment-entitlements.ts
+  s_4e4d1fbeed8160::t_d9b7baa0a7e08a 1-77
+backend/src/portfolio-store.ts
+  s_4e4d1fbeed8160::t_2c05f5a3d22f65 1-496
+backend/src/postgres-parameters.ts
+  s_4e4d1fbeed8160::t_134a98e34b2323 1-67
+backend/src/postgres.ts
+  s_4e4d1fbeed8160::t_bea5fa57b2a012 1-54,58-59,64-140,142,144-167,169-193,195-209,211-324,326-330
+backend/src/redis-store.ts
+  s_4e4d1fbeed8160::t_bc61b4a2c9c02e 1-261
+backend/src/referrals.ts
+  s_4e4d1fbeed8160::t_4c1e21740b4f7e 1-2,14-20,22,24-27,31-42,50-53,56,59-62,74-76,78
+backend/src/reminder-events.ts
+  s_4e4d1fbeed8160::t_fb45b5f72d8b4b 1-133
+backend/src/reminder-sources.ts
+  s_4e4d1fbeed8160::t_e27e592d528455 1-109
+backend/src/runtime.ts
+  s_4e4d1fbeed8160::t_8048b668f67c6c 1-126
+backend/src/selection.ts
+  s_4e4d1fbeed8160::t_ae0ce1c6dbf769 1-736
+backend/src/virtual-payment-provider.ts
+  s_4e4d1fbeed8160::t_2790b3d9544d86 1-66
+backend/src/virtual-payments.ts
+  s_4e4d1fbeed8160::t_6bcdf8afd3b181 1-148
+backend/src/visitor-settings.ts
+  s_4e4d1fbeed8160::t_27023dfe5976ae 24-25,37
+backend/src/visitors.ts
+  s_4e4d1fbeed8160::t_0564d6aa971b89 1,11,16-19,29-32,34,36,40
+backend/src/wechat-auth.ts
+  s_4e4d1fbeed8160::t_a524841d9b8222 1-13,16-38,41-45,47,49-54,56,58-62,64-74,76-88,90-99,101-196
+backend/src/wechat-reminder-templates.ts
+  s_4e4d1fbeed8160::t_c296dfee3e8863 1-109
+backend/src/wechat-reminders.ts
+  s_4e4d1fbeed8160::t_5e454c493860b2 1-502
+backend/src/work-display.ts
+  s_4e4d1fbeed8160::t_906459d9446c3c 1-2,5-9,12-13,16-17,21
+backend/src/work-password.ts
+  s_4e4d1fbeed8160::t_c8319bd372925b 1,11,31-40,42-64
+backend/src/worker.ts
+  s_4e4d1fbeed8160::t_410cb0b4287b49 1-56
+backend/test/abandoned-uploads.test.mjs
+  s_4e4d1fbeed8160::t_c189cf43a0c69e 1-126
+backend/test/admin-accounts.test.mjs
+  s_4e4d1fbeed8160::t_2c590d7b250a91 1-242
+backend/test/admin-search-contract.test.mjs
+  s_4e4d1fbeed8160::t_c5faffc878d841 1-46
+backend/test/auth-store.test.mjs
+  s_4e4d1fbeed8160::t_870fcf26652ac1 1-67
+backend/test/deploy-server.test.mjs
+  s_4e4d1fbeed8160::t_edbd54a0060f92 19-21,23,43,51-52,98,111-112,114
+backend/test/desktop-fixture.mjs
+  s_4e4d1fbeed8160::t_52d1d2f0029e3e 1,6-7,122-123,125-127,133,148,150,154,157-159,233-237,246-249,256-257
+backend/test/desktop-home.test.mjs
+  s_4e4d1fbeed8160::t_2585787d2cb554 1-55
+backend/test/desktop-wechat.test.mjs
+  s_4e4d1fbeed8160::t_ff0a3d7c1825c9 5-6,18,27-29,67,79,88,122-123,131,153,166,171,174-175,205
+backend/test/desktop-work-code.test.mjs
+  s_4e4d1fbeed8160::t_10661023ebdd9b 1-68
+backend/test/feedback-images.test.mjs
+  s_4e4d1fbeed8160::t_946cb394f77842 3-7,11-17,19-22,24-33,36,38-47,49,51,53-64,67-100
+backend/test/feedback.test.mjs
+  s_4e4d1fbeed8160::t_fcea6241ff3ecd 5-6,11-13,15-17,22,27,42-44
+backend/test/migration.test.mjs
+  s_4e4d1fbeed8160::t_b42f9ca0258983 1-100
+backend/test/native-api.test.mjs
+  s_4e4d1fbeed8160::t_d568af53f226c2 1-63
+backend/test/native-context.mjs
+  s_4e4d1fbeed8160::t_e48470abe0e987 1-250
+backend/test/native-model.mjs
+  s_4e4d1fbeed8160::t_b8d6e42d38cb41 1-176
+backend/test/observability.test.mjs
+  s_4e4d1fbeed8160::t_cab69f41183784 6,43-52,54-58
+backend/test/pagination-api.test.mjs
+  s_4e4d1fbeed8160::t_7964e8570a6d07 1-100
+backend/test/portfolio-store.test.mjs
+  s_4e4d1fbeed8160::t_51f6901b288306 1-73
+backend/test/postgres.test.mjs
+  s_4e4d1fbeed8160::t_bb7778d2ca549d 1-95
+backend/test/redis-store.test.mjs
+  s_4e4d1fbeed8160::t_ffd5488f7ece4d 1-58
+backend/test/referrals.test.mjs
+  s_4e4d1fbeed8160::t_3ccec99a0526b4 5-6,13,15,17,19,45,54,65,68,72-74,96
+backend/test/runtime.test.mjs
+  s_4e4d1fbeed8160::t_32467c23a13016 5-7,11-20,22,25,27-28,31,54,76-78,83,166,176-214
+backend/test/schedule-agenda.test.mjs
+  s_4e4d1fbeed8160::t_cf8b1a473a631c 1-80
+backend/test/selection-gateway.test.mjs
+  s_4e4d1fbeed8160::t_898265288845c4 1-21
+backend/test/storage.test.mjs
+  s_4e4d1fbeed8160::t_e3bba5fc87b6ae 5-6,10-14,42-43,47,49-50,52-62
+backend/test/virtual-payments.test.mjs
+  s_4e4d1fbeed8160::t_846278e152b344 1-192
+backend/test/web-client.test.mjs
+  s_4e4d1fbeed8160::t_0073c923b77080 1-60
+backend/test/wechat-auth.test.mjs
+  s_4e4d1fbeed8160::t_63dc4fc0a23ede 5-6,10,13-15,22,29,34-36,54-55,58
+backend/test/wechat-reminders.test.mjs
+  s_4e4d1fbeed8160::t_0e68f51b2cf22f 1-329
+backend/tsconfig.json
+  s_4e4d1fbeed8160::t_e70263edb7b1cc 4
+package-lock.json
+  s_4e4d1fbeed8160::t_a299e4aae527e5 3,9
+src/domain/payment-products.ts
+  s_4e4d1fbeed8160::t_e7fa79d3e93cb9 1-23
+src/services/storage.ts
+  s_4e4d1fbeed8160::t_9efb8258d17de0 16-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4c8059b69163049cb6f66c052825bc0298ce5e71",
+  "prompts": {},
+  "logical_commit_id": "4c8059b69163049cb6f66c052825bc0298ce5e71",
+  "sessions": {
+    "s_4e4d1fbeed8160": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c964-70e9-7681-8174-16d3f2b90f46",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null,
+      "total_additions": 3043,
+      "total_deletions": 839
+    }
+  }
+}
