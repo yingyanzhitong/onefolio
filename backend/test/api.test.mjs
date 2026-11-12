@@ -2463,10 +2463,19 @@ test("通用设置批量更新当前作品并用于新作品，非布尔字段�
  for(const data of [{},{imageSavingAllowed:1},{layout:1}])assert.equal((await s.request('/v1/me/work-settings',{method:'PATCH',data})).status,400);
 });
 
-test("作品图片用途遵循30MB上限，会员图片数量对应20/150/300且分批读取大媒体集合", async t => {
+test("作品图片允许100MB并可保存为作品与封面，超出1字节拒绝，会员图片数量对应20/150/300", async t => {
  const s=await setup({quota:2**30,plan:'advanced'});t.after(()=>s.mf.dispose());assert.equal((await(await s.request('/v1/me')).json()).capabilities.workImageMaxCount,300);
- assert.equal((await s.request('/v1/me/uploads',{method:'POST',data:{...upload('work-large',25*1024*1024),purpose:'work-image'}})).status,201);
- assert.equal((await s.request('/v1/me/uploads',{method:'POST',data:{...upload('work-too-large',30720001),purpose:'work-image'}})).status,413);
+ const limit=100*1024*1024;
+ assert.equal((await(await s.request('/v1/me')).json()).capabilities.workImageMaxBytes,limit);
+ const response=await s.request('/v1/me/uploads',{method:'POST',data:{...upload('work-large',limit),purpose:'work-image'}});
+ assert.equal(response.status,201);const large=await response.json();
+ s.objects.set('/'+large.upload.formData.key,{size:limit,mime:'image/png',id:large.id});
+ assert.equal((await s.request(`/v1/me/uploads/${large.id}/complete`,{method:'POST'})).status,200);
+ const largeWorkResponse=await s.request('/v1/me/works',{method:'POST',data:{name:'100MB原图作品',mediaIds:[large.id],coverMediaId:large.id}});
+ assert.equal(largeWorkResponse.status,201);const work=(await largeWorkResponse.json()).work;
+ assert.equal((await s.request(`/v1/me/works/${work.id}`,{method:'PATCH',data:{media:[{mediaId:large.id}],cover:{mediaId:large.id},cutCover:{mediaId:large.id}}})).status,200);
+ assert.equal((await s.request('/v1/me/uploads',{method:'POST',data:{...upload('work-too-large',limit+1),purpose:'work-image'}})).status,413);
+ assert.equal((await s.request('/v1/me/uploads',{method:'POST',data:upload('profile-too-large',limit)})).status,413);
  let value=home('a');value.memberStatus=0;await s.db.prepare("UPDATE tenants SET home_json=? WHERE id='a'").bind(JSON.stringify(value)).run();assert.equal((await(await s.request('/v1/me')).json()).capabilities.workImageMaxCount,20);
  value.memberStatus=2;await s.db.prepare("UPDATE tenants SET plan='basic',home_json=? WHERE id='a'").bind(JSON.stringify(value)).run();assert.equal((await(await s.request('/v1/me')).json()).capabilities.workImageMaxCount,150);
  await s.db.prepare("UPDATE tenants SET plan='advanced' WHERE id='a'").run();const media=await coverUpload(s,'batch-work');const ids=Array.from({length:120},(_,index)=>'bulk-'+index);
