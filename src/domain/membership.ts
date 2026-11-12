@@ -1,9 +1,9 @@
 import type {HomePage} from "../types/home";
 
 const allMembershipPlans = [
-  {id: 1, plan: "basic", name: "初级版", audience: "适合兼职工作者", price: 249, space: 20, templates: 5, video: "仅外链", photos: "4万张", selection: "500张", delivery: "80张", devices: "2台", gradient: "linear-gradient(126deg, #F3F5F5 9%, #C9E5FF 84%)", color: "#27678C"},
-  {id: 2, plan: "advanced", name: "高级版", audience: "适合全职工作者", price: 399, space: 40, templates: 10, video: "200M", photos: "8万张", selection: "1200张", delivery: "150张", devices: "5台", gradient: "linear-gradient(128deg, #FEE4B6 9%, #FDCD79 51%, #F8D48C 80%)", color: "#56381E"},
-  {id: 3, plan: "professional", name: "专业版", audience: "适合品牌工作室", price: 599, space: 60, templates: 10, video: "500M", photos: "12万张", selection: "1500张", delivery: "200张", devices: "10台", gradient: "linear-gradient(115deg, #ED6670 34%, #EF767E 49%, #ED6670 69%)", color: "#FFFFFF"},
+  {id: 1, plan: "basic", name: "初级版", audience: "适合兼职工作者", price: 199, space: 20, templates: 5, video: "仅外链", photos: "4万张", selection: "500张", delivery: "80张", devices: "2台", gradient: "linear-gradient(126deg, #F3F5F5 9%, #C9E5FF 84%)", color: "#27678C"},
+  {id: 2, plan: "advanced", name: "高级版", audience: "适合全职工作者", price: 329, space: 40, templates: 10, video: "200M", photos: "8万张", selection: "1200张", delivery: "150张", devices: "5台", gradient: "linear-gradient(128deg, #FEE4B6 9%, #FDCD79 51%, #F8D48C 80%)", color: "#56381E"},
+  {id: 3, plan: "professional", name: "专业版", audience: "适合品牌工作室", price: 499, space: 60, templates: 10, video: "500M", photos: "12万张", selection: "1500张", delivery: "200张", devices: "10台", gradient: "linear-gradient(115deg, #ED6670 34%, #EF767E 49%, #ED6670 69%)", color: "#FFFFFF"},
   {id: 4, plan: "team", name: "团队版", audience: "适合团队影楼", price: 999, space: 100, templates: 10, video: "800M", photos: "20万张", selection: "不限", delivery: "300张", devices: "不限", gradient: "linear-gradient(115deg, #1C2027 34%, #2E2E2E 49%, #0A0A0A 69%)", color: "#FFFFFF"},
 ] as const;
 

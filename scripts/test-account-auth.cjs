@@ -4,6 +4,7 @@ function apiModule(env={}, platform='devtools', options={}) {
  let stored={token:'old-session',homeId:'fixture',expiresAt:Math.floor(Date.now()/1000)+3600};
  let invitation=options.invitation;
  let resolve, requestOptions, debugCalls=0;
+ const requests=[];
  const taro={
   getDeviceInfo:()=>({platform}),
   getAccountInfoSync:()=>({miniProgram:{envVersion:options.envVersion || 'develop'}}),
@@ -17,6 +18,7 @@ function apiModule(env={}, platform='devtools', options={}) {
   setStorageSync:(key,value)=>{if(key==='yingji.session')stored=value;},
   removeStorageSync:key=>{if(key==='yingji.session')stored=null;if(key==='yingji.invitation')invitation=undefined;},
   request:settings=>{
+   requests.push(settings);
    requestOptions=settings;
    return new Promise(callback=>{resolve=callback;});
   },
@@ -27,7 +29,8 @@ function apiModule(env={}, platform='devtools', options={}) {
  vm.runInNewContext(compile('src/services/api.ts'),{
   exports:result.exports,
   require:name=>name==='./invitation-context'?invitationModule.exports:name==='./diagnostics'?{setDiagnosticAccount(){},recordRequest(){}}:({__esModule:true,default:taro}),
-  process:{env:{TARO_APP_API_BASE_URL:'https://local.invalid',...env}},
+  process:{env:{NODE_ENV:'development',TARO_APP_API_BASE_URL:'https://local.invalid',...env}},
+  Date:options.now ? class extends Date {static now(){return options.now();}} : Date,
  });
  return {
   api:result.exports,
@@ -37,6 +40,7 @@ function apiModule(env={}, platform='devtools', options={}) {
   respond:value=>resolve(value),
   pendingResponse:()=>resolve,
   request:()=>requestOptions,
+  requests,
   debugCalls:()=>debugCalls,
  };
 }
@@ -97,6 +101,16 @@ test('HTTPS接口和正式版直接请求，HTTP调试开启失败后允许重�
  await request;
  assert.equal(value.debugCalls(),2);
 });
+test('正式构建在开发版、体验版和正式版环境均不调用调试开关',async()=>{
+ for(const envVersion of ['develop','trial','release']) {
+  const value=apiModule({NODE_ENV:'production',TARO_APP_API_BASE_URL:'http://43.142.59.122'},'ios',{envVersion});
+  const request=value.api.api('/v1/me');
+  assert.equal(value.debugCalls(),0);
+  assert.equal(value.request().url,'http://43.142.59.122/v1/me');
+  value.respond({statusCode:200,data:{}});
+  await request;
+ }
+});
 test('本地调试包在模拟器使用本地接口，iOS和Android使用服务器接口',async()=>{
  for(const localUrl of ['http://127.0.0.1:8787','http://127.0.0.1:8788'])for(const platform of ['devtools','ios','android']){
   const value=apiModule({TARO_APP_API_BASE_URL:'http://43.142.59.122',TARO_APP_LOCAL_API_BASE_URL:localUrl},platform);
@@ -140,13 +154,14 @@ test('密码登录客户端只持久化会话，失败保留原会话',async()=>
  await value.exports.loginWithPassword('18800001104','synthetic-password');assert.equal(stored.token,'signed-in');assert(!('password' in stored));assert.equal(body.agreementAccepted,true);
  shouldFail=true;await assert.rejects(value.exports.loginWithPassword('18800001104','wrong'));assert.equal(stored.token,'signed-in');
 });
-test('有头像进入工作台，缺头像进入基本资料页',async()=>{
- let logo='',route;
+test('头像和昵称完整才进入工作台，缺资料进入填写页',async()=>{
+ let logo='',nickname='用户',route;
  const value={exports:{}};vm.runInNewContext(compile('src/services/auth.ts'),{exports:value.exports,require(name){
   if(name==='@tarojs/taro')return {__esModule:true,default:{reLaunch:async value=>{route=value.url;}}};
-  return {getAccount:async()=>({home:{logo}})};
+  return {getAccount:async()=>({home:{logo,name:nickname}})};
  }});
  await value.exports.enterAccount();assert.equal(route,'/packages/account/base-info');logo='avatar';await value.exports.enterAccount();assert.equal(route,'/pages/home/index');
+ nickname=' ';await value.exports.enterAccount();assert.equal(route,'/packages/account/base-info');
 });
 
 test('账号资料缓存随会话隔离，请求失败保留资料且退出登录清空',async()=>{
@@ -155,7 +170,7 @@ test('账号资料缓存随会话隔离，请求失败保留资料且退出登�
  const account={home:{id:'fixture',name:'缓存账号'},plan:'basic'};
  const first=value.api.getAccount();value.respond({statusCode:200,data:account});await first;
  assert.equal(value.api.cachedAccount(),account);
- const failure=value.api.getAccount();value.respond({statusCode:503,data:{error:{message:'暂时不可用'}}});await assert.rejects(failure);
+ const failure=value.api.getAccount(true);value.respond({statusCode:503,data:{error:{message:'暂时不可用'}}});await assert.rejects(failure);
  assert.equal(value.api.cachedAccount(),account);
  value.replace({token:'another-session',expiresAt:Date.now()/1000+60});
  assert.equal(value.api.cachedAccount(),null);
@@ -170,8 +185,57 @@ test('旧会话的迟到响应不能覆盖新账号缓存，401清除当前资�
  value.respond({statusCode:200,data:account});await fresh;
  respondOld({statusCode:200,data:{home:{id:'old'}}});await old;
  assert.equal(value.api.cachedAccount(),account);
- const denied=value.api.getAccount();value.respond({statusCode:401,data:{error:{message:'会话失效'}}});await assert.rejects(denied);
+ const denied=value.api.getAccount(true);value.respond({statusCode:401,data:{error:{message:'会话失效'}}});await assert.rejects(denied);
  assert.equal(value.api.session(),null);assert.equal(value.api.cachedAccount(),null);
+});
+
+test('账号读取合并并发请求，普通返回复用缓存，手动刷新强制请求',async()=>{
+ const value=apiModule(),account={home:{id:'fixture'},version:1};
+ const first=value.api.getAccount(),second=value.api.getAccount();
+ assert.equal(value.requests.length,1);
+ value.respond({statusCode:200,data:account});await Promise.all([first,second]);
+ assert.equal(await value.api.getAccount(),account);assert.equal(value.requests.length,1);
+ const forced=value.api.getAccount(true);assert.equal(value.requests.length,2);
+ value.respond({statusCode:200,data:{...account,version:2}});assert.equal((await forced).version,2);
+});
+
+test('业务保存使账号缓存失效，点赞、分享、预览和失败写入保留账号缓存',async()=>{
+ const value=apiModule(),account={home:{id:'fixture'},version:1};
+ const load=value.api.getAccount();value.respond({statusCode:200,data:account});await load;
+ for(const [path,method,statusCode] of [
+  ['/v1/me/likes/fixture/work/1','PATCH',200],
+  ['/v1/me/likes/fixture/share','POST',200],
+  ['/v1/me/watermark/preview','POST',200],
+  ['/v1/me/home','PATCH',503],
+ ]) {
+  const write=value.api.api(path,method,{});value.respond({statusCode,data:{}});
+  if(statusCode===200)await write;else await assert.rejects(write);
+  assert.equal(value.api.cachedAccount(),account,path);
+ }
+ const mutation=value.api.api('/v1/me/works/1','PATCH',{name:'修改'});
+ value.respond({statusCode:200,data:{}});await mutation;
+ assert.equal(value.api.cachedAccount(),null);
+ const next=value.api.getAccount();assert.equal(value.request().url,'https://local.invalid/v1/me');
+ value.respond({statusCode:200,data:{...account,version:2}});assert.equal((await next).version,2);
+});
+
+test('账号缓存到期后重新校验，期间读取不延长校验时间',async()=>{
+ let now=Date.now();const value=apiModule({},'devtools',{now:()=>now}),account={home:{id:'fixture'}};
+ const first=value.api.getAccount();value.respond({statusCode:200,data:account});await first;
+ now+=59999;assert.equal(await value.api.getAccount(),account);assert.equal(value.requests.length,1);
+ now++;assert.equal(value.api.cachedAccount(),null);
+ const next=value.api.getAccount();assert.equal(value.requests.length,2);
+ value.respond({statusCode:200,data:account});await next;
+});
+
+test('保存期间迟到的旧资料会重新读取，缓存最终对应保存后的数据',async()=>{
+ const value=apiModule(),old=value.api.getAccount(),respondOld=value.pendingResponse();
+ const write=value.api.api('/v1/me/home','PATCH',{name:'新资料'});
+ value.respond({statusCode:200,data:{}});await write;
+ respondOld({statusCode:200,data:{home:{id:'fixture',name:'旧资料'}}});
+ await new Promise(setImmediate);assert.equal(value.requests.length,3);
+ value.respond({statusCode:200,data:{home:{id:'fixture',name:'新资料'}}});
+ assert.equal((await old).home.name,'新资料');assert.equal(value.api.cachedAccount().home.name,'新资料');
 });
 
 test('公开主页请求携带当前访客会话，匿名访问保持可用，拒绝访问不清除有效会话', async () => {

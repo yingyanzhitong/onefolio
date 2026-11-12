@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import Taro, { useDidShow } from "@tarojs/taro";
+import Taro from "@tarojs/taro";
+import {useRefreshOnShow} from "./use-refresh-on-show";
 import { api, loginWithWechat, session } from "./api";
 import type { ServicePackage, Work } from "../types/home";
 
@@ -21,15 +22,17 @@ export async function changeLike(homeId: string, kind: LikeKind, id: string, lik
 export function useResourceLikes(homeId: string) {
   const [works, setWorks] = useState<string[]>([]);
   const generation = useRef(0), busy = useRef(new Set<string>());
+  const identity = useRef("");
   function refresh() {
     const current = ++generation.current, token = session()?.token;
-    setWorks([]);
-    if (token) void getLikeStates(homeId).then(value => {
+    const key = JSON.stringify([token, homeId]);
+    if (identity.current !== key) {identity.current = key; setWorks([]);}
+    if (token) return getLikeStates(homeId).then(value => {
       if (current === generation.current && token === session()?.token) setWorks(value.works);
     }).catch(error => {if (current === generation.current) void Taro.showToast({title: (error as Error).message, icon: "none"});});
   }
-  useDidShow(refresh);
-  useEffect(() => {refresh(); return () => {generation.current++;};}, [homeId]);
+  useRefreshOnShow(["likes"], refresh, true, homeId);
+  useEffect(() => () => {generation.current++;}, [homeId]);
   async function toggle(id: string) {
     if (busy.current.has(id)) return;
     busy.current.add(id);

@@ -1,9 +1,13 @@
 import type { HomePage } from "../../src/types/home";
-import type { Database } from "./database";
+import type { PostgresDatabase } from "./postgres";
+import type { RedisStore } from "./redis-store";
 import type { Observation } from "./observation";
 export interface Env {
-  DB: Database;
+  DB: PostgresDatabase;
+  STATE: RedisStore;
+  CACHE: RedisStore;
   DESKTOP_ORIGINS?: string;
+  WEB_APP_URL?: string;
   API_VERSION?: string;
   APP_ENV: string;
   LOCAL_UPLOAD_URL?: string;
@@ -13,13 +17,22 @@ export interface Env {
   CDN_BASE_URL: string;
   COS_SECRET_ID?: string;
   COS_SECRET_KEY?: string;
+  COS_FETCH?: typeof fetch;
+  WECHAT_FETCH?: typeof fetch;
   WECHAT_APP_ID?: string;
   WECHAT_APP_SECRET?: string;
+  WECHAT_VIRTUAL_OFFER_ID?: string;
+  WECHAT_VIRTUAL_APP_KEY?: string;
+  WECHAT_VIRTUAL_ENV?: string;
+  WECHAT_REMINDER_TEMPLATES?: string;
   WECHAT_CODE_ENV?: "release" | "trial" | "develop";
   MEDIA_RELEASE_TENANTS?: string;
   OBS?: Observation;
 }
 export interface Tenant {
+  role?: "user" | "admin";
+  status?: "active" | "closing" | "closed";
+  auth_version?: number;
   id: string;
   plan: "basic" | "advanced" | "professional" | "team";
   home_json: string;

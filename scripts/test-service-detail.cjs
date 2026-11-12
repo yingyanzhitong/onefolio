@@ -43,6 +43,7 @@ vm.runInNewContext(compile('src/packages/services/detail.tsx'),{exports:componen
   if(name==='../../domain/image-url')return urls.exports;
   if(name==='../../services/home')return {useHome:()=>({home:currentHome})};
   if(name==='../../services/api')return {session:()=>null};
+  if(name==='../../services/use-refresh-on-show')return {useRefreshOnShow(){}};
   if(name==='../../services/likes'||name.endsWith('.scss'))return {};
   throw new Error(name);
 }});

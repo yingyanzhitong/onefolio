@@ -4,5 +4,15 @@
 !package-lock.json
 !.tmp/
 !.tmp/node/
-!.tmp/node/server.mjs
-!.tmp/node/server.mjs.map
+!.tmp/node/*.mjs
+!.tmp/node/*.map
+!migrations-postgres/
+!migrations-postgres/*.sql
+!scripts/
+!scripts/migrate-postgres.mjs
+!scripts/import-legacy-postgres.mjs
+!scripts/import-transient.mjs
+!scripts/feedback.mjs
+!scripts/storage-expansion.mjs
+!scripts/sync-public-examples.mjs
+!scripts/provision.mjs

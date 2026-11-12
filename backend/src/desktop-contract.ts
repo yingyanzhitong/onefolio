@@ -83,7 +83,10 @@ export function createDesktopContract(repo: Repository) {
     const existing = repo
       .rows("userConfig")
       .find((row) => String(row.id) === String(input.id));
-    const key = input.configKey || existing?.configKey || fallbackKey;
+    const defaultKey = Object.values(CONFIG_KEYS).find(
+      ([key]) => input.id === `${key}:${input.collectionId ?? ""}`,
+    )?.[0];
+    const key = input.configKey || existing?.configKey || fallbackKey || defaultKey;
     if (!key) throw new Error("配置键缺失，请重新打开设置后重试。");
     const current = readConfig(
       key,
@@ -218,7 +221,6 @@ export function createDesktopContract(repo: Repository) {
         }
         case "imageText/getCurrentLogin":
           data = repo.rows("imageText")[0] ?? {
-            id: 1,
             title: "",
             content: "",
             imageUrl: "",
@@ -381,7 +383,7 @@ export function createDesktopContract(repo: Repository) {
             coverUrl: "",
             opusDetailsInfos: [],
             opusClassifyInfo: [],
-            isOpen: 1,
+            isOpen: 0,
             pageView: 0,
             isTop: 0,
             type: 0,

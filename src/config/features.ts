@@ -4,4 +4,5 @@ export const features = {
   customerService: false,
   dedicatedMiniProgram: false,
   onlineBooking: false,
+  desktopClient: false,
 };

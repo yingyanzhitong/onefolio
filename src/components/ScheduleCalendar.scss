@@ -1,8 +1,11 @@
 .schedule-page {
-  .schedule-panel {position:fixed;left:24rpx;right:24rpx;bottom:calc(100rpx + env(safe-area-inset-bottom) + 20rpx);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:16rpx;}
+  .schedule-panel {position:fixed;left:0;right:0;width:686rpx;margin:20rpx auto 0;bottom:calc(100rpx + env(safe-area-inset-bottom) + 20rpx);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:16rpx;}
   button {margin:0;padding:0;background:none;line-height:1.4;font-weight:400;border-radius:0;color:inherit;&::after {border:0;}}
   .schedule-heading {display:flex;align-items:center;justify-content:space-between;padding:16rpx 24rpx 4rpx;flex-shrink:0;}
   .schedule-title {font-size:36rpx;font-weight:600;color:#222;}
+  .agenda-heading-main {display:flex;align-items:center;gap:12rpx;min-width:0;}
+  .agenda-visibility {display:flex;align-items:center;gap:4rpx;min-height:44PX;white-space:nowrap;font-size:22rpx;color:#657082;}
+  .agenda-visibility switch {transform:scale(.6);transform-origin:center;margin:0 -8PX;}
   .agenda-heading-actions {display:flex;align-items:center;color:#3c72e2;}
   .agenda-icon {display:flex;align-items:center;justify-content:center;width:44PX;height:44PX;}
   .agenda-phone-icon,.agenda-plus-icon {width:18PX;height:18PX;}
@@ -25,11 +28,11 @@
   .agenda-time {font-size:23rpx;color:#5c6778;margin-top:5rpx;}
   .agenda-lunar {font-size:18rpx;color:#697485;white-space:nowrap;margin-top:5rpx;}
   .agenda-place {flex:1;min-width:0;}
-  .agenda-place-name {font-size:28rpx;color:#242b36;line-height:1.5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+  .agenda-place-name {font-size:34rpx;font-weight:600;color:#222;line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
   .agenda-meta {display:flex;gap:10rpx;align-items:center;flex-wrap:wrap;font-size:19rpx;color:#697485;margin-top:8rpx;}
   .agenda-status {padding:3rpx 9rpx;border-radius:5rpx;background:#edf3ff;color:#315fbd;&.is-reserved {background:#fff4de;color:#8c601b;}&.is-blocked {background:#eceef2;color:#5c6778;}}
-  .agenda-contact {flex:0 0 170rpx;min-width:0;text-align:right;}
-  .agenda-company {color:#394252;font-size:24rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .agenda-contact {flex:0 0 190rpx;min-width:0;text-align:right;}
+  .agenda-company {color:#222;font-size:30rpx;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .agenda-person {display:flex;justify-content:flex-end;align-items:center;font-size:24rpx;color:#596474;min-height:44PX;}
   .agenda-contact-name {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .agenda-phone {display:flex;align-items:center;justify-content:center;flex:0 0 40PX;width:40PX;height:44PX;color:#3c72e2;}

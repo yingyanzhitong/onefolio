@@ -11,6 +11,7 @@ export function observe(env: {OBS?: Observation}, level: LogLevel, event: string
 }
 export function routeName(path: string) {
   return path.split("?")[0]
+    .replace(/(\/public\/selections\/)[^/]+/, "$1:shareKey")
     .replace(/(\/public\/homes\/)[^/]+/, "$1:homeId")
     .replace(/(\/me\/likes\/)[^/]+/, "$1:homeId")
     .replace(/\b[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}\b/gi, ":id")
@@ -45,6 +46,6 @@ export function safeLog(value: unknown, secrets: string[] = [], depth = 0): unkn
   if (depth > 6) return "[DEPTH_LIMIT]";
   if (Array.isArray(value)) return value.slice(0, 100).map(item => safeLog(item, secrets, depth + 1));
   return Object.fromEntries(Object.entries(value).slice(0, 100).map(([key, content]) => [key,
-    /^(authorization|cookie|set-cookie|password|token|secretid|secretkey|access_token|refresh_token|policy|q-ak|q-signature)$/i.test(key)
+    /^(authorization|x-selection-access|cookie|set-cookie|password|token|secretid|secretkey|access_token|refresh_token|policy|q-ak|q-signature)$/i.test(key)
       ? "[REDACTED]" : safeLog(content, secrets, depth + 1)]));
 }

@@ -1,6 +1,7 @@
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {useEffect, useRef, useState} from "react";
 import {Button, Image, ScrollView, Text, View} from "@tarojs/components";
-import Taro, {useDidShow} from "@tarojs/taro";
+import Taro from "@tarojs/taro";
 import FeedbackSheet from "../../components/FeedbackSheet";
 import {useAccount} from "../../services/use-account";
 import {session} from "../../services/api";
@@ -37,7 +38,7 @@ export default function Notifications() {
     finally {if (request === sequence.current) {inFlight.current = false; setLoading(false);}}
   }
   useEffect(() => () => {mounted.current = false; sequence.current++;}, []);
-  useDidShow(() => {void load(true);});
+  useRefreshOnShow([], () => load(true));
   async function read(item?: NotificationItem) {
     if (readBusy.current || !page) return;
     readBusy.current = true; setReading(true);

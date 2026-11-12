@@ -1,3 +1,8 @@
+import {sha} from "./crypto";
+import {workCode} from "./home-code";
+import {loadWork} from "./portfolio-store";
+import {reminderStatements, reminderTime} from "./reminder-events";
+import {selectionShare, changeSelectionStatus} from "./selection";
 import { navigationMenus } from "../../src/domain/navigation";
 import {requireTemplateAccess} from "./template-access";
 import {
@@ -45,8 +50,7 @@ const unavailable = new Set([
   "pay/queryWxOrder",
   "pay/queryAliOrder",
   "member/upgradeCountV2",
-  "user/genShareQrCode",
-  "selectPhoto/generateQrCode",
+
   "user/enterUserManagePage",
 ]);
 
@@ -187,15 +191,15 @@ function syncHome(
         picTotal: images.length,
         videoUrl: video?.url,
         onlyHaveVideo: !!video,
-        published: Number(row.isOpen ?? 1) === 1,
+        published: Number(row.isOpen ?? 0) === 0,
         pinned: Number(row.isTop) === 1,
         date: row.showCreateTime || previous?.date || "",
         detail: {
           ...previous?.detail,
           layout: Number(row.picLayout || 0) as 0 | 1 | 2,
           showHeader: true,
-          imageSavingAllowed: Number(row.isAllowSave ?? 1) === 1,
-          showCreatedAt: Number(row.isShowCreateTime ?? 0) === 1,
+          imageSavingAllowed: Number(row.isAllowSave ?? 1) === 0,
+          showCreatedAt: Number(row.isShowCreateTime ?? 0) === 0,
           showViewCount: true,
           viewCount: previous?.detail?.viewCount || 0,
           shareHomeVisible: true,
@@ -237,7 +241,7 @@ function syncHome(
           row[key] == null ||
             (typeof row[key] === "number" &&
               Number.isFinite(row[key]) &&
-              row[key] >= 0),
+              row[key] >= 0 && row[key]<=Number.MAX_SAFE_INTEGER/100 && Math.abs(row[key]*100-Math.round(row[key]*100))<0.000001),
           "套餐金额无效",
         );
       return {
@@ -279,6 +283,7 @@ function syncHome(
       title: row.title || "品牌介绍",
       subtitle: row.subtitle || "",
       synopsis: row.content || "",
+      images: row.images || home.brandIntroduction?.images || [],
     };
   }
   if (table === "navigationMenu") {
@@ -369,6 +374,18 @@ export async function desktopRequest(
     "此操作需要POST请求",
   );
   pageInput(input);
+  if (path === "user/genShareQrCode") {
+    requireValue(Number(input.bizType) === 1, "暂不支持此类型的分享码");
+    const params = new URLSearchParams(String(input.id || ""));
+    requireValue([...params.keys()].every(key => ["i", "u"].includes(key)) && params.getAll("i").length === 1 && params.getAll("u").length === 1, "作品分享参数无效");
+    requireValue(params.get("u") === tenant.id, "只能生成当前账号的作品分享码");
+    const id = text(params.get("i"), "作品编号", 100);
+    const entry = await loadWork(env.DB, tenant.id, id);
+    if (!entry) throw new ApiError(404, "WORK_NOT_FOUND", "作品不存在或已删除");
+    requireValue(entry.work.published !== false, "请先公开作品再生成分享码");
+    const code = await workCode(env, tenant, id);
+    return {code: 200, data: `data:${code.contentType};base64,${code.imageBase64}`, path: code.path, msg: "作品分享码已生成"};
+  }
   if (unavailable.has(path))
     throw new ApiError(
       503,
@@ -376,6 +393,14 @@ export async function desktopRequest(
       "此功能尚未配置，暂不可用",
     );
   if (/^pay\//.test(path)) throw new ApiError(404, "NOT_FOUND", "接口不存在");
+  if (path === "selectPhoto/generateQrCode") {
+    const share = await selectionShare(env, tenant, text(String(input.id || ""), "项目编号", 100));
+    return {code: 200, data: share.imageUrl, shareUrl: share.shareUrl, path: share.path, msg: "分享码已生成"};
+  }
+  if (path === "selectPhoto/updateStatus") {
+    await changeSelectionStatus(env, tenant, String(input.id), {status: Number(input.status)});
+    return {code: 200, data: true, msg: "状态已更新"};
+  }
   const home = JSON.parse(tenant.home_json) as HomePage;
   const profile = {
     id: tenant.id,
@@ -387,19 +412,22 @@ export async function desktopRequest(
     logoUrl: home.logo,
     headPic: home.logo,
     phone: home.phone,
+    contactMobile: Array.isArray(home.phone) ? home.phone.join(",") : home.phone,
     wechat: home.wechat,
+    wechatNumber: home.wechat,
     intro: home.synopsis,
+    synopsis: home.synopsis,
     address: home.address,
     isOpen: tenant.published,
   };
   const reply = (data: unknown) => ({ code: 200, data, msg: "操作成功" });
   if (["user/getCurrentLogin", "homeBasic/getCurrentLogin"].includes(path)) {
     const extra = await env.DB.prepare(
-      "SELECT data FROM desktop_records WHERE tenant_id=? AND collection='$profile' AND row_id='1'",
+      "SELECT (business_settings->'$profile'->0)::text data FROM tenants WHERE id=?",
     )
       .bind(tenant.id)
       .first<{ data: string }>();
-    return reply({ ...(extra ? JSON.parse(extra.data) : {}), ...profile });
+    return reply({ ...(extra?.data ? JSON.parse(extra.data) : {}), ...profile });
   }
   if (path === "staff/getMenuInfos")
     return reply({
@@ -498,6 +526,7 @@ export async function desktopRequest(
       items: templateCatalog.map((item) => ({
         ...item,
         picUrl: item.imageUrl,
+        recomRatio: item.recommendedRatio,
       })),
       total: templateCatalog.length,
     });
@@ -510,12 +539,16 @@ export async function desktopRequest(
         Number(path.endsWith("getHomeConfigById") ? input.id : home.templateId),
     );
     requireValue(item, "模板不存在");
-    const templateInfo = { ...item, homeConfig: "{}" };
-    return reply(
-      path.endsWith("getHomeConfigById")
-        ? templateInfo
-        : { id: item.id, templateId: item.id, templateInfo },
-    );
+    if (path.endsWith("getHomeConfigById"))
+      return reply([
+        {id: 1, type: 1, uploadTotal: home.covers.length},
+        {id: 2, type: 2, uploadTotal: home.works.length},
+        {id: 3, type: 3, uploadTotal: home.services.length},
+        {id: 4, type: 4, uploadTotal: home.videoUrl ? 1 : 0},
+        {id: 5, type: 5, uploadTotal: Math.round([home.name, home.logo, home.phone, home.wechat, home.address, home.synopsis].filter(Boolean).length / 6 * 100)},
+      ]);
+    const templateInfo = { ...item, recomRatio: item.recommendedRatio, homeConfig: "{}" };
+    return reply({ id: item.id, templateId: item.id, templateInfo });
   }
   const canonicalConfigs: Record<string, [string, unknown]> = {
     "config/queryUserLayoutType": ["opus_layout", workDisplay(home).layoutType],
@@ -565,6 +598,20 @@ export async function desktopRequest(
     input.name === undefined
   )
     input = { ...input, name: input.homeName };
+  if (table === "homeBasic" && !reads.test(action))
+    input = {
+      ...input,
+      ...(input.synopsis !== undefined ? {intro: input.synopsis} : {}),
+      ...(input.contactMobile !== undefined ? {phone: input.contactMobile} : {}),
+      ...(input.wechatNumber !== undefined ? {wechat: input.wechatNumber} : {}),
+    };
+  if (table === "imageText" && !reads.test(action))
+    input = {
+      ...input,
+      ...(input.synopsis !== undefined ? {content: input.synopsis} : {}),
+      ...(input.coverImage !== undefined ? {imageUrl: input.coverCutImage || input.coverImage} : {}),
+      ...(Array.isArray(input.imageTextDetailsInfos) ? {images: input.imageTextDetailsInfos.map((item: Row) => item.url)} : {}),
+    };
   const loaded = await loadDesktop(env, tenant, table, {
     ...input,
     __action: action,
@@ -834,7 +881,31 @@ export async function desktopRequest(
         error instanceof Error ? error.message : "参数无效",
       );
     }
-    await commitDesktop(env, tenant, repo, stored, loaded.home);
+    const events = [];
+    if (table === "selectPhoto" && action === "remove") {
+      const previous = JSON.parse(baseline).tables.selectPhoto || [];
+      const removed = previous.filter((row: Row) => !repo.rows("selectPhoto").some(item => String(item.id) === String(row.id))).map((row: Row) => String(row.id));
+      events.push(
+        env.DB.prepare("DELETE FROM selection_links WHERE tenant_id=? AND project_id IN(SELECT jsonb_array_elements_text(?::jsonb))").bind(tenant.id, JSON.stringify(removed)),
+        env.DB.prepare("DELETE FROM selection_submissions WHERE tenant_id=? AND project_id IN(SELECT jsonb_array_elements_text(?::jsonb))").bind(tenant.id, JSON.stringify(removed)),
+      );
+    }
+    if (table === "onlineBooking") {
+      const previous = JSON.parse(baseline).tables.onlineBooking || [];
+      for (const row of repo.rows("onlineBooking")) {
+        const old = previous.find((item: Row) => String(item.id) === String(row.id));
+        if (JSON.stringify(old) === JSON.stringify(row)) continue;
+        events.push(...reminderStatements(env, tenant.id, "booking", `booking:${row.id}:${await sha(JSON.stringify(row))}`, {
+          title: old ? "预约信息更新" : "收到新预约", subject: row.servicePackageName || row.name || "摄影预约", actor: row.customerName || "客户",
+          detail: `${row.customerName || "客户"} ${row.startTime || ""}，请查看预约详情`, status: old ? "已更新" : "待处理", time: reminderTime(), page: "/pages/home/index?tab=schedule",
+        }));
+      }
+      const removed = previous.filter((row: Row) => !repo.rows("onlineBooking").some(item => String(item.id) === String(row.id)));
+      if (removed.length) events.push(...reminderStatements(env, tenant.id, "booking", `booking-removed:${tenant.version}`, {
+        title: "预约已取消", subject: "摄影预约", detail: `${removed.length}条预约已取消，请查看最新档期。`, status: "已取消", time: reminderTime(), page: "/pages/home/index?tab=schedule",
+      }));
+    }
+    await commitDesktop(env, tenant, repo, stored, loaded.home, events);
   }
   if (table === "opus")
     return JSON.parse(

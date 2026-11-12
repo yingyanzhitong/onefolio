@@ -1,3 +1,43 @@
+## 网页域名 · 2026-11-11
+
+## CloudBase 内网中转 · 2026-11-11
+
+当前网页与小程序入口为 `https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com`，微信 request 合法域名已由用户保存确认。使用用户新开通的上海免费环境 `live-raven-d3g1uj3v29f48b29d`，HTTP 云函数 `onefolio-relay` 经 VPC `vpc-6g0am12e`、子网 `subnet-itb8f4mt` 和云联网 `ccn-fvx732eb` 访问 `http://10.0.0.14:8082`。服务器抓包已确认来源 `192.168.64.9`，健康接口返回真实 PostgreSQL 后端状态。
+
+私网入口由 `compose.cloudbase.yaml` 管理，绑定 `10.0.0.14:8082`，轻量服务器防火墙和 Nginx 仅放行 `192.168.64.0/24`。云函数固定转发到该私网入口，公网出口已禁用，业务鉴权继续由后端处理。函数源代码和配置见 `../cloudbase-relay/`。私网 Nginx 将 `/v1/*`、`/api/v1/*`、健康接口转给 API，其余路径转给网页服务 `web:8080`。网页同域名调用 `/api`，CloudBase HTTPS origin 已加入 COS 上传 CORS。默认域名首次浏览会显示平台访问提示，确认后进入后台。
+
+CloudBase 默认域名用于临时联调，后续正式域名恢复需完成备案。环境到期时间为 2027-05-11，后续可用期以腾讯云控制台为准。
+
+- 网页入口 `https://folio-web.xyyamsz.cn`，Cloudflare 仅 DNS 的 A 记录指向 `43.142.59.122`，HTTP 自动跳转 HTTPS。
+- 入口 Nginx 配置在 `nginx-ip-tls.conf`，网页继续转发到 `web:8080`。证书挂载目录为 `tls/api.one-folio.cloud/folio-web.xyyamsz.cn/`。
+- Certbot 通过 `/opt/onefolio/deploy/control/acme` 的 HTTP challenge 自动续期，部署钩子 `/etc/letsencrypt/renewal-hooks/deploy/onefolio-web` 更新挂载证书并重载 Nginx。
+- 生产 `.env.server` 的 `DESKTOP_ORIGINS` 包含网页 HTTPS origin，两个 API 实例依次重建并检查健康。COS 既有 CORS 规则增加同一 origin。
+- 网页发布通过同级 PC 项目的 `npm run deploy:web` 完成，资源保留当前和上一版。
+
+# 服务器部署
+
+## folio.xyyamsz.cn 正式接口 · 2026-11-11
+
+Cloudflare A 记录以仅 DNS 模式直连 `43.142.59.122`。小程序默认接口为 `https://folio.xyyamsz.cn`。线上 Nginx 的 `nginx-ip-tls.conf` 为该域名配置独立 TLS 虚拟主机，使用 Let's Encrypt 证书。证书由服务器 `certbot.timer` 自动续期，部署钩子 `/etc/letsencrypt/renewal-hooks/deploy/onefolio-folio` 复制更新后的证书并校验、重载 Nginx。HTTP 验证文件由 `control/acme/.well-known/acme-challenge/` 提供。
+
+微信公众平台的 request 合法域名已添加 `https://folio.xyyamsz.cn`，由用户于 2026-11-11 在微信后台保存并确认成功。下文旧域名与 HTTP IP 的描述属于此前部署记录。
+
+当前使用自托管PostgreSQL主从和Redis，服务器4核、约4GB内存，应用版本1.1.1。两个API与后台Worker独立运行，数据库和Redis绑定宿主真实目录。
+
+完整安装、备份恢复、计划切换和异机复制配置见[data-platform/README.md](data-platform/README.md)。生产Compose固定应用镜像sha256 ID，凭据通过受限文件挂载。部署脚本先核对DATA_BACKEND=postgresql，拒绝将代码发布隐式当作数据后端切换。
+
+2026-11-10已完成正式数据切换、恢复演练及项目Cloudflare资源退役。当前公网IP调试入口可用，域名尚未备案，公网域名HTTPS待验收。数据核对、验证范围及外部待办见[迁移验收记录](../../docs/自托管数据平台迁移验收.md)。
+
+## 常规发布
+
+在backend目录运行`npm run deploy:server -- --check`检查版本，`--dry-run`检查计划，`npm run deploy:server`执行发布。发布要求更新backend版本和中文CHANGELOG。本地测试必须连接独立PostgreSQL及Redis验收平台。脚本应用追加迁移，逐个更新两个API并核对实例、版本、代码校验和及入口，最后更新Worker。失败时回滚应用镜像，数据库保留已提交状态。
+
+服务器目录为`/opt/onefolio`。数据配置位于`deploy/data-platform`，应用环境文件为`deploy/.env.server`。该文件权限0600，API_IMAGE填写镜像ID，DATA_BACKEND填写postgresql。应用仅使用最小权限账号，不挂载数据库管理密码。
+
+## 历史部署记录
+
+以下内容为迁移前的发布记录。当前操作以上述说明及数据平台手册为准。
+
 # 腾讯云轻量服务器 Docker 部署
 
 发布版本由`backend/package.json`管理，线上状态通过`npm run deploy:server -- --check`核对。服务器 `43.142.59.122`（上海、2核4GB），目录 `/opt/onefolio`。使用Docker Compose运行两个 Fastify＋Pino API容器和一个Nginx入口，没有安装Kubernetes。
@@ -8,7 +48,7 @@
 
 ## 电脑端会员套餐补全（0.4.24 · 2026-11-08）
 
-`member/homeV2`独立返回原版需要的套餐数组，不再复用账号资料对象。目录与小程序同源：初级版249元/年、20G，高级版399元/年、40G，专业版599元/年、60G；包含12个月购买时长及完整权益对比。账号资料继续由`home/homeChild1`返回，并显示真实到期状态和中文等级。未配置支付时继续返回503，桌面显示“支付服务尚未开通”并禁用购买及升级。
+`member/homeV2`独立返回原版需要的套餐数组，不再复用账号资料对象。目录与小程序同源：初级版199元/12个月、20G，高级版329元/12个月、40G，专业版499元/12个月、60G；包含12个月购买时长及完整权益对比。账号资料继续由`home/homeChild1`返回，并显示真实到期状态和中文等级。未配置支付时继续返回503，桌面显示“支付服务尚未开通”并禁用购买及升级。
 
 两个API实例已逐个部署0.4.24，8次公网健康请求全200且覆盖两个实例，运行代码SHA256与本机构建一致。181项后端回归、18项桌面单测及两个窗口尺寸的4组原版/新版界面检查通过。本次没有数据库迁移、订单或会员写入，没有部署小程序或数据库网关。验收记录见 [电脑端会员套餐验收](../../../onefolio-pc/reports/2026-11-08-membership/README.md)。
 
@@ -231,3 +271,11 @@ TLS证书签发、自动续期、轻量防火墙放行和公网连通验证尚�
 新增 `/v1/me/schedules` 及 `/:id` 的读取、新建、修改、删除，`/types`、`/types/order`、`/settings`。只向已鉴权账号开放，复用 `desktop_records` 中的 schedule/scheduleType 和已有版本事务；没有新增数据库表或部署Worker。新接口仅读取已入库类型，避免把旧兼容层的虚拟回退类型当成账号真实数据。姓名、真实日期、金额、类型/套餐归属、备注图片和预约设置均由后端校验，自定义场次采用原版maxQuantity字段。
 
 165项后端回归及8组双实例/D1检查通过，两个API顺序升级健康。小程序8页代码和官方编译预览通过，但模拟器文件索引异常，当前版本UI与配对截图尚未验收；不能将接口检查当作整款通过。详见项目报告目录。
+
+## 微信虚拟支付
+
+配置 `WECHAT_VIRTUAL_OFFER_ID`、`WECHAT_VIRTUAL_APP_KEY` 和 `WECHAT_VIRTUAL_ENV`，现网环境为0。AppKey保存在服务器私密环境文件。商品映射集中在 `src/domain/payment-products.ts`。
+
+小程序调用服务端下单后使用 `wx.requestVirtualPayment`。服务端通过微信 `query_order` 核验单号、环境、金额、透传凭据和支付状态，在数据库事务内幂等发放权益，再调用 `notify_provide_goods` 确认发货。后台每5分钟查单补单，每轮最多5单，已发放订单每24小时复核退款状态。
+
+同档续费从原到期日顺延12个自然月。升级按剩余自然月计算差价并沿用原到期日，使用微信 `activitySellingPrice`。扩容按剩余自然月数购买，与会员同日到期。扩容到期后保留已有文件，额度不足时阻止新增上传。权益基线保留已有套餐和手工扩容，管理员显式重新分配后以其分配结果为准。

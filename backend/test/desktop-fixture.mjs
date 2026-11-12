@@ -1,13 +1,10 @@
-// 隔离的HTTP验收服务。使用真实业务Worker和D1 SQL，媒体传输保留在本机内存。
+// 隔离HTTP验收服务使用真实PostgreSQL、Redis和原生业务入口。
 import http from "node:http";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { createHash, createHmac } from "node:crypto";
-import {
-  Miniflare,
-  convertV4MiniflareOptions,
-  Response as MFResponse,
-} from "miniflare";
+import {nativeContext} from "./native-context.mjs";
+import {seedHome,seedDesktop} from "./native-model.mjs";
 import { hashPassword } from "../src/password.ts";
 const root = path.resolve(import.meta.dirname, "..");
 const hash = (value) => createHash("sha256").update(value).digest("hex");
@@ -122,36 +119,18 @@ export async function startDesktopFixture({wechat = false, port = 0} = {}) {
   });
   await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
   const url = "http://127.0.0.1:" + server.address().port;
-  mf = new Miniflare(
-    convertV4MiniflareOptions({
-      rootPath: root,
-      modulesRoot: root,
-      modules: true,
-      scriptPath: path.join(root, ".tmp/index.js"),
-      compatibilityDate: "2026-11-05",
-      d1Databases: ["DB"],
-      bindings: {
-        APP_ENV: "local",
-      ...(wechat ? {WECHAT_APP_ID: "wx-qa-desktop", WECHAT_APP_SECRET: "qa-desktop-provider-secret", WECHAT_CODE_ENV: "develop"} : {}),
-        DEFAULT_HOME_ID: "demo",
-        COS_BUCKET: "onefolio-local-1234567890",
-        COS_REGION: "ap-shanghai",
-        CDN_BASE_URL: url,
-        COS_SECRET_ID: "local-only",
-        COS_SECRET_KEY: "local-only-not-a-cloud-key",
-        LOCAL_UPLOAD_URL: url + "/__mock_upload",
-      },
-      outboundService: async (req) => {
+  const context=await nativeContext({seed:false,configured:true,poolMax:6,connectionTimeoutMillis:20000,transport:async(url,init)=>{
+    const req=new Request(url,init);
         if (wechat && new URL(req.url).hostname === "api.weixin.qq.com") {
-        if (new URL(req.url).pathname.endsWith("stable_token")) return MFResponse.json({access_token: "qa-provider-token", expires_in: 7200});
-        if (new URL(req.url).pathname.endsWith("getwxacodeunlimit")) return new MFResponse(await readFile(path.resolve(root, "../../onefolio-pc/reports/test-image.png")), {headers: {"content-type": "image/png"}});
-        if (new URL(req.url).pathname.endsWith("jscode2session")) return MFResponse.json({openid: "qa-desktop-open-id"});
+        if (new URL(req.url).pathname.endsWith("stable_token")) return Response.json({access_token: "qa-provider-token", expires_in: 7200});
+        if (["getwxacodeunlimit", "getwxacode"].some(name => new URL(req.url).pathname.endsWith(name))) return new Response(await readFile(path.resolve(root, "../../onefolio-pc/reports/test-image.png")), {headers: {"content-type": "image/png"}});
+        if (new URL(req.url).pathname.endsWith("jscode2session")) return Response.json({openid: "qa-desktop-open-id"});
         throw new Error("Unexpected WeChat request");
       }
       const key = new URL(req.url).pathname;
         if (req.method === "HEAD") {
           const f = files.get(key);
-          return new MFResponse(null, {
+          return new Response(null, {
             status: f ? 200 : 404,
             headers: f
               ? {
@@ -166,26 +145,18 @@ export async function startDesktopFixture({wechat = false, port = 0} = {}) {
         if (req.method === "PUT") {
           const source = req.headers.get("x-cos-copy-source"),
             f = files.get(source?.slice(source.indexOf("/")));
-          if (!f) return new MFResponse("<Error/>", { status: 404 });
+          if (!f) return new Response("<Error/>", { status: 404 });
           files.set(key, f);
-          return new MFResponse("<CopyObjectResult/>");
+          return new Response("<CopyObjectResult/>");
         }
         if (req.method === "DELETE") {
           files.delete(key);
-          return new MFResponse(null, { status: 204 });
+          return new Response(null, { status: 204 });
         }
         throw new Error("Unexpected media request");
-      },
-    }),
-  );
-  const db = await mf.getD1Database("DB");
-  for (const file of (await readdir(path.join(root, "migrations")))
-    .filter((file) => file.endsWith(".sql"))
-    .sort())
-    for (const statement of (
-      await readFile(path.join(root, "migrations", file), "utf8")
-    ).split(/;\n(?=CREATE|PRAGMA)/))
-      if (statement.trim()) await db.prepare(statement.trim()).run();
+  }});
+  mf=context.runtime;const {db}=context;context.env.WECHAT_FETCH=context.env.COS_FETCH;
+  Object.assign(context.env,{APP_ENV:'local',COS_BUCKET:'onefolio-local-1234567890',CDN_BASE_URL:url,LOCAL_UPLOAD_URL:url+'/__mock_upload',COS_SECRET_ID:'local-only',COS_SECRET_KEY:'local-only-not-a-cloud-key',...(wechat?{WECHAT_APP_ID:'wx-qa-desktop',WECHAT_APP_SECRET:'qa-desktop-provider-secret',WECHAT_CODE_ENV:'develop'}:{})});
   const token = "d".repeat(64);
   async function seed(state) {
     const picture = url + "/fixture.png";
@@ -259,36 +230,11 @@ export async function startDesktopFixture({wechat = false, port = 0} = {}) {
       workTitle: "作品展示",
       serviceTitle: "服务套餐",
     };
-    await db.batch(
-      [
-        "feedback_uploads",
-        "feedbacks",
-        "storage_expansion_requests",
-        "desktop_wechat_logins",
-      "wechat_accounts",
-      "desktop_records",
-        "desktop_commits",
-        "uploads",
-        "sessions",
-        "password_accounts",
-        "tenants",
-      ].map((table) => db.prepare("DELETE FROM " + table)),
-    );
-    await db
-      .prepare(
-        "INSERT INTO tenants(id,plan,home_json,published,quota_bytes) VALUES(?,?,?,?,?)",
-      )
-      .bind("demo", "advanced", JSON.stringify(home), 1, 40 * 1024 ** 3)
-      .run();
-    if (wechat) await db.prepare('INSERT INTO wechat_accounts VALUES(?,?,?)').bind('wx-qa-desktop','qa-desktop-open-id','demo').run();
-    await db
-      .prepare("INSERT INTO sessions VALUES(?,?,?)")
-      .bind(hash(token), "demo", Math.floor(Date.now() / 1000) + 86400)
-      .run();
-    await db
-      .prepare("INSERT INTO password_accounts VALUES(?,?,?,0)")
-      .bind("18800001104", "demo", hashPassword("desktop-qa-password"))
-      .run();
+    await context.owner.query("TRUNCATE tenants CASCADE");
+    await seedHome(db,'demo',home,{plan:'advanced',published:1,quota_bytes:40*1024**3});
+    if(wechat)await db.query("UPDATE tenants SET wechat_app_id='wx-qa-desktop',wechat_open_id='qa-desktop-open-id' WHERE id='demo'");
+    await db.query("INSERT INTO sessions(token_hash,tenant_id,expires_at) VALUES($1,'demo',$2)",[hash(token),Math.floor(Date.now()/1000)+86400]);
+    await db.query("UPDATE tenants SET phone='18800001104',password_hash=$1 WHERE id='demo'",[hashPassword('desktop-qa-password')]);
     const records = [];
     for (const [collection, rows] of Object.entries(state.tables))
       for (const row of rows)
@@ -297,17 +243,18 @@ export async function startDesktopFixture({wechat = false, port = 0} = {}) {
       { collection: "$profile", id: "1", data: state.profile },
       { collection: "$settings", id: "1", data: state.settings },
     );
-    for (const row of records)
-      await db
-        .prepare("INSERT INTO desktop_records VALUES(?,?,?,?)")
-        .bind("demo", row.collection, row.id, JSON.stringify(row.data))
-        .run();
+    for(const row of records) {
+      if(['opus','servicePackage'].includes(row.collection))continue;
+      await seedDesktop(db,'demo',row.collection,row.id,row.data);
+    }
     return state;
   }
   return {
     url,
     token,
     db,
+    state:context.state,
+    logs:context.logs,
     seed,
     close: async () => {
       await new Promise((resolve) => server.close(resolve));

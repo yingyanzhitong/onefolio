@@ -14,6 +14,6 @@ export async function loginWithSms(phone: string, smsCode: string) {
 }
 export async function enterAccount() {
   const {home} = await getAccount();
-  await Taro.reLaunch({url: home.logo ? "/pages/home/index" : "/packages/account/base-info"});
+  await Taro.reLaunch({url: home.logo && home.name.trim() ? "/pages/home/index" : "/packages/account/base-info"});
 }
 export const getLegalDocument = (kind: "terms" | "privacy") => api<{id: string; title: string; html: string; version: string}>(`/v1/public/legal/${kind}`, "GET", undefined, false);

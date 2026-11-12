@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Image, Input, ScrollView, View } from "@tarojs/components";
-import Taro, { useReachBottom, useShareAppMessage } from "@tarojs/taro";
+import Taro, { useDidShow, useReachBottom, useShareAppMessage } from "@tarojs/taro";
+import {dataRevision, session} from "../../services/api";
 import ServiceRows from "./ServiceRows";
 import { profileFailure, useAccount } from "../../services/profile";
 import { getServices, type ServiceList } from "../../services/service-packages";
@@ -10,20 +11,26 @@ export default function ServiceSearch() {
   const {account} = useAccount();
   const [keyword, setKeyword] = useState(""), [list, setList] = useState<ServiceList | null>(null);
   const query = useRef(""), page = useRef(1), busy = useRef(false), generation = useRef(0);
-  async function search(reset = false) {
+  const revision = useRef(dataRevision("services", "service-settings")), owner = useRef(session()?.token);
+  async function search(reset = false, keywordToSearch = keyword) {
     if (!reset && (busy.current || !list || list.items.length >= list.total)) return;
     const current = reset ? ++generation.current : generation.current;
-    if (reset) query.current = keyword;
+    if (reset) {query.current = keywordToSearch; revision.current = dataRevision("services", "service-settings");}
+    const token = session()?.token;
     const nextPage = reset ? 1 : page.current + 1;
     busy.current = true;
     try {
       const value = await getServices(nextPage, query.current);
-      if (current !== generation.current) return;
+      if (current !== generation.current || token !== session()?.token) return;
       page.current = nextPage;
       setList(previous => ({...value, items: reset ? value.items : [...previous?.items || [], ...value.items]}));
     } catch (failure) {if (current === generation.current) profileFailure(failure);}
     finally {if (current === generation.current) busy.current = false;}
   }
+  useDidShow(() => {
+    if (owner.current !== session()?.token) {owner.current = session()?.token; generation.current++; setList(null); return;}
+    if (list && revision.current !== dataRevision("services", "service-settings")) void search(true, query.current);
+  });
   useReachBottom(() => void search());
   useShareAppMessage(event => {
     const id = (event.target as {dataset?: {id?: string}})?.dataset?.id;

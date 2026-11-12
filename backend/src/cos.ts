@@ -69,14 +69,8 @@ export async function uploadForm(env: Env, upload: Pick<Upload, "id" | "mime" | 
     },
   };
 }
-async function signedRequest(
-  env: Env,
-  key: string,
-  method: string,
-  extra: Record<string, string> = {},
-) {
-  requireMedia(env);
-  const url = new URL(`${origin(env)}/${encodeKey(key)}`);
+export async function signedCosHeaders(env: Pick<Env, "COS_SECRET_ID" | "COS_SECRET_KEY">, url: URL,
+  method: string, extra: Record<string, string> = {}) {
   const headers: Record<string, string> = { host: url.host, ...extra };
   const names = Object.keys(headers).sort();
   const encoded = (s: string) =>
@@ -87,18 +81,31 @@ async function signedRequest(
   const headerString = names
     .map((k) => `${encoded(k)}=${encoded(headers[k])}`)
     .join("&");
-  const httpString = `${method.toLowerCase()}\n${url.pathname}\n\n${headerString}\n`;
+  const parameters = [...url.searchParams].map(([key, value]) => [key.toLowerCase(), value]).sort(([a], [b]) => a.localeCompare(b));
+  const queryString = parameters.map(([key, value]) => `${encoded(key)}=${encoded(value)}`).join("&");
+  const httpString = `${method.toLowerCase()}\n${url.pathname}\n${queryString}\n${headerString}\n`;
   const keyTime = `${now() - 30};${now() + 300}`;
   const signKey = await hmac(env.COS_SECRET_KEY!, keyTime);
   const signature = await hmac(
     signKey,
     `sha1\n${keyTime}\n${await sha(httpString, "SHA-1")}\n`,
   );
-  headers.authorization = `q-sign-algorithm=sha1&q-ak=${env.COS_SECRET_ID}&q-sign-time=${keyTime}&q-key-time=${keyTime}&q-header-list=${names.join(";")}&q-url-param-list=&q-signature=${signature}`;
+  headers.authorization = `q-sign-algorithm=sha1&q-ak=${env.COS_SECRET_ID}&q-sign-time=${keyTime}&q-key-time=${keyTime}&q-header-list=${names.join(";")}&q-url-param-list=${parameters.map(([key]) => key).join(";")}&q-signature=${signature}`;
+  return headers;
+}
+async function signedRequest(
+  env: Env,
+  key: string,
+  method: string,
+  extra: Record<string, string> = {},
+) {
+  requireMedia(env);
+  const url = new URL(`${origin(env)}/${encodeKey(key)}`);
+  const headers = await signedCosHeaders(env, url, method, extra);
   const started = performance.now();
   const operation = method === "HEAD" ? "verify" : method === "PUT" ? "publish-copy" : "delete";
   try {
-  const response = await fetch(url, {
+  const response = await (env.COS_FETCH || fetch)(url, {
     method,
     headers,
     redirect: "manual",
@@ -114,7 +121,20 @@ async function signedRequest(
     throw err;
   }
 }
-export async function confirmAndPublish(env: Env, upload: Pick<Upload, "id" | "mime" | "expected_size" | "staging_key" | "object_key">, cacheControl = "public,max-age=31536000,immutable") {
+export async function verifyPublishedObject(env: Env, upload: Pick<Upload,"id"|"mime"|"expected_size"|"object_key">) {
+  const response=await signedRequest(env,upload.object_key,"HEAD");
+  if(response.status===404) return null;
+  if(!response.ok) throw new ApiError(502,"COS_VERIFY_FAILED","COS文件校验失败");
+  const etag=response.headers.get("etag");
+  if(Number(response.headers.get("content-length"))!==upload.expected_size || response.headers.get("content-type")?.split(';')[0]!==upload.mime
+    || response.headers.get("x-cos-meta-upload-id")!==upload.id || !etag) throw new ApiError(409,"MEDIA_MISMATCH","文件大小或类型与上传授权不符");
+  return {etag,url:mediaUrl(env,upload.object_key)};
+}
+export async function confirmAndPublish(env: Env, upload: Pick<Upload, "id" | "mime" | "expected_size" | "staging_key" | "object_key">, cacheControl = "public,max-age=31536000,immutable", immutable = false) {
+  if(immutable) {
+    const existing=await verifyPublishedObject(env,upload);
+    if(existing) return existing.url;
+  }
   const head = await signedRequest(env, upload.staging_key, "HEAD");
   if (head.status === 404)
     throw new ApiError(
@@ -142,8 +162,13 @@ export async function confirmAndPublish(env: Env, upload: Pick<Upload, "id" | "m
     "x-cos-meta-upload-id": upload.id,
     "content-type": upload.mime,
     "cache-control": cacheControl,
+    ...(immutable ? {"x-cos-forbid-overwrite":"true"} : {}),
   });
   const xml = await copy.text();
+  if(immutable && [409,412].includes(copy.status)) {
+    const existing=await verifyPublishedObject(env,upload);
+    if(existing) return existing.url;
+  }
   if (!copy.ok || !xml.includes("<CopyObjectResult") || xml.includes("<Error>"))
     throw new ApiError(
       502,

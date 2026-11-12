@@ -101,6 +101,7 @@ export interface WorkDisplay {
   showHeaders?: boolean;
 }
 export interface HomePage {
+  scheduleVisible?: boolean;
   workDefaults?: Pick<NonNullable<Work["detail"]>, "imageSavingAllowed" | "showCreatedAt" | "showViewCount" | "shareHomeVisible">;
   watermark?: WatermarkSettings;
   watermarkSuffix?: string;

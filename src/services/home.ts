@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { demoHome } from "../data/demo";
 import type { HomePage, TemplateId } from "../types/home";
 
-import { API_BASE_URL, api, ApiRequestError, getAccount, session } from "./api";
+import { API_BASE_URL, api, ApiRequestError, dataRevision, getAccount, session } from "./api";
 export { API_BASE_URL } from "./api";
 export function isTemplateId(id: number): id is TemplateId {
   return Number.isInteger(id) && id >= 1 && id <= 10;
@@ -18,9 +18,13 @@ export function saveTemplate(id: TemplateId) {
 export async function getHome(
   id = session()?.homeId || "demo",
   ownerPreview = false,
+  force = false,
 ): Promise<HomePage> {
   if (!API_BASE_URL) return demoHome;
-  if (ownerPreview && session()?.homeId === id) return (await getAccount()).home;
+  if (ownerPreview && session()?.homeId === id) {
+    const [account, settings] = await Promise.all([getAccount(force), api<{isPublic?: number}>("/v1/me/schedules/settings")]);
+    return {...account.home, scheduleVisible: settings.isPublic === 1};
+  }
   const data = await api<HomePage>(
     `/v1/public/homes/${encodeURIComponent(id)}`,
     "GET",
@@ -46,15 +50,19 @@ export function useHome(id?: string, ownerPreview = false) {
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const lastToken = useRef(session()?.token);
+  const revision = () => dataRevision("home", "covers", "works", "categories", "navigation", "services", "introduction", "work-display", "work-settings", "schedules/settings");
+  const lastRevision = useRef(revision());
   useDidShow(() => {
     const token = session()?.token;
-    if (lastToken.current !== token) {lastToken.current = token; setAttempt(value => value + 1);}
+    if (lastToken.current !== token || lastRevision.current !== revision()) {
+      lastToken.current = token; lastRevision.current = revision(); setAttempt(value => value + 1);
+    }
   });
   useEffect(() => {
     let active = true;
     setError("");
     setHome(null);
-    getHome(id, preview)
+    getHome(id, preview, attempt > 0)
       .then((data) => {
         if (active) setHome(data);
       })

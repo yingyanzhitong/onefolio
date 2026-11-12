@@ -46,3 +46,7 @@ export async function openLocation(home: HomePage) {
     });
   } catch {}
 }
+
+export function openSchedule(homeId: string) {
+  void Taro.navigateTo({url: `/packages/schedule/public?home=${encodeURIComponent(homeId)}`}).catch(() => notice("页面打开失败，请重试"));
+}
