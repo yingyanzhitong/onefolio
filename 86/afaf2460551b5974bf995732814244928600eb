@@ -1,0 +1,28 @@
+CHANGELOG.md
+  s_ef33bce7565949::t_d762c86cfcd926 1-5
+backend/package-lock.json
+  s_ef33bce7565949::t_4977c62e8bc375 3,9
+backend/package.json
+  s_ef33bce7565949::t_9eeacce8145521 3
+backend/test/api.test.mjs
+  s_ef33bce7565949::t_2d39882f682f30 2466,2468-2478
+backend/src/index.ts
+  s_ef33bce7565949::t_4852f0c6ab2d28 59,154,215,424,526-527,538-539
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "86afaf2460551b5974bf995732814244928600eb",
+  "prompts": {},
+  "logical_commit_id": "86afaf2460551b5974bf995732814244928600eb",
+  "sessions": {
+    "s_ef33bce7565949": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c455-617d-7cb3-aedd-be98ee01c235",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>"
+    }
+  }
+}
