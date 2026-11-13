@@ -1,0 +1,281 @@
+backend/src/admin-overview.ts
+  s_4e4d1fbeed8160::t_6bb2b748e496ce 1-80
+backend/package.json
+  s_4e4d1fbeed8160::t_fdb224f18db4b1 3
+  s_4e4d1fbeed8160::t_e4a2edbc41a71d 17-19
+config/index.ts
+  s_4e4d1fbeed8160::t_5b13a956ef29d0 47
+src/packages/collaboration/workspaces.config.ts
+  s_4e4d1fbeed8160::t_5dbde63024847b 1
+src/services/storage.ts
+  s_4e4d1fbeed8160::t_64c3ebea26a176 18
+src/pages/home/original.scss
+  s_4e4d1fbeed8160::t_dfe3fbe2dd8dea 140,142
+  s_4e4d1fbeed8160::t_a8f699f3a67e23 235-237,239
+  s_4e4d1fbeed8160::t_6b4d010c2ca418 138-139,141,143
+  s_4e4d1fbeed8160::t_0e01488320b065 233-234
+backend/test/virtual-payments.test.mjs
+  s_4e4d1fbeed8160::t_837e9b7dda1f04 211-213,218,220-222,226,228-229,236-241,244,247,249,251-257
+  s_4e4d1fbeed8160::t_9c74c182f32f43 106,108-109,115-124
+  s_4e4d1fbeed8160::t_fdb224f18db4b1 107,110-111,214-217,219,223-225,227,230-235,242-243,245-246,248,250
+  s_4e4d1fbeed8160::t_992cb1b7c768c2 112-114
+src/components/WorkbenchDrawer.scss
+  s_4e4d1fbeed8160::t_dfe3fbe2dd8dea 208,210
+  s_4e4d1fbeed8160::t_479b14f61ea00f 204-205,207,209
+  s_4e4d1fbeed8160::t_6b4d010c2ca418 211-212
+backend/test/collaboration.test.mjs
+  s_4e4d1fbeed8160::t_b8bf7ebb6408d5 79,83-84
+  s_4e4d1fbeed8160::t_7e97c1a8174f13 1-7,9-26,29-38,43-73,92
+  s_4e4d1fbeed8160::t_e5e3ff3b548570 40
+  s_4e4d1fbeed8160::t_288969ff005052 39,41-42
+  s_4e4d1fbeed8160::t_637f5d66a67aad 27-28,74-76,78,81-82,86-91
+  s_4e4d1fbeed8160::t_fdb224f18db4b1 77,80,85
+  s_4e4d1fbeed8160::t_ac4be254ca606e 8
+src/services/api.ts
+  s_4e4d1fbeed8160::t_84afc9367e03cf 75,99
+  s_4e4d1fbeed8160::t_5716692391ba7c 171
+  s_4e4d1fbeed8160::t_e02a9937697b4d 18,25,60-64,169-170,172-177
+backend/deploy/data-platform/run-backups.py
+  s_4e4d1fbeed8160::t_04c0b2f9695380 1,21,29,32-33,36-39,42,44-45,47-48,50-57,59-61,63-79,81-86,88-93
+  s_4e4d1fbeed8160::t_53ed9e1095acf9 5-6,31,34-35,43,49,80
+  s_4e4d1fbeed8160::t_d3d5428b5aaee0 58,62
+  s_4e4d1fbeed8160::t_a7113a3c33a24e 22-28,40-41,46
+  s_4e4d1fbeed8160::t_296c0380a7fd86 20
+  s_4e4d1fbeed8160::t_ffd12eae7e0f10 16
+backend/deploy/README.md
+  s_4e4d1fbeed8160::t_fdb224f18db4b1 283
+  s_4e4d1fbeed8160::t_19e9ef7ed55e73 282
+  s_4e4d1fbeed8160::t_56902df8f5c608 284-295
+src/packages/visitor/login.tsx
+  s_4e4d1fbeed8160::t_167d4fd9e80e0d 5-6,13-14,21-23,32
+backend/migrations-postgres/0010_collaboration.sql
+  s_4e4d1fbeed8160::t_7eef012768bd34 23-25,27
+  s_4e4d1fbeed8160::t_4c61ad5ffe936c 1-22
+  s_4e4d1fbeed8160::t_a8b18a9a6c1def 26
+src/packages/collaboration/members.tsx
+  s_4e4d1fbeed8160::t_39cc3e1ae117ba 1-50
+src/services/collaboration.ts
+  s_4e4d1fbeed8160::t_e02a9937697b4d 1-2,4-17
+backend/test/web-client.test.mjs
+  s_4e4d1fbeed8160::t_61e0d054141d70 1-12,14-20
+src/domain/collaboration.ts
+  s_4e4d1fbeed8160::t_e02a9937697b4d 1-2,5-6,8-12
+src/services/use-unread-count.ts
+  s_4e4d1fbeed8160::t_8e4e2728f80b68 6,19,31,34
+src/app.config.ts
+  s_4e4d1fbeed8160::t_39cc3e1ae117ba 51
+  s_4e4d1fbeed8160::t_84afc9367e03cf 40-41
+src/packages/collaboration/invite.tsx
+  s_4e4d1fbeed8160::t_8e4e2728f80b68 34
+  s_4e4d1fbeed8160::t_3ecda8725c5b0e 1-30,32-33,35-36
+  s_4e4d1fbeed8160::t_479b14f61ea00f 31
+backend/deploy/data-platform/README.md
+  s_4e4d1fbeed8160::t_aea970f4b591e8 82
+  s_4e4d1fbeed8160::t_8445bb47524329 79,81,83-86,88-101,103-112
+backend/test/api.test.mjs
+  s_4e4d1fbeed8160::t_5716692391ba7c 259,266,277,292
+src/packages/collaboration/index.tsx
+  s_4e4d1fbeed8160::t_e02a9937697b4d 8
+  s_4e4d1fbeed8160::t_f6aca7cb06a4e1 24
+  s_4e4d1fbeed8160::t_39cc3e1ae117ba 1,6,12-14,16,19-21,23,25-31,33-34,36-38,40,45
+  s_4e4d1fbeed8160::t_bab51eff4a248b 15,17,35,41-44,46-49
+backend/test/postgres.test.mjs
+  s_4e4d1fbeed8160::t_5716692391ba7c 30-31
+src/components/FeedbackSheet.tsx
+  s_4e4d1fbeed8160::t_9b33e1e1f512f1 15,20-24,30,71,85,88,90,94,101
+src/packages/account/WechatProfileSheet.tsx
+  s_4e4d1fbeed8160::t_167d4fd9e80e0d 1-82
+backend/src/collaboration.ts
+  s_4e4d1fbeed8160::t_288969ff005052 121
+  s_4e4d1fbeed8160::t_144302bc2a0df7 1-3,5-6,8,16-47,49-53,55-65,67,69-80,82-96,98-107,109-115,117-120,122-132,134-135
+  s_4e4d1fbeed8160::t_71f66f1f18be4e 9,54,97,108,133
+  s_4e4d1fbeed8160::t_ac4be254ca606e 10-15
+  s_4e4d1fbeed8160::t_5716692391ba7c 4
+  s_4e4d1fbeed8160::t_df10a23c532c2a 66,68,81,116
+backend/src/auth-store.ts
+  s_4e4d1fbeed8160::t_7eef012768bd34 50-52,122-123
+  s_4e4d1fbeed8160::t_dc4605666f19fe 7,49,70,120-121,124-125
+src/packages/membership/storage.tsx
+  s_4e4d1fbeed8160::t_19e9ef7ed55e73 64-66,79
+  s_4e4d1fbeed8160::t_64842d7b135afa 38
+  s_4e4d1fbeed8160::t_64c3ebea26a176 67
+src/packages/membership/index.scss
+  s_4e4d1fbeed8160::t_ccd49efd7ddcc7 126,166,172,174,176
+backend/deploy/data-platform/archive-wal.sh
+  s_4e4d1fbeed8160::t_53ed9e1095acf9 10-14,16
+src/packages/media/overview.tsx
+  s_4e4d1fbeed8160::t_8e4e2728f80b68 39
+src/packages/account/WechatProfileSheet.scss
+  s_4e4d1fbeed8160::t_167d4fd9e80e0d 1-2,4-16
+  s_4e4d1fbeed8160::t_432efe1658ac4a 3
+backend/src/virtual-payment-provider.ts
+  s_4e4d1fbeed8160::t_71f66f1f18be4e 26
+backend/src/node-media.ts
+  s_4e4d1fbeed8160::t_9e8f34ad6988ba 8-10,19,21,23,26,32-35,41
+src/packages/collaboration/members.config.ts
+  s_4e4d1fbeed8160::t_39cc3e1ae117ba 1
+backend/deploy/data-platform/restore-drill.py
+  s_4e4d1fbeed8160::t_5b4f4e8bf21f37 1,3-4,7,12-16,18-52
+scripts/test-collaboration-ui.cjs
+  s_4e4d1fbeed8160::t_2bffbd6e0bdfa2 6,11,13-14,47,50-65
+  s_4e4d1fbeed8160::t_5da6c7feb3b37b 1-5,7-10,15-16,18-21,23-28,32-46,48-49,66-69
+  s_4e4d1fbeed8160::t_b26fd369aeb6ab 12
+  s_4e4d1fbeed8160::t_41afcfd5ff610f 17
+  s_4e4d1fbeed8160::t_66d568cc8bef9d 22,29-31
+backend/deploy/data-platform/activate-restored.py
+  s_4e4d1fbeed8160::t_e5a727cbddce00 6,35-38,73,77-78,118,134-135
+  s_4e4d1fbeed8160::t_184d522e3ae1d3 1-5,7-34,39-71,74-76,79-81,83-113,116-117,119-133,136-139
+  s_4e4d1fbeed8160::t_d3d5428b5aaee0 82,141
+  s_4e4d1fbeed8160::t_193517d2bbff84 72,114-115,140
+backend/scripts/database-backup.mjs
+  s_4e4d1fbeed8160::t_ed6774b4ff182c 1-32
+backend/src/types.ts
+  s_4e4d1fbeed8160::t_6bb2b748e496ce 21-23
+  s_4e4d1fbeed8160::t_ac4be254ca606e 36-37
+  s_4e4d1fbeed8160::t_dc4605666f19fe 38-39
+backend/scripts/backup-cos.mjs
+  s_4e4d1fbeed8160::t_d3d5428b5aaee0 139-143
+  s_4e4d1fbeed8160::t_d362d8886766b1 75,98-133,135,138
+backend/src/index.ts
+  s_4e4d1fbeed8160::t_5716692391ba7c 160,163
+  s_4e4d1fbeed8160::t_6bb2b748e496ce 1-2,1075-1079
+  s_4e4d1fbeed8160::t_71f66f1f18be4e 32,144,148,154,159,161-162,165-166,1083-1084,1087-1096
+backend/src/admin-resources.ts
+  s_4e4d1fbeed8160::t_6bb2b748e496ce 1-72
+backend/src/virtual-payments.ts
+  s_4e4d1fbeed8160::t_9c74c182f32f43 93
+  s_4e4d1fbeed8160::t_4b5d0860872a14 70
+src/components/FeedbackSheet.scss
+  s_4e4d1fbeed8160::t_9b33e1e1f512f1 3,15
+backend/test/backup-tools.py
+  s_4e4d1fbeed8160::t_6896908bd6fc1f 1-5,7-10,13-169
+  s_4e4d1fbeed8160::t_ce3aba24846739 6,11-12
+src/packages/account/login-select.tsx
+  s_4e4d1fbeed8160::t_167d4fd9e80e0d 7-8,17,22-27,38
+backend/src/runtime.ts
+  s_4e4d1fbeed8160::t_6bb2b748e496ce 106-107
+CHANGELOG.md
+  s_4e4d1fbeed8160::t_ea96cf7f322dd8 35-40
+  s_4e4d1fbeed8160::t_eb6bf4c1b6f70f 16-20
+  s_4e4d1fbeed8160::t_597a1fd0fa013b 29-34
+  s_4e4d1fbeed8160::t_e4a2edbc41a71d 42-47
+  s_4e4d1fbeed8160::t_fdb224f18db4b1 10-15
+  s_4e4d1fbeed8160::t_5fc84ec7bff7bd 1-9,21-28,41
+src/packages/membership/index.tsx
+  s_4e4d1fbeed8160::t_ccd49efd7ddcc7 44
+  s_4e4d1fbeed8160::t_d77868bc319300 68
+src/packages/collaboration/workspaces.tsx
+  s_4e4d1fbeed8160::t_3ecda8725c5b0e 1-17,19,21-23
+  s_4e4d1fbeed8160::t_5dbde63024847b 18,20
+src/components/WorkbenchDrawer.tsx
+  s_4e4d1fbeed8160::t_8e4e2728f80b68 18,34,38,41,43,45-46
+  s_4e4d1fbeed8160::t_479b14f61ea00f 3,8
+  s_4e4d1fbeed8160::t_dfe3fbe2dd8dea 9,36
+assets/icons/element-plus-sort/sort.svg
+  s_4e4d1fbeed8160::t_f5d74a6bb5b5c4 1
+src/components/WorkbenchHeader.tsx
+  s_4e4d1fbeed8160::t_dfe3fbe2dd8dea 16,35
+  s_4e4d1fbeed8160::t_8e4e2728f80b68 17-19,31-32
+  s_4e4d1fbeed8160::t_479b14f61ea00f 42
+assets/icons/element-plus-sort/LICENSE
+  s_4e4d1fbeed8160::t_f5d74a6bb5b5c4 1-21
+backend/deploy/data-platform/restore-from-cos.py
+  s_4e4d1fbeed8160::t_f0cdd2ce4de761 10,59,67,100-101,136
+  s_4e4d1fbeed8160::t_363e154733af2d 146-154,156
+  s_4e4d1fbeed8160::t_d2ba10bc11e58f 1-9,11-58,60-66,68-99,102-135,137-145,155,157-199
+backend/src/server.ts
+  s_4e4d1fbeed8160::t_6bb2b748e496ce 16
+backend/test/backup-tools.test.mjs
+  s_4e4d1fbeed8160::t_fa3977678bfc60 1,9
+  s_4e4d1fbeed8160::t_6896908bd6fc1f 2-8
+backend/src/storage.ts
+  s_4e4d1fbeed8160::t_64c3ebea26a176 33
+  s_4e4d1fbeed8160::t_64842d7b135afa 32
+src/pages/desktop-login/index.tsx
+  s_4e4d1fbeed8160::t_1fc353b04cba84 47,54-55,57,59-62,68-69,85,96-108
+  s_4e4d1fbeed8160::t_761e3301f48bef 113-123,125-130,132-139
+  s_4e4d1fbeed8160::t_0d48a77c476571 111-112
+  s_4e4d1fbeed8160::t_90c71fa1cc8e6a 140-141
+  s_4e4d1fbeed8160::t_bd098eabb72214 21-22,24
+src/packages/collaboration/invite.config.ts
+  s_4e4d1fbeed8160::t_3ecda8725c5b0e 1
+scripts/test-feedback-sheet.cjs
+  s_4e4d1fbeed8160::t_ad42886297a587 1-2,4-43,45,50-74
+  s_4e4d1fbeed8160::t_bc87e762ede065 3,44,46-49
+src/packages/collaboration/index.scss
+  s_4e4d1fbeed8160::t_3ecda8725c5b0e 2-28
+  s_4e4d1fbeed8160::t_bab51eff4a248b 32-35,38-41,48
+  s_4e4d1fbeed8160::t_39cc3e1ae117ba 1,29-31,36-37,42-47
+src/components/Workbench.tsx
+  s_4e4d1fbeed8160::t_479b14f61ea00f 150,157
+  s_4e4d1fbeed8160::t_5716692391ba7c 158
+  s_4e4d1fbeed8160::t_4b5d0860872a14 32
+  s_4e4d1fbeed8160::t_dfe3fbe2dd8dea 9-10,34-45,136,142
+  s_4e4d1fbeed8160::t_9e8f34ad6988ba 121
+  s_4e4d1fbeed8160::t_8e4e2728f80b68 46-48,110,120,143,145-146,148-149,152,156
+  s_4e4d1fbeed8160::t_167d4fd9e80e0d 20,56,111,118-119,122-123,164
+  s_4e4d1fbeed8160::t_a8f699f3a67e23 153-155
+backend/test/runtime.test.mjs
+  s_4e4d1fbeed8160::t_67c163e2aea6a3 216-231
+README.md
+  s_4e4d1fbeed8160::t_5b28ddcf846b81 7
+backend/package-lock.json
+  s_4e4d1fbeed8160::t_e18bfb3b29e2dd 3,9
+backend/test/admin-overview.test.mjs
+  s_4e4d1fbeed8160::t_3cdf3b87baef3a 1-71
+package-lock.json
+  s_4e4d1fbeed8160::t_4f2a9db531c286 3,9
+package.json
+  s_4e4d1fbeed8160::t_348fe98c9c5353 3,20-22
+src/domain/legal-documents.ts
+  s_4e4d1fbeed8160::t_171c7a197687e9 13-14,84-85
+src/domain/membership.ts
+  s_4e4d1fbeed8160::t_3c2043a5b04504 1,51,69
+src/packages/selection/customer.config.ts
+  s_4e4d1fbeed8160::t_1f039ebf04eaf4 1-4
+src/packages/selection/customer.tsx
+  s_4e4d1fbeed8160::t_9997b5fb0ddb1f 1-474
+src/packages/selection/detail.config.ts
+  s_4e4d1fbeed8160::t_124552f6b94d8e 1-4
+src/packages/selection/detail.tsx
+  s_4e4d1fbeed8160::t_804ec03b4fd1ca 1-236
+src/packages/selection/edit.config.ts
+  s_4e4d1fbeed8160::t_51254c781cfcf5 1-4
+src/packages/selection/edit.tsx
+  s_4e4d1fbeed8160::t_7de8ae1ead4518 1-287
+src/packages/selection/index.config.ts
+  s_4e4d1fbeed8160::t_a9527c70e06aad 1-4
+src/packages/selection/index.tsx
+  s_4e4d1fbeed8160::t_9cd2b7b0c9f3d2 1-112
+src/packages/selection/model.ts
+  s_4e4d1fbeed8160::t_dd0c6a1c59b574 1-49
+src/packages/selection/selection.scss
+  s_4e4d1fbeed8160::t_08e7b5776c5d67 1-174
+src/packages/tools/reminders.config.ts
+  s_4e4d1fbeed8160::t_446e768ce5e8b1 1-4
+src/packages/tools/reminders.tsx
+  s_4e4d1fbeed8160::t_0d65b5f7f63e9e 1-202
+src/pages/desktop-login/index.config.ts
+  s_4e4d1fbeed8160::t_1819744df94ec0 2
+src/pages/desktop-login/index.scss
+  s_4e4d1fbeed8160::t_5282942a20b9a9 5-10,14-16,18-86,88-107,109,114-118,121-124,127,129-132,134-135,144-146,161,164-166,168-169,173-174,177,179-182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f31f26d521de273a98120a420d718b7ca8ba065e",
+  "prompts": {},
+  "logical_commit_id": "f31f26d521de273a98120a420d718b7ca8ba065e",
+  "sessions": {
+    "s_4e4d1fbeed8160": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c964-70e9-7681-8174-16d3f2b90f46",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null,
+      "total_additions": 30410,
+      "total_deletions": 2006
+    }
+  }
+}
