@@ -135,6 +135,12 @@ padding-bottom: 0;
     white-space: nowrap
 }
 
+.m-index .user-info .user-name-row {display:flex;align-items:center;min-width:0;}
+.m-index .user-info .user-name-row .name {min-width:0;flex:0 1 auto;}
+.m-index .user-info .user-switch-space {display:flex;align-items:center;justify-content:center;flex-shrink:0;width:56rpx;height:56rpx;margin:0 0 0 8rpx;padding:0;border:0;border-radius:0;background:transparent;line-height:1;}
+.m-index .user-info .user-switch-space::after {border:0;}
+.m-index .user-info .user-switch-space .switch-space-icon {display:block;width:32rpx;height:32rpx;}
+
 .m-index .user-info .user-baseinfo .user-content .label {
     -webkit-align-items: center;
     align-items: center;
@@ -224,6 +230,11 @@ padding-bottom: 0;
 .m-index .actions .actions-wrap.action-manage {
     -webkit-flex-wrap: wrap;
     flex-wrap: wrap
+}
+
+.m-index .actions .actions-wrap.action-tools {
+    flex-wrap: wrap;
+    row-gap: 30rpx
 }
 
 .m-index .actions .actions-wrap .mgt30 {

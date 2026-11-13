@@ -1,6 +1,6 @@
 .feedback-layer {position: fixed; inset: 0; z-index: 100000; color: #333;}
 .feedback-mask {position: absolute; inset: 0; background: rgba(0,0,0,.45);}
-.feedback-sheet {position: absolute; left: 0; right: 0; display: flex; flex-direction: column; background: #fff; border-radius: 24rpx 24rpx 0 0; overflow: hidden; animation: feedback-rise .2s ease-out;}
+.feedback-sheet {position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; background: #fff; border-radius: 24rpx 24rpx 0 0; overflow: hidden;}
 .feedback-header {display: flex; align-items: center; justify-content: space-between; padding: 16rpx 20rpx 16rpx 32rpx; font-size: 34rpx; font-weight: 600;}
 .feedback-sheet button {margin: 0; padding: 0; line-height: 1.5; border-radius: 8rpx;}
 .feedback-sheet button::after {border: 0;}
@@ -12,7 +12,7 @@
 .feedback-images-label text {margin-left: 16rpx; color: #666; font-size: 24rpx;}
 .feedback-images {display: flex; gap: 20rpx; padding: 0 32rpx;}
 .feedback-image,.feedback-sheet .feedback-add {position: relative; width: 160rpx; height: 160rpx; flex-shrink: 0;}
-.feedback-image>image {width: 100%; height: 100%; border-radius: 8rpx;}
+.feedback-thumbnail {display: block; width: 100%; height: 100%; border-radius: 8rpx;}
 .feedback-sheet .feedback-remove {position: absolute; right: -8rpx; top: -8rpx; display: flex; align-items: center; justify-content: center; width: 48rpx; height: 48rpx; background: #444; border-radius: 24rpx;}
 .feedback-sheet .feedback-add {display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10rpx; color: #666; background: #f6f7f9; border: 1rpx dashed #aaa; font-size: 24rpx;}
 .feedback-diagnostics {padding: 24rpx 32rpx 16rpx; color: #666; font-size: 24rpx; line-height: 1.6;}
@@ -20,7 +20,5 @@
 .feedback-footer {padding: 20rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));}
 .feedback-sheet .feedback-submit {width: 100%; padding: 24rpx; box-sizing: border-box; background: #3c72e2; color: #fff; font-size: 30rpx; border-radius: 48rpx;}
 .feedback-sheet .feedback-submit[disabled] {background: #e8e8e8; color: #666;}
-@keyframes feedback-rise {from {transform: translateY(100%);} to {transform: translateY(0);}}
-@media (prefers-reduced-motion: reduce) {.feedback-sheet {animation: none;}}
 
 .feedback-retention {padding: 20rpx 32rpx 0; color: #666; font-size: 24rpx; line-height: 1.6;}

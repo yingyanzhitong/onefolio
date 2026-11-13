@@ -256,14 +256,14 @@ test("并发导航编辑保留已提交字段，冲突可刷新重试", async (t
   for (const edit of edits) assert.equal(after.find(item => item.id === edit.id).name, edit.name);
 });
 
-test("多人管理只读取本账号已启用密码手机号，不导出密码散列", async t => {
+test("多人管理不导出手机号与密码散列，读取成员不改变账号", async t => {
   const s = await setup(); t.after(() => s.runtime.dispose());
   const encoded = hashPassword("existing-collaboration-password");
   for (const [phone, tenant, disabled] of [["18800001105", "a", 0], ["18800001108", "b", 0]])
     await s.db.prepare("UPDATE tenants SET phone=?,password_hash=?,password_disabled=? WHERE id=?").bind(phone,encoded,disabled,tenant).run();
   const before = await (await s.request("/v1/me")).json();
   const response = await s.request("/v1/me/collaboration"); assert.equal(response.status, 200);
-  const data = await response.json(); assert.deepEqual(data, {eligible: true, passwordPhones: ["18800001105"]});
+  const data = await response.json(); assert.deepEqual(data, {eligible: true, members: [], invitations: []});
   assert(!JSON.stringify(data).includes(encoded));
   assert.deepEqual(await (await s.request("/v1/me")).json(), before);
   assert.equal((await s.request("/v1/me/collaboration", {token: ""})).status, 401);
@@ -274,7 +274,7 @@ test("多人管理按会员等级和有效套餐限制，保留旧主页默认�
   for (const [plan, status, eligible] of [["basic", 3, false], ["advanced", 2, true], ["professional", 3, true], ["team", 4, true], ["advanced", 0, false], ["advanced", 5, false], ["advanced", 6, false], ["advanced", undefined, true]]) {
     const value = {...home("a"), ...(status === undefined ? {} : {memberStatus: status})};
     await seedHome(s.db,"a",JSON.stringify(value),{plan:plan});
-    assert.deepEqual(await (await s.request("/v1/me/collaboration")).json(), {eligible, passwordPhones: []});
+    assert.deepEqual(await (await s.request("/v1/me/collaboration")).json(), {eligible, members: [], invitations: []});
   }
 });
 
@@ -289,7 +289,7 @@ test("同手机号双会话同时管理，第二次登录和单会话注销保�
   const first = await signIn(), second = await signIn(); assert.notEqual(first.token, second.token);
   for (const session of [first, second]) {
     assert.equal(session.mobile, phone);
-    assert.deepEqual(await (await s.request("/v1/me/collaboration", {token: session.token})).json(), {eligible: true, passwordPhones: [phone]});
+    assert.deepEqual(await (await s.request("/v1/me/collaboration", {token: session.token})).json(), {eligible: true, members: [], invitations: []});
   }
   assert.equal((await s.request("/v1/me/home", {method: "PATCH", token: second.token, data: {name: "多设备同步验收"}})).status, 200);
   assert.equal((await (await s.request("/v1/me", {token: first.token})).json()).home.name, "多设备同步验收");

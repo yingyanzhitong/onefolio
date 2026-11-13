@@ -123,6 +123,7 @@ scroll-view ::-webkit-scrollbar {
 }
 
 .p-vipcenter .user-base {
+    background-color: #fff;
     background-position: bottom;
     background-size: 100% auto;
     height: 412rpx;
@@ -162,17 +163,17 @@ scroll-view ::-webkit-scrollbar {
 }
 
 .p-vipcenter .user-base .user-info .info .name {
-    color: #fff;
+    color: #20242c;
     font-size: 34rpx;
     font-weight: 700
 }
 
 .p-vipcenter .user-base .user-info .info .label {
-    color: #fff;
+    color: #5f6672;
     font-size: 26rpx;
-    line-height: 1;
+    line-height: 1.5;
     margin-top: 14rpx;
-    opacity: .3
+    opacity: 1
 }
 
 .p-vipcenter .m-swiper {
@@ -947,7 +948,6 @@ scroll-view ::-webkit-scrollbar {
 .membership .payment-unavailable{font-size:24rpx;color:#999;text-align:center;margin:32rpx 0}.membership .fixed-btn.disabled{opacity:.6}
 .membership .service-btn {padding: 0; margin: 0; background: #fff; line-height: 1;}
 .membership .service-btn::after {border: 0;}
-.membership .user-base .user-info .info .label {color: #e0dcd7;}
 .membership .section-name .jump-icon {width: 32rpx; height: 32rpx; margin-left: 6rpx;}
 .membership .benefit-icon {width: 88rpx; height: 88rpx; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 16rpx; background: #fcf7ef;}
 .membership .section .special-items .special-item_wrap .special-item__right {margin-left: 10rpx; padding-right: 24rpx;}

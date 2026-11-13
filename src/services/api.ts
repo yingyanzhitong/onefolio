@@ -15,12 +15,14 @@ export class ApiRequestError extends Error {
   }
 }
 export interface Session {
+  actorHomeId?: string;
   token: string;
   expiresAt: number;
   homeId: string;
   mobile?: string;
 }
 export interface Account {
+  workspace?: {ownerId: string; actorId: string; permission: "owner" | "full" | "limited"};
   role?: "user" | "admin";
   published?: boolean;
   homePageCompletion?: number;
@@ -55,6 +57,11 @@ let accountPending: {token: string; revision: string; promise: Promise<Account>}
 export function cachedAccount(): Account | null {
   return accountCache && accountCache.token === session()?.token && accountCache.revision === accountRevision() && Date.now() - accountCache.loadedAt < 60000 ? accountCache.account : null;
 }
+export function saveSession(value: Session) {
+  accountCache = null;
+  accountPending = null;
+  Taro.setStorageSync("yingji.session", value);
+}
 export function logoutLocal() {
   accountCache = null;
   Taro.removeStorageSync("yingji.session");
@@ -65,6 +72,7 @@ export async function api<T>(
   method: "GET" | "POST" | "PATCH" | "DELETE" = "GET",
   data?: Record<string, unknown>,
   authenticated = true,
+  headers?: Record<string, string>,
 ): Promise<T> {
   if (!API_BASE_URL) throw new Error("尚未配置业务接口");
   // 仅开发构建的HTTP联调开启调试，正式构建由压缩器剔除此分支。
@@ -88,6 +96,7 @@ export async function api<T>(
     timeout: 15000,
     header: {
       "content-type": "application/json",
+      ...headers,
       ...((authenticated || path.startsWith("/v1/public/homes/")) && current
         ? { Authorization: `Bearer ${current.token}` }
         : {}),
@@ -157,6 +166,15 @@ export async function getAccount(force = false): Promise<Account> {
     if (revision !== accountRevision()) return getAccount(true);
     accountCache = {token, account, revision, loadedAt: Date.now()};
     return account;
+  }).catch(async failure => {
+    const current = session();
+    if (failure instanceof ApiRequestError && failure.errorCode === "WORKSPACE_ACCESS_REVOKED" && current && token === current.token && current.actorHomeId) {
+      saveSession(await api<Session>("/v1/me/collaboration/switch", "POST", {workspaceId: current.actorHomeId}));
+      const account = await getAccount(true);
+      void Taro.reLaunch({url: "/pages/home/index"});
+      return account;
+    }
+    throw failure;
   }).finally(() => {if (accountPending?.promise === promise) accountPending = null;});
   accountPending = {token: token || "", revision, promise};
   return promise;

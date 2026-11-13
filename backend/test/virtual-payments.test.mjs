@@ -103,6 +103,25 @@ test('会员升级按剩余自然月差价支付，保留原到期日并提升�
  await checkPaymentOrder(s.env,'a',order.id);const after=await loadPortfolio(s.db,'a');assert.equal(after.plan,'advanced');assert.equal(after.quota_bytes,40*G);assert.equal(Date.parse(JSON.parse(after.home_json).membershipExpiresAt),expiry);
 });
 
+test('iOS已付款发货中状态3立即发放权益并确认发货，重复查询不重复升级',async t=>{
+ const s=await setup(t);
+ const before=await loadPortfolio(s.db,'a'),expiry=Date.parse(JSON.parse(before.home_json).membershipExpiresAt);
+ const {order}=await(await s.create('vip_pro_12m')).json();
+ // 模拟测试活动结束前已落库的一元订单，历史订单仍按落单金额查单。
+ await s.db.query('UPDATE virtual_payment_orders SET sale_price_fen=100,quantity=1 WHERE id=$1',[order.id]);
+ s.remote.set(order.id,{status:3,order_type:7,order_fee:99});
+ await assert.rejects(checkPaymentOrder(s.env,'a',order.id));
+ assert.equal((await loadPortfolio(s.db,'a')).plan,'basic');
+ s.remote.set(order.id,{status:3,order_type:7,order_fee:100,paid_fee:100,biz_meta:JSON.stringify({attach:order.id})});
+ assert.equal((await checkPaymentOrder(s.env,'a',order.id)).status,'delivered');
+ const after=await loadPortfolio(s.db,'a');assert.equal(after.plan,'advanced');assert.equal(after.quota_bytes,40*G);
+ assert.equal(Date.parse(JSON.parse(after.home_json).membershipExpiresAt),expiry);
+ assert.equal(s.calls.filter(item=>item.path==='/xpay/notify_provide_goods').length,1);
+ await checkPaymentOrder(s.env,'a',order.id);
+ assert.equal(s.calls.filter(item=>item.path==='/xpay/notify_provide_goods').length,1);
+ assert.equal((await loadPortfolio(s.db,'a')).quota_bytes,40*G);
+});
+
 test('已退款支付单撤回对应扩容，重复确认不重复扣减',async t=>{
  const s=await setup(t);const {order}=await(await s.create('storage_20g_1m')).json();await checkPaymentOrder(s.env,'a',order.id);
  s.remote.set(order.id,{status:5});await checkPaymentOrder(s.env,'a',order.id);assert.equal((await loadPortfolio(s.db,'a')).quota_bytes,40*G);
@@ -189,4 +208,51 @@ test('到账前会员已到期的升级和扩容保留订单待核查，不确�
 test('服务端首次查询时订单已退款，结束待确认状态并保留原有权益',async t=>{
  const s=await setup(t);const {order}=await(await s.create('storage_20g_1m')).json();s.remote.set(order.id,{status:8});
  assert.equal((await checkPaymentOrder(s.env,'a',order.id)).status,'refunded');assert.equal((await loadPortfolio(s.db,'a')).quota_bytes,20*G);
+});
+
+
+test('撤销测试优惠后，管理员与普通账号均恢复正常报价，旧配置与客户端传参不能启用1元价',async t=>{
+ const s=await setup(t);await s.db.query("UPDATE tenants SET role='admin' WHERE id='a'");
+ const account=await loadPortfolio(s.db,'a');
+ s.env.WECHAT_VIRTUAL_TEST_TENANTS='a'; // 旧部署配置即使残留也不能改变报价。
+ assert.equal(paymentQuote(s.env,account,'vip_pro_12m').totalFen,13000);
+ assert.equal(paymentQuote(s.env,account,'storage_20g_1m').totalFen,7200);
+ assert.equal(paymentQuote(s.env,account,'vip_max_12m').totalFen,30000);
+ assert.equal(paymentQuote(s.env,account,'storage_50g_1m').totalFen,16800);
+ assert.equal(paymentQuote(s.env,await loadPortfolio(s.db,'b'),'storage_20g_1m').totalFen,7200);
+ const storage=await(await s.request('/v1/me/storage')).json();
+ const offer=storage.paymentProducts.find(item=>item.productId==='storage_20g_1m');
+ assert.equal(offer.totalFen,7200);assert.equal(offer.monthlyPrice,6);assert(!('testPrice' in offer));
+ assert.equal((await s.create('storage_20g_1m',{testPrice:true})).status,400);
+ assert.equal((await s.create('vip_pro_12m',{expectedTotalFen:100})).status,409);
+});
+
+test('历史1元新购高级会员仍按落单金额核验，保留40G和12个月权益',async t=>{
+ const s=await setup(t,{active:false});
+ const {order}=await(await s.create('vip_pro_12m')).json();
+ assert.equal(order.totalFen,32900);
+ await s.db.query('UPDATE virtual_payment_orders SET sale_price_fen=100,quantity=1 WHERE id=$1',[order.id]);
+ s.remote.set(order.id,{order_fee:100});
+ const paid=await checkPaymentOrder(s.env,'a',order.id),account=await loadPortfolio(s.db,'a');
+ assert.equal(account.plan,'advanced');assert.equal(account.quota_bytes,40*G);
+ const expected=new Date(paid.paidAt*1000);expected.setUTCFullYear(expected.getUTCFullYear()+1);
+ assert.equal(Date.parse(JSON.parse(account.home_json).membershipExpiresAt),expected.getTime());
+});
+
+test('历史1元升级和扩容订单沿用原到期日，新扩容报价恢复按剩余月份计算',async t=>{
+ const s=await setup(t);
+ const before=await loadPortfolio(s.db,'a'),expiry=Math.floor(Date.parse(JSON.parse(before.home_json).membershipExpiresAt)/1000);
+ const upgrade=await(await s.create('vip_pro_12m')).json();assert.equal(upgrade.order.totalFen,13000);
+ await s.db.query('UPDATE virtual_payment_orders SET sale_price_fen=100,quantity=1 WHERE id=$1',[upgrade.order.id]);
+ await checkPaymentOrder(s.env,'a',upgrade.order.id);
+ const {order}=await(await s.create('storage_20g_1m')).json();assert.equal(order.totalFen,7200);
+ assert.equal(order.expiresAt,expiry);
+ await s.db.query('UPDATE virtual_payment_orders SET sale_price_fen=100,quantity=1 WHERE id=$1',[order.id]);
+ s.remote.set(order.id,{order_fee:99});await assert.rejects(checkPaymentOrder(s.env,'a',order.id));
+ s.remote.set(order.id,{order_fee:100});await checkPaymentOrder(s.env,'a',order.id);
+ const after=await loadPortfolio(s.db,'a');assert.equal(after.plan,'advanced');assert.equal(after.quota_bytes,60*G);
+ assert.equal(Math.floor(Date.parse(JSON.parse(after.home_json).membershipExpiresAt)/1000),expiry);
+ assert.equal(paymentQuote(s.env,after,'storage_20g_1m').totalFen,7200);
+ s.remote.set(order.id,{status:8});await checkPaymentOrder(s.env,'a',order.id);
+ assert.equal((await loadPortfolio(s.db,'a')).quota_bytes,40*G);
 });

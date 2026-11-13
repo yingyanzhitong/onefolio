@@ -1,6 +1,6 @@
 {
   "name": "folio-api",
-  "version": "1.1.15",
+  "version": "1.1.22",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,9 @@
     "build:node": "node scripts/build-node.mjs",
     "deploy:server": "node scripts/deploy-server.mjs",
     "start:node": "node --enable-source-maps .tmp/node/server.mjs",
-    "start:worker": "node --enable-source-maps .tmp/node/worker.mjs"
+    "start:worker": "node --enable-source-maps .tmp/node/worker.mjs",
+    "db:backups": "node scripts/database-backup.mjs list",
+    "db:restore": "node scripts/database-backup.mjs restore"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

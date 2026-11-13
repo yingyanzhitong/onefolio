@@ -72,8 +72,7 @@ export async function uploadBackup(env, source, logicalName) {
   return record;
 }
 
-export async function restoreBackup(env, receipt, destination) {
-  const record=JSON.parse(await readFile(receipt,"utf8"));
+async function restoreRecord(env, record, destination) {
   const prefix=safeName(env.BACKUP_COS_PREFIX || "yingji/backups/postgres");
   if (!record.objectKey?.startsWith(`${prefix}/`) || !/^[a-f0-9]{64}$/.test(record.sha256) || !/^[a-f0-9]{64}$/.test(record.plainSha256)) throw new Error("BACKUP_RECEIPT_INVALID");
   try {await stat(destination); throw new Error("RESTORE_DESTINATION_EXISTS");} catch(error) {if(error.code!=="ENOENT") throw error;}
@@ -98,9 +97,49 @@ export async function restoreBackup(env, receipt, destination) {
   } finally {await unlink(encrypted).catch(()=>{});await unlink(plain).catch(()=>{});}
 }
 
+export async function restoreBackup(env, receipt, destination) {
+  return restoreRecord(env, JSON.parse(await readFile(receipt,"utf8")), destination);
+}
+
+export async function restoreFromCos(env, logicalName, destination) {
+  const prefix=safeName(env.BACKUP_COS_PREFIX || "yingji/backups/postgres");
+  const key=`${prefix}/${safeName(logicalName)}.gcm`;
+  const response=await request(env,`${key}.json`,"GET");
+  if(!response.ok) throw new Error(`BACKUP_MANIFEST_HTTP_${response.status}`);
+  const record=await response.json();
+  if(record.objectKey!==key) throw new Error("BACKUP_MANIFEST_KEY_MISMATCH");
+  return restoreRecord(env,record,destination);
+}
+
+export async function listBackups(env) {
+  const prefix=safeName(env.BACKUP_COS_PREFIX || "yingji/backups/postgres")+'/';
+  const objects=[];
+  let marker="";
+  do {
+    const url=objectUrl(env,"");
+    url.search=new URLSearchParams({prefix,"max-keys":"1000",...(marker?{marker}:{})}).toString();
+    const response=await fetch(url,{headers:await signedCosHeaders(env,url,"GET"),signal:AbortSignal.timeout(30000),redirect:"error"});
+    if(!response.ok) throw new Error(`BACKUP_LIST_HTTP_${response.status}`);
+    const xml=await response.text();
+    for(const match of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
+      const key=match[1].match(/<Key>([^<]+)<\/Key>/)?.[1];
+      if(!key?.startsWith(prefix) || !/^[A-Za-z0-9_./-]+$/.test(key)) throw new Error("BACKUP_LIST_KEY_INVALID");
+      objects.push({name:key.slice(prefix.length),bytes:Number(match[1].match(/<Size>(\d+)<\/Size>/)?.[1]),modifiedAt:match[1].match(/<LastModified>([^<]+)<\/LastModified>/)?.[1]});
+    }
+    const next=/<IsTruncated>true<\/IsTruncated>/.test(xml)?xml.match(/<NextMarker>([^<]+)<\/NextMarker>/)?.[1]:"";
+    if(next===undefined || next && next===marker) throw new Error("BACKUP_LIST_PAGINATION_INVALID");
+    marker=next;
+  } while(marker);
+  return objects;
+}
+
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [operation,input,output]=process.argv.slice(2);
-  if(!["upload","restore"].includes(operation)||!input||!output) throw new Error("需要 upload 文件 备份名，或 restore 回执 目标文件");
-  const result=operation==="upload"?await uploadBackup(process.env,input,output):await restoreBackup(process.env,input,output);
+  if(operation!=="list" && (!["upload","restore","restore-cos"].includes(operation)||!input||!output)) throw new Error("需要 list、upload 文件 备份名、restore 回执 目标文件，或 restore-cos 备份名 目标文件");
+  let result;
+  if(operation==="list") result=await listBackups(process.env);
+  else if(operation==="upload") result=await uploadBackup(process.env,input,output);
+  else if(operation==="restore-cos") result=await restoreFromCos(process.env,input,output);
+  else result=await restoreBackup(process.env,input,output);
   console.log(JSON.stringify(result));
 }

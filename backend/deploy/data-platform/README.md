@@ -76,17 +76,40 @@ prepare-host重复执行保留已有密码。基础备份每日上海03:30，WAL
 
 ## 备份与恢复
 
-基础备份使用pg_basebackup和pg_verifybackup。WAL在主库落盘后原子归档，每分钟上传。基础文件和WAL用AES-256-GCM加密，上传附SHA256、Content-MD5和独立回执，远端HEAD核对成功才记为完成。本地至少保留两组基础备份，正常保留7天，COS按项目备份前缀保留30天。
+全量备份每天北京时间03:30生成，使用pg_basebackup压缩。WAL每分钟上传新增归档。备份用AES-256-GCM加密，上传携带Content-MD5，并核对COS对象大小和SHA256元信息，远端保存恢复清单。
 
-备份使用仅能访问`yingji/backups/postgres/*`的独立CAM子账号。密钥文件`secrets/backup_key`另存离线恢复副本，不能只保留在数据库服务器。
+上传成功且原文件SHA256与回执一致后，删除服务器上的全量备份、独立WAL归档和加密临时副本。上传失败或校验不匹配时保留文件重试。历史gzip归档按解压内容核验。服务器保留35天的小型清单，COS按备份前缀保留30天。数据库正在使用的数据目录和pg_wal由PostgreSQL管理。
+
+备份子账号的对象访问限定在`yingji/backups/postgres/*`，列举权限要求prefix等于`yingji/backups/postgres/`。解密密钥及COS凭据应在服务器之外保存。当前电脑已保存0600私密副本`~/.config/onefolio/database-backup-recovery.json`，禁止提交到仓库。
+
+在项目根目录或backend目录运行以下命令。
 
 ```sh
-sudo python3 run-backups.py --base
-sudo python3 run-backups.py
-sudo python3 restore-drill.py
+# 从COS列出完整备份
+npm run db:backups
+
+# 恢复最新备份并回放可用WAL，创建独立数据库实例
+npm run db:restore
+
+# 指定备份编号
+npm run db:restore -- --snapshot 20261113T034958Z
+
+# 指定恢复时间，必须包含时区
+npm run db:restore -- --target-time 2026-11-13T11:50:00+08:00
+
+# 将已验证的恢复实例显式切换为线上数据库
+npm run db:restore -- --activate 恢复命令输出的restoreId
 ```
 
-逐表计数对账演练在业务写入冻结期间执行。工具先等待目标WAL本机归档完成，再上传并确认远端目标段存在。从COS下载并核对校验和，验证基础备份，在独立目录和无网络容器中回放WAL到受控恢复点。恢复失败保留日志。验收包括业务逐表计数及基础备份之后新增的标记。生产恢复时保持入口冻结，先核对时间线与目标恢复点，再提升恢复实例并重建副本。
+默认SSH连接43.142.59.122。可通过`ONEFOLIO_SSH_HOST`指定另一台已安装数据平台配置和密钥的服务器。恢复直接从COS发现备份、读取远端清单、校验解密，执行pg_verifybackup后在无网络容器中回放WAL，输出恢复编号、容器、数据目录及业务表计数。失败保留现场和日志。
+
+`--activate`进入维护状态，停止API及Worker，归档原主从目录，接入恢复数据，执行当前迁移，撤销恢复出来的旧会话并清理应用缓存，重建从库后验证API。用户需重新登录。切换失败时还原原主从目录和服务，原服务恢复失败则保持维护状态。成功后自动触发新全量备份，原目录保存在`/opt/onefolio/data/postgres-*.before-恢复编号`供核查。
+
+在服务器运行恢复演练。演练创建全量备份之后的恢复点，从COS还原并验证标记，成功后清理演练数据。
+
+```sh
+sudo python3 /opt/onefolio/deploy/data-platform/restore-drill.py
+```
 
 ## 独立验收
 
