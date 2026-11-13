@@ -42,6 +42,7 @@ export default function VisitorPersonal() {
       </View>
       <View className="content">
         <OriginalFieldRow className="about-wrap" title="我的订单" icon="/static/show/order-icon.png" hideInput bordered onClick={() => notice("订单功能尚未接通")} />
+        <OriginalFieldRow className="about-wrap" title="我的预约" icon="/static/show/appoint-icon.png" hideInput bordered onClick={() => void Taro.navigateTo({url:`/packages/booking/my?home=${encodeURIComponent(home.id)}`})} />
         <OriginalFieldRow className="about-wrap" title="我的喜欢" icon="/static/show/like-left.png" hideInput bordered onClick={() => void Taro.navigateTo({url: `/packages/visitor/likes?home=${encodeURIComponent(home.id)}`})} />
       </View>
     </View>

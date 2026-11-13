@@ -79,8 +79,8 @@ export function encodeDesktopEntity(
     case "onlineBooking":
       return {
         ...base,
-        status: Number(row.status || 1),
-        start_at: businessTimestamp(row.startTime),
+        status: Number(row.status ?? 0),
+        start_at: businessTimestamp(row.startTime || row.arrivalTime),
       };
     case "selectPhoto":
       return {
@@ -97,7 +97,7 @@ export function encodeDesktopEntity(
         type: Number(row.type || 0),
         selected: Number(row.isSelected === 1),
         note: row.selectNote || "",
-        labels: row.labelContent || [],
+        labels: row.labelContent || "",
         sort_order: row.orderNumber || 0,
       };
     default:
@@ -132,7 +132,7 @@ export function decodeDesktopEntity(collection: string, row: Row): Row {
         type: row.type,
         isSelected: row.selected,
         selectNote: row.note,
-        labelContent: row.labels,
+        labelContent: Array.isArray(row.labels) ? row.labels.filter(value => typeof value === "string").join(";") : typeof row.labels === "string" ? row.labels : "",
       };
     default:
       return legacy;

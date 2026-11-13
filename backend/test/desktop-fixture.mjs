@@ -19,7 +19,7 @@ export async function startDesktopFixture({wechat = false, port = 0} = {}) {
       res.setHeader("Vary", "Origin");
       res.setHeader(
         "Access-Control-Allow-Headers",
-        "Authorization,Content-Type",
+        "Authorization,Content-Type,X-Selection-Access",
       );
       res.setHeader(
         "Access-Control-Allow-Methods",
@@ -31,7 +31,7 @@ export async function startDesktopFixture({wechat = false, port = 0} = {}) {
       return;
     }
     try {
-      if (req.url === "/fixture.png") {
+      if (req.url.split("?")[0] === "/fixture.png") {
         res.setHeader("Content-Type", "image/png");
         res.end(
           await readFile(
@@ -125,6 +125,7 @@ export async function startDesktopFixture({wechat = false, port = 0} = {}) {
         if (new URL(req.url).pathname.endsWith("stable_token")) return Response.json({access_token: "qa-provider-token", expires_in: 7200});
         if (["getwxacodeunlimit", "getwxacode"].some(name => new URL(req.url).pathname.endsWith(name))) return new Response(await readFile(path.resolve(root, "../../onefolio-pc/reports/test-image.png")), {headers: {"content-type": "image/png"}});
         if (new URL(req.url).pathname.endsWith("jscode2session")) return Response.json({openid: "qa-desktop-open-id"});
+        if (new URL(req.url).pathname.endsWith("generate_urllink")) return Response.json({url_link: "https://wxaurl.cn/selection-fixture"});
         throw new Error("Unexpected WeChat request");
       }
       const key = new URL(req.url).pathname;
@@ -253,6 +254,7 @@ export async function startDesktopFixture({wechat = false, port = 0} = {}) {
     url,
     token,
     db,
+    env:context.env,
     state:context.state,
     logs:context.logs,
     seed,

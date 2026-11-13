@@ -1,3 +1,4 @@
+import {bookingEnabled} from "./bookings";
 import {publicScheduleEnabled} from "./schedule";
 import {loadPortfolio} from "./portfolio-store";
 import {reminderStatements, reminderTime} from "./reminder-events";
@@ -30,7 +31,7 @@ export async function publishedHome(env: Env, id: string, actorId?: string, card
   const home = watermarkedHome(membershipHome(row));
   return {...home, works: home.works.filter(item => item.published !== false).sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))).map(work=>work.locked?work:visitorWork(work)), services: servicePackages(home).filter(item => item.published !== false),
     menus: home.menus?.filter(menu => menu.enabled !== false), visitorAnalyticsEnabled: true,
-    workListMemberActive: hasActiveMembership(row), scheduleVisible: await publicScheduleEnabled(env, id)};
+    workListMemberActive: hasActiveMembership(row), scheduleVisible: await publicScheduleEnabled(env, id), bookingEnabled: await bookingEnabled(env,id)};
 }
 
 export async function changeLike(env: Env, actor: string, homeId: string, kind: "work" | "service", id: string, data: Record<string, unknown>) {

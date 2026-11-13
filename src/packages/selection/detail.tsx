@@ -14,6 +14,7 @@ interface Share {
   shareUrl: string;
   path: string;
   expiresAt: number;
+  imageError?: string;
 }
 export default function SelectionDetail() {
   const id = useRouter().params.id || "";
@@ -80,7 +81,7 @@ export default function SelectionDetail() {
     }
   }
   async function saveCode() {
-    if (!share) return;
+    if (!share?.imageBase64) return;
     try {
       const path = `${Taro.env.USER_DATA_PATH}/selection-${id}.${share.contentType === "image/png" ? "png" : "jpg"}`;
       await new Promise<void>((resolve, reject) =>
@@ -171,7 +172,7 @@ export default function SelectionDetail() {
           </Button>
           {share && (
             <View className="selection-card selection-share">
-              <Image src={share.imageUrl} mode="aspectFit" />
+              {share.imageUrl ? <Image src={share.imageUrl} mode="aspectFit" /> : <View className="selection-muted">{share.imageError || "选片码暂不可用，可复制电脑选片链接分享。"}</View>}
               <View>
                 有效期至{" "}
                 {new Date(share.expiresAt * 1000).toLocaleDateString("zh-CN")}
@@ -180,7 +181,7 @@ export default function SelectionDetail() {
                 <View>访问密码 {project.password}</View>
               )}
               <Button openType="share">发送给微信好友</Button>
-              <Button onClick={() => void saveCode()}>保存选片码</Button>
+              <Button disabled={!share.imageUrl} onClick={() => void saveCode()}>保存选片码</Button>
               {share.shareUrl ? (
                 <Button
                   onClick={() =>

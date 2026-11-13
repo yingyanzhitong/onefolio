@@ -129,6 +129,8 @@ export async function api<T>(
       dataVersions.set(resource, (dataVersions.get(resource) || 0) + 1);
     });
   }
+  if (method !== "GET" && /\/v1\/public\/homes\/[^/]+\/bookings/.test(path) && current?.token === session()?.token)
+    dataVersions.set("bookings", (dataVersions.get("bookings") || 0) + 1);
   return result.data;
 }
 export async function loginWithCode(code: string) {

@@ -1,3 +1,4 @@
+import {compareSelectionPhotos} from "./selection-order";
 // 保留恢复客户端的请求与返回形状，身份、配额、媒体和公共主页由 desktop.ts 接入现有服务。
 import { DesktopRepository as Repository, type Row } from "./desktop-store";
 
@@ -461,29 +462,13 @@ export function createDesktopContract(repo: Repository) {
               (row) =>
                 String(row.selectPhotoId) === String(input.id) &&
                 (Number(input.type) === 1
-                  ? row.isSelected === true || row.isSelected === 1
+                  ? Number(row.type) === 0 && (row.isSelected === true || row.isSelected === 1)
                   : Number(row.type) === Number(input.type ?? 0)),
             );
           const project = repo
             .rows("selectPhoto")
             .find((row) => String(row.id) === String(input.id));
-          const sort = Number(project?.sortSetting ?? 0);
-          details.sort((a, b) => {
-            const order =
-              sort === 1
-                ? String(a.name).localeCompare(String(b.name), "zh-CN", {
-                    numeric: true,
-                  })
-                : sort === 2
-                  ? String(a.shootingTime ?? "").localeCompare(
-                      String(b.shootingTime ?? ""),
-                    )
-                  : Number(a.id) - Number(b.id);
-            return (
-              (Number(project?.sortType) === 1 ? -1 : 1) *
-              (order || Number(a.id) - Number(b.id))
-            );
-          });
+          details.sort((a, b) => compareSelectionPhotos(a, b, project || {}));
           data = repo.page(
             "selectPhotoDetail",
             { pageIndex: input.pageIndex, pageSize: input.pageSize },
@@ -703,7 +688,7 @@ export function createDesktopContract(repo: Repository) {
         case "onlineBooking/getTodoConfirmTotal":
           data = repo
             .rows("onlineBooking")
-            .filter((row) => Number(row.status) === 1).length;
+            .filter((row) => Number(row.status) === 0).length;
           break;
         case "onlineBooking/pageList":
           data = repo.page("onlineBooking", input);

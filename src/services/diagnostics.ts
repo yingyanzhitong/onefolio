@@ -19,7 +19,7 @@ export function setDiagnosticAccount(value: string) {
 }
 
 export function recordRequest(entry: RequestDiagnostic) {
-  requests.push({...entry, path: entry.path.split("?")[0].replace(/\b[a-f0-9]{64}\b/gi, ":token").slice(0, 180),
+  requests.push({...entry, path: entry.path.split("?")[0].replace(/(\/public\/selections\/)[^/]+/, "$1:shareKey").replace(/\b[a-f0-9]{64}\b/gi, ":token").slice(0, 180),
     requestId: /^[a-f0-9]{32}$/.test(entry.requestId) ? entry.requestId : "",
     durationMs: Math.min(3_600_000, Math.max(0, entry.durationMs))});
   if (requests.length > 20) requests.shift();

@@ -50,3 +50,7 @@ export async function openLocation(home: HomePage) {
 export function openSchedule(homeId: string) {
   void Taro.navigateTo({url: `/packages/schedule/public?home=${encodeURIComponent(homeId)}`}).catch(() => notice("页面打开失败，请重试"));
 }
+
+export function openBooking(homeId: string, service = "") {
+  void Taro.navigateTo({url: `/packages/booking/create?home=${encodeURIComponent(homeId)}${service ? "&service="+encodeURIComponent(service) : ""}`}).catch(() => notice("页面打开失败，请重试"));
+}

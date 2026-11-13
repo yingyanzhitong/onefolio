@@ -38,7 +38,7 @@ export default function WorkbenchHeader({account, hasMultipleSpaces = false, scr
       if (action === "feedback") {openFeedback(); return;}
       const routes = {
         overview: "/packages/media/overview", member: "/packages/membership/index",
-        storage: "/packages/membership/storage", invite: "/packages/membership/invite",
+        invite: "/packages/membership/invite",
         help: "/packages/account/help", about: "/packages/account/about", spaces: "/packages/collaboration/workspaces",
       };
       void Taro.navigateTo({url: routes[action]}).catch(profileFailure);

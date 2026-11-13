@@ -28,6 +28,10 @@ export interface Project {
   selectedTotal: number;
   retouchedTotal: number;
   photos: Photo[];
+  revision: string;
+  round: string;
+  screenshotAllowed: boolean;
+  watermark: null | {type: number; content: string; opacity: number; size: number};
 }
 export interface CustomerProject extends Project {
   items: Photo[];

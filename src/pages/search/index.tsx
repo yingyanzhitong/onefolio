@@ -5,7 +5,7 @@ import Taro, { useReachBottom, useRouter } from "@tarojs/taro";
 import { BrandHeader, MediaImage } from "../../components/home";
 import { openDetail } from "../../components/home/actions";
 import PageState from "../../components/PageState";
-import { useHome } from "../../services/home";
+import { useHome, useWorkPages } from "../../services/home";
 import { useResourceLikes } from "../../services/likes";
 import "../../templates/styles/original.scss";
 import "../../templates/styles/compat.scss";
@@ -18,14 +18,17 @@ export default function Search() {
   const [keyword, setKeyword] = useState("");
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [limit, setLimit] = useState(20);
-  useReachBottom(() => setLimit(value => value + 20));
+  const pages=useWorkPages(submitted===null?null:home,"",submitted || "");
+  useReachBottom(() => {setLimit(value => value + 20);if(pages.remote)void pages.more();});
   if (!home) return <PageState error={error} retry={retry} />;
+  if(pages.loading)return <PageState error="" retry={pages.retry} />;
+  if(pages.error && !pages.items.length)return <PageState error={pages.error} retry={pages.retry} />;
   const services = params.kind === "services";
   const window = Taro.getWindowInfo(), capsule = Taro.getMenuButtonBoundingClientRect();
   const status = window.statusBarHeight || 0;
   const headerHeight = status + 2 * Math.max(capsule.top - status, 4) + capsule.height + 4;
   const query = (submitted ?? "").toLocaleLowerCase();
-  const works = services ? [] : home.works.filter(item => item.name.toLocaleLowerCase().includes(query));
+  const works = services ? [] : pages.remote?pages.items:home.works.filter(item => item.name.toLocaleLowerCase().includes(query));
   const packages = services ? home.services.filter(item => item.name.toLocaleLowerCase().includes(query)) : [];
   const count = services ? packages.length : works.length;
   function submit() {

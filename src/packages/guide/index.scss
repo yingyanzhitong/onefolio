@@ -225,3 +225,10 @@ page {background: #fff;}
 }
 
 }
+
+.user-guide .step-section .finished-caption {
+  margin-top: 10rpx;
+}
+.user-guide .step-section .finished-caption + .indicator-dots {
+  margin-top: 16rpx;
+}

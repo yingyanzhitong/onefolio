@@ -37,6 +37,13 @@ for path in dist.rglob('*.js'):
 assert not debug_code_files, f'正式产物含vConsole或调试开关调用: {debug_code_files}'
 result['debugCodeFiles']=debug_code_files
 packages=config.get('subPackages',config.get('subpackages',[]))
+# 微信提醒保留源码，但当前小程序不注册、不打包该功能。
+assert not any('reminders' in page for package in packages for page in package['pages']), '微信提醒页面不应注册'
+assert not list((dist/'packages/tools').glob('reminders.*')), '微信提醒页面产物不应进入包内'
+assert not (dist/'static/index/wx-admin.png').exists(), '微信提醒专用图标不应进入包内'
+for path in dist.rglob('*.js'):
+    assert '/v1/me/wechat-reminders' not in path.read_text(), f'微信提醒业务代码仍在产物内: {path}'
+result['wechatRemindersExcluded']=True
 package_roots=[package['root'].rstrip('/')+'/' for package in packages]
 main_size=sum(p.stat().st_size for p in dist.rglob('*') if p.is_file() and not any(str(p.relative_to(dist)).startswith(prefix) for prefix in package_roots))
 # 正式打包会追加运行文件，32KiB仅作估算，最终体积由官方CLI预览复核。

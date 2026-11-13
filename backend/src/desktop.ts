@@ -2,7 +2,7 @@ import {sha} from "./crypto";
 import {workCode} from "./home-code";
 import {loadWork} from "./portfolio-store";
 import {reminderStatements, reminderTime} from "./reminder-events";
-import {selectionShare, changeSelectionStatus} from "./selection";
+import {selectionShare, changeSelectionStatus, reopenSelection, validateSelectionSettings} from "./selection";
 import { navigationMenus } from "../../src/domain/navigation";
 import {requireTemplateAccess} from "./template-access";
 import {
@@ -395,7 +395,12 @@ export async function desktopRequest(
   if (/^pay\//.test(path)) throw new ApiError(404, "NOT_FOUND", "接口不存在");
   if (path === "selectPhoto/generateQrCode") {
     const share = await selectionShare(env, tenant, text(String(input.id || ""), "项目编号", 100));
-    return {code: 200, data: share.imageUrl, shareUrl: share.shareUrl, path: share.path, msg: "分享码已生成"};
+    return {code: 200, data: share.imageUrl, shareUrl: share.shareUrl, path: share.path, imageError: share.imageError, msg: "分享入口已生成"};
+  }
+  if (path === "selectPhoto/reopen") {
+    requireValue(typeof input.preserveSelected === "boolean", "请选择是否保留选片结果");
+    await reopenSelection(env, tenant, String(input.id), input.preserveSelected);
+    return {code: 200, data: true, msg: "已重新开放选片"};
   }
   if (path === "selectPhoto/updateStatus") {
     await changeSelectionStatus(env, tenant, String(input.id), {status: Number(input.status)});
@@ -698,6 +703,15 @@ export async function desktopRequest(
     );
   }
   if (table === "selectPhoto") {
+    if (["add", "edit"].includes(action)) {
+      const previous = repo.rows("selectPhoto").find(row => String(row.id) === String(input.id));
+      if (Number(input.passwordAccessSwitch ?? previous?.passwordAccessSwitch) === 0 && !(input.password ?? previous?.password) && !previous?.password)
+        input.password = String(crypto.getRandomValues(new Uint32Array(1))[0] % 10000).padStart(4, "0");
+      const normalized = validateSelectionSettings({passwordAccessSwitch: 1, ...previous, ...input});
+      for (const key of Object.keys(input)) input[key] = normalized[key];
+      for (const key of ["status", "selectionRound", "selectedTotal", "addPhotoAmountTotal", "oriPicTotal", "jxPicTotal", "__oriPicTotal", "__jxPicTotal", "__selectedTotal", "selectPhotoDetails", "selectPhotoDetailInfos", "createTime", "updateTime"])
+        delete input[key];
+    }
     if (action === "uploadSelectPhotoDetail") {
       const items = input.items ??
         input.details ??

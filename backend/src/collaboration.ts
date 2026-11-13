@@ -40,7 +40,7 @@ export async function workspaceTenant(db: PostgresDatabase, identity: {id: strin
   if (role !== "owner") {
     if (/^\/v1\/me\/(account|collaboration)(?:\/|$)/.test(path))
       throw new ApiError(403, "COLLABORATION_OWNER_REQUIRED", "此操作仅主账号可用");
-    if (role === "limited" && path !== "/v1/me" && !/^\/v1\/me\/(works|categories|work-settings|work-display|watermark|services|service-settings|schedules|uploads)(?:\/|$)/.test(path))
+    if (role === "limited" && path !== "/v1/me" && !/^\/v1\/me\/(works|categories|work-settings|work-display|watermark|services|service-settings|schedules|bookings|uploads)(?:\/|$)/.test(path))
       throw new ApiError(403, "COLLABORATION_PERMISSION_DENIED", "当前权限仅支持作品、套餐和档期管理");
   }
   return {...tenant, actor_id: identity.id, collaboration_role: role, role: identity.role || "user"} as Tenant;

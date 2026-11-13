@@ -3,7 +3,7 @@ import { Image, ScrollView, Text, View } from "@tarojs/components";
 import Taro, { useRouter, useShareAppMessage } from "@tarojs/taro";
 import type { HomePage } from "../../types/home";
 import { BrandHeader, MediaImage, SiteNav } from "../../components/home";
-import { notice, openDetail, openSearch } from "../../components/home/actions";
+import { openBooking, openDetail, openSearch } from "../../components/home/actions";
 import "../../templates/styles/original.scss";
 import "../../templates/styles/compat.scss";
 import "./services-original.scss";
@@ -48,7 +48,7 @@ export default function ServicePortfolio({home, templateId}: {home: HomePage; te
         </View>
       </ScrollView>
     </View>
-    {home.bookingEnabled && <View className={`like-icon appoint-icon ${collapsed ? "collapse" : ""}`} onClick={() => notice("暂不可用")}><Image src="/static/show/appoint-icon.png" /><View className="like-txt">预约</View></View>}
+    {home.bookingEnabled && <View className={`like-icon appoint-icon ${collapsed ? "collapse" : ""}`} onClick={() => openBooking(home.id)}><Image src="/static/show/appoint-icon.png" /><View className="like-txt">预约</View></View>}
     <View className={`like-icon ${collapsed ? "collapse" : ""}`} onClick={() => void Taro.navigateTo({url: `/packages/visitor/index?home=${encodeURIComponent(home.id)}${params.isShare === "1" ? "&isShare=1" : ""}`})}><Image src="/static/brand/user-icon.png" /><View className="like-txt">我的</View></View>
     {tabs && <SiteNav home={home} active="services" dark={dark} bordered={!dark} />}
   </View>;

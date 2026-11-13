@@ -1,4 +1,5 @@
-import Fastify, {LogController, type FastifyRequest} from "fastify";
+import Fastify, {LogController, type FastifyRequest, type FastifyReply} from "fastify";
+import {SELECTION_SUBMIT_BODY_LIMIT, SELECTION_DRAFT_BODY_LIMIT} from "./selection-limits";
 import {randomBytes} from "node:crypto";
 import {pathToFileURL} from "node:url";
 import type {DestinationStream} from "pino";
@@ -49,7 +50,7 @@ export function createApiServer(env: Env, options: {instanceId: string; cdnConfi
       message: status === 413 ? "请求内容过大" : status >= 500 ? "服务暂时不可用，请稍后重试" : "请求格式不正确"}, requestId: request.id});
   });
   server.get("/live", async () => ({ok: true, instanceId: options.instanceId, version, framework: "fastify"}));
-  server.all("/*", async (request, reply) => {
+  const dispatch = async (request: FastifyRequest, reply: FastifyReply) => {
     const observation = contexts.get(request)!;
     const requestEnv = {...env, OBS: observation, DB: env.DB.withObservation?.(observation) || env.DB};
     const headers = new Headers();
@@ -70,7 +71,10 @@ export function createApiServer(env: Env, options: {instanceId: string; cdnConfi
     data = await signMediaResponse(data, request.url, headers.get("authorization") || "", requestEnv, options.cdnConfigured);
     if (data && typeof data === "object" && "error" in data) data = {...data, requestId: request.id};
     reply.code(response.status).headers(Object.fromEntries(response.headers)).send(data);
-  });
+  };
+  server.post("/v1/public/selections/:key/submit", {bodyLimit: SELECTION_SUBMIT_BODY_LIMIT}, dispatch);
+  server.post("/v1/public/selections/:key/photos", {bodyLimit: SELECTION_DRAFT_BODY_LIMIT}, dispatch);
+  server.all("/*", dispatch);
   return server;
 }
 

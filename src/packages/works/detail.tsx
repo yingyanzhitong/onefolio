@@ -23,7 +23,7 @@ import {readWorkAccess, unlockWorkAccess} from "./work-access";
 export default function WorkDetailPage() {
   const {params} = useRouter();
   const route = workDetailRoute(params);
-  const {home, error, retry} = useHome(route.homeId, params.ownerPreview === "1");
+  const {home, error, retry} = useHome(route.homeId, params.ownerPreview === "1",route.workId);
   const [unlocked, setUnlocked] = useState<{key: string; work: Work} | null>(null);
   const [checkedAccess, setCheckedAccess] = useState("");
   const [, refreshIdentity] = useState(0);
@@ -134,7 +134,7 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
     if (refreshing || scrollTop.current > 50) return;
     const version = ++refreshVersion.current; setRefreshing(true);
     try {
-      const value = await getHome(home.id, ownerPreview, true);
+      const value = await getHome(home.id, ownerPreview,initialWork.id, true);
       let item = value.works.find(item => item.id === work.id);
       if (item?.locked) {
         try {item = session() ? (await readWorkAccess(home.id, work.id)).work : accessPassword ? (await unlockWorkAccess(home.id, work.id, accessPassword)).work : undefined;}

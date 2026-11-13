@@ -154,14 +154,13 @@ test('密码登录客户端只持久化会话，失败保留原会话',async()=>
  await value.exports.loginWithPassword('18800001104','synthetic-password');assert.equal(stored.token,'signed-in');assert(!('password' in stored));assert.equal(body.agreementAccepted,true);
  shouldFail=true;await assert.rejects(value.exports.loginWithPassword('18800001104','wrong'));assert.equal(stored.token,'signed-in');
 });
-test('头像和昵称完整才进入工作台，缺资料进入填写页',async()=>{
- let logo='',nickname='用户',route;
+test('有头像进入工作台，缺头像进入基本资料页',async()=>{
+ let logo='',route;
  const value={exports:{}};vm.runInNewContext(compile('src/services/auth.ts'),{exports:value.exports,require(name){
   if(name==='@tarojs/taro')return {__esModule:true,default:{reLaunch:async value=>{route=value.url;}}};
-  return {getAccount:async()=>({home:{logo,name:nickname}})};
+  return {getAccount:async()=>({home:{logo}})};
  }});
  await value.exports.enterAccount();assert.equal(route,'/packages/account/base-info');logo='avatar';await value.exports.enterAccount();assert.equal(route,'/pages/home/index');
- nickname=' ';await value.exports.enterAccount();assert.equal(route,'/packages/account/base-info');
 });
 
 test('账号资料缓存随会话隔离，请求失败保留资料且退出登录清空',async()=>{
