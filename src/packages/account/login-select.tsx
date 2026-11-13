@@ -4,7 +4,8 @@ import Taro from "@tarojs/taro";
 import AccountHeader, {accountHeaderMetrics} from "./AccountHeader";
 import Agreement from "./Agreement";
 import {enterAccount} from "../../services/auth";
-import {loginWithWechat} from "../../services/api";
+import {getAccount, loginWithWechat, type Account} from "../../services/api";
+import WechatProfileSheet from "./WechatProfileSheet";
 import {profileFailure} from "../../services/profile";
 import {pendingInvitation} from "../../services/invitation-context";
 import {features} from "../../config/features";
@@ -13,11 +14,17 @@ import "./login-select.scss";
 
 export default function LoginSelection() {
   const [accepted, setAccepted] = useState(false), [tips, setTips] = useState(false);
+  const [profileAccount, setProfileAccount] = useState<Account | null>(null);
   const busy = useRef(false);
   async function authorize() {
     if (busy.current || !accepted) return;
     busy.current = true;
-    try {await loginWithWechat(); await enterAccount();}
+    try {
+      await loginWithWechat();
+      const account = await getAccount();
+      if (!account.home.logo || !account.home.name.trim()) setProfileAccount(account);
+      else await enterAccount();
+    }
     catch (failure) {profileFailure(failure);}
     finally {busy.current = false;}
   }
@@ -28,5 +35,5 @@ export default function LoginSelection() {
     {features.alternativeLogin && <View className="other-btn global-btn" onClick={() => void Taro.navigateTo({url: "/packages/account/login"}).catch(profileFailure)}>其他登录方式</View>}
     <Agreement accepted={accepted} tips={tips} onChange={value => {setAccepted(value); if (value) setTips(false);}} />
     <View className="buttom-area"><Image src="/packages/account/static/bottom.png" /></View>
-  </View></View>;
+  </View>{profileAccount && <WechatProfileSheet key={profileAccount.home.id} account={profileAccount} onClose={() => void Taro.reLaunch({url: "/pages/home/index"}).catch(profileFailure)} onSaved={() => void Taro.reLaunch({url: "/pages/home/index"}).catch(profileFailure)} />}</View>;
 }

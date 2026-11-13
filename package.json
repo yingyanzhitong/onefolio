@@ -1,6 +1,6 @@
 {
   "name": "folio",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "private": true,
   "description": "Taro 4 + React 18 + NutUI 摄影作品集微信小程序",
   "scripts": {
@@ -17,7 +17,9 @@
     "backend:server:tunnel": "ssh -N -L 8788:127.0.0.1:8080 43.142.59.122",
     "build:weapp:server": "TARO_APP_LOCAL_API_BASE_URL= taro build --type weapp",
     "dev:weapp:server": "TARO_APP_LOCAL_API_BASE_URL= taro build --type weapp --watch",
-    "build:weapp:tunnel": "TARO_APP_LOCAL_API_BASE_URL=http://127.0.0.1:8788 taro build --type weapp"
+    "build:weapp:tunnel": "TARO_APP_LOCAL_API_BASE_URL=http://127.0.0.1:8788 taro build --type weapp",
+    "db:backups": "node backend/scripts/database-backup.mjs list",
+    "db:restore": "node backend/scripts/database-backup.mjs restore"
   },
   "dependencies": {
     "@nutui/icons-react-taro": "3.0.2",

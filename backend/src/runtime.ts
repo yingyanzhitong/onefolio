@@ -103,6 +103,8 @@ export async function createRuntime(
     DEFAULT_HOME_ID: variables.DEFAULT_HOME_ID || "demo",
     COS_BUCKET: bucket,
     COS_REGION: region,
+    CLOUD_SECRET_ID: variables.CLOUD_SECRET_ID,
+    CLOUD_SECRET_KEY: variables.CLOUD_SECRET_KEY,
     COS_SECRET_ID: variables.COS_SECRET_ID,
     COS_SECRET_KEY: variables.COS_SECRET_KEY,
     CDN_BASE_URL:

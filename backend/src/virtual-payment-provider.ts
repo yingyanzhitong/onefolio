@@ -23,7 +23,7 @@ export function paymentSignature(key: string, value: string) {
 export async function paymentIdentity(env: Env, tenant: Tenant, code: string) {
   const identity = await exchangeWechatSession(env, code);
   const account = await env.DB.prepare("SELECT wechat_app_id,wechat_open_id FROM tenants WHERE id=? AND status='active'")
-    .bind(tenant.id).first<{wechat_app_id: string; wechat_open_id: string}>();
+    .bind(tenant.actor_id || tenant.id).first<{wechat_app_id: string; wechat_open_id: string}>();
   if (!account || account.wechat_app_id !== env.WECHAT_APP_ID || account.wechat_open_id !== identity.openid)
     throw new ApiError(403, "PAYMENT_ACCOUNT_MISMATCH", "请使用当前账号绑定的微信支付");
   if (!identity.session_key)

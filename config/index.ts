@@ -44,7 +44,7 @@ const config: UserConfigExport = {
       { from: "src/packages/schedule/assets/add.png", to: `${outputRoot}/static/schedule-add.png` },
       { from: "src/packages/schedule/assets/search.png", to: `${outputRoot}/static/schedule-search.png` },
       { from: "src/packages/schedule/assets", to: `${outputRoot}/packages/schedule/static` },
-      { from: "src/assets/original", to: `${outputRoot}/static`, ignore: ["**/reference/visitors-background.png", "**/reference/service-detail/**", "**/reference/personal-background.jpg"] },
+      { from: "src/assets/original", to: `${outputRoot}/static`, ignore: ["**/reference/visitors-background.png", "**/reference/service-detail/**", "**/reference/personal-background.jpg", "**/reference/message-notice.png", "**/reference/workbench-support.png", "**/reference/publish-work.png", "**/reference/publish-home.png", "**/reference/publish-close.png", "**/common/vip-bg.png", "**/tabbar/work-checked.png", "**/tabbar/combo-checked.png", "**/tabbar/index-checked.png", "**/tabbar/msg-checked.png", "**/tabbar/msg-selected.png", "**/index/xcx3.png", "**/index/xcx4.png", "**/index/xcx5.png", "**/index/xcx16.png", "**/index/xcx17.png"] },
       { from: "src/assets/demo", to: `${outputRoot}/demo` },
       { from: "src/packages/membership/assets", to: `${outputRoot}/packages/membership/static` },
       { from: "src/packages/media/assets", to: `${outputRoot}/packages/media/static` },

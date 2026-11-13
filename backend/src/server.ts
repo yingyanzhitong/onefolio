@@ -13,7 +13,7 @@ import type {Env} from "./types";
 export function createApiServer(env: Env, options: {instanceId: string; cdnConfigured: boolean; trustProxy?: boolean; secrets?: string[]; logDestination?: DestinationStream}) {
   const version = env.API_VERSION || "0.4.8";
   const logger = createLogger({instanceId: options.instanceId, version,
-    secrets: [...(options.secrets || []), env.COS_SECRET_ID || "", env.COS_SECRET_KEY || "", env.WECHAT_APP_SECRET || "", env.WECHAT_VIRTUAL_APP_KEY || ""], destination: options.logDestination});
+    secrets: [...(options.secrets || []), env.CLOUD_SECRET_ID || "", env.CLOUD_SECRET_KEY || "", env.COS_SECRET_ID || "", env.COS_SECRET_KEY || "", env.WECHAT_APP_SECRET || "", env.WECHAT_VIRTUAL_APP_KEY || ""], destination: options.logDestination});
   const contexts = new WeakMap<FastifyRequest, Observation>();
   const server = Fastify({
     loggerInstance: logger, logController: new LogController({disableRequestLogging: true, requestIdLogLabel: "requestId"}),

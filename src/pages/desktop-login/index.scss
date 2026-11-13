@@ -2,61 +2,149 @@ page {
   background: #fff;
 }
 .desktop-login-page {
-  padding: 72rpx 52rpx 48rpx;
-  color: #222;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0 52rpx calc(60rpx + env(safe-area-inset-bottom));
+  color: #20242c;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   text-align: center;
 }
+.desktop-login-content {
+  padding-top: 136rpx;
+}
 .desktop-login-icon {
-  width: 176rpx;
-  height: 120rpx;
-  line-height: 120rpx;
-  border: 4rpx solid #3478e5;
-  border-radius: 16rpx;
-  margin: 0 auto 44rpx;
-  color: #3478e5;
-  font-size: 26rpx;
-  font-weight: 600;
+  position: relative;
+  width: 144rpx;
+  height: 140rpx;
+  margin: 0 auto 42rpx;
+  color: #303943;
+}
+.desktop-login-screen {
+  box-sizing: border-box;
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  width: 128rpx;
+  height: 88rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 10rpx;
+}
+.desktop-login-stand {
+  position: absolute;
+  top: 96rpx;
+  left: 70rpx;
+  width: 4rpx;
+  height: 28rpx;
+  background: currentColor;
+}
+.desktop-login-base {
+  position: absolute;
+  top: 122rpx;
+  left: 48rpx;
+  width: 48rpx;
+  height: 4rpx;
+  border-radius: 4rpx;
+  background: currentColor;
+}
+.desktop-login-status {
+  position: absolute;
+  top: 72rpx;
+  right: -2rpx;
+  box-sizing: border-box;
+  width: 44rpx;
+  height: 44rpx;
+  border: 5rpx solid #fff;
+  border-radius: 50%;
+  background: #3b77df;
+}
+.desktop-login-approved .desktop-login-status-mark {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  width: 15rpx;
+  height: 8rpx;
+  border-left: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(-45deg);
+}
+.desktop-login-cancelled .desktop-login-status,
+.desktop-login-unavailable .desktop-login-status {
+  background: #7c8794;
+}
+.desktop-login-cancelled .desktop-login-status-mark::before,
+.desktop-login-cancelled .desktop-login-status-mark::after {
+  content: "";
+  position: absolute;
+  top: 15rpx;
+  left: 8rpx;
+  width: 18rpx;
+  height: 3rpx;
+  border-radius: 2rpx;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.desktop-login-cancelled .desktop-login-status-mark::after {
+  transform: rotate(-45deg);
+}
+.desktop-login-unavailable .desktop-login-status-mark::before,
+.desktop-login-unavailable .desktop-login-status-mark::after {
+  content: "";
+  position: absolute;
+  left: 15rpx;
+  width: 4rpx;
+  border-radius: 2rpx;
+  background: #fff;
+}
+.desktop-login-unavailable .desktop-login-status-mark::before {
+  top: 7rpx;
+  height: 12rpx;
+}
+.desktop-login-unavailable .desktop-login-status-mark::after {
+  top: 23rpx;
+  height: 4rpx;
 }
 .desktop-login-title {
-  font-size: 40rpx;
+  font-size: 46rpx;
   font-weight: 600;
   line-height: 1.4;
 }
 .desktop-login-message {
-  margin: 24rpx auto 40rpx;
-  max-width: 590rpx;
-  color: #737373;
-  font-size: 28rpx;
-  line-height: 1.7;
+  max-width: 610rpx;
+  margin: 22rpx auto 0;
+  color: #68717d;
+  font-size: 27rpx;
+  line-height: 1.8;
 }
 .desktop-login-account {
-  font-size: 26rpx;
-  color: #888;
-  margin-bottom: 36rpx;
+  margin-top: 44rpx;
+  color: #727c89;
+  font-size: 25rpx;
+  line-height: 1.6;
 }
 .desktop-login-account text {
-  display: block;
-  color: #222;
-  font-size: 32rpx;
-  margin-top: 8rpx;
+  color: #3d4754;
+}
+.desktop-login-actions {
+  margin-top: auto;
+  padding-top: 80rpx;
 }
 .desktop-login-warning {
-  margin: 24rpx 0 38rpx;
+  margin-bottom: 28rpx;
+  color: #68717d;
   font-size: 24rpx;
-  color: #8a661c;
   line-height: 1.7;
-  text-align: left;
 }
 .desktop-login-agreement .login-protocal {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  font-size: 24rpx;
-  color: #888;
+  margin-bottom: 28rpx;
+  color: #68717d;
+  font-size: 23rpx;
   line-height: 1.8;
-  margin: 0 0 30rpx;
 }
 .desktop-login-agreement .check-box {
   display: flex;
@@ -70,27 +158,28 @@ page {
   height: 28rpx;
 }
 .desktop-login-agreement .tag {
-  color: #3478e5;
+  color: #356fcf;
 }
 .desktop-login-confirm {
-  background: #3478e5;
-  color: #fff;
-  border-radius: 12rpx;
-  font-size: 30rpx;
-  line-height: 96rpx;
   height: 96rpx;
+  border-radius: 18rpx;
+  background: #3b77df;
+  color: #fff;
+  font-size: 29rpx;
+  font-weight: 500;
+  line-height: 96rpx;
 }
 .desktop-login-confirm[disabled] {
-  background: #d8e3f4;
-  color: #7e97ba;
+  background: #e5ebf4;
+  color: #6c7c94;
 }
 .desktop-login-cancel {
-  background: transparent;
-  color: #777;
-  font-size: 28rpx;
-  line-height: 80rpx;
-  height: 80rpx;
+  height: 88rpx;
   margin-top: 14rpx;
+  background: transparent;
+  color: #606b79;
+  font-size: 27rpx;
+  line-height: 88rpx;
 }
 .desktop-login-cancel::after,
 .desktop-login-confirm::after {

@@ -1,3 +1,4 @@
+import {features} from "../config/features";
 import type {HomePage} from "../types/home";
 
 const allMembershipPlans = [
@@ -47,7 +48,7 @@ export function membershipBenefits(plan: MembershipPlan) {
     {id: "official", title: "关联公众号", description: "通过公众号访问作品小程序"},
     {id: "code", title: "小程序码、实体码展牌", description: "生成主页名片，用于传单、海报和扫码访问"},
     ...(plan.id > 2 ? [{id: "team", title: "子账号协作", description: plan.id === 3 ? "2个协作账号" : "5个协作账号，可扩充"}] : []),
-  ].filter(item => !["official", "code"].includes(item.id));
+  ].filter(item => !["official", "code"].includes(item.id) && (features.onlineBooking || item.id !== "booking"));
 }
 
 export const membershipComparison = [
@@ -65,7 +66,7 @@ export const membershipComparison = [
   {section: "经营管理", rows: [
     {title: "子账号协作", values: [false, false, "2个", "5个"]},
     {title: "上架套餐", values: [false, true, true, true]},
-    {title: "线上预约", values: [false, true, true, true]},
+    ...(features.onlineBooking ? [{title: "线上预约", values: [false, true, true, true]}] : []),
     {title: "在线选片", note: "单项目底片数量", values: membershipPlans.map(item => item.selection)},
     {title: "精修交付", note: "单项目精修片数量", values: membershipPlans.map(item => item.delivery)},
     {title: "档期管理", values: [true, true, true, true]},

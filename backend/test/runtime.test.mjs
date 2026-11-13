@@ -213,3 +213,19 @@ test('管理员账号头像按各账号目录签发，其他字段与跨账号�
   assert(new URL(updated.account.avatarUrl).searchParams.has('q-signature'));
   assert.deepEqual(await signMediaResponse(data,'/v1/public/admin/accounts','',env,false),data);
 });
+
+test('协作接口只签已返回账号的头像，工作台业务图片按所选主账号签发',async()=>{
+  const origin='https://example-123.cos.ap-shanghai.myqcloud.com/yingji/published/';
+  const env={COS_BUCKET:'example-123',COS_REGION:'ap-shanghai',COS_SECRET_ID:'test',COS_SECRET_KEY:'test',DB:{query:async()=>({results:[{id:'member',selected_workspace_id:'owner'}]})}};
+  const data={items:[{id:'owner',logo:origin+'owner/avatar.jpg',other:origin+'owner/photo.jpg'},{id:'member',logo:origin+'owner/avatar.jpg'},{id:'owner',logo:origin+'owner/../member/avatar.jpg'}]};
+  for(const path of ['/v1/me/collaboration','/v1/me/collaboration/workspaces']) {
+    const output=await signMediaResponse(data,path,'',env,true);
+    assert(new URL(output.items[0].logo).searchParams.has('q-signature'));
+    assert.equal(output.items[0].other,data.items[0].other);
+    assert.deepEqual(output.items.slice(1),data.items.slice(1));
+  }
+  const invite=await signMediaResponse({ownerId:'owner',logo:origin+'owner/avatar.jpg'},'/v1/collaboration/invitations/'+'a'.repeat(64),'',env,true);
+  assert(new URL(invite.logo).searchParams.has('q-signature'));
+  const work=await signMediaResponse({images:[origin+'owner/photo.jpg',origin+'member/photo.jpg']},'/v1/me/works','Bearer '+'b'.repeat(64),env,false);
+  assert(new URL(work.images[0]).searchParams.has('q-signature'));assert.equal(work.images[1],origin+'member/photo.jpg');
+});

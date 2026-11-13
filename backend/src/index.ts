@@ -1,3 +1,5 @@
+import {adminOverview} from "./admin-overview";
+import {adminResources} from "./admin-resources";
 import {authenticateSession,redeemAccessTicket,revokeSession,cleanupSessions} from "./auth-store";
 import {adminAccounts,updateAdminAccount} from "./admin-accounts";
 import {loadPortfolio,writePortfolio,pageWorks,loadWork} from "./portfolio-store";
@@ -27,7 +29,7 @@ import {visitorSettings, updateVisitorSettings, requireVisitorAccess, visitorBlo
 import {notificationSummary, notificationList, readNotifications} from "./notifications";
 import { templateCatalog } from "./templates";
 import { guideAssets } from "./guide";
-import { collaborationInfo } from "./collaboration";
+import {collaborationInfo, workspaceTenant, collaborationWorkspaces, switchWorkspace, createCollaborationInvitation, collaborationInvitation, acceptCollaborationInvitation, updateCollaborationMember, revokeCollaborationInvitation} from "./collaboration";
 import { exampleCategories, examplePage } from "./examples";
 import { officialAccountGuide, officialAccountPaths } from "./official-account";
 import {requireWatermarkMember, validateWatermark, watermarkInfo, watermarkPreview, watermarkedHome} from "./watermark";
@@ -139,21 +141,29 @@ async function tenantFor(request: Request, env: Env) {
     || /^\/v1\/me\/(home|categories|covers|introduction|works|work-settings|work-display|services|service-settings|navigation|watermark)(?:\/|$)/.test(path);
   const tenant=await env.DB.transaction(async tx=>{
     const identity=await authenticateSession(tx,await sha(token));
-    return identity ? loadPortfolio(tx,identity.id,needsWorks?false:"none") : null;
+    return identity ? workspaceTenant(tx,identity,path,needsWorks?false:"none") : null;
   },{readOnly:true,repeatableRead:true});
   if (!tenant)
     throw new ApiError(401, "UNAUTHORIZED", "登录已过期，请重新登录");
+  const actorRole = tenant.role;
   const quotaLimit = await refreshPaymentEntitlements(env.DB, tenant.id);
   if (quotaLimit !== undefined) {
     Object.assign(tenant, await loadPortfolio(env.DB, tenant.id, needsWorks ? false : "none"));
     tenant.quota_bytes = quotaLimit;
   }
+  tenant.role = actorRole;
   tenant.home_json = JSON.stringify(membershipHome(tenant));
   return tenant;
 }
 function account(tenant: Tenant, env: Env) {
+  const fullHome = watermarkedHome(ownerHome(JSON.parse(tenant.home_json) as HomePage));
+  const home = tenant.collaboration_role === "limited" ? {covers: [], coverVideo: "", videoUrl: "", synopsis: "", phone: "", wechat: "", qrCode: "", address: "", latitude: null, longitude: null, ...Object.fromEntries([
+    "id", "name", "logo", "memberStatus", "membershipExpiresAt", "categories", "works", "services", "serviceCategories",
+    "workDefaults", "workDisplay", "watermark", "watermarkSuffix", "serviceSort", "showWorkNames", "workTitle", "serviceTitle", "templateId",
+  ].map(key => [key, fullHome[key as keyof HomePage]]))} : fullHome;
   return {
-    home: watermarkedHome(ownerHome(JSON.parse(tenant.home_json) as HomePage)),
+    home,
+    workspace: {ownerId: tenant.id, actorId: tenant.actor_id || tenant.id, permission: tenant.collaboration_role || "owner"},
     version: tenant.version,
     plan: tenant.plan,
     role: tenant.role || "user",
@@ -1062,11 +1072,28 @@ async function route(request: Request, env: Env) {
   }
   if (path === "/v1/admin/accounts" && request.method === "GET")
     return json(await adminAccounts(env, await tenantFor(request, env), new URL(request.url)));
+  const adminSection = path.match(/^\/v1\/admin\/(payments|referrals|feedback)$/);
+  if (adminSection && request.method === "GET")
+    return json(await adminOverview(env, await tenantFor(request, env), adminSection[1] as "payments" | "referrals" | "feedback", new URL(request.url)));
+  if (["/v1/admin/resources/cos", "/v1/admin/resources/cdn"].includes(path) && request.method === "GET")
+    return json(await adminResources(env, await tenantFor(request, env), path.endsWith("/cos") ? "cos" : "cdn"));
   const adminAccount = path.match(/^\/v1\/admin\/accounts\/([a-zA-Z0-9_-]{1,80})$/);
   if (adminAccount && request.method === "PATCH")
     return json(await updateAdminAccount(env, await tenantFor(request, env), adminAccount[1], await body(request)));
+  const publicInvite = path.match(/^\/v1\/collaboration\/invitations\/([a-f0-9]{64})$/);
+  if (publicInvite && request.method === "GET") return json(await collaborationInvitation(env, publicInvite[1]));
   if (path.startsWith("/v1/me")) {
     const tenant = await tenantFor(request, env);
+    if (path === "/v1/me/collaboration/workspaces" && request.method === "GET") return json(await collaborationWorkspaces(env,tenant));
+    if (path === "/v1/me/collaboration/switch" && request.method === "POST") return json(await switchWorkspace(env,tenant,await body(request)));
+    if (path === "/v1/me/collaboration/invitations" && request.method === "POST") return json(await createCollaborationInvitation(env,tenant,await body(request)),201);
+    const acceptInvite=path.match(/^\/v1\/me\/collaboration\/invitations\/([a-f0-9]{64})\/accept$/);
+    if (acceptInvite && request.method === "POST") return json(await acceptCollaborationInvitation(env,tenant,acceptInvite[1]));
+    const invitation=path.match(/^\/v1\/me\/collaboration\/invitations\/([a-f0-9]{32})$/);
+    if (invitation && request.method === "DELETE") return json(await revokeCollaborationInvitation(env,tenant,invitation[1]));
+    const member=path.match(/^\/v1\/me\/collaboration\/members\/([a-zA-Z0-9_-]{1,80})$/);
+    if (member && ["PATCH","DELETE"].includes(request.method)) return json(await updateCollaborationMember(env,tenant,member[1],request.method === "PATCH" ? await body(request) : undefined));
+
     if (path === "/v1/me/payment-quote" && request.method === "GET") return json(paymentQuote(env, tenant, new URL(request.url).searchParams.get("productId") || ""));
     if (path === "/v1/me/payment-orders" && request.method === "GET") return json(await paymentOrders(env, tenant.id));
     if (path === "/v1/me/payment-orders" && request.method === "POST") return json(await createPaymentOrder(env, tenant, await body(request)), 201);

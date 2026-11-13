@@ -67,7 +67,7 @@ export async function createPaymentOrder(env: Env, tenant: Tenant, input: Record
     const current = await loadPortfolio(db, tenant.id, "none");
     if (!current || current.status !== "active" || current.auth_version !== tenant.auth_version)
       throw new ApiError(401, "UNAUTHORIZED", "登录状态已变化，请重新登录");
-    const quote = paymentQuote(env, current, productId);
+    const quote = paymentQuote(env, {...current, actor_id: tenant.actor_id}, productId);
     if (input.expectedTotalFen !== quote.totalFen)
       throw new ApiError(409, "PAYMENT_QUOTE_CHANGED", "套餐或金额已变化，请刷新后重新确认");
     const result = await db.query<PaymentOrder>(`INSERT INTO virtual_payment_orders
@@ -90,7 +90,7 @@ export async function checkPaymentOrder(env: Env, tenantId: string, id: string) 
   const remote = result.order;
   requireValue(remote && remote.order_id === order.id && remote.env_type === order.environment + 1, "微信订单与当前订单不匹配");
   const remoteStatus = remote.status;
-  if ([2, 4].includes(Number(remoteStatus))) {
+  if ([2, 3, 4].includes(Number(remoteStatus))) {
     requireValue([0, 7].includes(Number(remote.order_type)) && remote.order_fee === order.sale_price_fen * order.quantity && typeof remote.wx_order_id === "string" && remote.wx_order_id.length > 0, "微信订单金额或凭据不匹配");
     const paidAt = Number(remote.paid_time);
     requireValue(Number.isSafeInteger(paidAt) && paidAt > 0 && paidAt <= now() + 300, "微信支付时间无效");

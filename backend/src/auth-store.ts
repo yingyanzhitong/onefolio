@@ -4,6 +4,7 @@ import { RedisStore } from "./redis-store";
 import { ApiError, now, requireValue } from "./types";
 
 interface Account {
+  selected_workspace_id?: string | null;
   id: string;
   status: string;
   auth_version: number;
@@ -45,8 +46,10 @@ export async function authenticateSession(
   return (
     (
       await db.query<Account>(
-        `SELECT t.* FROM sessions s JOIN tenants t ON t.id=s.tenant_id
-    WHERE s.token_hash=$1 AND s.expires_at>$2 AND s.revoked_at=0 AND s.auth_version=t.auth_version AND t.status='active'`,
+        `SELECT t.*,s.workspace_id selected_workspace_id FROM sessions s JOIN tenants t ON t.id=s.tenant_id
+    WHERE s.token_hash=$1 AND s.expires_at>$2 AND s.revoked_at=0 AND t.status='active'
+    AND ((s.workspace_id IS NULL AND s.auth_version=t.auth_version)
+      OR (s.workspace_id IS NOT NULL AND s.workspace_auth_version=t.auth_version))`,
         [tokenHash, now()],
       )
     ).results[0] || null
@@ -64,6 +67,7 @@ export async function createSession(
     authVersion?: number;
     retry?: boolean;
     recoverClosing?: boolean;
+    workspaceId?: string;
   } = {},
 ) {
   if (!tx.inTransaction) throw new Error("SESSION_TRANSACTION_REQUIRED");
@@ -113,7 +117,12 @@ export async function createSession(
       ],
     )
   ).results[0];
-  if (inserted) return inserted;
+  if (inserted) {
+    if (options.workspaceId)
+      // 旧版服务不认识工作台范围，使用隔离的认证版本，避免回滚或滚动部署时降级成个人会话。
+      await tx.query("UPDATE sessions SET workspace_id=$2,workspace_auth_version=auth_version,auth_version=-1 WHERE token_hash=$1", [tokenHash, options.workspaceId]);
+    return inserted;
+  }
   const existing = (
     await tx.query<Session>(
       "SELECT * FROM sessions WHERE login_ticket_hash=$1",

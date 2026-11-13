@@ -29,7 +29,8 @@ export async function storageInfo(env: Env, tenant: Tenant) {
   return {remainingMonths, quota: storageQuota(tenant), eligible: storageEligible(tenant), offers: storageOffers,
     paymentAvailable: paymentConfigured(env), mode: paymentConfigured(env) ? "virtual" : "manual",
     requests: records.results.map(publicRequest),
-    paymentProducts: storagePaymentProducts.map(item => ({productId: item.productId, additionalGiB: item.spaceGiB, monthlyPrice: item.priceFen / 100}))};
+    paymentProducts: storagePaymentProducts.map(item => ({productId: item.productId, additionalGiB: item.spaceGiB, monthlyPrice: item.priceFen / 100,
+      totalFen: remainingMonths ? item.priceFen * remainingMonths : null}))};
 }
 export async function requestStorage(env: Env, tenant: Tenant, input: Record<string, unknown>) {
   requireValue(Object.keys(input).every(key => ["offerId", "requestKey"].includes(key)), "扩容申请字段无效");

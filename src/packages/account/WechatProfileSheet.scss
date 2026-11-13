@@ -1,0 +1,16 @@
+.wechat-profile-layer {position: fixed; inset: 0; z-index: 100000; color: #252a32;}
+.wechat-profile-mask {position: absolute; inset: 0; background: rgba(0, 0, 0, .45);}
+.wechat-profile-sheet {position: absolute; left: 0; right: 0; padding: 24rpx 36rpx calc(12rpx + env(safe-area-inset-bottom)); border-radius: 28rpx 28rpx 0 0; background: #fff; text-align: left;}
+.wechat-profile-header {display: flex; align-items: center; justify-content: space-between; font-size: 34rpx; font-weight: 600;}
+.wechat-profile-sheet button {padding: 0; margin: 0; font-weight: 400;}
+.wechat-profile-sheet button::after {border: 0;}
+.wechat-profile-sheet .wechat-profile-close {width: 72rpx; height: 72rpx; line-height: 72rpx; background: transparent; color: #777; font-size: 44rpx;}
+.wechat-profile-description {margin: 4rpx 0 24rpx; color: #777; font-size: 26rpx;}
+.wechat-profile-avatar-row, .wechat-profile-name-row {display: flex; align-items: center; justify-content: space-between; min-height: 108rpx; border-bottom: 1rpx solid #edf0f4; font-size: 30rpx;}
+.wechat-profile-sheet .wechat-profile-avatar {display: flex; align-items: center; gap: 18rpx; padding: 12rpx 0; background: transparent; font-size: 26rpx; color: #4279df;}
+.wechat-profile-avatar image {width: 88rpx; height: 88rpx; border-radius: 44rpx;}
+.wechat-profile-name {flex: 1; min-width: 0; margin-left: 40rpx; height: 92rpx; text-align: right; font-size: 30rpx;}
+.wechat-profile-error {margin-top: 20rpx; color: #b53c36; font-size: 26rpx;}
+.wechat-profile-sheet .wechat-profile-save {margin-top: 32rpx; border-radius: 16rpx; color: #fff; background: #3d78e4; font-size: 30rpx; line-height: 88rpx;}
+.wechat-profile-sheet .wechat-profile-save[disabled] {background: #8daee9; color: #fff;}
+.wechat-profile-sheet .wechat-profile-skip {background: transparent; color: #777; font-size: 26rpx; line-height: 80rpx;}

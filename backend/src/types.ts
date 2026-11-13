@@ -18,6 +18,9 @@ export interface Env {
   COS_SECRET_ID?: string;
   COS_SECRET_KEY?: string;
   COS_FETCH?: typeof fetch;
+  CLOUD_FETCH?: typeof fetch;
+  CLOUD_SECRET_ID?: string;
+  CLOUD_SECRET_KEY?: string;
   WECHAT_FETCH?: typeof fetch;
   WECHAT_APP_ID?: string;
   WECHAT_APP_SECRET?: string;
@@ -30,6 +33,10 @@ export interface Env {
   OBS?: Observation;
 }
 export interface Tenant {
+  member_status?: number | null;
+  membership_expires_at?: number | null;
+  actor_id?: string;
+  collaboration_role?: "owner" | "full" | "limited";
   role?: "user" | "admin";
   status?: "active" | "closing" | "closed";
   auth_version?: number;
