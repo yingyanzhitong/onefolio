@@ -1,7 +1,7 @@
 import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {useEffect, useRef, useState} from "react";
 import {Button, Image, ScrollView, Text, View} from "@tarojs/components";
-import Taro from "@tarojs/taro";
+import Taro, {useDidShow} from "@tarojs/taro";
 import FeedbackSheet from "../../components/FeedbackSheet";
 import {useAccount} from "../../services/use-account";
 import {session} from "../../services/api";
@@ -52,7 +52,8 @@ export default function Notifications() {
         setPage(current => current && {...current, ...summary});
         setItems(previous => previous.map(row => (item ? row.id === item.id : row.id <= throughId) ? {...row, readAt: row.readAt || Math.floor(Date.now() / 1000)} : row));
       }
-      if (item?.destination) await Taro.navigateTo({url: destinations[item.destination]});
+      if (item?.path && /^\/(packages\/(selection|schedule|membership)\/|pages\/(home|visitors)\/|packages\/visitor\/likes)/.test(item.path)) await Taro.navigateTo({url: item.path});
+      else if (item?.destination) await Taro.navigateTo({url: destinations[item.destination]});
     } catch (failure) {profileFailure(failure);}
     finally {readBusy.current = false; if (mounted.current) setReading(false);}
   }
@@ -68,7 +69,7 @@ export default function Notifications() {
       {items.map(item => <View className={`notification-item ${item.readAt ? "is-read" : "is-unread"}`} key={item.id} data-id={item.id} onClick={() => void read(item)}>
         <View className="notification-title">{!item.readAt && <View className="unread-dot" />}<Text>{item.title}</Text></View>
         <View className="notification-content">{item.content}</View>
-        <View className="notification-footer"><Text>{new Date(item.createdAt * 1000).toLocaleString("zh-CN", {hour12: false})}</Text><Text>{item.readAt ? "已读" : "未读"}{item.destination ? " · 查看详情" : ""}</Text></View>
+        <View className="notification-footer"><Text>{new Date(item.createdAt * 1000).toLocaleString("zh-CN", {hour12: false})}</Text><Text>{item.readAt ? "已读" : "未读"}{(item.destination || item.path) ? " · 查看详情" : ""}</Text></View>
       </View>)}
       {error && <View className="notification-state"><Text>{error}</Text><Button onClick={() => session() ? void load(true) : back()}>{session() ? "重试" : "返回登录"}</Button></View>}
       {loading && <View className="notification-state">加载中…</View>}

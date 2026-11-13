@@ -5,6 +5,7 @@ import { api, session } from "../../services/api";
 import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import { profileFailure } from "../../services/profile";
 import "./tools.scss";
+import "./reminders.scss";
 interface Kind {
   id: string;
   title: string;

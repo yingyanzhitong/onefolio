@@ -4,7 +4,8 @@ import {authenticateSession,redeemAccessTicket,revokeSession,cleanupSessions} fr
 import {adminAccounts,updateAdminAccount} from "./admin-accounts";
 import {loadPortfolio,writePortfolio,pageWorks,loadWork} from "./portfolio-store";
 import {desktopDownloads} from "./desktop-downloads";
-import {selectionList, selectionDetail, saveSelection, changeSelectionStatus, selectionShare, publicSelection, unlockSelection, submitSelection} from "./selection";
+import {selectionList, selectionDetail, saveSelection, changeSelectionStatus, selectionShare, publicSelection, unlockSelection, submitSelection, selectionDraftPhotos, downloadSelectionPhoto} from "./selection";
+import {SELECTION_SUBMIT_BODY_LIMIT, SELECTION_DRAFT_BODY_LIMIT} from "./selection-limits";
 import {reminderSettings, updateReminderSettings, authorizeReminder, reminderHistory} from "./wechat-reminders";
 import {createDesktopLogin, scanDesktopLogin, decideDesktopLogin, pollDesktopLogin, cancelDesktopLogin, denyDesktopLogin} from "./desktop-wechat";
 import {APP_NAME_EN} from "../../src/config/brand";
@@ -46,6 +47,7 @@ import { workRecommendations } from "../../src/domain/work-recommendations";
 import { workCategory } from "../../src/domain/work-categories";
 import { servicePackages } from "../../src/domain/services";
 import { changeLike, likeStates, likesList, prepareLikesShare, publishedHome, sharedLikes } from "./likes";
+import {bookingOptions, createBooking, bookingList, getBooking, updateBooking} from "./bookings";
 import {publicSchedules, scheduleRequest} from "./schedule";
 import type { ServicePackage } from "../../src/types/home";
 import {
@@ -1034,6 +1036,15 @@ async function route(request: Request, env: Env) {
     const result=await env.DB.readReplica(db=>pageWorks(db,homeId,{public:true,limit:Number(params.get("limit") || 30),cursor:params.get("cursor") || undefined,category:params.get("category") || "",query:params.get("query") || "",collection:params.get("collection") || ""}));
     return json({...result,items:watermarkedHome({...home,works:result.items.map(visitorWork)}).works});
   }
+  const publicBooking = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/(booking-options|bookings)(?:\/([a-zA-Z0-9_-]{1,80}))?$/);
+  if (publicBooking) {
+    const [,owner,resource,id] = publicBooking;
+    if (resource === "booking-options" && !id && request.method === "GET") return json(await bookingOptions(env,owner,new URL(request.url).searchParams));
+    const actor = (await tenantFor(request,env)).id;
+    if (resource === "bookings" && !id && request.method === "POST") return json(await createBooking(env,owner,actor,await body(request)),201);
+    if (resource === "bookings" && !id && request.method === "GET") return json(await bookingList(env,owner,new URL(request.url).searchParams,actor));
+    if (resource === "bookings" && id && request.method === "PATCH") return json(await updateBooking(env,owner,id,await body(request),actor));
+  }
   const publicSchedule = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/schedules$/);
   if (publicSchedule && request.method === "GET") return json(await publicSchedules(env, publicSchedule[1]));
   const workUnlock = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/works\/([a-zA-Z0-9_-]{1,100})\/unlock$/);
@@ -1046,12 +1057,14 @@ async function route(request: Request, env: Env) {
     const result = await recordVisit(env, visit[1], await body(request), visitorActor);
     return json(result, result.duplicate ? 200 : 201);
   }
-  const publicSelectionRoute = path.match(/^\/v1\/public\/selections\/([a-f0-9]{32})(?:\/(unlock|submit))?$/);
+  const publicSelectionRoute = path.match(/^\/v1\/public\/selections\/([a-f0-9]{32})(?:\/(unlock|submit|photos|download))?$/);
   if (publicSelectionRoute) {
     const [, key, action] = publicSelectionRoute;
     if (!action && request.method === "GET") return json(await publicSelection(request, env, key, new URL(request.url)));
     if (action === "unlock" && request.method === "POST") return json(await unlockSelection(request, env, key, await body(request)));
-    if (action === "submit" && request.method === "POST") return json(await submitSelection(request, env, key, await body(request, false, 262144)));
+    if (action === "submit" && request.method === "POST") return json(await submitSelection(request, env, key, await body(request, false, SELECTION_SUBMIT_BODY_LIMIT)));
+    if (action === "photos" && request.method === "POST") return json(await selectionDraftPhotos(request, env, key, await body(request, false, SELECTION_DRAFT_BODY_LIMIT)));
+    if (action === "download" && request.method === "POST") return json(await downloadSelectionPhoto(request, env, key, await body(request)));
   }
   if (path.startsWith("/v1/desktop/")) {
     const endpoint = path.slice('/v1/desktop/'.length);
@@ -1145,6 +1158,13 @@ async function route(request: Request, env: Env) {
       return json(await requestAccountClosure(env, tenant, await body(request)));
     if (["/v1/me/account/mobile", "/v1/me/account/sms/code"].includes(path) && request.method === "POST")
       throw new ApiError(503, "SMS_NOT_CONFIGURED", "短信服务尚未开通，暂时无法换绑手机号或找回密码");
+    const bookings = path.match(/^\/v1\/me\/bookings(?:\/([a-zA-Z0-9_-]{1,80}))?$/);
+    if (bookings) {
+      const id=bookings[1];
+      if (!id && request.method === "GET") return json(await bookingList(env,tenant.id,new URL(request.url).searchParams));
+      if (id && request.method === "GET") return json(await getBooking(env,tenant.id,id));
+      if (id && request.method === "PATCH") return json(await updateBooking(env,tenant.id,id,await body(request)));
+    }
     const schedule = path.match(/^\/v1\/me\/schedules(?:\/(types|settings))?(?:\/([a-zA-Z0-9_-]{1,80}))?$/);
     if (schedule) return json(await scheduleRequest(env, tenant, schedule[1] || "schedule", schedule[2], request.method, ["GET", "DELETE"].includes(request.method) ? {} : await body(request), new URL(request.url).searchParams));
     const workAccess = path.match(/^\/v1\/me\/work-access\/([a-zA-Z0-9_-]{1,80})\/([a-zA-Z0-9_-]{1,100})$/);

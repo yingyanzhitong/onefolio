@@ -1,4 +1,5 @@
 import {loadPortfolio} from "./portfolio-store";
+import {compareSelectionPhotos} from "./selection-order";
 import { randomToken, sha } from "./crypto";
 import { loadDesktop, commitDesktop, type Row } from "./desktop-store";
 import { createDesktopContract } from "./desktop-contract";
@@ -43,6 +44,12 @@ const projectFields = new Set([
   "extractedCode",
   "sortSetting",
   "sortType",
+  "screenshotSwitch",
+  "watermarkSwitch",
+  "watermarkType",
+  "watermarkContent",
+  "fontsize",
+  "transparency",
 ]);
 
 async function loadProject(env: Env, tenant: Tenant, id: string) {
@@ -74,6 +81,14 @@ function settings(project: Row) {
     remarks: String(project.remarks || ""),
     allowDownloadDp: Number(project.allowDownloadDp || 0),
     allowDownloadJx: Number(project.allowDownloadJx || 0),
+    screenshotAllowed: Number(project.screenshotSwitch ?? 1) === 1,
+    watermark: Number(project.watermarkSwitch) === 1 ? {
+      type: Number(project.watermarkType || 1), content: String(project.watermarkContent || ""),
+      size: Math.max(0, Math.min(100, Number(project.fontsize ?? 50))),
+      opacity: Math.max(0, Math.min(100, Number(project.transparency) || 0)) / 100,
+    } : null,
+    revision: String(project.updateTime || project.createTime || ""),
+    round: String(project.selectionRound || ""),
   };
 }
 export async function selectionList(env: Env, tenant: Tenant, url: URL) {
@@ -134,26 +149,8 @@ export async function selectionDetail(env: Env, tenant: Tenant, id: string) {
     home: { id: tenant.id, name: JSON.parse(tenant.home_json).name },
   };
 }
-export async function saveSelection(
-  env: Env,
-  tenant: Tenant,
-  input: Row,
-  id?: string,
-) {
-  requireValue(
-    Object.keys(input).every((key) => projectFields.has(key)),
-    "选片设置字段无效",
-  );
-  const loaded = await loadDesktop(env, tenant, "selectPhoto", {
-    id,
-    __action: "edit",
-  });
-  const existing = id
-    ? loaded.repo.rows("selectPhoto").find((row) => String(row.id) === id)
-    : undefined;
-  if (id && !existing)
-    throw new ApiError(404, "SELECTION_NOT_FOUND", "选片项目不存在");
-  const next = { ...existing, ...input };
+export function validateSelectionSettings(input: Row) {
+  const next = {...input};
   next.name = text(next.name, "项目名称", 100);
   for (const key of ["optionalTotal", "addPhotoAmount"] as const) {
     const value = Number(next[key] ?? 0);
@@ -177,6 +174,8 @@ export async function saveSelection(
     "labelSwitch",
     "allowDownloadJx",
     "sortType",
+    "screenshotSwitch",
+    "watermarkSwitch",
   ]) {
     if (next[key] !== undefined) {
       requireValue([0, 1, "0", "1"].includes(next[key]), "开关设置无效");
@@ -229,6 +228,34 @@ export async function saveSelection(
       /^https?:\/\/[^\s]+$/.test(next.netDiskUrl),
       "网盘链接须为HTTP或HTTPS地址",
     );
+  if (next.watermarkType !== undefined) requireValue([1,2].includes(Number(next.watermarkType)) || Number(next.watermarkSwitch) !== 1 && Number(next.watermarkType) === 0, "水印类型无效");
+  for (const key of ["fontsize", "transparency"]) if(next[key] !== undefined)
+    requireValue(Number.isFinite(Number(next[key])) && Number(next[key]) >= 0 && Number(next[key]) <= 100, "水印设置无效");
+  if(next.watermarkContent !== undefined) requireValue(typeof next.watermarkContent === "string" && next.watermarkContent.length <= 2048, "水印内容无效");
+  if(Number(next.watermarkSwitch) === 1 && Number(next.watermarkType) === 2)
+    requireValue(/^https?:\/\/[^\s]+$/.test(next.watermarkContent || ""), "请选择有效的图片水印");
+  return next;
+}
+export async function saveSelection(
+  env: Env,
+  tenant: Tenant,
+  input: Row,
+  id?: string,
+) {
+  requireValue(
+    Object.keys(input).every((key) => projectFields.has(key)),
+    "选片设置字段无效",
+  );
+  const loaded = await loadDesktop(env, tenant, "selectPhoto", {
+    id,
+    __action: "edit",
+  });
+  const existing = id
+    ? loaded.repo.rows("selectPhoto").find((row) => String(row.id) === id)
+    : undefined;
+  if (id && !existing)
+    throw new ApiError(404, "SELECTION_NOT_FOUND", "选片项目不存在");
+  const next = validateSelectionSettings({...existing, ...input});
   const project = loaded.repo.upsert("selectPhoto", {
     status: 1,
     passwordAccessSwitch: 1,
@@ -265,6 +292,7 @@ export async function changeSelectionStatus(
   loaded.repo.upsert("selectPhoto", {
     ...loaded.project,
     status: input.status,
+    ...(input.status === 2 && Number(loaded.project.status) >= 3 ? {selectionRound: randomToken()} : {}),
   });
   const extras =
     Number(loaded.project.status) === input.status
@@ -328,12 +356,15 @@ export function createSelectionShareService(transport: typeof fetch = fetch) {
     token = createWechatAccessTokenService(transport);
   return async (env: Env, tenant: Tenant, id: string) => {
     const link = await selectionLink(env, tenant, id);
-    const image = await code(env, { id: link.share_key });
+    let image: Awaited<ReturnType<typeof code>> | undefined;
+    let imageError = "";
+    try { image = await code(env, {id: link.share_key}); }
+    catch (error) { imageError = error instanceof ApiError ? error.message : "小程序码暂不可用，请重试"; }
     let url = link.url_link;
     if (!url) {
       try {
         const credential = await token(env);
-        const response = await transport(
+        const response = await (env.WECHAT_FETCH || transport)(
           "https://api.weixin.qq.com/wxa/generate_urllink?access_token=" +
             encodeURIComponent(credential),
           {
@@ -365,14 +396,29 @@ export function createSelectionShareService(transport: typeof fetch = fetch) {
     }
     return {
       ...image,
-      imageUrl: `data:${image.contentType};base64,${image.imageBase64}`,
-      shareUrl: url,
+      imageUrl: image ? `data:${image.contentType};base64,${image.imageBase64}` : "",
+      imageError,
+      path: image?.path || `packages/selection/customer?scene=${link.share_key}`,
+      shareUrl: (() => {const target = new URL(env.WEB_APP_URL || "https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com/"); target.hash = "/selection/" + link.share_key; return target.href;})(),
+      miniProgramUrl: url,
       shareKey: link.share_key,
       expiresAt: link.expires_at,
     };
   };
 }
 export const selectionShare = createSelectionShareService();
+
+export async function reopenSelection(env: Env, tenant: Tenant, id: string, preserve: boolean) {
+  const loaded = await loadProject(env, tenant, id);
+  requireValue(loaded.repo.rows("selectPhotoDetail").some(row => String(row.selectPhotoId) === id && Number(row.type) === 0), "请先上传底片");
+  loaded.repo.upsert("selectPhoto", {...loaded.project, status: 2, selectionRound: randomToken(),
+    ...(!preserve ? {selectedTotal: 0, addPhotoAmountTotal: 0} : {})});
+  const extras = preserve ? [] : [env.DB.prepare(
+    "UPDATE selection_photos SET selected=0,note='',labels=?::jsonb WHERE tenant_id=? AND project_id=? AND type=0",
+  ).bind(JSON.stringify(""), tenant.id, id)];
+  await commitDesktop(env, tenant, loaded.repo, loaded.stored, loaded.home, extras);
+  return {status: 2};
+}
 
 async function publicProject(env: Env, key: string) {
   const link = await env.DB.prepare(
@@ -456,6 +502,7 @@ export async function publicSelection(
   env: Env,
   key: string,
   url: URL,
+  draftIds?: string[],
 ) {
   const { link, tenant, project, repo } = await publicProject(env, key);
   await requireAccess(request, env, link, project);
@@ -473,29 +520,15 @@ export async function publicSelection(
   let photos = repo
     .rows("selectPhotoDetail")
     .filter((row) => String(row.selectPhotoId) === link.project_id);
+  const draft = draftIds && new Set(draftIds);
   photos = photos.filter((row) =>
     type === 1
-      ? Number(row.type) === 0 &&
-        (row.isSelected === true || row.isSelected === 1)
+      ? Number(row.type) === 0 && (draft ? draft.has(String(row.id)) :
+        (row.isSelected === true || row.isSelected === 1))
       : Number(row.type) === type,
   );
   if (type === 2 && config.status < 4) photos = [];
-  photos.sort((a, b) => {
-    const order =
-      Number(project.sortSetting) === 1
-        ? String(a.name).localeCompare(String(b.name), "zh-CN", {
-            numeric: true,
-          })
-        : Number(project.sortSetting) === 2
-          ? String(a.shootingTime || "").localeCompare(
-              String(b.shootingTime || ""),
-            )
-          : Number(a.id) - Number(b.id);
-    return (
-      (Number(project.sortType) === 1 ? -1 : 1) *
-      (order || String(a.id).localeCompare(String(b.id)))
-    );
-  });
+  photos.sort((a, b) => compareSelectionPhotos(a, b, project));
   const all = repo
     .rows("selectPhotoDetail")
     .filter(
@@ -507,6 +540,8 @@ export async function publicSelection(
     home: { id: tenant.id, name: JSON.parse(tenant.home_json).name },
     expiresAt: link.expires_at,
     originalTotal: all.length,
+    selectedTotal: all.filter(row => Number(row.isSelected) === 1).length,
+    retouchedTotal: repo.rows("selectPhotoDetail").filter(row => String(row.selectPhotoId) === link.project_id && Number(row.type) === 2).length,
     selectedIds: all
       .filter((row) => row.isSelected === true || row.isSelected === 1)
       .map((row) => String(row.id)),
@@ -523,11 +558,11 @@ export async function publicSelection(
     page,
     hasMore: page * 60 < photos.length,
     downloadUrl:
-      config.status >= 4 && config.allowDownloadJx
+      config.allowDownloadDp === 1
         ? project.netDiskUrl || ""
         : "",
     extractedCode:
-      config.status >= 4 && config.allowDownloadJx
+      config.allowDownloadDp === 1
         ? project.extractedCode || ""
         : "",
   };
@@ -546,6 +581,7 @@ export async function submitSelection(
         "notes",
         "labels",
         "acknowledgeExtra",
+        "revision",
       ].includes(name),
     ),
     "选片提交字段无效",
@@ -567,6 +603,7 @@ export async function submitSelection(
   );
   const config = settings(project),
     selectedIds = [...input.selectedIds].sort() as string[];
+  const selectedSet = new Set(selectedIds);
   const notes = input.notes || {},
     labels = input.labels || {};
   requireValue(
@@ -616,14 +653,17 @@ export async function submitSelection(
       (row) =>
         String(row.selectPhotoId) === link.project_id && Number(row.type) === 0,
     );
+  const byId = new Map(originals.map(row => [String(row.id), row]));
+  if (input.revision !== undefined && input.revision !== config.revision)
+    throw new ApiError(409, "SELECTION_CHANGED", "项目设置已更新，请刷新后核对并重新提交");
   requireValue(
-    selectedIds.every((id) => originals.some((row) => String(row.id) === id)),
+    selectedIds.every((id) => byId.has(id)),
     "包含其他项目或已删除的照片，请刷新后重新选择",
   );
   for (const [id, value] of Object.entries(notes))
     requireValue(
       config.noteEnabled &&
-        selectedIds.includes(id) &&
+        selectedSet.has(id) &&
         typeof value === "string" &&
         value.length <= 500,
       "照片备注无效或未开启",
@@ -631,7 +671,7 @@ export async function submitSelection(
   for (const [id, value] of Object.entries(labels))
     requireValue(
       config.labelEnabled &&
-        selectedIds.includes(id) &&
+        selectedSet.has(id) &&
         Array.isArray(value) &&
         value.length <= 5 &&
         value.every((label) => config.labels.includes(label)) &&
@@ -649,7 +689,7 @@ export async function submitSelection(
     "请确认加选张数和加片金额",
   );
   const canonical = selectedIds.map((id) => {
-    const previous = originals.find((row) => String(row.id) === id)!;
+    const previous = byId.get(id)!;
     return {
       id,
       note: config.noteEnabled
@@ -690,10 +730,12 @@ export async function submitSelection(
     env.DB.prepare(
       `WITH selected AS (
         SELECT value->>0 id,value->>1 note,value->>2 labels FROM jsonb_array_elements(?::jsonb)
-      ) UPDATE selection_photos p SET selected=CASE WHEN id IN(SELECT id FROM selected) THEN 1 ELSE 0 END,
-        note=COALESCE((SELECT note FROM selected WHERE selected.id=p.id),''),
-        labels=to_jsonb(COALESCE((SELECT labels FROM selected WHERE selected.id=p.id),''))
-      WHERE tenant_id=? AND project_id=? AND type=0`,
+      ), desired AS (
+        SELECT p.tenant_id,p.id,CASE WHEN s.id IS NULL THEN 0 ELSE 1 END selected,s.note,s.labels
+        FROM selection_photos p LEFT JOIN selected s ON s.id=p.id
+        WHERE p.tenant_id=? AND p.project_id=? AND p.type=0
+      ) UPDATE selection_photos p SET selected=d.selected,note=COALESCE(d.note,''),labels=to_jsonb(COALESCE(d.labels,''))
+        FROM desired d WHERE p.tenant_id=d.tenant_id AND p.id=d.id`,
     ).bind(JSON.stringify(payload), tenant.id, link.project_id),
     env.DB.prepare(
       "INSERT INTO selection_submissions(tenant_id,project_id,request_key,content_hash,selected_total,extra_amount,submitted_at) VALUES(?,?,?,?,?,?,?)",
@@ -733,4 +775,21 @@ export async function submitSelection(
     return {submitted:true,selectedTotal:saved.selected_total,extraAmount:Number(saved.extra_amount)};
   }
   return { submitted: true, selectedTotal: selectedIds.length, extraAmount };
+}
+
+export async function selectionDraftPhotos(request: Request, env: Env, key: string, input: Row) {
+  requireValue(Object.keys(input).every(k => ["ids", "page"].includes(k)) && Array.isArray(input.ids) && input.ids.length <= 10000 && input.ids.every((id: unknown) => typeof id === "string"), "选片照片编号无效");
+  const url = new URL(request.url); url.searchParams.set("type", "1"); url.searchParams.set("page", String(input.page || 1));
+  return publicSelection(request, env, key, url, [...new Set(input.ids)] as string[]);
+}
+export async function downloadSelectionPhoto(request: Request, env: Env, key: string, input: Row) {
+  requireValue(Object.keys(input).length === 1 && typeof input.id === "string", "照片编号无效");
+  const {link, project, repo, tenant} = await publicProject(env, key);
+  await requireAccess(request, env, link, project);
+  const config = settings(project), photo = repo.rows("selectPhotoDetail").find(row => String(row.selectPhotoId) === link.project_id && String(row.id) === input.id);
+  requireValue(config.status >= 2 && photo, "照片不存在或项目尚未开放");
+  const allowed = Number(photo!.type) === 2 ? config.status >= 4 && config.allowDownloadJx === 1
+    : Number(photo!.type) === 0 && (config.allowDownloadDp === 1 || config.allowDownloadDp === 2 && Number(photo!.isSelected) === 1);
+  if(!allowed) throw new ApiError(403, "SELECTION_DOWNLOAD_DISABLED", "摄影师暂未允许下载这张照片");
+  return {url: photo!.picUrl || photo!.url, name: photo!.name, home: {id: tenant.id}};
 }

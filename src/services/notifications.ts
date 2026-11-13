@@ -6,6 +6,7 @@ export interface NotificationItem {
   title: string;
   content: string;
   destination: "" | "membership" | "referrals" | "storage";
+  path?: string;
   createdAt: number;
   readAt: number;
 }

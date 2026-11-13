@@ -1,3 +1,4 @@
+import type {Booking} from "../booking/api";
 import {useEffect, useRef, useState} from "react";
 import {Button, Image, Input, Picker, Text, View} from "@tarojs/components";
 import Taro, {useDidShow, useRouter} from "@tarojs/taro";
@@ -14,24 +15,29 @@ export default function ScheduleEditor() {
   const [row,setRow] = useState<Schedule>(emptySchedule), [ready,setReady] = useState(false), [error,setError] = useState(""), [attempt,setAttempt] = useState(0), [saving,setSaving] = useState(false);
   const [amount,setAmount] = useState(""), [paid,setPaid] = useState(""), [types,setTypes] = useState<ScheduleType[]>([]), [services,setServices] = useState<{id:string;name:string;amount:number|null}[]>([]);
   const [choosingDate, setChoosingDate] = useState(false);
-  const [stage, setStage] = useState<"type" | "date" | "form">(params.id ? "form" : "type");
+  const [stage, setStage] = useState<"type" | "date" | "form">(params.id || params.appointId ? "form" : "type");
   const [roleTarget, setRoleTarget] = useState<number | null>(null);
   const busy = useRef(false), token = useRef(session()?.token), draft = useRef(`schedule-${Date.now()}-${Math.random().toString(36).slice(2)}`).current;
   const typesRevision = useRef(dataRevision("schedules/types"));
   useEffect(()=>{
     let active=true;setReady(false);setError("");
     const owner = token.current, revision = dataRevision("schedules/types");
-    void Promise.all([params.id?getSchedule(params.id):Promise.resolve({...emptySchedule(),startTime:(params.startTime||today())+" 12:00:00"}),getTypes(),getAccount()]).then(([value,categories,account])=>{
+    void Promise.all([params.id?getSchedule(params.id):params.appointId?api<Booking>(`/v1/me/bookings/${encodeURIComponent(params.appointId)}`).then(booking=>{
+      if(booking.status!==1)throw new Error("请先确认预约后再创建档期");
+      if(booking.scheduleId)throw new Error("该预约已创建档期，请从预约列表查看");
+      return {...emptySchedule(),onlineBookingId:booking.id,customerName:booking.visitorName,phone:booking.visitorPhone,servicePackageId:booking.servicePackageId,servicePackageName:booking.servicePackageName,startTime:booking.arrivalTime.slice(0,10)+" "+(booking.arrivalTime.slice(11)||"12:00")+":00",remark:booking.remarks,timeSlot:"specific" as const};
+    }):Promise.resolve({...emptySchedule(),startTime:(params.startTime||today())+" 12:00:00"}),getTypes(),getAccount()]).then(([value,categories,account])=>{
       if(!active || owner!==session()?.token)return;
+      if(params.appointId){const service=account.home.services.find(item=>item.id===value.servicePackageId);value.amount=service?.amount||0;}
       setRow(value);
       setAmount(value.amount?String(value.amount):"");setPaid(value.paidAmount?String(value.paidAmount):"");setTypes(categories);
       setServices(account.home.services.map(item=>({id:item.id,name:item.name,amount:item.amount??null})));
       beginRemark(draft,value.remark,value.remarkImages);setReady(true);
       typesRevision.current = revision;
-      setStage(params.id ? "form" : "type");setChoosingDate(false);setRoleTarget(null);
+      setStage(params.id || params.appointId ? "form" : "type");setChoosingDate(false);setRoleTarget(null);
     }).catch(reason=>{if(active)setError(reason.message);});
     return()=>{active=false;};
-  },[attempt,params.id]);
+  },[attempt,params.id,params.appointId]);
   useEffect(() => {
     if (ready) void Taro.setNavigationBarTitle({title: params.id ? "编辑档期" : stage === "form" ? "添加档期" : "档期类型"});
   }, [ready, params.id, stage]);
@@ -92,7 +98,7 @@ export default function ScheduleEditor() {
       const remark=readRemark(draft),value={...row,amount:row.status==="blocked"?0:total,paidAmount:row.status==="blocked"?0:received,...(remark?{remark:remark.content,remarkImages:remark.images}:{})};
       await api(root+(params.id?"/"+encodeURIComponent(params.id):""),params.id?"PATCH":"POST",payload(value));
       notice("保存成功");
-      if(params.id)await Taro.navigateBack();
+      if(params.id || params.appointId)await Taro.navigateBack();
       else await Taro.reLaunch({url:"/pages/home/index?tab=schedule"});
     }catch(reason){failure(reason);}finally{busy.current=false;setSaving(false);}
   }

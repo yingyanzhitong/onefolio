@@ -1,6 +1,6 @@
 import { imageUrl } from "../../domain/image-url";
 import { useRef, useState } from "react";
-import { Button, Image, Input, Text, Textarea, View } from "@tarojs/components";
+import { Button, Image, Input, Text, Textarea, View, type ITouchEvent } from "@tarojs/components";
 import Taro, {
   useLoad,
   useReachBottom,
@@ -16,6 +16,8 @@ interface Draft {
   labels: Record<string, string[]>;
   requestKey: string;
   expiresAt: number;
+  revision: string;
+  round: string;
 }
 export default function CustomerSelection() {
   const key = useRef(""),
@@ -35,17 +37,26 @@ export default function CustomerSelection() {
     labels: {},
     requestKey: "",
     expiresAt: 0,
+    revision: "",
+    round: "",
   });
   const [selected, setSelected] = useState<string[]>([]),
     [editing, setEditing] = useState<Photo | null>(null),
     [note, setNote] = useState(""),
     [labels, setLabels] = useState<string[]>([]),
     [saving, setSaving] = useState(false);
+  const [viewing, setViewing] = useState<Photo | null>(null), [previewOpen, setPreviewOpen] = useState(false);
+  const touchStart = useRef(0);
+  const storageWarning = useRef(false);
   function persist() {
-    Taro.setStorageSync(
+    draft.current.expiresAt = Date.now() + 7 * 86400000;
+    try {Taro.setStorageSync(
       "onefolio.selection.draft." + key.current,
       draft.current,
-    );
+    );} catch {
+      if (!storageWarning.current) void Taro.showToast({title: "草稿无法保存到本机，请保持页面打开并及时提交", icon: "none"});
+      storageWarning.current = true;
+    }
     setSelected([...draft.current.ids]);
   }
   async function load(reset = false, nextType = type) {
@@ -58,10 +69,11 @@ export default function CustomerSelection() {
     setLoading(true);
     setError("");
     try {
+      const page = reset ? 1 : (project?.page || 0) + 1;
       const next = await api<CustomerProject>(
-        `/v1/public/selections/${key.current}?page=${reset ? 1 : (project?.page || 0) + 1}&type=${nextType === 1 ? 0 : nextType}`,
-        "GET",
-        undefined,
+        `/v1/public/selections/${key.current}${nextType === 1 ? '/photos' : `?page=${page}&type=${nextType}`}`,
+        nextType === 1 ? "POST" : "GET",
+        nextType === 1 ? {page, ids: draft.current.ids} : undefined,
         false,
         { "x-selection-access": access.current },
       );
@@ -71,22 +83,30 @@ export default function CustomerSelection() {
         reset ? next.items : [...previous, ...next.items],
       );
       setType(nextType);
-      if (!initialized.current || next.status !== 2) {
+      if (!initialized.current || next.status !== 2 || draft.current.round !== next.round) {
         const saved = Taro.getStorageSync(
           "onefolio.selection.draft." + key.current,
         ) as Draft;
         draft.current =
-          next.status === 2 && saved?.expiresAt > Date.now()
-            ? saved
+          next.status === 2 && saved?.expiresAt > Date.now() && (saved.round || "") === next.round && Array.isArray(saved.ids)
+            && saved.ids.length <= 10000 && saved.ids.every(value => typeof value === "string")
+            && saved.notes && saved.labels && Object.values(saved.notes).every(value => typeof value === "string")
+            && Object.values(saved.labels).every(value => Array.isArray(value) && value.every(label => typeof label === "string"))
+            ? {...saved, revision: next.revision, round: next.round, requestKey: saved.revision === next.revision ? saved.requestKey : ""}
             : {
                 ids: next.selectedIds,
                 notes: {},
                 labels: {},
                 requestKey: "",
                 expiresAt: Date.now() + 7 * 86400000,
+                revision: next.revision,
+                round: next.round,
               };
         initialized.current = true;
         setSelected([...draft.current.ids]);
+      } else if (draft.current.revision !== next.revision) {
+        draft.current.revision = next.revision;
+        draft.current.requestKey = "";
       }
     } catch (failure) {
       if (
@@ -129,10 +149,10 @@ export default function CustomerSelection() {
         false,
       );
       access.current = result.accessToken;
-      Taro.setStorageSync("onefolio.selection.access." + key.current, {
+      try {Taro.setStorageSync("onefolio.selection.access." + key.current, {
         token: result.accessToken,
         expiresAt: result.expiresAt,
-      });
+      });} catch { /* 本次仍使用内存中的访问凭证。 */ }
       busy.current = false;
       await load(true);
     } catch (failure) {
@@ -143,7 +163,7 @@ export default function CustomerSelection() {
     }
   }
   function toggle(id: string) {
-    if (project?.status !== 2) return;
+    if (project?.status !== 2 || saving || type === 2) return;
     draft.current.requestKey = "";
     draft.current.ids = draft.current.ids.includes(id)
       ? draft.current.ids.filter((value) => value !== id)
@@ -158,7 +178,7 @@ export default function CustomerSelection() {
     setLabels(draft.current.labels[photo.id] ?? photo.labels);
   }
   function saveNote() {
-    if (!editing) return;
+    if (!editing || project?.status !== 2 || saving) return;
     draft.current.notes[editing.id] = note;
     draft.current.labels[editing.id] = labels;
     draft.current.requestKey = "";
@@ -176,6 +196,7 @@ export default function CustomerSelection() {
     });
     if (!answer.confirm) return;
     draft.current = {
+      ...draft.current,
       ids: [],
       notes: {},
       labels: {},
@@ -183,6 +204,7 @@ export default function CustomerSelection() {
       expiresAt: Date.now() + 7 * 86400000,
     };
     persist();
+    if (type === 1) void load(true, 1);
   }
   async function submit() {
     if (busy.current || !project || !selected.length) return;
@@ -225,6 +247,7 @@ export default function CustomerSelection() {
           notes,
           labels,
           acknowledgeExtra: true,
+          revision: data.revision,
         },
         false,
         { "x-selection-access": access.current },
@@ -250,13 +273,25 @@ export default function CustomerSelection() {
     )
       return;
     try {
-      const file = await Taro.downloadFile({ url: photo.url });
+      const permission = await api<{url: string}>(`/v1/public/selections/${key.current}/download`, "POST", {id: photo.id}, false, {"x-selection-access": access.current});
+      const file = await Taro.downloadFile({ url: permission.url });
       if (file.statusCode !== 200) throw new Error("照片下载失败，请刷新重试");
       await Taro.saveImageToPhotosAlbum({ filePath: file.tempFilePath });
       void Taro.showToast({ title: "照片已保存" });
     } catch (failure) {
       profileFailure(failure);
     }
+  }
+  function navigatePreview(direction: number) {
+    const next = photos[photos.findIndex(photo => photo.id === viewing?.id) + direction];
+    if (next) setViewing(next);
+  }
+  function watermark(count: number) {
+    const mark = project?.watermark;
+    return mark && <View className="selection-watermark" style={{opacity: mark.opacity, fontSize: (10 + mark.size / 3) * 2 + "rpx"}}>
+      {Array.from({length: count}, (_, index) => mark.type === 2
+        ? <Image key={index} src={mark.content} mode="aspectFit" /> : <Text key={index}>{mark.content}</Text>)}
+    </View>;
   }
   return (
     <View className="selection-page selection-customer">
@@ -294,6 +329,7 @@ export default function CustomerSelection() {
                 {project.optionalTotal || "不限"}张 · 加片¥
                 {project.addPhotoAmount}/张
               </View>
+              {!project.screenshotAllowed && <View className="selection-muted">图片仅供选片，请勿截图或传播。</View>}
               <View className="selection-tags">
                 {[
                   [0, "全部底片"],
@@ -312,7 +348,7 @@ export default function CustomerSelection() {
               {project.downloadUrl && (
                 <View className="selection-card">
                   <View>
-                    精修交付网盘{" "}
+                    底片交付网盘{" "}
                     {project.extractedCode
                       ? `· 提取码 ${project.extractedCode}`
                       : ""}
@@ -340,19 +376,16 @@ export default function CustomerSelection() {
                       className={`selection-photo ${selected.includes(photo.id) ? "is-selected" : ""}`}
                       key={photo.id}
                     >
+                      <View className="selection-image-wrap">
                       <Image
                         src={imageUrl(photo.url, 600)}
                         mode="aspectFill"
                         lazyLoad
                         showMenuByLongpress={false}
-                        onClick={() =>
-                          void Taro.previewImage({
-                            current: photo.url,
-                            urls: photos.map((item) => item.url),
-                            showmenu: false,
-                          })
-                        }
+                        onClick={() => {setViewing(photo); setPreviewOpen(true);}}
                       />
+                      {watermark(6)}
+                      </View>
                       <View>{photo.name}</View>
                       {project.status === 2 && type !== 2 && (
                         <Button onClick={() => toggle(photo.id)}>
@@ -469,6 +502,23 @@ export default function CustomerSelection() {
           {loading && <View className="selection-muted">正在加载…</View>}
         </>
       )}
+      <View className={`selection-viewer ${previewOpen ? "is-open" : ""}`} aria-hidden={!previewOpen} catchMove onClick={() => setPreviewOpen(false)}
+        onTouchStart={event => {touchStart.current = (event as ITouchEvent).touches[0]?.clientX || 0;}}
+        onTouchEnd={event => {const delta = ((event as ITouchEvent).changedTouches[0]?.clientX || 0) - touchStart.current; if(Math.abs(delta) > 40) navigatePreview(delta > 0 ? -1 : 1);}}>
+        <View className="selection-viewer-content" onClick={event => event.stopPropagation()}>
+          <View className="selection-image-wrap">
+            <Image src={viewing?.url || ""} mode="aspectFit" showMenuByLongpress={false} />
+            {watermark(9)}
+          </View>
+          <View>{viewing?.name}</View>
+          <View className="selection-row">
+            <Button disabled={photos[0]?.id === viewing?.id} onClick={() => navigatePreview(-1)}>上一张</Button>
+            <Button disabled={photos[photos.length - 1]?.id === viewing?.id} onClick={() => navigatePreview(1)}>下一张</Button>
+          </View>
+          {project?.status === 2 && type !== 2 && viewing && <Button disabled={saving} onClick={() => toggle(viewing.id)}>{selected.includes(viewing.id) ? "取消选择" : "选择照片"}</Button>}
+          <Button onClick={() => setPreviewOpen(false)}>关闭预览</Button>
+        </View>
+      </View>
     </View>
   );
 }

@@ -1,13 +1,17 @@
 import {ApiError, requireValue, text, type Env, type Tenant} from "./types";
 import {loadDesktop, commitDesktop, type Row} from "./desktop-store";
 
-const fields = new Set(["customerName", "phone", "typeId", "typeName", "servicePackageId", "servicePackageName", "servicePlace", "lat", "lon", "startTime", "isPending", "amount", "paidAmount", "unpaidAmount", "isSettle", "remark", "remarkPic", "status", "timeSlot", "company", "contacts", "reservedDays"]);
+const fields = new Set(["customerName", "phone", "typeId", "typeName", "servicePackageId", "servicePackageName", "servicePlace", "lat", "lon", "startTime", "isPending", "amount", "paidAmount", "unpaidAmount", "isSettle", "remark", "remarkPic", "status", "timeSlot", "company", "contacts", "reservedDays", "onlineBookingId"]);
 const dateTime = (value: unknown) => typeof value === "string" && /^\d{4}-\d{2}-\d{2} (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(value) && !Number.isNaN(Date.parse(value.replace(" ", "T") + "Z")) && new Date(value.replace(" ", "T") + "Z").toISOString().slice(0, 19).replace("T", " ") === value;
 const present = (row: Row): Row => ({...row, status: row.status || "confirmed", timeSlot: row.timeSlot || "specific", company: row.company || "", contacts: row.contacts || [], reservedDays: row.reservedDays || 3, remarkPic: undefined, remarkImages: String(row.remarkPic || "").split(",").filter(Boolean), customerName: row.userCustomerInfos?.map((item: Row) => item.name).filter(Boolean).join("、") || row.customerName || "", phone: row.userCustomerInfos?.[0]?.phone ?? row.phone ?? ""});
 const settings = (value: Row = {}): Row => ({openSchedule: "1;2;3;4;5;6;7", dailySingleQuantity: 10, onlineBooking: 0, cusSessions: [], ...value, isPublic: value.isPublic === 1 ? 1 : 0});
 
 // 与既有桌面兼容接口共用租户记录和版本事务，不创建第二份档期数据。
-export async function scheduleRequest(env: Env, tenant: Tenant, resource: string, id: string | undefined, method: string, input: Row, query: URLSearchParams) {
+export async function scheduleRequest(env: Env, tenant: Tenant, resource: string, id: string | undefined, method: string, input: Row, query: URLSearchParams): Promise<unknown> {
+  if (resource === "schedule" && ["POST","PATCH"].includes(method) && !env.DB.inTransaction) return env.DB.transaction(async db => {
+    await db.query("SELECT id FROM tenants WHERE id=$1 FOR UPDATE",[tenant.id]);
+    return scheduleRequest({...env,DB:db},tenant,resource,id,method,input,query);
+  });
   const loaded = await loadDesktop(env, tenant, "schedule", {}), {repo, stored, home} = loaded;
   // 旧兼容层的“拍摄”是虚拟回退，不把未入库的类型当作原版账号数据。
   repo.state.tables.scheduleType = repo.rows("scheduleType").filter(row => {
@@ -74,6 +78,14 @@ export async function scheduleRequest(env: Env, tenant: Tenant, resource: string
     else {
       requireValue((method === "POST" && !id) || (method === "PATCH" && !!id), "请求方式无效");
       requireValue(Object.keys(input).every(key => fields.has(key)), "档期字段无效");
+      if (input.onlineBookingId !== undefined) {
+        requireValue(typeof input.onlineBookingId === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(input.onlineBookingId),"预约关联无效");
+        const booking=repo.rows("onlineBooking").find(row=>String(row.id)===String(input.onlineBookingId));
+        requireValue(booking && Number(booking.status)===1,"请先确认预约后再创建档期");
+        requireValue(!existing || String(existing.onlineBookingId||"")===String(input.onlineBookingId),"不可更换档期关联预约");
+        const linked=rows.find(row=>String(row.onlineBookingId||"")===String(input.onlineBookingId)&&String(row.id)!==id);
+        if(linked) return present(linked);
+      }
       const next = {...existing, ...input};
       next.status = next.status ?? "confirmed";
       next.timeSlot = next.timeSlot ?? "specific";

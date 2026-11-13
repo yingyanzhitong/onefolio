@@ -5,7 +5,7 @@ import {session, type Account} from "../services/api";
 import {APP_NAME} from "../config/brand";
 import {membershipLabel} from "../domain/membership";
 import "./WorkbenchDrawer.scss";
-type Action = "overview" | "member" | "storage" | "help" | "feedback" | "invite" | "about" | "spaces";
+type Action = "overview" | "member" | "help" | "feedback" | "invite" | "about" | "spaces";
 export default function WorkbenchDrawer({visible, account, hasMultipleSpaces = false, onClose, onAction}: {visible: boolean; account: Account | null; hasMultipleSpaces?: boolean; onClose: () => void; onAction: (action: Action) => void}) {
   const [rendered, setRendered] = useState(visible);
   useEffect(() => {
@@ -40,7 +40,6 @@ export default function WorkbenchDrawer({visible, account, hasMultipleSpaces = f
           <View className="label-info">服务低至20.7元/月起<Image src="/static/common/arrow-icon.png" /></View>
         </View>}
         <View className="action-list">
-          {account && !limited && row("storage", "存储空间", "/static/index/data.png")}
           {row("help", "帮助中心", "/static/common/help-icon.png")}
           {!limited && row("feedback", "")}
           {account && !limited && row("invite", "推荐好友", "/static/reference/workbench-invite.png", "得会员")}

@@ -18,6 +18,7 @@ import Agreement from "../packages/account/Agreement";
 import {captureInvitation} from "../services/invitation-context";
 import WorkbenchShare from "./WorkbenchShare";
 import WechatProfileSheet from "../packages/account/WechatProfileSheet";
+import SelectionGuide from "./SelectionGuide";
 import "../pages/home/original.scss";
 
 const asset = (name: string) => `/static/${name}`;
@@ -51,23 +52,23 @@ export default function Workbench() {
   const publishing = useRef(false);
   const webClientBusy = useRef(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [selectionGuideUrl, setSelectionGuideUrl] = useState("");
+  const [selectionGuideOpen, setSelectionGuideOpen] = useState(false);
   const [accepted, setAccepted] = useState(false), [agreementTips, setAgreementTips] = useState(false);
   const [loggingIn, setLoggingIn] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const loginBusy = useRef(false);
-  async function openWebClient() {
+  async function openSelectionGuide(selection = false) {
     if (webClientBusy.current) return;
     webClientBusy.current = true;
+    const token = session()?.token;
     try {
       const {url} = await api<{url: string}>("/v1/me/web-client");
-      const answer = await Taro.showModal({title: "Web端", content: url, confirmText: "复制", cancelText: "关闭"});
-      if (!answer.confirm) return;
-      await Taro.setClipboardData({data: url});
-      await Taro.showToast({title: "复制成功", icon: "success"});
+      if (session()?.token === token) {setSelectionGuideUrl(selection ? `${url.split("#")[0]}#/home/select` : url); setSelectionGuideOpen(true);}
     } catch (failure) {profileFailure(failure);}
     finally {webClientBusy.current = false;}
   }
-  useDidHide(() => setShareOpen(false));
+  useDidHide(() => {setShareOpen(false); setSelectionGuideOpen(false);});
   const home = account?.home;
   const openHome = () => void Taro.navigateTo({ url: `/pages/portfolio/index?home=${encodeURIComponent(home?.id || "demo")}${account ? "&ownerPreview=1" : ""}` });
   async function publishForShare(destination?: "/packages/sharing/card" | "/packages/sharing/poster") {
@@ -146,12 +147,11 @@ export default function Workbench() {
         {account && !limited ? <View className="my-btns"><View className="my-index" onClick={openHome}>我的主页</View><View className="share-btn" onClick={() => setShareOpen(true)}><Image src={asset("share-icon__white.png")} /><Text className="txt">分享主页</Text></View></View> : limited ? null : authenticated ? <Button className="global-btn home-account-retry" loading={loggingIn} disabled={loggingIn} onClick={login}>重新加载账号资料</Button> : <><Button className="global-btn home-login-button" loading={loggingIn} disabled={loggingIn} onClick={login}>登录/注册</Button><Agreement accepted={accepted} tips={agreementTips} onChange={value => {setAccepted(value); if (value) setAgreementTips(false);}} /></>}
       </View>
       {!limited && <View className="step-to" onClick={() => void Taro.navigateTo({url: "/packages/guide/index"})}><Image className="guide-img" src={asset("reference/guide.png")} /><View className="step-txt">仅需3步，轻松打造品牌主页</View><Image className="arrow-icon" src={asset("index/arraw-back.png")} /></View>}
-      <View className="actions"><View className="action-title">管理</View><View className="actions-wrap action-manage">{availableManagement.map(([name, icon], index) => <View className={`action-item ${index > 3 ? "mgt30" : ""}`} key={name} onClick={name === "访客数据" ? openVisitors : name === "主页管理" ? openManagement : name === "作品管理" ? openWorks : name === "套餐管理" ? openServices : unavailable}><Image mode="heightFix" src={asset(icon)} /><Text className="action-name">{name}</Text></View>)}</View></View>
+      <View className="actions"><View className="action-title">管理</View><View className="actions-wrap action-manage">{availableManagement.map(([name, icon], index) => <View className={`action-item ${index > 3 ? "mgt30" : ""}`} key={name} onClick={name === "访客数据" ? openVisitors : name === "主页管理" ? openManagement : name === "作品管理" ? openWorks : name === "套餐管理" ? openServices : name === "线上预约" ? () => account ? void Taro.navigateTo({url:"/packages/booking/manage"}).catch(profileFailure) : login() : unavailable}><Image mode="heightFix" src={asset(icon)} /><Text className="action-name">{name}</Text></View>)}</View></View>
       {!limited && <View className="actions"><View className="action-title">工具</View><View className="actions-wrap action-tools">
         {features.desktopClient && <View className="action-item" onClick={() => account ? void Taro.navigateTo({url: "/packages/tools/desktop"}).catch(profileFailure) : login()}><Image mode="heightFix" src={asset("index/pc-tool.png")} /><Text className="action-name">电脑端</Text></View>}
-        {!limited && <View className="action-item" onClick={() => account ? void openWebClient() : login()}><Image mode="heightFix" src={asset("index/pc-tool.png")} /><Text className="action-name">Web端</Text></View>}
-        {!limited && <View className="action-item" onClick={() => account ? void Taro.navigateTo({url: "/packages/selection/index"}).catch(profileFailure) : login()}><Image mode="heightFix" src={asset("reference/selection.png")} /><Text className="action-name">在线选片</Text></View>}
-        {ownerWorkspace && <View className="action-item" onClick={() => account ? void Taro.navigateTo({url: "/packages/tools/reminders"}).catch(profileFailure) : login()}><Image mode="heightFix" src={asset("index/wx-admin.png")} /><Text className="action-name">微信提醒</Text></View>}
+        {!limited && <View className="action-item" onClick={() => account ? void openSelectionGuide() : login()}><Image mode="heightFix" src={asset("index/pc-tool.png")} /><Text className="action-name">Web端</Text></View>}
+        {!limited && <View className="action-item" onClick={() => account ? void openSelectionGuide(true) : login()}><Image mode="heightFix" src={asset("reference/selection.png")} /><Text className="action-name">在线选片</Text></View>}
         {ownerWorkspace && <View className="action-item" onClick={() => account ? void Taro.navigateTo({url: "/packages/collaboration/index"}).catch(profileFailure) : login()}><Image mode="heightFix" src={asset("index/more-people.png")} /><Text className="action-name">多人管理</Text></View>}
         {ownerWorkspace && account?.role === "admin" && <View className="action-item" onClick={() => void Taro.navigateTo({url: "/packages/tools/accounts"}).catch(profileFailure)}><Image mode="heightFix" src={asset("reference/workbench-user.png")} /><Text className="action-name">账号管理</Text></View>}
       </View></View>}
@@ -162,5 +162,6 @@ export default function Workbench() {
     {!shareOpen && <WorkbenchTabbar current={activeTab} authenticated={authenticated} onLogin={login} onCreateSchedule={createSchedule} onCreate={createWork} onTabChange={setActiveTab} />}
     {shareOpen && account && <WorkbenchShare account={account} publishing={sharing} onPublish={destination => void publishForShare(destination)} onClose={() => setShareOpen(false)} />}
     {profileOpen && account && <WechatProfileSheet key={account.home.id} account={account} onClose={() => setProfileOpen(false)} onSaved={value => {setAccount(value); setProfileOpen(false);}} />}
+    <SelectionGuide url={selectionGuideUrl} visible={selectionGuideOpen} onClose={() => setSelectionGuideOpen(false)} />
   </View>;
 }

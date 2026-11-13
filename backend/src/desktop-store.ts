@@ -89,7 +89,7 @@ export class DesktopRepository {
         "levelId",
         "gender",
       ]) {
-        if (key === "status" && Number(filter[key]) === 0) continue;
+        if (table !== "onlineBooking" && key === "status" && Number(filter[key]) === 0) continue;
         if (
           filter[key] == null ||
           filter[key] === "" ||
@@ -556,7 +556,7 @@ export async function commitDesktop(
   records.set("$settings/1", JSON.stringify(repo.state.settings));
   records.set("$profile/1", JSON.stringify(repo.state.profile));
   try {
-    await env.DB.transaction(async (db) => {
+    const commit = async (db: Env["DB"]) => {
       await db
         .prepare(
           `INSERT INTO desktop_commits(tenant_id,expected_version) VALUES(?,?)
@@ -673,7 +673,9 @@ export async function commitDesktop(
         );
       }
       await db.batch(extraStatements);
-    });
+    };
+    if (env.DB.inTransaction) await commit(env.DB);
+    else await env.DB.transaction(commit);
   } catch (error) {
     if (String(error).includes("DESKTOP_VERSION_CONFLICT"))
       throw new ApiError(409, "VERSION_CONFLICT", "内容已更新，请刷新后重试");

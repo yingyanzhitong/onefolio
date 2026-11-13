@@ -1,7 +1,7 @@
 import Taro, {useDidShow, useRouter} from "@tarojs/taro";
 import { useEffect, useRef, useState } from "react";
 import { demoHome } from "../data/demo";
-import type { HomePage, TemplateId } from "../types/home";
+import type { HomePage, TemplateId, Work } from "../types/home";
 
 import { API_BASE_URL, api, ApiRequestError, dataRevision, getAccount, session } from "./api";
 export { API_BASE_URL } from "./api";
@@ -18,15 +18,16 @@ export function saveTemplate(id: TemplateId) {
 export async function getHome(
   id = session()?.homeId || "demo",
   ownerPreview = false,
+  workId?: string,
   force = false,
 ): Promise<HomePage> {
   if (!API_BASE_URL) return demoHome;
   if (ownerPreview && session()?.homeId === id) {
-    const [account, settings] = await Promise.all([getAccount(force), api<{isPublic?: number}>("/v1/me/schedules/settings")]);
-    return {...account.home, scheduleVisible: settings.isPublic === 1};
+    const [account, settings] = await Promise.all([getAccount(force), api<{isPublic?: number;onlineBooking?:number}>("/v1/me/schedules/settings")]);
+    return {...account.home, scheduleVisible: settings.isPublic === 1, bookingEnabled: settings.onlineBooking === 1 && ["advanced","professional","team"].includes(account.plan) && ![0,5].includes(account.home.memberStatus??({basic:1,advanced:2,professional:3,team:4}[account.plan]||0))};
   }
   const data = await api<HomePage>(
-    `/v1/public/homes/${encodeURIComponent(id)}`,
+    `/v1/public/homes/${encodeURIComponent(id)}?view=cards`,
     "GET",
     undefined,
     false,
@@ -41,9 +42,13 @@ export async function getHome(
   ) {
     throw new Error("主页数据格式不正确或暂时无法访问");
   }
+  if(workId) {
+    const entry=await api<{work:Work}>(`/v1/public/homes/${encodeURIComponent(id)}/works/${encodeURIComponent(workId)}`,"GET",undefined,false);
+    data.works=[entry.work];
+  }
   return data;
 }
-export function useHome(id?: string, ownerPreview = false) {
+export function useHome(id?: string, ownerPreview = false, workId?:string) {
   const {params} = useRouter();
   const preview = ownerPreview || params.ownerPreview === "1";
   const [home, setHome] = useState<HomePage | null>(null);
@@ -62,7 +67,7 @@ export function useHome(id?: string, ownerPreview = false) {
     let active = true;
     setError("");
     setHome(null);
-    getHome(id, preview, attempt > 0)
+    getHome(id, preview,workId, attempt > 0)
       .then((data) => {
         if (active) setHome(data);
       })
@@ -78,6 +83,40 @@ export function useHome(id?: string, ownerPreview = false) {
     return () => {
       active = false;
     };
-  }, [id, preview, attempt]);
+  }, [id, preview, workId, attempt]);
   return { home, error, retry: () => setAttempt((value) => value + 1) };
+}
+
+interface WorkPage {items:Work[];nextCursor:string;version:number;}
+export function useWorkPages(home:HomePage | null,category="",query="") {
+  const [page,setPage]=useState<WorkPage | null>(null),[error,setError]=useState("");
+  const [attempt,setAttempt]=useState(0),busy=useRef(false),generation=useRef(0);
+  const remote=!!API_BASE_URL && !!home?.worksPaged;
+  useEffect(()=>{
+    const current=++generation.current;
+    setPage(null);setError("");busy.current=false;
+    if(!remote || !home)return;
+    busy.current=true;
+    void request("").then(result=>{if(current===generation.current)setPage(result);})
+      .catch(failure=>{if(current===generation.current)setError(failure.message || "作品加载失败");})
+      .finally(()=>{if(current===generation.current)busy.current=false;});
+    return ()=>{generation.current++;};
+  },[home?.id,home?.worksPaged,category,query,home?.workCollectionId,attempt]);
+  function request(cursor:string) {
+    return api<WorkPage>(`/v1/public/homes/${encodeURIComponent(home!.id)}/works?limit=30&category=${encodeURIComponent(category)}&query=${encodeURIComponent(query)}&collection=${encodeURIComponent(home!.workCollectionId || "")}${cursor?'&cursor='+encodeURIComponent(cursor):''}`,"GET",undefined,false);
+  }
+  async function more() {
+    if(!remote || !page?.nextCursor || busy.current)return;
+    const current=generation.current;busy.current=true;setError("");
+    try {
+      const next=await request(page.nextCursor);
+      if(current===generation.current)setPage(previous=>previous?{...next,items:[...previous.items,...next.items]}:next);
+    } catch(failure) {
+      if(current===generation.current) {
+        if(failure instanceof ApiRequestError && failure.errorCode==='PAGE_CHANGED')setAttempt(value=>value+1);
+        else setError((failure as Error).message || "作品加载失败");
+      }
+    } finally {if(current===generation.current)busy.current=false;}
+  }
+  return {remote,items:page?.items || [],hasMore:!!page?.nextCursor,loading:remote && !page && !error,error,more,retry:()=>setAttempt(value=>value+1)};
 }

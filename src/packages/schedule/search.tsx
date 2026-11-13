@@ -1,14 +1,15 @@
 import {useEffect, useRef, useState} from "react";
 import {Button, Input, Text, View} from "@tarojs/components";
 import {useDidShow} from "@tarojs/taro";
-import {session} from "../../services/api";
+import {dataRevision, session} from "../../services/api";
 import {go, scheduleList, type Schedule} from "./api";
 import {statusLabel, timeLabel} from "./model";
 import "./search.scss";
 
 export default function ScheduleSearch(){
   const [query,setQuery]=useState(""),[items,setItems]=useState<Schedule[]>([]),[error,setError]=useState(""),[loading,setLoading]=useState(false),[searched,setSearched]=useState(false),[attempt,setAttempt]=useState(0),version=useRef(0),owner=useRef(session()?.token);
-  useDidShow(()=>{if(owner.current!==session()?.token){owner.current=session()?.token;setItems([]);setAttempt(value=>value+1);}});
+  const revision=useRef(dataRevision("schedules"));
+  useDidShow(()=>{if(owner.current!==session()?.token||revision.current!==dataRevision("schedules")){owner.current=session()?.token;revision.current=dataRevision("schedules");setItems([]);setAttempt(value=>value+1);}});
   useEffect(()=>{
     const current=++version.current,token=session()?.token;setError("");setItems([]);setSearched(false);setLoading(!!query.trim());
     if(!query.trim())return;
