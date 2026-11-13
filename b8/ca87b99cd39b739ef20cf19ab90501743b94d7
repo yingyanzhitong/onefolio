@@ -1,0 +1,218 @@
+src/services/home.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 26
+  s_4e4d1fbeed8160::t_d0ff577e8c758c 4,21,27,30,45-48,51,70,86,88-121
+backend/src/index.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 50,1039-1047,1060,1065-1067,1161-1167
+  s_4e4d1fbeed8160::t_15f1e6a6d97441 7-8
+src/services/api.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 132-133
+docs/线上预约复刻与验收.md
+  s_4e4d1fbeed8160::t_419cb6e6f0e7e8 1-31
+  s_4e4d1fbeed8160::t_37fd03ad042216 32-34
+  s_4e4d1fbeed8160::t_59d979ef6898a6 35
+AGENTS.md
+  s_4e4d1fbeed8160::t_04c93c060005ca 1-14
+src/packages/booking/time.config.ts
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1
+src/components/Workbench.tsx
+  s_4e4d1fbeed8160::t_82310834e5fd63 56,71,153,165
+  s_4e4d1fbeed8160::t_8579394eeb4f13 150
+  s_4e4d1fbeed8160::t_5d6b5015c416f6 21,55,64
+  s_4e4d1fbeed8160::t_e9d7a998373a0f 61,67,154
+src/components/SelectionGuide.tsx
+  s_4e4d1fbeed8160::t_5d6b5015c416f6 1-5,7-12,15-16,18,20-21
+  s_4e4d1fbeed8160::t_82310834e5fd63 6,13-14,17,19
+config/index.ts
+  s_4e4d1fbeed8160::t_b2bce451d79666 42
+  s_4e4d1fbeed8160::t_334e5e89cc063a 48
+backend/src/collaboration.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 43
+backend/src/bookings.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 35,41-42,52,99-100,115-121
+  s_4e4d1fbeed8160::t_02f92f89044e3e 1-10,14-34,38-40,43-51,53-75,79-91,94-98,101-114,122-126
+  s_4e4d1fbeed8160::t_3aafb6d6af6839 11-13,36-37,76-78,92-93
+src/packages/services/detail.tsx
+  s_4e4d1fbeed8160::t_8579394eeb4f13 9
+  s_4e4d1fbeed8160::t_dd36f396fddc18 1,6,57,93
+backend/test/bookings.test.mjs
+  s_4e4d1fbeed8160::t_0b1dd7879c7e46 1-70
+src/packages/booking/my.config.ts
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1
+src/packages/visitor/index.tsx
+  s_4e4d1fbeed8160::t_8579394eeb4f13 45
+src/packages/booking/BookingList.tsx
+  s_4e4d1fbeed8160::t_419cb6e6f0e7e8 54
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1-14,16-20,22-52,56-69
+  s_4e4d1fbeed8160::t_8579394eeb4f13 15,21,53
+  s_4e4d1fbeed8160::t_9d304826124dcb 55
+scripts/test-booking-ui.cjs
+  s_4e4d1fbeed8160::t_599b2bd1eb997a 1-9,11-43
+  s_4e4d1fbeed8160::t_77ec417e65a9f5 10
+src/pages/portfolio/Portfolio.tsx
+  s_4e4d1fbeed8160::t_8579394eeb4f13 13
+  s_4e4d1fbeed8160::t_76244f9a6da12a 73
+backend/src/schedule.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 4,10-14,83-88
+  s_4e4d1fbeed8160::t_73ff123de1084d 81-82
+src/config/features.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 6
+src/pages/works/WorkPortfolio.tsx
+  s_4e4d1fbeed8160::t_8579394eeb4f13 10,46-47,89-90,92,122-123,173
+  s_4e4d1fbeed8160::t_78c928ed0a4427 1-2
+src/packages/booking/manage.config.ts
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1
+src/packages/booking/create.tsx
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1-10,12,14-25,28-36
+  s_4e4d1fbeed8160::t_b2bce451d79666 26
+  s_4e4d1fbeed8160::t_b102745f55fe79 11,13,27
+src/packages/booking/my.tsx
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1-2
+src/components/SelectionGuide.scss
+  s_4e4d1fbeed8160::t_5d6b5015c416f6 3-11
+  s_4e4d1fbeed8160::t_82310834e5fd63 1-2,12,14-15
+  s_4e4d1fbeed8160::t_22f9cb76a71db6 13
+scripts/test-collaboration-ui.cjs
+  s_4e4d1fbeed8160::t_04c93c060005ca 6,67-68,72-79,82-84
+  s_4e4d1fbeed8160::t_5a0b0b2fda14cc 81
+  s_4e4d1fbeed8160::t_557625547f1a11 11,13-14,62-66,70-71
+  s_4e4d1fbeed8160::t_0adca2526d5698 69,80
+src/components/home/actions.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 53-56
+src/pages/works/ServicePortfolio.tsx
+  s_4e4d1fbeed8160::t_8579394eeb4f13 51
+  s_4e4d1fbeed8160::t_2fc83788ec5559 6
+src/packages/booking/time.tsx
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1-15,17-24
+  s_4e4d1fbeed8160::t_8b668468fabcee 16
+src/packages/booking/booking.scss
+  s_4e4d1fbeed8160::t_419cb6e6f0e7e8 26,29,36-40,42-43,45-49,58
+  s_4e4d1fbeed8160::t_8579394eeb4f13 1-25,27-28,30-35,41,44,50-51,53-57,59
+  s_4e4d1fbeed8160::t_9d304826124dcb 52,60-62
+backend/src/likes.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 1,34
+src/packages/booking/manage.tsx
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1-2
+backend/src/desktop-entities.ts
+  s_4e4d1fbeed8160::t_02f92f89044e3e 82-83
+  s_4e4d1fbeed8160::t_bdb39c48b8274b 100,135
+src/packages/booking/create.config.ts
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1
+src/app.config.ts
+  s_4e4d1fbeed8160::t_8579394eeb4f13 40
+  s_4e4d1fbeed8160::t_74f3e42223deb0 41
+src/packages/booking/api.ts
+  s_4e4d1fbeed8160::t_1ebfc2ae5c02db 1-5
+CHANGELOG.md
+  s_4e4d1fbeed8160::t_f5eed1c03fc12d 1-15
+backend/package-lock.json
+  s_4e4d1fbeed8160::t_99e34cec1b72e7 3,9
+backend/package.json
+  s_4e4d1fbeed8160::t_2959588feec2a5 3
+backend/src/desktop-contract.ts
+  s_4e4d1fbeed8160::t_70be6a57367d3c 1,465,471,691
+backend/src/desktop-endpoints.ts
+  s_4e4d1fbeed8160::t_47c3c0e503bdef 115
+backend/src/desktop-store.ts
+  s_4e4d1fbeed8160::t_3942bb35c5f7a7 92,559,676-678
+backend/src/desktop.ts
+  s_4e4d1fbeed8160::t_24f20e27a4fb0f 5,398,400-404,706-714
+backend/src/selection-limits.ts
+  s_4e4d1fbeed8160::t_6ead33c9baa4fe 1-3
+backend/src/selection-order.ts
+  s_4e4d1fbeed8160::t_58e081eb888543 1-8
+backend/src/selection.ts
+  s_4e4d1fbeed8160::t_ae6180c4819a18 2,47-52,84-91,152-153,177-178,231-258,295,359-362,367,399-403,410-421,505,523,526-527,531,543-544,561,565,584,606,656-658,660,666,674,692,733-738,778-794
+backend/src/server.ts
+  s_4e4d1fbeed8160::t_fab88fbbd88bd1 1-2,53,74-77
+backend/test/desktop-fixture.mjs
+  s_4e4d1fbeed8160::t_773a5530e6cf7a 22,34,128,257
+backend/test/selection-complete.test.mjs
+  s_4e4d1fbeed8160::t_583237c3f415e9 1-141
+backend/test/selection-gateway.test.mjs
+  s_4e4d1fbeed8160::t_8521ad89a8639e 5,21-30
+package-lock.json
+  s_4e4d1fbeed8160::t_82b3bcc577a946 3,9
+package.json
+  s_4e4d1fbeed8160::t_538005713f931a 3
+scripts/capture-work-metadata-target.cjs
+  s_4e4d1fbeed8160::t_055d2141138156 3-5,8-10
+scripts/prepare-home-matrix.mjs
+  s_4e4d1fbeed8160::t_c2a6c493d651f7 4,23-28,30-31
+scripts/test-account-auth.cjs
+  s_4e4d1fbeed8160::t_390488063cbb51 157-158,161
+scripts/test-guide-content.cjs
+  s_4e4d1fbeed8160::t_df587b00471f5d 3-4,15,17-26,29-41,43-45,48-56
+scripts/test-service-detail.cjs
+  s_4e4d1fbeed8160::t_5f60083a68b0e2 4,32,39,42-43,63-70
+scripts/test-work-operations-weapp.cjs
+  s_4e4d1fbeed8160::t_48f0e582ceb58f 4-6,18,39,41
+scripts/verify-weapp.py
+  s_4e4d1fbeed8160::t_9fd882627a1424 40-46
+src/components/WorkbenchDrawer.tsx
+  s_4e4d1fbeed8160::t_53d19385f04708 8
+src/components/WorkbenchHeader.tsx
+  s_4e4d1fbeed8160::t_f3f5f00482b884 41
+src/domain/collections.ts
+  s_4e4d1fbeed8160::t_5b715304e54dbd 9
+src/packages/account/base-info.tsx
+  s_4e4d1fbeed8160::t_6cead9d6ed1723 3,6,14,19,22,33,35-37,39,41-44
+src/packages/account/login-select.tsx
+  s_4e4d1fbeed8160::t_078a7d989a7b29 7,20,31
+src/packages/account/notifications.tsx
+  s_4e4d1fbeed8160::t_0c9fd52a1ad5f9 4,55-56,72
+src/packages/guide/index.scss
+  s_4e4d1fbeed8160::t_081d8863db5847 228-234
+src/packages/guide/index.tsx
+  s_4e4d1fbeed8160::t_3df47abccfdfa1 30-31,36
+src/packages/schedule/api.ts
+  s_4e4d1fbeed8160::t_e1d052c7bb08a4 8,35
+src/packages/schedule/edit.tsx
+  s_4e4d1fbeed8160::t_237dfdf5ebdb21 1,18,25-29,31,37,40,101
+src/packages/schedule/search.tsx
+  s_4e4d1fbeed8160::t_cca18f2e7b1e00 4,11-12
+src/packages/selection/customer.tsx
+  s_4e4d1fbeed8160::t_0e8ea00545cc4e 3,19-20,40-41,48-50,52-53,56-59,72,74-76,86,91-95,102-103,107-109,152,155,166,181,199,207,250,276-277,284-287,289-295,332,351,379,385,387-388,505-521
+src/packages/selection/detail.tsx
+  s_4e4d1fbeed8160::t_26b6c006672913 17,84,175,184
+src/packages/selection/model.ts
+  s_4e4d1fbeed8160::t_6af5f986385f4f 31-34
+src/packages/selection/selection.scss
+  s_4e4d1fbeed8160::t_5d901970eb7b62 10-18
+src/packages/tools/reminders.scss
+  s_4e4d1fbeed8160::t_dd762596a9c1df 1-8
+src/packages/tools/reminders.tsx
+  s_4e4d1fbeed8160::t_0bb92bbc8aa419 8
+src/packages/visitor/login.tsx
+  s_4e4d1fbeed8160::t_1b49e6e61f1954 5,18
+src/packages/works/detail.tsx
+  s_4e4d1fbeed8160::t_c732ec3cfda045 26,137
+src/pages/search/index.tsx
+  s_4e4d1fbeed8160::t_10403200fc8903 8,21-22,24-25,31
+src/services/auth.ts
+  s_4e4d1fbeed8160::t_02c9b93a1ac75e 17
+src/services/diagnostics.ts
+  s_4e4d1fbeed8160::t_ad5ed139b59580 22
+src/services/notifications.ts
+  s_4e4d1fbeed8160::t_516e73fd455116 9
+src/types/home.ts
+  s_4e4d1fbeed8160::t_d60f4476ae11bb 105-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b8ca87b99cd39b739ef20cf19ab90501743b94d7",
+  "prompts": {},
+  "logical_commit_id": "b8ca87b99cd39b739ef20cf19ab90501743b94d7",
+  "sessions": {
+    "s_4e4d1fbeed8160": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c964-70e9-7681-8174-16d3f2b90f46",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null,
+      "total_additions": 31109,
+      "total_deletions": 2080
+    }
+  }
+}
