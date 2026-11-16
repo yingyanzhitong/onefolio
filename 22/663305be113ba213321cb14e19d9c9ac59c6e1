@@ -1,0 +1,31 @@
+CHANGELOG.md
+  s_dd53a694d981a9::t_0a170d24b3d6dd 1-6
+backend/package.json
+  s_dd53a694d981a9::t_ff87d803411921 3
+backend/test/admin-overview.test.mjs
+  s_dd53a694d981a9::t_59fa2d9c4db2d7 62,73-113
+backend/src/admin-resources.ts
+  s_dd53a694d981a9::t_d857a10329f959 6-7,22
+  s_dd53a694d981a9::t_7cef5076738337 3-5,8-21,23-45,77-78,81-82
+backend/package-lock.json
+  s_dd53a694d981a9::t_bd48d81a8af216 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "22663305be113ba213321cb14e19d9c9ac59c6e1",
+  "prompts": {},
+  "logical_commit_id": "22663305be113ba213321cb14e19d9c9ac59c6e1",
+  "sessions": {
+    "s_dd53a694d981a9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e402-832c-7aa1-a177-fbfde0ca8a84",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 97,
+      "total_deletions": 12
+    }
+  }
+}
