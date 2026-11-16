@@ -6,6 +6,7 @@ import {imageUrl} from "../../domain/image-url";
 import {api, session} from "../../services/api";
 import {failure, phoneFailure, getSchedule, go, notice, root, useScheduleData, type Schedule} from "./api";
 import {dateInfo, money, statusLabel, statusOf, timeSlots} from "./model";
+import {openScheduleLocation, scheduleCoordinates} from "./location";
 import "./manage.scss";
 
 export default function ScheduleDetail() {
@@ -31,6 +32,7 @@ export default function ScheduleDetail() {
   if(!row)return <PageState error={error} retry={()=>void reload()}/>;
   const date=row.isPending?null:dateInfo(row.startTime.slice(0,10)), blocked=statusOf(row)==="blocked";
   const slot=timeSlots.find(item=>item.value===row.timeSlot), time=row.startTime.slice(11,16);
+  const located = Boolean(scheduleCoordinates(row));
   const phone=(name:string,number:string)=><Button className="manage-call" aria-label={`拨打${name}的电话`} onClick={()=>void Taro.makePhoneCall({phoneNumber:number}).catch(phoneFailure)}>{number}</Button>;
   return <View className="schedule-manage schedule-editor schedule-detail">
     <View className="manage-section">
@@ -53,7 +55,7 @@ export default function ScheduleDetail() {
       <View className="manage-section">
         <View className="manage-compact-row">
           <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-home.svg" mode="aspectFit"/><Text className={`manage-detail-value ${row.company ? "" : "is-empty"}`}>{row.company || "公司"}</Text></View>
-          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-location.svg" mode="aspectFit"/><Text className={`manage-detail-value ${row.servicePlace ? "" : "is-empty"}`}>{row.servicePlace || "地点"}</Text></View>
+          {located ? <Button className="manage-inline-field manage-place-link" aria-label={`导航至${row.servicePlace || "档期地点"}`} onClick={()=>void openScheduleLocation(row)}><Image className="manage-place-icon" src="/static/worklist/location-icon.svg"/><Text className="manage-place-label">{row.servicePlace || "档期地点"}</Text></Button> : <View className="manage-inline-field"><Text className={`manage-detail-value ${row.servicePlace ? "" : "is-empty"}`}>{row.servicePlace || "地点"}</Text></View>}
         </View>
         <View className="manage-compact-row">
           <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-user.svg" mode="aspectFit"/><Text className={`manage-detail-value ${row.customerName ? "" : "is-empty"}`}>{row.customerName || "联系人"}</Text></View>
@@ -62,7 +64,6 @@ export default function ScheduleDetail() {
         {(row.contacts || []).map((item,index)=><View className="manage-contact" key={index}>
           <Text className="manage-contact-role">{item.role}</Text><Text className="manage-detail-value">{item.name}</Text>{item.phone && phone(item.name,item.phone)}
         </View>)}
-        {row.lat && row.lon && <Button className="manage-text-button" onClick={()=>void Taro.openLocation({latitude:Number(row.lat),longitude:Number(row.lon),name:row.servicePlace}).catch(failure)}>地图导航</Button>}
       </View>
       <View className="manage-section manage-price-row">
         <View className="manage-inline-field"><Text className="manage-price-label">总价</Text><Text className="manage-detail-money">¥{money(row.amount)}</Text></View>
