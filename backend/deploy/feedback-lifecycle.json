@@ -3,8 +3,22 @@
     {
       "ID": "onefolio-feedback-images-30-days",
       "Status": "Enabled",
-      "Filter": {"Prefix": "yingji/published/_feedback/"},
-      "Expiration": {"Days": 30}
+      "Filter": {
+        "Prefix": "yingji/published/_feedback/"
+      },
+      "Expiration": {
+        "Days": 30
+      }
+    },
+    {
+      "ID": "onefolio-feedback-unsubmitted-1-day",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "yingji/staging/_feedback/"
+      },
+      "Expiration": {
+        "Days": 1
+      }
     }
   ]
 }

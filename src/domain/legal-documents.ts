@@ -10,8 +10,8 @@ export interface LegalDocument {
 function document(id: LegalDocument["id"], title: string, sections: [string, string[]][]): LegalDocument {
   const escape = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return {
-    id, title, version: "2026-11-09",
-    html: `<h1>${escape(title)}</h1><p>更新日期及生效日期为2026年11月9日。</p>` + sections.map(([heading, paragraphs]) =>
+    id, title, version: "2026-11-10",
+    html: `<h1>${escape(title)}</h1><p>更新日期及生效日期为2026年11月10日。</p>` + sections.map(([heading, paragraphs]) =>
       `<h2>${escape(heading)}</h2>` + paragraphs.map(value => `<p>${escape(value)}</p>`).join("")
     ).join(""),
   };
@@ -81,8 +81,8 @@ export const legalDocuments = {
       "你可以在微信或系统设置中管理相册、位置等权限。撤回权限不影响撤回前依法开展的处理，相关功能可能无法继续使用。",
     ]],
     ["服务商与数据存储", [
-      "微信平台用于运行小程序、提供登录与用户主动调用的平台能力。腾讯云提供业务服务器及COS对象存储，用于处理请求和存储你上传的图片、视频。Cloudflare D1用于保存账号关联、主页配置、作品记录、会话校验和访问统计等业务数据，业务服务器通过受鉴权的数据网关访问数据库。",
-      "Cloudflare基础设施可能位于中国大陆以外，当前数据库服务可能涉及境外处理与存储。涉及个人信息出境时，应依法满足适用的出境条件，明确接收方、目的、方式、信息种类、保存期限及行权渠道，并在需要时取得单独同意。本政策中的一般同意不替代依法需要的单独同意。",
+      "微信平台用于运行小程序、提供登录与用户主动调用的平台能力。腾讯云上海地域的业务服务器使用PostgreSQL保存账号关联、主页配置、作品记录、会话校验和访问统计等业务数据，Redis保存短期登录状态、限流记录和展示缓存。腾讯COS对象存储用于保存你上传的图片、视频及数据库加密备份。",
+      "数据库主库和只读副本使用独立目录保存，应用通过受限账号访问。短期状态及缓存设置有效期，数据库备份加密后上传腾讯COS，并按备份保留规则清理。",
       "我们不出售你的个人信息。向服务商提供的信息应限于实现受托功能所需范围，并通过访问控制限制使用。除你主动公开、取得相应同意或法律要求等情形，不向无关第三方披露你的个人信息。",
     ]],
     ["保存、删除与注销", [

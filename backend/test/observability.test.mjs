@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Writable} from 'node:stream';
 import {createApiServer} from '../.tmp/node/server.mjs';
 import {createLogger} from '../.tmp/node/logger.mjs';
-import {HttpDatabase} from '../.tmp/node/d1-http.mjs';
+import {nativeContext} from './native-context.mjs';
 import {confirmAndPublish} from '../.tmp/node/cos.mjs';
 
 function capture(){
@@ -40,28 +40,22 @@ test('Pino最终输出过滤嵌套字段、自动生成消息和异常堆栈中�
   const text=logs.text();assert(!/KEY_CANARY|BEARER_CANARY|QUERY_CANARY|PASSWORD_CANARY|TOKEN_CANARY|AUTH_CANARY/.test(text));
   assert(logs.lines()[0].err.stack);assert.equal(logs.lines()[0].version,'0.4.0');
 });
-test('并发D1调用的requestId和uploadId保持隔离，日志只包含SQL指纹',async()=>{
-  const events=[],seen=[];
-  const transport=async (_url,init)=>{
-    const headers=new Headers(init.headers);seen.push(headers.get('x-request-id'));
-    await new Promise(resolve=>setTimeout(resolve,Math.random()*15));
-    return Response.json({results:[{success:true,results:[{value:1}],meta:{changes:0,duration:2}}]},{headers:{'x-request-id':headers.get('x-request-id')}});
-  };
-  const db=new HttpDatabase('https://db.test/query','s'.repeat(64),transport);
-  await Promise.all(Array.from({length:12},(_,i)=>{
-    const requestId=i.toString(16).padStart(32,'0'),uploadId='upload-'+i;
-    return db.withObservation({requestId,instanceId:'api-1',version:'0.4.0',uploadId,emit:(level,event,fields)=>events.push({level,event,...fields,requestId,uploadId})})
-      .prepare('SELECT ? AS value').bind('SQL_PARAM_CANARY').first();
-  }));
-  assert.equal(new Set(seen).size,12);assert.equal(events.length,12);
-  for(const row of events){assert.equal(row.gatewayRequestId,row.requestId);assert.equal(row.uploadId,'upload-'+parseInt(row.requestId,16));assert.equal(row.dbDurationMs,2);}
-  assert(!JSON.stringify(events).includes('SQL_PARAM_CANARY'));assert(!JSON.stringify(events).includes('SELECT'));
+test('并发PostgreSQL观测上下文隔离，只记录SQL指纹',async t=>{
+ const s=await nativeContext({seed:false});t.after(()=>s.dispose());const events=[];
+ await Promise.all(Array.from({length:12},(_,i)=>{
+  const requestId=i.toString(16).padStart(32,'0'),uploadId='upload-'+i;
+  return s.db.withObservation({requestId,instanceId:'api-1',version:'0.4.0',uploadId,emit:(level,event,fields)=>events.push({level,event,...fields,requestId,uploadId})})
+   .prepare('SELECT ? AS value').bind('SQL_PARAM_CANARY').first();
+ }));
+ assert.equal(events.length,12);assert.equal(new Set(events.map(row=>row.requestId)).size,12);
+ for(const row of events){assert.equal(row.uploadId,'upload-'+parseInt(row.requestId,16));assert(row.durationMs>=0);assert.match(row.queryId,/^[a-f0-9]{16}$/);}
+ assert(!JSON.stringify(events).includes('SQL_PARAM_CANARY'));assert(!JSON.stringify(events).includes('SELECT'));
 });
-test('D1网关异常透传为内部cause，客户端日志记录上游错误码和耗时',async()=>{
-  const events=[];const db=new HttpDatabase('https://db.test/query','s'.repeat(64),async()=>Response.json({error:'D1_QUERY_FAILED',diagnostic:{message:'missing table',stack:'Error: missing table\n at gateway.ts:42'}},{status:502}));
-  const observed=db.withObservation({requestId:'a'.repeat(32),instanceId:'api-1',version:'0.4.0',emit:(level,event,fields)=>events.push({level,event,...fields})});
-  await assert.rejects(observed.prepare('SELECT 1').first(),err=>err.message==='D1_QUERY_FAILED'&&err.cause.stack.includes('gateway.ts:42'));
-  assert.equal(events[0].statusCode,502);assert.equal(events[0].errorCode,'D1_QUERY_FAILED');assert(events[0].durationMs>=0);
+test('原生查询异常带内部错误码和耗时，不记录SQL参数',async t=>{
+ const s=await nativeContext({seed:false});t.after(()=>s.dispose());const events=[];
+ const observed=s.db.withObservation({requestId:'a'.repeat(32),instanceId:'api-1',version:'0.4.0',emit:(level,event,fields)=>events.push({level,event,...fields})});
+ await assert.rejects(observed.prepare('SELECT * FROM missing_test_table').first(),error=>error.code==='42P01');
+ assert.equal(events[0].event,'postgres.query.failed');assert(events[0].durationMs>=0);
 });
 test('COS校验失败记录操作、状态、上游请求标识与uploadId',async t=>{
   t.mock.method(globalThis,'fetch',async()=>new Response(null,{status:403,headers:{'x-cos-request-id':'COS_REQUEST_CANARY'}}));

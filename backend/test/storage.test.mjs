@@ -2,18 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
+import {nativeContext,nativeHome} from './native-context.mjs';
+import {seedHome,inspectTenant,seedSecurity,failureTrigger} from './native-model.mjs';
 import {requestStorage,cancelStorage,applyStorage} from '../.tmp/node/storage.mjs';
 const G=1024**3;
 async function setup(t) {
- const mf=new Miniflare(convertV4MiniflareOptions({modules:true,scriptPath:'.tmp/index.js',compatibilityDate:'2026-11-07',d1Databases:['DB'],bindings:{APP_ENV:'test',COS_BUCKET:'',COS_REGION:'',CDN_BASE_URL:''}}));t.after(()=>mf.dispose());
- const db=await mf.getD1Database('DB');
- for(const file of(await readdir('migrations')).filter(x=>x.endsWith('.sql')).sort())for(const sql of(await readFile('migrations/'+file,'utf8')).split(/;\n(?=CREATE|PRAGMA)/))if(sql.trim())await db.prepare(sql).run();
- for(const id of ['a','b'])await db.prepare('INSERT INTO tenants(id,plan,home_json,quota_bytes,used_bytes,reserved_bytes) VALUES(?,?,?,?,?,?)').bind(id,'basic',JSON.stringify({id,name:'扩容测试',memberStatus:1,membershipExpiresAt:new Date(Date.now()+45*86400000).toISOString(),covers:[],categories:[],works:[],services:[]}),20*G,2*G,G).run();
- const token='f'.repeat(64);await db.prepare('INSERT INTO sessions VALUES(?,?,?)').bind(createHash('sha256').update(token).digest('hex'),'a',Math.floor(Date.now()/1000)+3600).run();
- const tenant=(id='a')=>db.prepare('SELECT * FROM tenants WHERE id=?').bind(id).first();
- const api=async(path,method='GET',data,auth=token)=>{const r=await mf.dispatchFetch('https://test'+path,{method,headers:{'content-type':'application/json',...(auth?{authorization:'Bearer '+auth}:{})},...(data?{body:JSON.stringify(data)}:{})});return {status:r.status,data:await r.json()};};
- return {db,env:{DB:db},tenant,api};
+ const context=await nativeContext({plan:'basic',quota:20*G,home:id=>({...nativeHome(id),name:'扩容测试',memberStatus:1,membershipExpiresAt:new Date(Date.now()+45*86400000).toISOString()})});t.after(()=>context.dispose());
+ const {db,env}=context;await db.query('UPDATE tenants SET used_bytes=$1,reserved_bytes=$2',[2*G,G]);
+ const tenant=(id='a')=>inspectTenant(db,id);
+ const api=async(path,method='GET',data,auth=context.token)=>{const r=await context.request(path,{method,data,token:auth});return {status:r.status,data:await r.json()};};
+ return {db,env,tenant,api,owner:context.owner};
 }
 test('HTTP鉴权、原版四档目录，申请取消不改容量且账号隔离',async t=>{
  const s=await setup(t),before=await s.tenant();
@@ -41,14 +39,25 @@ test('并发开通仅增加一次配额，保留其他字段，两端读到相�
 test('取消开通竞态保持容量一致；无效会员及注销中账号不可开通',async t=>{
  const s=await setup(t),tenant=await s.tenant(),r=await requestStorage(s.env,tenant,{offerId:'20g',requestKey:'racing-request-12345'});
  await Promise.allSettled([cancelStorage(s.env,tenant,r.id),applyStorage(s.env,'a',r.id)]);const record=await s.db.prepare('SELECT * FROM storage_expansion_requests WHERE id=?').bind(r.id).first();assert.equal((await s.tenant()).quota_bytes,(record.status==='applied'?40:20)*G);
- for(const [status,expiry] of [[0,'2027-12-01'],[5,'2027-12-01'],[6,'2027-12-01'],[1,'2000-01-01']]){await s.db.prepare('UPDATE tenants SET home_json=? WHERE id=?').bind(JSON.stringify({...JSON.parse(tenant.home_json),memberStatus:status,membershipExpiresAt:expiry}),'a').run();await assert.rejects(requestStorage(s.env,await s.tenant(),{offerId:'20g',requestKey:'inactive-request-12345'}),e=>e.status===403);}
- await s.db.prepare('UPDATE tenants SET home_json=? WHERE id=?').bind(tenant.home_json,'a').run();const next=await requestStorage(s.env,await s.tenant(),{offerId:'20g',requestKey:'closure-request-12345'});await s.db.prepare('INSERT INTO account_security(tenant_id,closure_requested_at) VALUES(?,?)').bind('a',Math.floor(Date.now()/1000)).run();await assert.rejects(applyStorage(s.env,'a',next.id),e=>e.status===404);
+ for(const [status,expiry] of [[0,'2027-12-01'],[5,'2027-12-01'],[6,'2027-12-01'],[1,'2000-01-01']]){await seedHome(s.db,'a',{...JSON.parse(tenant.home_json),memberStatus:status,membershipExpiresAt:expiry});await assert.rejects(requestStorage(s.env,await s.tenant(),{offerId:'20g',requestKey:'inactive-request-12345'}),e=>e.status===403);}
+ await seedHome(s.db,'a',tenant.home_json);const next=await requestStorage(s.env,await s.tenant(),{offerId:'20g',requestKey:'closure-request-12345'});await seedSecurity(s.db,'a',{closure_requested_at:Math.floor(Date.now()/1000)});await assert.rejects(applyStorage(s.env,'a',next.id),e=>e.status===404);
 });
 test('申请状态写入失败时配额事务回滚；待处理期间会员到期则拒绝开通',async t=>{
  const s=await setup(t),before=await s.tenant(),r=await requestStorage(s.env,before,{offerId:'50g',requestKey:'rollback-request-12345'});
- await s.db.prepare("CREATE TRIGGER qa_storage_failure BEFORE UPDATE ON storage_expansion_requests WHEN NEW.status='applied' BEGIN SELECT RAISE(ABORT,'QA_STORAGE_FAILURE'); END").run();
+ await failureTrigger(s.db,'qa_storage_failure','storage_expansion_requests','UPDATE','QA_STORAGE_FAILURE',"NEW.status='applied'");
  await assert.rejects(applyStorage(s.env,'a',r.id));assert.deepEqual(await s.tenant(),before);assert.equal((await s.db.prepare('SELECT status FROM storage_expansion_requests WHERE id=?').bind(r.id).first()).status,'pending');
- await s.db.prepare('DROP TRIGGER qa_storage_failure').run();
- await s.db.prepare('UPDATE tenants SET home_json=? WHERE id=?').bind(JSON.stringify({...JSON.parse(before.home_json),membershipExpiresAt:'2000-01-01'}),'a').run();
+ await s.owner.query('DROP TRIGGER qa_storage_failure ON storage_expansion_requests');
+ await seedHome(s.db,'a',{...JSON.parse(before.home_json),membershipExpiresAt:'2000-01-01'});
  await assert.rejects(applyStorage(s.env,'a',r.id),e=>e.status===400);assert.equal((await s.tenant()).quota_bytes,before.quota_bytes);
+});
+
+test('历史365天有效期按12个自然月估算，两年按24个月估算',async t=>{
+ const s=await setup(t),before=await s.tenant(),home=JSON.parse(before.home_json);
+ for(const [months,expected] of [[12,12],[24,24]]){
+  const expiry=new Date(Date.now()+months/12*365*86400000);
+  const value={...home,membershipExpiresAt:expiry.toISOString()};
+  await seedHome(s.db,'a',value);
+  const result=await s.api('/v1/me/storage');assert.equal(result.status,200);assert.equal(result.data.remainingMonths,expected);
+  assert.equal(result.data.offers[0].monthlyPrice*result.data.remainingMonths,6*expected);
+ }
 });

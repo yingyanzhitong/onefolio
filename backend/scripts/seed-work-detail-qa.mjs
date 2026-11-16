@@ -1,7 +1,7 @@
 import {readFile, writeFile, chmod} from "node:fs/promises";
 import {randomBytes, createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
-import {Miniflare, convertV4MiniflareOptions} from "miniflare";
+import {localContext,seedNewHome} from "./local-context.mjs";
 
 if (spawnSync("lsof", ["-tiTCP:8787", "-sTCP:LISTEN"]).status === 0) throw Error("请先停止8787服务，保留数据库串行写入");
 const references = JSON.parse(await readFile(".tmp/reference-homes.json", "utf8"));
@@ -31,13 +31,13 @@ const variants = [base,
 ];
 const homes = [{...references["reference-3"], id: lightId, works: variants},
   {...references["reference-6"], id: darkId, works: [normalize(records.find(item => item.templateId === 6), "dark")]}];
-const mf = new Miniflare(convertV4MiniflareOptions({modules: true, scriptPath: ".tmp/index.js", compatibilityDate: "2026-11-03", d1Databases: ["DB"], resourcePersistencePath: ".wrangler/state/local-cos", bindings: {APP_ENV: "local-cos", DEFAULT_HOME_ID: "demo", COS_BUCKET: "", COS_REGION: "", CDN_BASE_URL: ""}}));
+const context=await localContext();
 try {
-  const db = await mf.getD1Database("DB");
+  const {db,state}=context;
   if (!await db.prepare("SELECT id FROM tenants WHERE id='demo'").first()) throw Error("原持久数据库不存在");
   const sessions = {};
   for (const home of homes) {
-    await db.prepare("INSERT INTO tenants(id,plan,home_json,published,quota_bytes) VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(home.id, "advanced", JSON.stringify(home), 1, 40 * 1024 ** 3).run();
+    await seedNewHome(db,home.id,home,"advanced",40 * 1024 ** 3);
     const token = randomBytes(32).toString("hex"), expiresAt = Math.floor(Date.now() / 1000) + 86400;
     await db.prepare("INSERT INTO sessions(token_hash,tenant_id,expires_at) VALUES(?,?,?)").bind(createHash("sha256").update(token).digest("hex"), home.id, expiresAt).run();
     sessions[home.id === lightId ? "light" : "dark"] = {token, expiresAt, homeId: home.id};
@@ -45,4 +45,4 @@ try {
   const file = ".tmp/work-detail-qa-sessions.json";
   await writeFile(file, JSON.stringify(sessions), {mode: 0o600}); await chmod(file, 0o600);
   console.log({qaHomes: homes.length, works: homes.reduce((total, home) => total + home.works.length, 0), pagedPhotos: unique.length, existingRowsPreserved: true, mediaUploaded: false});
-} finally {await mf.dispose();}
+} finally {await context.dispose();}

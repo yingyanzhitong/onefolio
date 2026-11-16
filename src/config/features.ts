@@ -3,5 +3,6 @@ export const features = {
   alternativeLogin: false,
   customerService: false,
   dedicatedMiniProgram: false,
-  onlineBooking: false,
+  onlineBooking: true,
+  desktopClient: false,
 };

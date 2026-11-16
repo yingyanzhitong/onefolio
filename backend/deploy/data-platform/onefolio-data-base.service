@@ -1,0 +1,9 @@
+[Unit]
+Description=Onefolio daily encrypted base backup
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/onefolio/deploy/data-platform/run-backups.py --base
+Nice=15
+TimeoutStartSec=60min

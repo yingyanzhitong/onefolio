@@ -35,3 +35,10 @@ backend/deploy/tls/
 /evidence/
 /reports/
 /qa-schedule-reference/
+
+# 数据平台凭据仅保存在服务器
+backend/deploy/data-platform/secrets/
+backend/deploy/data-platform/.env.backup
+
+# Python 本机运行缓存
+__pycache__/

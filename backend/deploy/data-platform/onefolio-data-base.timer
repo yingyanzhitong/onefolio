@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up Onefolio daily at 03:30 Shanghai
+[Timer]
+OnCalendar=*-*-* 03:30:00 Asia/Shanghai
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -1,33 +1,33 @@
 {
   "name": "folio-api",
-  "version": "1.1.16",
+  "version": "1.1.27",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --ip 127.0.0.1 --port 8787",
+    "dev": "npm run dev:local",
     "check": "tsc --noEmit",
-    "bundle": "WRANGLER_SEND_METRICS=false wrangler deploy --dry-run --outdir .tmp",
-    "test": "npm run bundle && npm run build:node && node --test test/*.test.mjs",
-    "migrate:local": "wrangler d1 migrations apply yingji-db --local",
-    "migrate:remote": "wrangler d1 migrations apply yingji-db --remote",
-    "deploy": "wrangler deploy",
-    "dev:local": "npm run bundle && node scripts/local.mjs",
-    "dev:local:cos": "npm run bundle && node scripts/local.mjs --real-cos",
-    "provision:remote": "node scripts/provision.mjs --remote",
+    "test": "npm run check && npm run build:node && node --test --test-concurrency=1 test/*.test.mjs",
+    "migrate:local": "node scripts/migrate-postgres.mjs",
+    "deploy": "node scripts/deploy-server.mjs",
+    "dev:local": "npm run build:node && node scripts/local.mjs",
+    "dev:local:cos": "npm run build:node && node scripts/local.mjs --real-cos",
     "build:node": "node scripts/build-node.mjs",
     "deploy:server": "node scripts/deploy-server.mjs",
-    "start:node": "node --enable-source-maps .tmp/node/server.mjs"
+    "start:node": "node --enable-source-maps .tmp/node/server.mjs",
+    "start:worker": "node --enable-source-maps .tmp/node/worker.mjs",
+    "db:backups": "node scripts/database-backup.mjs list",
+    "db:restore": "node scripts/database-backup.mjs restore"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261103.1",
     "@types/node": "26.6.6",
+    "@types/pg": "8.23.1",
     "esbuild": "0.28.2",
-    "miniflare": "5.20261102.0-beta",
-    "typescript": "5.7.3",
-    "wrangler": "4.156.2"
+    "typescript": "5.7.3"
   },
   "dependencies": {
     "fastify": "5.12.8",
-    "pino": "10.4.0"
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "redis": "6.3.1"
   }
 }
