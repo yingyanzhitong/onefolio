@@ -59,7 +59,7 @@ test('反馈跨账号查询、筛选及安全图片签名，隐藏诊断秘密�
   assert.equal((await(await s.request('/v1/admin/feedback?status=resolved')).json()).total,0);
   assert.equal((await(await s.request('/v1/admin/feedback?keyword=上传')).json()).total,1);
 });
-test('CDN分页、有效期过滤与缓存，COS未知余额保持为空',async t=>{
+test('CDN分页与有效期过滤，每次刷新直接向腾讯云查询',async t=>{
   const s=await administrator(t);const stamp=Math.floor(Date.now()/1000);
   const date=offset=>new Date((stamp+offset)*1000+8*3600*1000).toISOString().slice(0,19).replace('T',' ');
   let calls=0;
@@ -70,8 +70,47 @@ test('CDN分页、有效期过滤与缓存，COS未知余额保持为空',async 
   }});
   const response=await s.request('/v1/admin/resources/cdn');assert.equal(response.status,200,await response.clone().text());
   const value=await response.json();assert.equal(value.items.length,2);assert.equal(value.remainingBytes,900);assert.equal(calls,2);
-  await s.request('/v1/admin/resources/cdn');assert.equal(calls,2);assert(!JSON.stringify(value).includes('private-'));
-  const cos=await(await s.request('/v1/admin/resources/cos')).json();assert.equal(cos.remainingBytes,null);assert.equal(cos.status,'unavailable');assert.equal(cos.usage.accountCount,2);
+  await s.request('/v1/admin/resources/cdn');assert.equal(calls,4);assert(!JSON.stringify(value).includes('private-'));
+});
+test('COS实时分页统计包含备份，账本单列且刷新不复用旧用量',async t=>{
+  const s=await administrator(t,{configured:true});let calls=0;
+  const backup=68*1024**3, published=60*1024**2;
+  await s.db.query("UPDATE tenants SET used_bytes=25000000,reserved_bytes=1000");
+  const object=(key,size)=>`<Contents><Key>${encodeURIComponent(key)}</Key><Size>${size}</Size></Contents>`;
+  s.env.COS_FETCH=async(input,options)=>{
+    const url=new URL(input);calls++;
+    assert.equal(url.hostname,'yingji-test-1234567890.cos.ap-shanghai.myqcloud.com');
+    assert.equal(url.searchParams.get('max-keys'),'1000');assert.equal(url.searchParams.get('encoding-type'),'url');
+    assert(options.headers.authorization.includes('q-sign-algorithm=sha1'));
+    const marker=url.searchParams.get('marker');
+    return new Response(marker
+      ? `<ListBucketResult>${object('yingji/published/相册 & 照片.jpg',published)}${object('yingji/staging/file',30)}${object('system/other',10)}<IsTruncated>false</IsTruncated></ListBucketResult>`
+      : `<ListBucketResult>${object('yingji/backups/数据 & WAL',backup)}<IsTruncated>true</IsTruncated><NextMarker>${encodeURIComponent('yingji/backups/数据 & WAL')}</NextMarker></ListBucketResult>`);
+  };
+  const response=await s.request('/v1/admin/resources/cos');assert.equal(response.status,200,await response.clone().text());
+  const cos=await response.json();assert.equal(cos.status,'available');assert.equal(cos.remainingBytes,null);
+  assert.equal(cos.storage.usedBytes,backup+published+40);assert.equal(cos.storage.objectCount,4);
+  assert.equal(cos.storage.breakdown.find(row=>row.name==='数据库备份').usedBytes,backup);
+  assert.equal(cos.storage.breakdown.find(row=>row.name==='已发布文件').usedBytes,published);
+  assert.equal(cos.usage.usedBytes,50000000);assert.equal(cos.usage.reservedBytes,2000);
+  assert(cos.checkedAt>=cos.startedAt);assert.equal(calls,2);
+  await s.request('/v1/admin/resources/cos');assert.equal(calls,4);
+  assert(!JSON.stringify(cos).includes('test-secret'));
+});
+test('COS权限错误、无效大小及分页失败不返回零用量或不完整合计',async t=>{
+  const s=await administrator(t,{configured:true});
+  for(const [body,status] of [
+    ['<Error><Message>private-key</Message></Error>',403],
+    ['<ListBucketResult><Contents><Key>file</Key><Size>invalid</Size></Contents><IsTruncated>false</IsTruncated></ListBucketResult>',200],
+    ['<ListBucketResult><IsTruncated>true</IsTruncated></ListBucketResult>',200],
+    ['<ListBucketResult><IsTruncated>true</IsTruncated><NextMarker>same</NextMarker></ListBucketResult>',200],
+  ]) {
+    s.env.COS_FETCH=async()=>new Response(body,{status});
+    const response=await s.request('/v1/admin/resources/cos');assert.equal(response.status,502);
+    const text=await response.text();assert(!text.includes('private-key'));assert(!text.includes('usedBytes'));
+  }
+  s.env.COS_FETCH=async()=>new Response('<ListBucketResult><IsTruncated>false</IsTruncated></ListBucketResult>');
+  const empty=await(await s.request('/v1/admin/resources/cos')).json();assert.equal(empty.storage.usedBytes,0);assert.equal(empty.storage.objectCount,0);
 });
 test('云查询失败返回可重试的安全错误',async t=>{
   const s=await administrator(t);Object.assign(s.env,{CLOUD_SECRET_ID:'private-id',CLOUD_SECRET_KEY:'private-key',CLOUD_FETCH:async()=>Response.json({Response:{Error:{Message:'private-key'}}})});
