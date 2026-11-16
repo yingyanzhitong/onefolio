@@ -1,0 +1,109 @@
+src/pages/desktop-login/index.scss
+  s_4e4d1fbeed8160::t_bcb2649fa312b6 2,9-10,15,19-27,31-32,36,38,52,87,92-94,96,100,108,113,117-118,121-125,128-143,146-159,162,166-167,170-172,177-182
+  s_4e4d1fbeed8160::t_041edeaf60a94a 109
+src/packages/schedule/detail.tsx
+  s_4e4d1fbeed8160::t_248f38a8e66eab 9,35
+  s_4e4d1fbeed8160::t_1ac588a4fca819 58
+scripts/test-schedule-editor.cjs
+  s_4e4d1fbeed8160::t_87a5809bc74357 12,31-32,84,121-122,133,242,247,254,256,268,271,274
+  s_4e4d1fbeed8160::t_ac4a6935a61efb 33,88-89,237-241,243-246,248-253,255,257-267,269-270,272-273,275-276
+  s_4e4d1fbeed8160::t_2ca4242aa37b1d 277-293
+config/index.ts
+  s_4e4d1fbeed8160::t_52d487189825d0 48
+CHANGELOG.md
+  s_4e4d1fbeed8160::t_1f1e4356fad12e 1-6
+  s_4e4d1fbeed8160::t_807aadd57edb0c 7-14
+src/pages/desktop-login/index.config.ts
+  s_4e4d1fbeed8160::t_e9afc670c89290 2-5
+src/services/location.ts
+  s_4e4d1fbeed8160::t_cf880e501b9e2f 1-14
+src/domain/home-completion.ts
+  s_4e4d1fbeed8160::t_cf880e501b9e2f 1-19
+src/packages/schedule/manage.scss
+  s_4e4d1fbeed8160::t_248f38a8e66eab 80-83,85
+  s_4e4d1fbeed8160::t_1ac588a4fca819 84
+src/components/ScheduleCalendar.tsx
+  s_4e4d1fbeed8160::t_8a345b21f8d0b3 25,60-61,86
+  s_4e4d1fbeed8160::t_4b92bb113bf46b 69
+  s_4e4d1fbeed8160::t_156b9677361890 6,10-11,23,26-41,62-65,67-68,70,77
+  s_4e4d1fbeed8160::t_9a9a9ee585c25e 24
+  s_4e4d1fbeed8160::t_248f38a8e66eab 9,59
+src/assets/original/worklist/location-icon.svg
+  s_4e4d1fbeed8160::t_1ac588a4fca819 1
+scripts/test-home-completion.cjs
+  s_4e4d1fbeed8160::t_ac4a6935a61efb 1-27
+src/components/ScheduleSwipeGuide.tsx
+  s_4e4d1fbeed8160::t_8a345b21f8d0b3 1-2,5-8,10-12,14-35,37-39
+  s_4e4d1fbeed8160::t_34036339c6040e 42-45,47
+  s_4e4d1fbeed8160::t_9a9a9ee585c25e 9
+  s_4e4d1fbeed8160::t_156b9677361890 3-4,13,36,40-41,48-50
+  s_4e4d1fbeed8160::t_4b92bb113bf46b 46
+src/packages/schedule/location.ts
+  s_4e4d1fbeed8160::t_248f38a8e66eab 1-19
+scripts/test-schedule-public.cjs
+  s_4e4d1fbeed8160::t_2ca4242aa37b1d 139,141-143,145-151
+  s_4e4d1fbeed8160::t_87a5809bc74357 25,36-37,42-43,60
+  s_4e4d1fbeed8160::t_276b9171a2ee34 155
+  s_4e4d1fbeed8160::t_131d18390a7213 171-178
+  s_4e4d1fbeed8160::t_1ac588a4fca819 140,144
+  s_4e4d1fbeed8160::t_4a2375dc4b6105 23-24,28,38,44-45,49,55-57
+  s_4e4d1fbeed8160::t_ac05b13b7ced88 138,152-154,156-170,179-214
+scripts/test-schedule-swipe-guide.cjs
+  s_4e4d1fbeed8160::t_4e5f6cbd32688b 2-6,9-11,16,18,21,24-32,35-39
+  s_4e4d1fbeed8160::t_34036339c6040e 14,19-20,40
+  s_4e4d1fbeed8160::t_ac05b13b7ced88 1,7-8,12-13,15,17,22-23,33-34,41
+src/pages/desktop-login/index.tsx
+  s_4e4d1fbeed8160::t_e9afc670c89290 2,13,99,115,120,126,130,132
+src/components/useScheduleSwipe.ts
+  s_4e4d1fbeed8160::t_ed79e3e269d356 2,15-18,26,29-31
+  s_4e4d1fbeed8160::t_156b9677361890 1,3-6,8-12,14,19,24-25,27-28,32-49,54
+  s_4e4d1fbeed8160::t_131d18390a7213 50-53
+  s_4e4d1fbeed8160::t_9a9a9ee585c25e 7,13,20-23
+scripts/test-schedule-detail.cjs
+  s_4e4d1fbeed8160::t_1ac588a4fca819 65
+  s_4e4d1fbeed8160::t_87a5809bc74357 8,13,24-26,45
+  s_4e4d1fbeed8160::t_2ca4242aa37b1d 61-64,66-77
+package.json
+  s_4e4d1fbeed8160::t_1f1e4356fad12e 3
+src/pages/home-manage/index.tsx
+  s_4e4d1fbeed8160::t_cf880e501b9e2f 2,20,23
+src/app.config.ts
+  s_4e4d1fbeed8160::t_cf880e501b9e2f 66-67
+src/packages/schedule/edit.tsx
+  s_4e4d1fbeed8160::t_cf880e501b9e2f 7,23,46,65-68,70,89-90
+  s_4e4d1fbeed8160::t_2e0a61f7895f78 77-79
+  s_4e4d1fbeed8160::t_248f38a8e66eab 69,71-76,80-88,179
+src/components/ScheduleCalendar.scss
+  s_4e4d1fbeed8160::t_4b92bb113bf46b 25
+  s_4e4d1fbeed8160::t_611d3090b7d703 31,37,43
+  s_4e4d1fbeed8160::t_34036339c6040e 59-61,63-68
+  s_4e4d1fbeed8160::t_156b9677361890 24,26-30
+  s_4e4d1fbeed8160::t_525a9a6922159e 48
+  s_4e4d1fbeed8160::t_1ac588a4fca819 38-40
+  s_4e4d1fbeed8160::t_6ed3632884336e 62
+src/pages/brand-info/index.tsx
+  s_4e4d1fbeed8160::t_cf880e501b9e2f 7-8,17,60-62,64-67
+AGENTS.md
+  s_4e4d1fbeed8160::t_807aadd57edb0c 3-9
+package-lock.json
+  s_4e4d1fbeed8160::t_75c0eefa751f92 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9dfdd7c361cd7708c6b568561b2c682046a79d76",
+  "prompts": {},
+  "logical_commit_id": "9dfdd7c361cd7708c6b568561b2c682046a79d76",
+  "sessions": {
+    "s_4e4d1fbeed8160": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c964-70e9-7681-8174-16d3f2b90f46",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": null,
+      "total_additions": 31901,
+      "total_deletions": 2329
+    }
+  }
+}
