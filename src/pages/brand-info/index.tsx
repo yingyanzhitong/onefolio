@@ -4,6 +4,8 @@ import Taro from "@tarojs/taro";
 import { BrandHeader, MediaImage } from "../../components/home";
 import OriginalFieldRow from "../../components/OriginalFieldRow";
 import PageState from "../../components/PageState";
+import {choosePlace} from "../../services/location";
+import {session} from "../../services/api";
 import { beginBrandDraft, brandDraftPatch, pickProfileImage, profileFailure, readBrandDraft, updateProfile, useAccount, type ProfilePatch } from "../../services/profile";
 import "../../templates/styles/compat.scss";
 import "./original.scss";
@@ -12,6 +14,7 @@ export default function BrandInformation() {
   const {account, error, retry} = useAccount();
   const initialized = useRef("");
   const [saving, setSaving] = useState(false);
+  const locating = useRef(false);
   const [, refreshDraft] = useState(0);
   useEffect(() => {
     if (account && initialized.current !== account.home.id) {
@@ -54,10 +57,14 @@ export default function BrandInformation() {
     finally {setSaving(false);}
   }
   async function location() {
+    if (locating.current || saving) return;
+    locating.current = true;
+    const owner = session()?.token;
     try {
-      const value = await Taro.chooseLocation({latitude: home.latitude ?? undefined, longitude: home.longitude ?? undefined});
-      await update({address: value.name || value.address, latitude: value.latitude, longitude: value.longitude});
-    } catch (failure) {profileFailure(failure);}
+      const value = await choosePlace(home.latitude ?? undefined, home.longitude ?? undefined);
+      if (value && owner === session()?.token) await update({address: value.name || value.address, latitude: value.latitude, longitude: value.longitude});
+    } catch (failure) {if (owner === session()?.token) profileFailure(failure);}
+    finally {locating.current = false;}
   }
   return <View className="home-template p-indexinfo">
     <BrandHeader home={home} title="品牌信息" hideBack={false} onBack={() => void saveBack()} />

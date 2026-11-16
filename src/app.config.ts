@@ -63,4 +63,6 @@ export default defineAppConfig({
     backgroundColor: "#ffffff",
   },
   lazyCodeLoading: "requiredComponents",
+  permission: {"scope.userLocation": {desc: "用于选择品牌地址和档期服务地点"}},
+  requiredPrivateInfos: ["chooseLocation"],
 });

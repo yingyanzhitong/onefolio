@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Text, View } from "@tarojs/components";
+import { Button, Image, View } from "@tarojs/components";
 import Taro, { useLoad } from "@tarojs/taro";
 import Agreement from "../../packages/account/Agreement";
 import {
@@ -10,6 +10,7 @@ import {
   type DesktopLoginTicket,
 } from "../../services/desktop-login";
 import { profileFailure } from "../../services/profile";
+import {APP_NAME} from "../../config/brand";
 import "./index.scss";
 
 export default function DesktopLogin() {
@@ -95,7 +96,7 @@ export default function DesktopLogin() {
     }
   }
   const usable = ticket && !done && !expired && !loading;
-  let title = "登录电脑端", state = "pending";
+  let title = `登录「${APP_NAME}」电脑端`, state = "pending";
   if (result) {
     title = result === "approved" ? "已登录电脑端" : "已取消登录";
     state = result;
@@ -111,28 +112,24 @@ export default function DesktopLogin() {
     <View className={`desktop-login-page desktop-login-${state}`}>
       <View className="desktop-login-content">
         <View className="desktop-login-icon" aria-hidden>
-          <View className="desktop-login-screen" />
-          <View className="desktop-login-stand" />
-          <View className="desktop-login-base" />
+          <Image className="desktop-login-logo" src="/static/app-share-icon.png" mode="aspectFit"/>
           {state !== "pending" && <View className="desktop-login-status"><View className="desktop-login-status-mark" /></View>}
         </View>
         <View className="desktop-login-title">{title}</View>
         <View className="desktop-login-message" role="status">
-          {expired && !done ? "请在电脑端刷新二维码，然后重新扫码" : message}
+          {usable ? `${accountName ? `将以「${accountName}」的身份` : "即将"}登录${APP_NAME}电脑端，请确认该设备在你身边，并且是你本人操作。` : expired && !done ? "请在电脑端刷新二维码，然后重新扫码" : message}
         </View>
-        {accountName && <View className="desktop-login-account">当前账号 · <Text>{accountName}</Text></View>}
       </View>
       <View className="desktop-login-actions">
         {usable && (
           <>
-            <View className="desktop-login-warning">仅确认你本人正在操作的电脑登录请求</View>
-            <View className="desktop-login-agreement">
+            <View className={`desktop-login-agreement ${accepted ? "is-accepted" : ""}`}>
               <Agreement accepted={accepted} tips={false} onChange={setAccepted} />
             </View>
             <Button className="desktop-login-confirm" loading={busy} disabled={busy || !accepted} onClick={() => void decide(true)}>
-              {accountName ? "确认登录电脑端" : "微信授权并确认登录"}
+              登录
             </Button>
-            <Button className="desktop-login-cancel" disabled={busy} onClick={() => void decide(false)}>取消登录</Button>
+            <Button className="desktop-login-cancel" disabled={busy} onClick={() => void decide(false)}>取消</Button>
           </>
         )}
         {(done || expired || (!loading && !ticket)) && (

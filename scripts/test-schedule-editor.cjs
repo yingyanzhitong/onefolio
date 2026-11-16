@@ -9,6 +9,7 @@ const tick = () => new Promise(setImmediate);
 function editor(options = {}) {
   let cursor = 0, shown, owner = 'qa-owner', revision = 0;
   const slots = [], dependencies = [], effects = [], cleanups = [], calls = [], routes = [], notices = [];
+  let menuSelection=0, manualResult={confirm:true,content:''};
   let categories = [{id:'wedding',name:'婚礼'},{id:'family',name:'亲子'}];
   const react = {
     createElement: (type, props, ...children) => ({type, props:{...props, children}}),
@@ -27,6 +28,9 @@ function editor(options = {}) {
     },
   };
   const taro = {
+    showActionSheet: async value => options.actionSheet ? options.actionSheet(value) : {tapIndex:menuSelection},
+    showModal: async () => manualResult,
+    chooseLocation: async value => {calls.push({location:value});return options.chooseLocation ? options.chooseLocation(value) : {name:'湖畔酒店',address:'湖滨路1号',latitude:0,longitude:120.5};},
     setNavigationBarTitle: async value => value,
     hideKeyboard: async () => {},
     showToast: async value => {notices.push(value.title);},
@@ -77,9 +81,12 @@ function editor(options = {}) {
   render();
   return {
     render, calls, routes, notices,
+    async manualPlace(value, confirm=true) {menuSelection=1;manualResult={confirm,content:value};nodes(render(),node=>(node.props.className||'').includes('manage-location-button'))[0].props.onClick();await tick();menuSelection=0;},
     start: async () => {shown?.();await tick();return render();},
     show: async () => {shown();await tick();return render();},
     changeCategories(value) {categories=value;revision++;},
+    changeOwner(value) {owner=value;},
+    unmount() {cleanups.forEach(cleanup=>cleanup?.());},
     writes: () => calls.filter(call=>call.method==='POST'||call.method==='PATCH'),
   };
 }
@@ -111,7 +118,8 @@ test('创建先选择两种档期类型，确认日期后进入紧凑表单', as
   button(page,'档期预留').props.onClick();dateSheet(page).props.onConfirm('2026-11-24','noon');
   assert.equal(byClass(page,'manage-status').length,0);
   const rows=byClass(page,'manage-compact-row');assert.equal(rows.length,2);
-  assert.equal(nodes(rows[0],node=>node.type==='Input').length,2);
+  assert.equal(nodes(rows[0],node=>node.type==='Input').length,1);
+  assert.equal(nodes(rows[0],node=>node.type==='Button'&&node.props['aria-label']==='选择档期地点').length,1);
   assert.equal(nodes(rows[1],node=>node.type==='Input').length,2);
   assert.equal(byClass(page,'manage-contact').length,0);
   assert(button(page,'＋添加联系人'));
@@ -122,7 +130,7 @@ test('创建先选择两种档期类型，确认日期后进入紧凑表单', as
 
 test('联系人按需添加，单行价格与日期一并保存', async () => {
   const page=await create('reserved');
-  input(page,'schedule-company','蓝色工作室');input(page,'schedule-place','湖畔酒店');
+  input(page,'schedule-company','蓝色工作室');await page.manualPlace('湖畔酒店');
   input(page,'schedule-customerName','张先生');input(page,'schedule-phone','13800001111');
   input(page,'schedule-amount','1234.56');input(page,'schedule-paid','234.50');
   byClass(page,'manage-start-time-picker')[0].props.onChange({detail:{value:'08:35'}});
@@ -226,4 +234,61 @@ test('编辑已有预留保留分类、套餐和历史字段', async () => {
   button(page,'保存').props.onClick();await tick();
   assert.equal(page.writes()[0].data.typeId,'family');assert.equal(page.writes()[0].data.servicePackageId,'old-package');
   assert.equal(page.writes()[0].data.reservedDays,14);
+});
+
+test('地图选点回填地点与零纬度坐标，手动改地点清除旧坐标', async () => {
+  const page=await create('reserved');
+  await byClass(page,'manage-location-button')[0].props.onClick();await tick();
+  assert.equal(byClass(page,'manage-place-label')[0].props.children[0],'湖畔酒店');
+  button(page,'保存').props.onClick();await tick();
+  assert.equal(page.writes()[0].data.lat,'0');assert.equal(page.writes()[0].data.lon,'120.5');
+  await byClass(page,'manage-location-button')[0].props.onClick();await tick();
+  assert.equal(page.calls.filter(call=>call.location).at(-1).location.latitude,0);
+  await page.manualPlace('手填地点');button(page,'保存').props.onClick();await tick();
+  assert.equal(page.writes().at(-1).data.lat,'');assert.equal(page.writes().at(-1).data.lon,'');
+});
+
+test('取消地图不报错且保留原地点，权限拒绝后仍可手填保存', async () => {
+  for (const message of ['chooseLocation:fail cancel','chooseLocation:fail auth deny']) {
+    const page=await create('reserved',{chooseLocation:async()=>{throw {errMsg:message};}});
+    await page.manualPlace('保留地点');
+    await byClass(page,'manage-location-button')[0].props.onClick();await tick();
+    assert.equal(byClass(page,'manage-place-label')[0].props.children[0],'保留地点');
+    if(message.includes('cancel'))assert.equal(page.notices.length,0);
+    else assert.match(page.notices.at(-1),/权限未开启/);
+    button(page,'保存').props.onClick();await tick();
+    assert.equal(page.writes()[0].data.servicePlace,'保留地点');
+  }
+});
+
+test('选点防重复打开，账号变化或页面卸载后丢弃旧结果', async () => {
+  for (const leave of ['account','unmount']) {
+    let resolve;
+    const page=await create('reserved',{chooseLocation:()=>new Promise(done=>{resolve=done;})});
+    await page.manualPlace('原地点');
+    byClass(page,'manage-location-button')[0].props.onClick();
+    byClass(page,'manage-location-button')[0].props.onClick();
+    await tick();assert.equal(page.calls.filter(call=>call.location).length,1);
+    if(leave==='account')page.changeOwner('another');else page.unmount();
+    resolve({name:'不应回填',address:'',latitude:30,longitude:120});await tick();
+    assert.equal(byClass(page,'manage-place-label')[0].props.children[0],'原地点');
+    assert.equal(page.notices.length,0);
+  }
+});
+
+test('手填取消保留原地点和坐标，原名称未变不清除定位，改为空则清除',async()=>{
+  const page=await create('reserved');
+  byClass(page,'manage-location-button')[0].props.onClick();await tick();
+  await page.manualPlace('应当忽略',false);
+  await page.manualPlace('湖畔酒店');
+  button(page,'保存').props.onClick();await tick();
+  assert.equal(page.writes()[0].data.servicePlace,'湖畔酒店');assert.equal(page.writes()[0].data.lat,'0');
+  await page.manualPlace('');button(page,'保存').props.onClick();await tick();
+  assert.equal(page.writes().at(-1).data.servicePlace,'');assert.equal(page.writes().at(-1).data.lat,'');
+});
+
+test('取消地点方式菜单不打开地图、不改资料或报错',async()=>{
+  const page=await create('reserved',{actionSheet:async()=>{throw {errMsg:'showActionSheet:fail cancel'};}});
+  byClass(page,'manage-location-button')[0].props.onClick();await tick();
+  assert.equal(page.calls.filter(call=>call.location).length,0);assert.equal(page.notices.length,0);
 });
