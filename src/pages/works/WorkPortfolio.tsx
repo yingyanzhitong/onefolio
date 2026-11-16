@@ -1,3 +1,5 @@
+import PageState from "../../components/PageState";
+import {useWorkPages} from "../../services/home";
 import {imageUrl} from "../../domain/image-url";
 import {orderedWorks} from "../../domain/work-order";
 import { useEffect, useRef, useState } from "react";
@@ -5,7 +7,7 @@ import Taro, { useAddToFavorites, useDidShow, useRouter, useShareAppMessage, use
 import { Button, Image, ScrollView, Text, View } from "@tarojs/components";
 import type { HomePage, Work } from "../../types/home";
 import { BrandHeader, Contact, MediaImage, SiteNav, DEFAULT_WORK_COVER } from "../../components/home";
-import { callPhone, notice, openDetail, openSearch } from "../../components/home/actions";
+import {openBooking,  callPhone, notice, openDetail, openSearch } from "../../components/home/actions";
 import WorkWaterfall from "./WorkWaterfall";
 import { autoImageHeight } from "./waterfall";
 import { workDisplay } from "../../domain/work-display";
@@ -41,7 +43,8 @@ export default function WorkPortfolio({home, initialCategory, templateId, standa
   const lastScroll = useRef(0);
   const children = home.categories.find(item => item.id === category)?.children || [];
   const selected = child || category;
-  const filtered = orderedWorks(home.works.filter(work => !selected || (work.categoryIds?.length ? work.categoryIds : [work.categoryId]).includes(selected)), selected);
+  const pages=useWorkPages(home,selected);
+  const filtered = pages.remote?pages.items:orderedWorks(home.works.filter(work => !selected || (work.categoryIds?.length ? work.categoryIds : [work.categoryId]).includes(selected)), selected);
   const works = filtered.slice(0, member ? limit : 3);
   const services = home.services.filter(item => !serviceCategory || (item.categoryIds || [item.categoryId]).includes(serviceCategory));
   const serviceCategories = home.serviceCategories || [];
@@ -83,8 +86,10 @@ export default function WorkPortfolio({home, initialCategory, templateId, standa
   }
   function more() {
     if (!member) return;
+    if(pages.remote && limit>=filtered.length && pages.hasMore){void pages.more();setLimit(count=>count+30);return;}
+    if(pages.error){notice(pages.error);pages.retry();return;}
     if (limit < filtered.length) setLimit(count => count + 15);
-    else setExhausted(true);
+    else if(!pages.loading)setExhausted(true);
   }
   const navHeight = tab ? (dark ? "72px" : `${safeHeight + 50}px`) : "0px";
   const listPadding = vertical ? (combined ? 80 : 0) + (children.length ? 94 : 0) : 24 + (home.categories.length ? 82 : 0) + (combined ? 100 : -16) + (children.length ? 84 : 0);
@@ -114,6 +119,8 @@ export default function WorkPortfolio({home, initialCategory, templateId, standa
     return titlePosition === 1 ? <View className="title-mask"><View className="top-name">{work.name}</View>{![1, 2].includes(layout) && tags(work) && <View className="top-classify">{tags(work)}</View>}</View> : null;
   }
   const waterfallWidth = ((window.windowWidth - (vertical ? 96 : 0)) * 750 / window.windowWidth - 20 - (titlePosition === 0 ? 20 : 10)) / 2;
+  if(pages.loading)return <PageState error="" retry={pages.retry} />;
+  if(pages.error && !pages.items.length)return <PageState error={pages.error} retry={pages.retry} />;
   return <View className={`home-template works-page work-list__tmp work-list__tmp-${theme} ${standalone ? "standalone-work-list" : ""}`}>
     <BrandHeader home={home} title="" dark={standalone || dark} hideBack spacer={false} />
     <View className={`header-search-btn ${searchDark ? "is-dark-theme" : "is-white-theme"}`} style={{top: `${menuCenter}px`}} onClick={() => openSearch(home.id, activeTab === 1)}>
@@ -163,6 +170,7 @@ export default function WorkPortfolio({home, initialCategory, templateId, standa
         {services.length ? services.slice(0, serviceLimit).map(item => <View className="combo-item" key={item.id} onClick={() => openDetail(item.id, "service", home.id)}><MediaImage src={item.cover} imageTransform="?imageView2/1/w/800/q/75" style={{height: "346rpx", width: "100%", borderRadius: "10rpx"}} /><View className="shadow" /><View className="combo-name">{item.name}</View><View className="combo-price"><Text className="unit">￥</Text>{item.amount || "价格面议"}</View></View>) : <View className="work-empty"><Image className="media-image" src="/static/show/empty-icon.png" /><View className="empty-txt">暂无相关套餐</View></View>}
       </View></ScrollView>
     </View>}
+    {home.bookingEnabled && <View className={`like-icon appoint-icon ${collapsed ? "collapse" : ""}`} onClick={() => openBooking(home.id)}><Image src="/static/show/appoint-icon.png"/><View className="like-txt">预约</View></View>}
     <View className={`like-icon ${collapsed ? "collapse" : ""}`} onClick={() => void Taro.navigateTo({url: `/packages/visitor/index?home=${encodeURIComponent(home.id)}${params.isShare === "1" ? "&isShare=1" : ""}`})}><Image src="/static/brand/user-icon.png" /><View className="like-txt">我的</View></View>
     {tab && <SiteNav home={home} active="works" dark={[1, 6, 10].includes(templateId)} bordered={![1, 6, 10].includes(templateId)} />}
   </View>;

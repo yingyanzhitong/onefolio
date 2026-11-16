@@ -12,17 +12,22 @@ const newKey = () => `feedback-${Date.now()}-${Math.random().toString(36).slice(
 export default function FeedbackSheet({visible, accountId, onClose}: {visible: boolean; accountId?: string; onClose: () => void}) {
   const [content, setContent] = useState(""), [images, setImages] = useState<FeedbackImage[]>([]);
   const [status, setStatus] = useState(""), [error, setError] = useState(""), [choosing, setChoosing] = useState(false);
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const [sheetHeight, setSheetHeight] = useState(560);
   const busy = useRef(false), picking = useRef(false), mounted = useRef(true);
   const uploaded = useRef(new Map<string, string>()), attempt = useRef<FeedbackInput | null>(null);
   useEffect(() => () => {mounted.current = false;}, []);
+  useEffect(() => {
+    if (!visible) return;
+    const window = Taro.getWindowInfo();
+    setSheetHeight(Math.min(560, window.windowHeight - (window.statusBarHeight || 0) - 16));
+  }, [visible]);
   useEffect(() => {
     setContent(""); setImages([]); setError(""); uploaded.current.clear(); attempt.current = null;
   }, [accountId]);
   function edited() {attempt.current = null; setError("");}
   function close() {
     if (busy.current) return;
-    setKeyboardHeight(0); void Taro.hideKeyboard(); onClose();
+    void Taro.hideKeyboard(); onClose();
   }
   async function chooseImages() {
     if (busy.current || picking.current || images.length >= 3) return;
@@ -63,7 +68,7 @@ export default function FeedbackSheet({visible, accountId, onClose}: {visible: b
       if (!saved.id) throw new Error("未收到反馈编号，请重试");
       if (mounted.current) {
         setContent(""); setImages([]); uploaded.current.clear(); attempt.current = null;
-        setKeyboardHeight(0); void Taro.hideKeyboard(); onClose();
+        void Taro.hideKeyboard(); onClose();
         void Taro.showToast({title: "反馈已提交，感谢你的建议", icon: "none"});
       }
     } catch (failure) {
@@ -75,27 +80,25 @@ export default function FeedbackSheet({visible, accountId, onClose}: {visible: b
     } finally {busy.current = false; if (mounted.current) setStatus("");}
   }
   if (!visible) return null;
-  const window = Taro.getWindowInfo();
-  const height = Math.min(560, window.windowHeight - keyboardHeight - (window.statusBarHeight || 0) - 16);
   return <View className="feedback-layer">
     <View className="feedback-mask" catchMove onClick={close} />
-    <View className="feedback-sheet" role="dialog" aria-label="意见反馈" style={{height: `${height}px`, bottom: `${keyboardHeight}px`}}>
+    <View className="feedback-sheet" role="dialog" aria-label="意见反馈" style={{height: `${sheetHeight}px`}}>
       <View className="feedback-header"><Text>意见反馈</Text><Button className="feedback-close" aria-label="关闭反馈" disabled={Boolean(status)} onClick={close}><Close size={18} /></Button></View>
       <ScrollView className="feedback-body" scrollY>
-        <Textarea className="feedback-content" value={content} maxlength={1000} disabled={Boolean(status)} fixed adjustPosition={false}
+        <Textarea className="feedback-content" value={content} maxlength={1000} disabled={Boolean(status)} fixed adjustPosition cursorSpacing={16}
           placeholder="请描述遇到的问题或建议，也可以添加截图" placeholderStyle="color:#777"
-          onInput={event => {setContent(event.detail.value); edited();}} onKeyboardHeightChange={event => setKeyboardHeight(event.detail.height)} />
+          onInput={event => {setContent(event.detail.value); edited();}} />
         <View className="feedback-count">{content.length}/1000</View>
         <View className="feedback-images-label">添加图片<Text>选填，最多3张，每张5MB</Text></View>
         <View className="feedback-images">{images.map((image, index) => <View className="feedback-image" key={image.key}>
-          <Image src={image.path} mode="aspectFill" onClick={() => void Taro.previewImage({current: image.path, urls: images.map(item => item.path)})} />
+          <Image className="feedback-thumbnail" src={image.path} mode="aspectFill" onClick={() => void Taro.previewImage({current: image.path, urls: images.map(item => item.path)})} />
           <Button className="feedback-remove" aria-label={`移除第${index + 1}张图片`} disabled={Boolean(status)} onClick={() => {setImages(previous => previous.filter(item => item.key !== image.key)); uploaded.current.delete(image.key); edited();}}><Close size={12} color="#fff" /></Button>
         </View>)}{images.length < 3 && <Button className="feedback-add" disabled={Boolean(status) || choosing} onClick={() => void chooseImages()}><Plus size={22} /><Text>{choosing ? "选择中" : "添加图片"}</Text></Button>}</View>
         <View className="feedback-retention">图片不占用账号空间，上传后保留30天。</View>
         <View className="feedback-diagnostics">提交时将附带账号ID、设备与版本、当前页面及最近请求和错误摘要，方便定位问题。</View>
         {error && <View className="feedback-error" role="alert">{error}</View>}
       </ScrollView>
-      <View className="feedback-footer" style={keyboardHeight ? {paddingBottom: "20rpx"} : {}}><Button className="feedback-submit" loading={Boolean(status)} disabled={Boolean(status) || choosing} onClick={() => void submit()}>{status || "提交反馈"}</Button></View>
+      <View className="feedback-footer"><Button className="feedback-submit" loading={Boolean(status)} disabled={Boolean(status) || choosing} onClick={() => void submit()}>{status || "提交反馈"}</Button></View>
     </View>
   </View>;
 }

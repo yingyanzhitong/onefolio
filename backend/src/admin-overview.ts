@@ -28,6 +28,7 @@ export async function adminOverview(env: Env, actor: Tenant, section: AdminSecti
         COALESCE(SUM(o.sale_price_fen::bigint*o.quantity) FILTER(WHERE o.status='delivered' AND o.environment=0),0)::bigint "paidFen",
         COALESCE(SUM(o.sale_price_fen::bigint*o.quantity) FILTER(WHERE o.status='refunded' AND o.environment=0),0)::bigint "refundedFen" ${source}`, [keyword,status])).results[0];
       const items = (await db.query(`SELECT o.id,o.tenant_id "accountId",COALESCE(h.profile->>'name','未命名账号') "accountName",
+        COALESCE(h.profile->>'logo','') "avatarUrl",
         o.product->>'name' name,o.action,o.status,o.environment,o.sale_price_fen "unitPriceFen",o.quantity,
         (o.sale_price_fen::bigint*o.quantity)::bigint "amountFen",o.created_at "createdAt",o.paid_at "paidAt",
         o.delivered_at "deliveredAt",o.expires_at "expiresAt" ${source}
@@ -44,7 +45,9 @@ export async function adminOverview(env: Env, actor: Tenant, section: AdminSecti
         COUNT(*) FILTER(WHERE EXISTS(SELECT 1 FROM referral_purchases p WHERE p.invitee_id=r.invitee_id)) "purchasedCount"
         ${source}`, [keyword])).results[0];
       const items = (await db.query(`SELECT r.inviter_id "inviterId",COALESCE(inviter.profile->>'name','未命名账号') "inviterName",
-        r.invitee_id "inviteeId",COALESCE(invitee.profile->>'name','未命名账号') "inviteeName",r.created_at "createdAt",
+        COALESCE(inviter.profile->>'logo','') "inviterAvatarUrl",
+        r.invitee_id "inviteeId",COALESCE(invitee.profile->>'name','未命名账号') "inviteeName",
+        COALESCE(invitee.profile->>'logo','') "inviteeAvatarUrl",r.created_at "createdAt",
         (SELECT COUNT(*) FROM referral_purchases p WHERE p.invitee_id=r.invitee_id) "purchaseCount",
         COALESCE((SELECT SUM(days) FROM referral_rewards w WHERE w.invitee_id=r.invitee_id AND w.tenant_id=r.inviter_id AND applied_at>0),0)::bigint "appliedDays",
         COALESCE((SELECT SUM(days) FROM referral_rewards w WHERE w.invitee_id=r.invitee_id AND w.tenant_id=r.inviter_id AND applied_at=0),0)::bigint "pendingDays"
@@ -59,6 +62,7 @@ export async function adminOverview(env: Env, actor: Tenant, section: AdminSecti
       COUNT(*) FILTER(WHERE f.status='processing') "processingCount",
       COUNT(*) FILTER(WHERE f.status IN ('resolved','closed')) "resolvedCount" ${source}`, [keyword,status])).results[0];
     const items = (await db.query(`SELECT f.id,f.tenant_id "accountId",COALESCE(h.profile->>'name','未命名账号') "accountName",
+      COALESCE(h.profile->>'logo','') "avatarUrl",
       f.content,f.status,f.images,jsonb_array_length(f.images) "imageCount",f.diagnostics->>'appVersion' "appVersion",
       f.diagnostics->>'page' page,f.created_at "createdAt",f.updated_at "updatedAt" ${source}
       ORDER BY f.created_at DESC,f.id DESC LIMIT $3 OFFSET $4`, [keyword,status,pageSize,(page-1)*pageSize])).results;

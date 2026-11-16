@@ -13,7 +13,9 @@ test('新增管理接口拒绝未登录、普通账号和已撤权账号',async 
   for(const name of paths)assert.equal((await s.request('/v1/admin/'+name)).status,403);
 });
 test('平台订单分页、筛选与正式金额统计，支付凭据保持私有',async t=>{
-  const s=await administrator(t);
+  const s=await administrator(t,{configured:true});
+  s.env.CDN_AUTH_KEY='0123456789abcdef0123456789abcdef';
+  await s.db.query("UPDATE home_settings SET profile=jsonb_set(profile,'{logo}',to_jsonb($1::text)) WHERE tenant_id='b'", ['https://media.example.com/yingji/published/b/avatar.jpg']);
   await s.db.query(`INSERT INTO virtual_payment_orders
     (id,tenant_id,request_key,openid,product_id,product,price_fen,sale_price_fen,quantity,environment,action,status,created_at)
     SELECT lpad(n::text,32,'0'),'b','order-'||n,'private-openid','membership','{"name":"初级会员"}'::jsonb,
@@ -22,19 +24,25 @@ test('平台订单分页、筛选与正式金额统计，支付凭据保持私�
   const response=await s.request('/v1/admin/payments');assert.equal(response.status,200,await response.clone().text());
   const first=await response.json();assert.equal(first.total,24);assert.equal(first.items.length,20);assert.equal(first.summary.paidFen,22*19900*2);
   assert.equal(first.items[0].id,'24'.padStart(32,'0'));assert(!JSON.stringify(first).includes('private-openid'));
+  assert(first.items[0].avatarUrl.startsWith('https://media.example.com/yingji/published/b/avatar.jpg?sign='));
   assert.equal((await(await s.request('/v1/admin/payments?page=2')).json()).items.length,4);
   assert.equal((await(await s.request('/v1/admin/payments?status=pending')).json()).total,1);
   assert.equal((await(await s.request('/v1/admin/payments?keyword=missing')).json()).total,0);
   assert.equal((await s.request('/v1/admin/payments?page=0')).status,400);assert.equal((await s.request('/v1/admin/payments?status=unknown')).status,400);
 });
 test('拉新展示双方和邀请人奖励，多次付费不会重复计数',async t=>{
-  const s=await administrator(t);
+  const s=await administrator(t,{configured:true});
+  s.env.CDN_AUTH_KEY='0123456789abcdef0123456789abcdef';
+  await s.db.query("UPDATE home_settings SET profile=profile||jsonb_build_object('name','昵称-'||tenant_id,'logo','https://media.example.com/yingji/published/'||tenant_id||'/avatar.jpg')");
   await s.db.query("INSERT INTO referrals(invitee_id,inviter_id,created_at) VALUES('b','a',10)");
   await s.db.query("INSERT INTO referral_purchases(order_id,invitee_id,months,created_at) VALUES('first','b',12,11),('second','b',12,12)");
   await s.db.query(`INSERT INTO referral_rewards(id,tenant_id,invitee_id,kind,days,created_at,applied_at)
     VALUES('reward1','a','b','registration',3,10,11),('reward2','a','b','purchase',30,12,0),('welcome','b','b','welcome',3,10,11)`);
   const response=await s.request('/v1/admin/referrals');assert.equal(response.status,200,await response.clone().text());
   const value=await response.json();assert.equal(value.total,1);assert.equal(value.summary.inviterCount,1);assert.equal(value.summary.purchasedCount,1);
+  assert.equal(value.items[0].inviterName,'昵称-a');assert.equal(value.items[0].inviteeName,'昵称-b');
+  for (const [key,id] of [['inviterAvatarUrl','a'],['inviteeAvatarUrl','b']])
+    assert(value.items[0][key].startsWith('https://media.example.com/yingji/published/'+id+'/avatar.jpg?sign='));
   assert.equal(value.items[0].purchaseCount,2);assert.equal(value.items[0].appliedDays,3);assert.equal(value.items[0].pendingDays,30);
   assert.equal((await(await s.request('/v1/admin/referrals?keyword=b')).json()).total,1);
   assert.equal((await(await s.request('/v1/admin/referrals?keyword=%27%20OR%20true--')).json()).total,0);

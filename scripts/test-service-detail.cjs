@@ -1,6 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),test=require('node:test'),assert=require('node:assert/strict'),ts=require('typescript');
 const options={module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX};
 const compile=file=>ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:options}).outputText;
+const flags={exports:{}};vm.runInNewContext(compile('src/config/features.ts'),{exports:flags.exports});
 const urls={exports:{}};vm.runInNewContext(compile('src/domain/image-url.ts'),{exports:urls.exports});
 const domain={exports:{}};vm.runInNewContext(compile('src/domain/service-detail.ts'),{exports:domain.exports,require:()=>urls.exports});
 const value=domain.exports;
@@ -28,21 +29,23 @@ test('正文按资源地址排除封面，保留重复正文和原版处理参�
   assert.equal(value.serviceImage(signed,'?resize'),signed+'&resize');
 });
 
-let currentHome,share,preview;
+let currentHome,share,preview,contactOptions;
 const component={exports:{}};
 const params={home:'fixture',id:'service',ownerPreview:'1'};
 vm.runInNewContext(compile('src/packages/services/detail.tsx'),{exports:component.exports,require(name){
   if(name==='react/jsx-runtime')return require(name);
   if(name==='react')return {useEffect(){},useState:value=>[value,()=>{}],useRef:value=>({current:value})};
   if(name==='@tarojs/components')return {Button:'Button',Image:'Image',Label:'Label',View:'View'};
-  if(name==='@tarojs/taro')return {__esModule:true,default:{getWindowInfo:()=>({screenHeight:844,safeArea:{bottom:810}}),getMenuButtonBoundingClientRect:()=>({top:51,height:32}),previewImage:async value=>{preview=value;}},useDidShow(){},useRouter:()=>({params}),useShareAppMessage:callback=>{share=callback;},useShareTimeline(){}};
+  if(name==='@tarojs/taro')return {__esModule:true,default:{getWindowInfo:()=>({screenHeight:844,safeArea:{bottom:810}}),getMenuButtonBoundingClientRect:()=>({top:51,height:32}),previewImage:async value=>{preview=value;},showActionSheet:async options=>{contactOptions=options;throw {errMsg:'showActionSheet:fail cancel'};}},useDidShow(){},useRouter:()=>({params}),useShareAppMessage:callback=>{share=callback;},useShareTimeline(){}};
   if(name==='../../components/PageState')return {default:'PageState'};
   if(name==='../../components/home')return {MediaImage:'MediaImage'};
-  if(name==='../../components/home/actions')return {};
+  if(name==='../../components/home/actions')return {notice(){}};
+  if(name==='../../config/features')return flags.exports;
   if(name==='../../domain/service-detail')return value;
   if(name==='../../domain/image-url')return urls.exports;
   if(name==='../../services/home')return {useHome:()=>({home:currentHome})};
   if(name==='../../services/api')return {session:()=>null};
+  if(name==='../../services/use-refresh-on-show')return {useRefreshOnShow(){}};
   if(name==='../../services/likes'||name.endsWith('.scss'))return {};
   throw new Error(name);
 }});
@@ -57,4 +60,12 @@ test('详情正文图片使用widthFix，封面预览指向列表中实际链接
   const tree=render(100,null),body=nodes(tree,'img-item')[0].props.children;assert.equal(body.props.mode,'widthFix');
   const header=nodes(tree,'section')[0].props.children[0];await header.props.onClick();
   assert.equal(preview.current,currentHome.services[0].cover);assert.equal(preview.urls.length,2);assert.equal(preview.showmenu,false);
+});
+
+test('线上预约隐藏后，旧主页预约开关仍为开启时可正常联系',async()=>{
+  render(100,0);currentHome.bookingEnabled=true;currentHome.phone='18800001105';
+  const tree=component.exports.default(),button=nodes(tree,'action-item rounded-btn')[0];
+  assert.equal(text(button),'联系我们');
+  contactOptions=undefined;button.props.onClick();await new Promise(setImmediate);
+  assert(contactOptions.itemList.includes('电话联系'));
 });

@@ -10,6 +10,7 @@ import {
   useHome,
 } from "../../services/home";
 import PageState from "../../components/PageState";
+import {openBooking} from "../../components/home/actions";
 import { session } from "../../services/api";
 import { trackHomeVisit } from "../../services/visitors";
 import { homeFavoriteImage, homeFavoriteQuery, homeShareImage } from "../../domain/sharing";
@@ -69,6 +70,7 @@ export default function Portfolio() {
     <>
       <PageMeta pageStyle={templateId === 8 ? "overflow:hidden" : ""} />
       <HomeTemplate home={home} templateId={templateId} onContentScroll={handleScroll} />
+      {home.bookingEnabled && <View className={`like-icon appoint-icon ${collapsed ? "collapse" : ""}`} onClick={() => openBooking(home.id)}><Image src="/static/show/appoint-icon.png"/><View className="like-txt">预约</View></View>}
       {![1, 6, 10].includes(templateId) && <View className={`like-icon ${collapsed ? "collapse" : ""}`} onClick={() => void Taro.navigateTo({url: `/packages/visitor/index?home=${encodeURIComponent(home.id)}${router.params.isShare === "1" ? "&isShare=1" : ""}`})}>
         <Image src="/static/brand/user-icon.png" />
         <View className="like-txt">我的</View>

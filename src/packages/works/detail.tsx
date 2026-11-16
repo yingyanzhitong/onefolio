@@ -1,10 +1,11 @@
 import {imageUrl, originalImageUrl} from "../../domain/image-url";
 import {useEffect, useRef, useState} from "react";
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {Button, Image, Input, Label, ScrollView, Video, View} from "@tarojs/components";
 import Taro, {useAddToFavorites, useDidShow, useRouter, useShareAppMessage, useShareTimeline} from "@tarojs/taro";
 import type {HomePage, Work, WorkMedia} from "../../types/home";
 import {BrandHeader, Contact} from "../../components/home";
-import {callPhone, notice} from "../../components/home/actions";
+import {callPhone, notice, openSchedule} from "../../components/home/actions";
 import PageState from "../../components/PageState";
 import {getHome, useHome} from "../../services/home";
 import {changeLike, getLikeStates} from "../../services/likes";
@@ -22,7 +23,7 @@ import {readWorkAccess, unlockWorkAccess} from "./work-access";
 export default function WorkDetailPage() {
   const {params} = useRouter();
   const route = workDetailRoute(params);
-  const {home, error, retry} = useHome(route.homeId, params.ownerPreview === "1");
+  const {home, error, retry} = useHome(route.homeId, params.ownerPreview === "1",route.workId);
   const [unlocked, setUnlocked] = useState<{key: string; work: Work} | null>(null);
   const [checkedAccess, setCheckedAccess] = useState("");
   const [, refreshIdentity] = useState(0);
@@ -110,15 +111,16 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
       if (rect && !Array.isArray(rect)) setOverflow(rect.height > 72 * metrics.windowWidth / 750 + .5);
     }).exec();});
   }, [onlyPhoto, description]);
+  const likeIdentity = useRef("");
   function loadLike() {
     const version = ++likeVersion.current, token = session()?.token;
-    setLiked(false);
-    if (token) void getLikeStates(home.id).then(value => {
+    const key = JSON.stringify([token, home.id, work.id]);
+    if (likeIdentity.current !== key) {likeIdentity.current = key; setLiked(false);}
+    if (token) return getLikeStates(home.id).then(value => {
       if (version === likeVersion.current && token === session()?.token) setLiked(value.works.includes(work.id));
     }).catch(() => {});
   }
-  useEffect(loadLike, [home.id, work.id]);
-  useDidShow(loadLike);
+  useRefreshOnShow(["likes"], loadLike, true, `${home.id}:${work.id}`);
   async function toggleLike() {
     if (busy.current) return;
     busy.current = true; const version = ++likeVersion.current, token = session()?.token;
@@ -132,7 +134,7 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
     if (refreshing || scrollTop.current > 50) return;
     const version = ++refreshVersion.current; setRefreshing(true);
     try {
-      const value = await getHome(home.id, ownerPreview);
+      const value = await getHome(home.id, ownerPreview,initialWork.id, true);
       let item = value.works.find(item => item.id === work.id);
       if (item?.locked) {
         try {item = session() ? (await readWorkAccess(home.id, work.id)).work : accessPassword ? (await unlockWorkAccess(home.id, work.id, accessPassword)).work : undefined;}
@@ -161,12 +163,13 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
         if (!home.wechat) return notice("未提供");
         await Taro.setClipboardData({data: home.wechat}); notice("复制成功");
       } else callPhone(home);
-    } catch (failure) {if (!/cancel/.test((failure as {errMsg?: string}).errMsg || "")) notice("操作失败，请重试");}
+    } catch (failure) {if (!/cancel/i.test((failure as {errMsg?: string}).errMsg || (failure as Error).message || "")) notice("操作失败，请重试");}
   }
   function actions() {
-    return <View className="fix-bottom" style={{paddingBottom: `${onlyPhoto || onlyVideo ? safeBottom : Math.min(safeBottom, 34)}px`, backgroundColor: color}}>
+    return <View className={`fix-bottom ${home.scheduleVisible ? "has-schedule" : ""}`} style={{paddingBottom: `${onlyPhoto || onlyVideo ? safeBottom : Math.min(safeBottom, 34)}px`, backgroundColor: color}}>
       <View className="action-item" onClick={() => void toggleLike()}><Image src={liked ? "/static/show/liked-icon.png" : dark ? "/static/show/unlike-icon.png" : "/static/show/like-icon-black.png"} />喜欢</View>
       <Button className="action-item share-btn" openType="share"><Image src={dark ? "/static/show/show-share.png" : "/static/show/show-share_black.png"} />分享</Button>
+      {home.scheduleVisible && <View className="action-item" onClick={() => openSchedule(home.id)}><Image src="/static/index/schedule.png" />档期</View>}
       <View className="action-item" onClick={() => void contact()}><Image src={dark ? "/static/show/show-msg.png" : "/static/show/show-msg_black.png"} />联系</View>
     </View>;
   }

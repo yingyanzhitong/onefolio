@@ -1,9 +1,13 @@
+export type CollaborationPermission = "full" | "limited";
+export const collaborationPermissionNames = {full: "权限一致", limited: "受限管理"};
 export interface CollaborationInfo {
   eligible: boolean;
-  passwordPhones: string[];
+  members: {id: string; name: string; logo: string; permission: CollaborationPermission; createdAt: number}[];
+  invitations: {id: string; permission: CollaborationPermission; createdAt: number; expiresAt: number}[];
 }
-
-export function collaborationLoginPhone(info: CollaborationInfo, currentMobile?: string) {
-  if (currentMobile && info.passwordPhones.includes(currentMobile)) return currentMobile;
-  return info.passwordPhones.length === 1 ? info.passwordPhones[0] : "";
+export interface CollaborationInvitation {
+  ownerId: string; name: string; logo: string; permission: CollaborationPermission; expiresAt: number; accepted: boolean;
+}
+export interface CollaborationWorkspace {
+  id: string; name: string; logo: string; permission: "owner" | CollaborationPermission; available: boolean;
 }

@@ -5,7 +5,7 @@ import {SYSTEM_ASSET_PREFIX} from "./system-assets";
 
 export async function signMediaResponse(data: unknown, path: string, bearer: string, env: Env, cdnConfigured: boolean) {
   const guideResponse = ["/v1/public/guide", "/v1/me/work-display"].includes(path.split("?")[0]);
-  const adminResponse = /^\/v1\/admin\/accounts(?:\/[a-zA-Z0-9_-]{1,80})?$/.test(path.split("?")[0]);
+  const adminResponse = /^\/v1\/admin\/(?:accounts(?:\/[a-zA-Z0-9_-]{1,80})?|payments|referrals|feedback)$/.test(path.split("?")[0]);
   const collaborationResponse = /^\/v1\/me\/collaboration(?:\/workspaces)?$/.test(path.split("?")[0])
     || /^\/v1\/collaboration\/invitations\/[a-f0-9]{64}$/.test(path.split("?")[0]);
   const signCdn = cdnConfigured && Boolean(env.CDN_AUTH_KEY);
@@ -39,8 +39,11 @@ export async function signMediaResponse(data: unknown, path: string, bearer: str
     const prefix = homeId ? `/yingji/published/${homeId}/` : null;
     // 这两个鉴权接口返回已关联访客的头像，头像属于访客自己的发布目录。
     const visitorAvatar = visitorAvatars && _key === "avatarUrl" && url.pathname.startsWith("/yingji/published/");
-    const adminAvatar = _key === "avatarUrl" && typeof this.id === "string" &&
-      /^[a-zA-Z0-9_-]{1,80}$/.test(this.id) && value.startsWith(`${source}/yingji/published/${this.id}/`) && url.pathname.startsWith(`/yingji/published/${this.id}/`);
+    const adminRow = this as {accountId?: unknown; inviterId?: unknown; inviteeId?: unknown};
+    const adminOwner = _key === "inviterAvatarUrl" ? adminRow.inviterId
+      : _key === "inviteeAvatarUrl" ? adminRow.inviteeId : adminRow.accountId || this.id;
+    const adminAvatar = ["avatarUrl", "inviterAvatarUrl", "inviteeAvatarUrl"].includes(_key) && typeof adminOwner === "string" &&
+      /^[a-zA-Z0-9_-]{1,80}$/.test(adminOwner) && value.startsWith(`${source}/yingji/published/${adminOwner}/`) && url.pathname.startsWith(`/yingji/published/${adminOwner}/`);
     const avatarOwner = this.id || this.ownerId;
     const collaborationAvatar = _key === "logo" && typeof avatarOwner === "string" &&
       /^[a-zA-Z0-9_-]{1,80}$/.test(avatarOwner) && value.startsWith(`${source}/yingji/published/${avatarOwner}/`) && url.pathname.startsWith(`/yingji/published/${avatarOwner}/`);

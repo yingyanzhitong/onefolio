@@ -47,6 +47,7 @@ function page(name) {
       if (dependency.endsWith('/api')) return {session: () => token ? {token} : null, loginWithWechat: () => request('login')};
       if (dependency.endsWith('/visitors')) return services;
       if (dependency.endsWith('/profile')) return {profileFailure() {}};
+      if (dependency.endsWith('/use-refresh-on-show')) return {useRefreshOnShow: (_resources, callback) => {shown = callback;}};
       if (dependency.endsWith('/image-url')) return {imageUrl: value => value};
       return {default: dependency};
     },

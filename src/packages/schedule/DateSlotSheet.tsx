@@ -8,9 +8,10 @@ type Props = {
   timeSlot: TimeSlot;
   onCancel: () => void;
   onConfirm: (day: string, timeSlot: TimeSlot) => void;
+  onPending?: () => void;
 };
 
-export default function DateSlotSheet({day, timeSlot, onCancel, onConfirm}: Props) {
+export default function DateSlotSheet({day, timeSlot, onCancel, onConfirm, onPending}: Props) {
   const [initialYear, initialMonth, initialDay] = day.split("-").map(Number);
   const firstYear = Math.min(1900, initialYear);
   const years = Array.from({length: Math.max(2100, initialYear) - firstYear + 1}, (_, index) => firstYear + index);
@@ -45,6 +46,7 @@ export default function DateSlotSheet({day, timeSlot, onCancel, onConfirm}: Prop
         <PickerViewColumn>{Array.from({length: days}, (_, index) => <View className="manage-wheel-item" key={index}>{index + 1}日</View>)}</PickerViewColumn>
         <PickerViewColumn>{timeSlots.map(slot => <View className="manage-wheel-item" key={slot.value}>{slot.label}</View>)}</PickerViewColumn>
       </PickerView>
+      {onPending && <Button className="manage-date-pending" onClick={onPending}>日期待定</Button>}
     </View>
   </View>;
 }

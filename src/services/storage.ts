@@ -13,8 +13,9 @@ export interface StorageInfo {
   eligible: boolean;
   remainingMonths: number | null;
   offers: {id: string; additionalGiB: number; monthlyPrice: number}[];
-  paymentAvailable: false;
-  mode: "manual";
+  paymentAvailable: boolean;
+  mode: "manual" | "virtual";
+  paymentProducts?: {productId: string; additionalGiB: number; monthlyPrice: number; totalFen?: number | null}[];
   requests: StorageRequest[];
 }
 export const getStorage = () => api<StorageInfo>("/v1/me/storage");

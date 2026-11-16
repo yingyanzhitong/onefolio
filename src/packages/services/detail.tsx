@@ -1,10 +1,12 @@
+import {features} from "../../config/features";
 import {originalImageUrl} from "../../domain/image-url";
 import { useEffect, useRef, useState } from "react";
 import { Button, Image, Label, View } from "@tarojs/components";
-import Taro, { useDidShow, useRouter, useShareAppMessage, useShareTimeline } from "@tarojs/taro";
+import Taro, { useRouter, useShareAppMessage, useShareTimeline } from "@tarojs/taro";
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import PageState from "../../components/PageState";
 import { MediaImage } from "../../components/home";
-import { callPhone, notice } from "../../components/home/actions";
+import {openBooking,  callPhone, notice } from "../../components/home/actions";
 import { serviceBodyImages, serviceImage, serviceParameterRows } from "../../domain/service-detail";
 import { useHome } from "../../services/home";
 import { session } from "../../services/api";
@@ -24,15 +26,17 @@ export default function ServiceDetail() {
   const service = home?.services.find(item => item.id === params.id);
   const [liked, setLiked] = useState(false), [changing, setChanging] = useState(false);
   const generation = useRef(0), busy = useRef(false);
+  const likeIdentity = useRef("");
   function refreshLike() {
     const current = ++generation.current, token = session()?.token;
-    setLiked(false);
-    if (home && token) void getLikeStates(home.id).then(value => {
+    const key = JSON.stringify([token, home?.id, params.id]);
+    if (likeIdentity.current !== key) {likeIdentity.current = key; setLiked(false);}
+    if (home && token) return getLikeStates(home.id).then(value => {
       if (current === generation.current && token === session()?.token) setLiked(value.services.includes(params.id || ""));
     }).catch(error => {if (current === generation.current) notice((error as Error).message);});
   }
-  useDidShow(refreshLike);
-  useEffect(() => {refreshLike(); return () => {generation.current++;};}, [home?.id, params.id]);
+  useRefreshOnShow(["likes"], refreshLike, !!home, `${home?.id}:${params.id}`);
+  useEffect(() => () => {generation.current++;}, [home?.id, params.id]);
   useEffect(() => {if (service) void Taro.setNavigationBarTitle({title: service.name});}, [service?.name]);
   const sharePath = `/packages/services/detail?home=${encodeURIComponent(home?.id || params.home || "demo")}&id=${encodeURIComponent(params.id || "")}&isShare=1`;
   const shareImage = service ? serviceImage(service.cover, "?imageView2/1/w/500/h/400/q/85") : "";
@@ -50,7 +54,7 @@ export default function ServiceDetail() {
   }
   async function contact() {
     if (!home) return;
-    if (home.bookingEnabled) {notice("预约功能尚未接通"); return;}
+    if (home.bookingEnabled) {openBooking(home.id, service?.id); return;}
     try {
       const {tapIndex} = await Taro.showActionSheet({itemList: ["微信联系（点击复制）", ...(home.phone ? ["电话联系"] : [])]});
       if (tapIndex === 0) {
@@ -86,6 +90,6 @@ export default function ServiceDetail() {
       {service.tips && <View className="txt-section"><View className="txt-title">温馨提示</View><View className="txt-content">{service.tips}</View></View>}
     </View>
     {images.map((url, index) => <View className="img-item" key={`${url}-${index}`}><MediaImage src={url} mode="widthFix" imageTransform="?imageView2/2/w/1400/q/85" style={{width: "100%"}} onClick={() => preview(url)} /></View>)}
-    <View className="fix-bottom" style={{paddingBottom: `${safeBottom}px`}}><View className="action-item border" onClick={() => {if (!changing) void toggle();}}>{liked ? "已喜欢" : "喜欢"}</View><Button className="action-item share-btn" openType="share">分享</Button><View className="action-item rounded-btn" onClick={() => void contact()}>{home.bookingEnabled ? "在线预约" : "联系我们"}</View></View>
+    <View className="fix-bottom" style={{paddingBottom: `${safeBottom}px`}}><View className="action-item border" onClick={() => {if (!changing) void toggle();}}>{liked ? "已喜欢" : "喜欢"}</View><Button className="action-item share-btn" openType="share">分享</Button><View className="action-item rounded-btn" onClick={() => void contact()}>{features.onlineBooking && home.bookingEnabled ? "在线预约" : "联系我们"}</View></View>
   </View></View>;
 }

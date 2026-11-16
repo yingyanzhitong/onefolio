@@ -1,5 +1,6 @@
 import {adminOverview} from "./admin-overview";
 import {adminResources} from "./admin-resources";
+import {platformSettings, webClientUrl} from "./platform-settings";
 import {authenticateSession,redeemAccessTicket,revokeSession,cleanupSessions} from "./auth-store";
 import {adminAccounts,updateAdminAccount} from "./admin-accounts";
 import {loadPortfolio,writePortfolio,pageWorks,loadWork} from "./portfolio-store";
@@ -1089,6 +1090,8 @@ async function route(request: Request, env: Env) {
   }
   if (path === "/v1/admin/accounts" && request.method === "GET")
     return json(await adminAccounts(env, await tenantFor(request, env), new URL(request.url)));
+  if (path === "/v1/admin/settings" && ["GET", "PATCH"].includes(request.method))
+    return json(await platformSettings(env, await tenantFor(request, env), request.method === "PATCH" ? await body(request) : undefined));
   const adminSection = path.match(/^\/v1\/admin\/(payments|referrals|feedback)$/);
   if (adminSection && request.method === "GET")
     return json(await adminOverview(env, await tenantFor(request, env), adminSection[1] as "payments" | "referrals" | "feedback", new URL(request.url)));
@@ -1120,7 +1123,7 @@ async function route(request: Request, env: Env) {
     if (path === "/v1/me/payment-orders" && request.method === "POST") return json(await createPaymentOrder(env, tenant, await body(request)), 201);
     const paymentOrder = path.match(/^\/v1\/me\/payment-orders\/([a-f0-9]{32})$/);
     if (paymentOrder && request.method === "GET") return json(await checkPaymentOrder(env, tenant.id, paymentOrder[1]));
-    if (path === "/v1/me/web-client" && request.method === "GET") return json({url: env.WEB_APP_URL || "https://folio-pc.one-folio.cloud/"});
+    if (path === "/v1/me/web-client" && request.method === "GET") return json({url: await webClientUrl(env)});
     if (path === "/v1/me/desktop-downloads" && request.method === "GET") return json(await desktopDownloads());
     if (path === "/v1/me/wechat-reminders" && request.method === "GET") return json(await reminderSettings(env, tenant));
     if (path === "/v1/me/wechat-reminders" && request.method === "PATCH") return json(await updateReminderSettings(env, tenant, await body(request)));

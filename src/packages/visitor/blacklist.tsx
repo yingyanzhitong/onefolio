@@ -1,3 +1,4 @@
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {useEffect, useRef, useState} from "react";
 import {Button, Image, View} from "@tarojs/components";
 import Taro, {useDidShow} from "@tarojs/taro";
@@ -22,7 +23,7 @@ export default function VisitorBlacklist() {
       if (request === sequence.current && token === session()?.token) setItems(value.items);
     } catch (failure) {if (request === sequence.current) setError((failure as Error).message);}
   }
-  useDidShow(() => {void load();});
+  useRefreshOnShow(["visitor-blocks"], load, true, "");
   useEffect(() => () => {sequence.current++;}, []);
   async function remove(item: BlockedVisitor) {
     if (busy.current) return;

@@ -41,7 +41,7 @@ export default function Membership() {
       <Image className="back-icon" src="/static/common/back-icon.png" onClick={() => void Taro.navigateBack().catch(profileFailure)} />
       <Button className="service-btn" openType="feedback" style={{right: `${Taro.getWindowInfo().windowWidth - menu.left + 10}px`, height: `${menu.height}px`, top: `${menu.top}px`}}>联系反馈</Button>
     </WorkHeader>
-    <View className="user-base" style={{backgroundImage: "url(/packages/membership/static/user-background.png)"}}>
+    <View className="user-base">
       <View className="user-info">
         <View className="avatar"><Image className="avatar-img" mode="aspectFill" src={imageUrl(account.home.logo || "/static/reference/default-avatar.png", 200)} /><View className="vip-icon"><Image style={{width: "36rpx", height: "36rpx"}} src={`/static/${vipIcon}`} /></View></View>
         <View className="info"><View className="name">{account.home.name}</View><View className="label">{membershipLabel(account.plan, account.home)}</View></View>
@@ -65,7 +65,7 @@ export default function Membership() {
           <View className="special-item__right"><View className="name">{item.title}</View><View className="subname">{item.description}{item.id === "app" && <Text className="detail" onClick={() => open("display")}>详情</Text>}{item.id === "storage" && <Text className="detail" onClick={() => open("storage")}>扩容空间</Text>}{item.id === "code" && <Text className="detail" onClick={() => open("show-board")}>详情</Text>}</View></View>
         </View></View>;
       })}</View>
-      <View className="availability-note">套餐权益按原版目录展示。在线选片、精修交付、客户管理及访客手机号等功能正在接入，实际可用功能以当前页面为准。</View>
+      <View className="availability-note">套餐权益按原版目录展示。在线选片与精修交付可通过工具入口使用。客户管理及访客手机号等权益以当前页面实际开放情况为准。</View>
     </View>
     <View className="notice-section">
       <View className="notice-title">注意事项</View>
