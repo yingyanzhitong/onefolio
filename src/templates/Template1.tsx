@@ -1,7 +1,7 @@
 import { View } from "@tarojs/components";
 import type { TemplateProps } from "../types/home";
 import { BrandHeader, Cover, SiteNav } from "../components/home";
-import { openWorks } from "../components/home/actions";
+import { openSchedule, openWorks } from "../components/home/actions";
 export default function Template1({ home }: TemplateProps) {
   return (
     <>
@@ -18,6 +18,7 @@ export default function Template1({ home }: TemplateProps) {
           >
             即刻前往
           </View>
+          {home.scheduleVisible && <View className="public-schedule-link" onClick={() => openSchedule(home.id)}>查看档期</View>}
         </View>
       </View>
       <SiteNav home={home} dark />

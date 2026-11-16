@@ -44,7 +44,61 @@ page {background:#f5f7fa;}
   .manage-sheet-cancel {color:#657082;}
   .manage-date-wheel {width:100%;height:260PX;}
   .manage-wheel-item {height:48PX;line-height:48PX;text-align:center;font-size:29rpx;}
+  .manage-date-pending {width:100%;min-height:44PX;border-top:1rpx solid #edf0f5;color:#315fbd;}
   .manage-role-title {padding:28rpx 24rpx;text-align:center;font-size:29rpx;font-weight:500;}
   .manage-role-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));button {height:100rpx;min-height:44PX;display:flex;align-items:center;justify-content:center;font-size:28rpx;border-top:1rpx solid #edf0f5;border-right:1rpx solid #edf0f5;}button:nth-child(4n) {border-right:0;}}
   .manage-role-cancel {width:100%;min-height:48PX;border-top:12rpx solid #f5f7fa;color:#657082;display:flex;align-items:center;justify-content:center;}
+}
+
+.schedule-manage.schedule-create-type {
+  min-height:100vh;box-sizing:border-box;background:#fff;display:flex;align-items:center;justify-content:center;padding:40rpx 120rpx 180rpx;
+  .manage-create-options {width:100%;display:flex;flex-direction:column;gap:32rpx;}
+  .manage-create-prompt {font-size:32rpx;text-align:center;margin-bottom:24rpx;}
+  .manage-create-confirmed,.manage-create-reserved {min-height:96rpx;display:flex;align-items:center;justify-content:center;border-radius:10rpx;font-size:34rpx;color:#fff;}
+  .manage-create-confirmed {background:#3c72e2;}
+  .manage-create-reserved {background:#7f858f;}
+}
+
+.schedule-manage.schedule-editor {
+  padding:16rpx 20rpx calc(124rpx + env(safe-area-inset-bottom));
+  .manage-section {margin-bottom:16rpx;}
+  .manage-date-row {padding:14rpx 22rpx;gap:12rpx;}
+  .manage-date-button {display:flex;align-items:center;gap:16rpx;}
+  .manage-date-icon {width:36rpx;height:36rpx;flex-shrink:0;}
+  .manage-date-title {font-size:29rpx;}
+  .manage-date-lunar {margin-top:4rpx;}
+  .manage-start-time-picker {flex:0 0 144rpx;}
+  .manage-start-time {padding-left:20rpx;}
+  .manage-time-value {font-size:34rpx;}
+  .manage-date-options {display:flex;align-items:center;gap:16rpx;padding:0 22rpx;border-top:1rpx solid #f0f2f6;}
+  .manage-date-options picker {flex:1;min-width:0;}
+  .manage-option-text {height:44PX;line-height:44PX;font-size:24rpx;color:#657082;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .manage-compact-row {display:flex;gap:20rpx;padding:4rpx 22rpx;border-bottom:1rpx solid #f0f2f6;}
+  .manage-inline-field {display:flex;align-items:center;gap:14rpx;flex:1;min-width:0;}
+  .manage-inline-field input {flex:1;min-width:0;width:0;}
+  .manage-field-image {flex-shrink:0;width:20PX;height:20PX;}
+  .manage-service-empty {flex:1;min-width:0;margin:0;padding:0;text-align:left;background:transparent;border-radius:0;}
+  .manage-service-empty::after {border:0;}
+  .manage-currency {flex-shrink:0;width:20PX;text-align:center;font-size:38rpx;color:#71829b;}
+  .manage-contact {padding:4rpx 22rpx;}
+  .manage-contact-role {font-size:24rpx;}
+  .manage-add-contact {width:100%;min-height:44PX;padding:8rpx 22rpx;text-align:center;}
+  .manage-price-row {display:flex;align-items:center;gap:16rpx;padding:4rpx 22rpx;}
+  .manage-price-label {flex-shrink:0;color:#657082;font-size:26rpx;}
+  .manage-settled {display:flex;align-items:center;gap:8rpx;flex-shrink:0;min-height:44PX;font-size:25rpx;}
+  .manage-check {width:28rpx;height:28rpx;border:2rpx solid #c6ccd5;border-radius:4rpx;display:flex;align-items:center;justify-content:center;font-size:24rpx;color:#fff;}
+  .manage-check.checked {background:#3c72e2;border-color:#3c72e2;}
+  .manage-remark-row {display:flex;align-items:center;gap:14rpx;padding:4rpx 22rpx;}
+  .manage-remark {flex:1;min-width:0;gap:12rpx;}
+  .manage-remark-preview {flex:1;min-width:0;color:#657082;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .manage-footer {padding:12rpx 24rpx calc(12rpx + env(safe-area-inset-bottom));}
+}
+
+.schedule-manage.schedule-detail {
+  .manage-date-options > .manage-option-text {flex:1;min-width:0;}
+  .manage-detail-value {flex:1;min-width:0;min-height:44PX;display:flex;align-items:center;overflow-wrap:anywhere;}
+  .is-empty {color:#657082;}
+  .manage-call {flex:1;min-width:0;overflow-wrap:anywhere;}
+  .manage-detail-money {min-width:0;overflow-wrap:anywhere;font-size:26rpx;}
+  .manage-detail-remark {flex:1;min-width:0;padding:12PX 0;white-space:pre-wrap;overflow-wrap:anywhere;}
 }

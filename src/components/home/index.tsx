@@ -16,6 +16,7 @@ import Taro, { useDidHide, useRouter } from "@tarojs/taro";
 import "@nutui/icons-react-taro/dist/style_icon.css";
 import { SocialContactPopup, WechatContactPopup } from "./ContactPopup";
 import "./home-video.scss";
+import "./public-schedule.scss";
 import type { HomeMenu, HomePage, ServicePackage, Work } from "../../types/home";
 import { workDisplay } from "../../domain/work-display";
 import {imageUrl} from "../../domain/image-url";
@@ -25,6 +26,7 @@ import {
   notice,
   openDetail,
   openLocation,
+  openSchedule,
   openWorks,
 } from "./actions";
 export const DEFAULT_WORK_COVER = "/static/reference/default-work-cover.jpg";
@@ -487,6 +489,7 @@ export function Contact({
       <View className={`source-contact ${dark ? "contact-dark" : ""} ${singleTheme ? "single-theme" : ""}`}>
         {showSpace && <View className="contact-space" />}
         <View className="contact-module">
+          {home.scheduleVisible && <Button className="public-schedule-link" onClick={() => openSchedule(home.id)}>查看档期</Button>}
           {showContact && <View className="contact" style={home.covers[0] ? {backgroundImage: `url(${imageUrl(home.covers[0], 800)})`, backgroundColor: "rgba(1, 1, 1, 0.85)"} : undefined}>
             <View className="mask" />
             <View className="contact-wrap">

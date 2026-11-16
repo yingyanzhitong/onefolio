@@ -1,7 +1,8 @@
 import {imageUrl} from "../../domain/image-url";
 import { useRef, useState } from "react";
 import { Button, Image, ScrollView, View } from "@tarojs/components";
-import Taro, { useDidShow, useRouter, useShareAppMessage, useShareTimeline } from "@tarojs/taro";
+import Taro, { useRouter, useShareAppMessage, useShareTimeline } from "@tarojs/taro";
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import { BrandHeader, MediaImage } from "../../components/home";
 import PageState from "../../components/PageState";
 import WorkWaterfall from "../../pages/works/WorkWaterfall";
@@ -23,13 +24,18 @@ export default function VisitorLikes() {
   const [items, setItems] = useState<LikedItem[]>([]), [failure, setFailure] = useState("");
   const [shareKey, setShareKey] = useState(params.share || "");
   const page = useRef(1), more = useRef(true), busy = useRef(false), generation = useRef(0), changing = useRef(new Set<string>());
+  const identity = useRef("");
   async function load(reset = false, selected = kind) {
     if (!reset && (busy.current || !more.current)) return;
     const current = reset ? ++generation.current : generation.current;
     const next = reset ? 1 : page.current + 1;
     const token = session()?.token;
     setFailure(""); busy.current = true;
-    if (reset) {setItems([]); more.current = true;}
+    if (reset) {
+      const key = JSON.stringify([token, homeId, params.share, selected]);
+      if (identity.current !== key) {identity.current = key; setItems([]);}
+      more.current = true;
+    }
     try {
       if (!params.share && !token) {more.current = false; return;}
       const result = await getLikes(homeId, selected, next, params.share);
@@ -39,14 +45,14 @@ export default function VisitorLikes() {
     } catch (error) {if (current === generation.current) setFailure((error as Error).message);}
     finally {if (current === generation.current) busy.current = false;}
   }
-  useDidShow(() => {
-    void load(true);
+  useRefreshOnShow(["likes"], async () => {
+    await load(true);
     setShareKey(params.share || "");
     const token = session()?.token;
-    if (!params.share && token) void prepareLikesShare(homeId).then(value => {
+    if (!params.share && token) await prepareLikesShare(homeId).then(value => {
       if (token === session()?.token) setShareKey(value.shareKey);
     }).catch(() => {if (token === session()?.token) setShareKey("");});
-  });
+  }, true, JSON.stringify([homeId, params.share]));
   const sharePath = `/packages/visitor/likes?home=${encodeURIComponent(params.home || "demo")}&share=${encodeURIComponent(shareKey)}&isShare=1`;
   useShareAppMessage(() => shareKey ? {title: "我的喜欢", path: sharePath} : {title: home?.name, path: `/packages/visitor/index?home=${encodeURIComponent(params.home || "demo")}&isShare=1`});
   useShareTimeline(() => ({title: "", imageUrl: "", query: shareKey ? sharePath.split("?")[1] : `home=${encodeURIComponent(params.home || "demo")}&isShare=1`}));

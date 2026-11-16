@@ -6,5 +6,5 @@ export function homeCollection(home: HomePage, requested?: string): HomePage {
   if (!collection) return home;
   // 老作品没有作品集字段，沿用默认作品菜单；额外菜单仅展示明确关联的作品。
   const included = (item: {collectionId?: string}) => (item.collectionId || defaultCollection) === collection;
-  return {...home, works: home.works.filter(included), categories: home.categories.filter(included)};
+  return {...home,workCollectionId:collection, works: home.works.filter(included), categories: home.categories.filter(included)};
 }

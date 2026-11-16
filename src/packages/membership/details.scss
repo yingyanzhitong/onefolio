@@ -20,3 +20,7 @@ page {background: #fff;}
 .membership-detail .board-preview {padding: 40rpx; margin: 32rpx auto; width: 300rpx; border: 12rpx solid #e9e1d5; background: #fffdf8; text-align: center;}
 .membership-detail .board-inner {font-size: 28rpx;}
 .membership-detail .board-code-icon {width: 100rpx; height: 100rpx; display: block; margin: 16rpx auto 30rpx;}
+.membership-checkout .login-protocal {display: flex; align-items: center; flex-wrap: wrap; gap: 4rpx; margin: 24rpx 0; color: #666; font-size: 24rpx; line-height: 40rpx;}
+.membership-checkout .login-protocal .check-box {display: flex; align-items: center; justify-content: center; width: 44rpx; height: 44rpx; flex-shrink: 0;}
+.membership-checkout .login-protocal .check-box image {width: 32rpx; height: 32rpx;}
+.membership-checkout .login-protocal .tag {color: #417be4;}

@@ -1,7 +1,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {randomBytes,createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {HttpDatabase} from '../backend/.tmp/node/d1-http.mjs';
+import {localContext,seedNewHome} from '../backend/scripts/local-context.mjs';
 import {referenceHome} from './reference-home.mjs';
 const dir='evidence/home-matrix/2026-11-06',tmp='backend/.tmp/home-matrix',base='http://127.0.0.1:8767/src/assets/demo/';
 const raw=JSON.parse(await readFile('backend/.tmp/template-cases.json')),catalog=JSON.parse(await readFile('evidence/visual-reference/template-cases-index.json'));
@@ -20,7 +20,12 @@ seed['/member/getUserMember']={memberStatus:2};
 for(let id=1;id<=10;id++){const copy=structuredClone(seed),uid=861000+id,original=catalog.cases.find(x=>x.expectedTemplateId===id);copy['/user/showByUserId'].useTemplateInfo=structuredClone(raw[String(original.userId)].responses['/user/showByUserId'].useTemplateInfo);copy['/user/showByUserId'].homeInfo.userId=uid;cases[uid]=copy;}
 await writeFile(tmp+'/cases.json',JSON.stringify(cases));
 const homeId='qa-home-matrix-'+Date.now(),home=referenceHome({responses:seed,actualTemplateId:3},homeId);Object.assign(home,{visitorAnalyticsEnabled:false,workListMemberActive:true,servicePackagesEnabled:true});Object.assign(home.brandIntroduction,{synopsis:p.imageTextInfo.synopsis,textAlign:'left',images:[base+'scene-3.png']});for(const work of home.works){const original=seed['/opus/pageList'].items.find(x=>String(x.id)===work.id);Object.assign(work,{date:original.showCreateTime,published:true,detail:{layout:0,showHeader:true,imageSavingAllowed:true,showCreatedAt:true,showViewCount:true,viewCount:original.visitorsNumber,shareHomeVisible:true,media:original.opusDetailsInfos.map(x=>({id:String(x.id),type:x.type,url:x.url,aspectRatio:x.aspectRatio,isCover:x.isCover===1}))}});}
-const {D1_GATEWAY_TOKEN}=JSON.parse(await readFile('backend/.gateway-secrets')),db=new HttpDatabase('https://onefolio-db.xyyamsz.cn/query',D1_GATEWAY_TOKEN),code=randomBytes(32).toString('hex');
-await db.batch([db.prepare('INSERT INTO tenants(id,plan,home_json,published,quota_bytes) VALUES(?,?,?,?,?)').bind(homeId,'advanced',JSON.stringify(home),1,40*1024**3),db.prepare('INSERT INTO access_codes(code_hash,tenant_id,expires_at) VALUES(?,?,?)').bind(createHash('sha256').update(code).digest('hex'),homeId,Math.floor(Date.now()/1000)+3600)]);
-const response=await fetch('http://127.0.0.1:8788/v1/auth/access-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code})});assert(response.ok);await writeFile(tmp+'/session.json',JSON.stringify(await response.json()),{mode:0o600});await writeFile(tmp+'/home.json',JSON.stringify(home),{mode:0o600});
+const context=await localContext(),{db,state}=context,code=randomBytes(32).toString('hex');
+try {
+await seedNewHome(db,homeId,home);
+const account=await db.prepare('SELECT auth_version FROM tenants WHERE id=?').bind(homeId).first();
+await state.put('access-code',createHash('sha256').update(code).digest('hex'),{tenant_id:homeId,auth_version:account.auth_version,expires_at:Math.floor(Date.now()/1000)+3600},3600);
+const response=await context.dispatchFetch('https://api.example.com/v1/auth/access-code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code})});assert(response.ok);await writeFile(tmp+'/session.json',JSON.stringify(await response.json()),{mode:0o600});await writeFile(tmp+'/home.json',JSON.stringify(home),{mode:0o600});
 await writeFile(dir+'/fixture.json',JSON.stringify({homeId,templates:10,categories:3,works:8,services:5,coverCount:1,fixtureType:'synthetic-reproducible-HTTP-assets',assetBase:base,sourceInterfaceShape:'captured-public-contract',actualSourceOnlineData:false,actualCosUpload:false,actualWechatShareSent:false},null,2)+'\n');console.log('十模板独立QA及原版响应形状已准备');
+
+} finally { await context.dispose(); }

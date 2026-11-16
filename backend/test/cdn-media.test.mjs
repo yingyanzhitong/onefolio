@@ -60,6 +60,32 @@ test('系统素材在公开和桌面响应中签发，不能越过版本目录�
  }
 });
 
+test('订单和反馈只签发对应账号的头像，不能用订单ID或外部路径获得签名',async()=>{
+ const data={items:[{id:'order-id',accountId:'owner',avatarUrl:cdn+'/yingji/published/owner/avatar.png',private:cdn+'/yingji/published/owner/private.jpg'},
+  {id:'owner',accountId:'other',avatarUrl:cdn+'/yingji/published/owner/avatar.png'}]};
+ for(const path of ['/v1/admin/payments','/v1/admin/feedback']) {
+  const output=await signMediaResponse(data,path,'',env,true);
+  assert(new URL(output.items[0].avatarUrl).searchParams.has('sign'));
+  assert.equal(output.items[0].private,data.items[0].private);assert.equal(output.items[1].avatarUrl,data.items[1].avatarUrl);
+ }
+});
+
+test('拉新双方头像分别按账号签名，拒绝串用目录和签发私有图片',async()=>{
+ const data={items:[{inviterId:'owner',inviteeId:'new-user',
+  inviterAvatarUrl:cdn+'/yingji/published/owner/avatar.jpg?imageView2/2/w/80',
+  inviteeAvatarUrl:origin+'/yingji/published/new-user/avatar.jpg',private:cdn+'/yingji/published/owner/private.jpg'},
+  {inviterId:'owner',inviteeId:'new-user',inviterAvatarUrl:cdn+'/yingji/published/new-user/avatar.jpg',
+   inviteeAvatarUrl:cdn+'/yingji/published/new-user/../owner/avatar.jpg'}]};
+ const output=await signMediaResponse(data,'/v1/admin/referrals?page=1','',env,true);
+ assert(output.items[0].inviterAvatarUrl.includes('imageView2/2/w/80&sign='));
+ assert.equal(new URL(output.items[0].inviteeAvatarUrl).origin,cdn);
+ assert(new URL(output.items[0].inviteeAvatarUrl).searchParams.has('sign'));
+ assert.equal(output.items[0].private,data.items[0].private);
+ assert.deepEqual(output.items[1],data.items[1]);
+ const account=await signMediaResponse({items:[{id:'owner',avatarUrl:cdn+'/yingji/published/owner/avatar.jpg'}]},'/v1/admin/accounts','',env,true);
+ assert(new URL(account.items[0].avatarUrl).searchParams.has('sign'));
+});
+
 test('默认水印入口只重定向预设素材，签名不缓存且不接受任意对象地址',async()=>{
  const server=createApiServer({...env,DB:{},DESKTOP_ORIGINS:'https://folio-pc.one-folio.cloud'},{instanceId:'asset-test',cdnConfigured:true,
   logDestination:new Writable({write(_chunk,_encoding,done){done();}})});

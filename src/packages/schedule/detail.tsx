@@ -1,12 +1,11 @@
 import {useRef, useState} from "react";
-import {Button, Image, Picker, Text, View} from "@tarojs/components";
+import {Button, Image, Text, View} from "@tarojs/components";
 import Taro, {useRouter} from "@tarojs/taro";
-import {Phone} from "@nutui/icons-react-taro";
 import PageState from "../../components/PageState";
 import {imageUrl} from "../../domain/image-url";
 import {api, session} from "../../services/api";
-import {failure, getSchedule, go, notice, root, useScheduleData, type Schedule} from "./api";
-import {dateInfo, money, statusLabel, statusOf, timeLabel} from "./model";
+import {failure, phoneFailure, getSchedule, go, notice, root, useScheduleData, type Schedule} from "./api";
+import {dateInfo, money, statusLabel, statusOf, timeSlots} from "./model";
 import "./manage.scss";
 
 export default function ScheduleDetail() {
@@ -30,21 +29,53 @@ export default function ScheduleDetail() {
     }catch(reason){failure(reason);}finally{busy.current=false;setSaving(false);}
   }
   if(!row)return <PageState error={error} retry={()=>void reload()}/>;
-  const date=row.isPending?null:dateInfo(row.startTime.slice(0,10));
-  const field=(label:string,value:React.ReactNode)=><View className="manage-field"><Text className="manage-label">{label}</Text><View className="manage-value manage-readonly">{value||"未填写"}</View></View>;
-  const phone=(name:string,number:string)=><Button className="manage-call" aria-label={`拨打${name}的电话`} onClick={()=>void Taro.makePhoneCall({phoneNumber:number}).catch(failure)}>{number}<Phone size={18}/></Button>;
-  return <View className="schedule-manage">
-    <View className="manage-section"><View className="manage-title">{row.isPending?"日期待定":row.startTime.slice(0,10)}　{timeLabel(row)}</View><View className="manage-subtitle">{date?`${date.lunar} ${date.week} · `:""}{statusLabel(row)}</View>
-      {field("公司",row.company)}{field("地点",row.servicePlace)}
-      {row.lat&&row.lon&&<Button className="manage-text-button" onClick={()=>void Taro.openLocation({latitude:Number(row.lat),longitude:Number(row.lon),name:row.servicePlace}).catch(failure)}>地图导航</Button>}
-      {field("联系人",row.customerName)}{field("电话",row.phone?phone(row.customerName,row.phone):null)}
+  const date=row.isPending?null:dateInfo(row.startTime.slice(0,10)), blocked=statusOf(row)==="blocked";
+  const slot=timeSlots.find(item=>item.value===row.timeSlot), time=row.startTime.slice(11,16);
+  const phone=(name:string,number:string)=><Button className="manage-call" aria-label={`拨打${name}的电话`} onClick={()=>void Taro.makePhoneCall({phoneNumber:number}).catch(phoneFailure)}>{number}</Button>;
+  return <View className="schedule-manage schedule-editor schedule-detail">
+    <View className="manage-section">
+      <View className="manage-date-row">
+        <View className="manage-date-button">
+          <Image className="manage-date-icon" src="/static/index/schedule.png"/>
+          <View>
+            <View className="manage-date-title">{row.isPending ? "日期待定" : row.startTime.slice(0,10)+(blocked ? "" : "　"+(slot?.label || "具体时间"))}</View>
+            <View className="manage-date-lunar">{date ? `${date.lunar} ${date.week} · ` : ""}{statusLabel(row)}</View>
+          </View>
+        </View>
+        {!blocked && !row.isPending && <View className="manage-start-time-picker"><View className="manage-start-time"><View className="manage-time-label">开始时间</View><View className="manage-time-value">{time}</View></View></View>}
+      </View>
+      {!blocked && <View className="manage-date-options">
+        <View className="manage-option-text">分类 · {row.typeName || "未选择"}</View>
+        <View className="manage-option-text">套餐 · {row.servicePackageName || "未选择"}</View>
+      </View>}
     </View>
-    {!!row.contacts?.length&&<View className="manage-section"><View className="manage-section-heading">其他联系人</View>{row.contacts.map((item,index)=><View key={index}>{field(item.role,<View><View>{item.name}</View>{item.phone&&phone(item.name,item.phone)}</View>)}</View>)}</View>}
-    {statusOf(row)!=="blocked"&&<View className="manage-section">{field("总价",`¥${money(row.amount)}`)}{field("已收",`¥${money(row.isSettle?row.amount:row.paidAmount)}`)}{field("待收",row.isSettle?"已结清":`¥${money(row.unpaidAmount)}`)}{!row.isSettle&&<Button className="manage-text-button manage-settle" disabled={saving} onClick={()=>void update({isSettle:1},"确认该档期款项已全部结清？")}>标记已结清</Button>}</View>}
-    {(row.typeName||row.servicePackageName)&&<View className="manage-section">{row.typeName&&field("分类",row.typeName)}{row.servicePackageName&&field("服务套餐",row.servicePackageName)}</View>}
-    {statusOf(row)==="reserved"&&<View className="manage-section">{field("预留天数",`${row.reservedDays||3}天`)}<View className="manage-reservation"><Picker range={Array.from({length:365},(_,index)=>`${index+1}天`)} value={(row.reservedDays||3)-1} onChange={event=>void update({reservedDays:Number(event.detail.value)+1})}><Button disabled={saving}>修改预留天数</Button></Picker><Button className="manage-confirm" disabled={saving} onClick={()=>void update({status:"confirmed"},"将这条预留档期确认为已定订单？")}>确定订单</Button></View><View className="manage-hint">预留天数用于记录，不会自动删除档期</View></View>}
-    {(row.remark||row.remarkImages.length>0)&&<View className="manage-section"><View className="manage-remark-text">{row.remark}</View><View className="manage-images">{row.remarkImages.map(url=><Image key={url} src={imageUrl(url,600)} mode="aspectFill" onClick={()=>void Taro.previewImage({current:url,urls:row.remarkImages}).catch(failure)}/>)}</View></View>}
-    {error&&<View className="manage-hint" onClick={()=>void reload()}>刷新失败，点击重试</View>}
+    {!blocked && <>
+      <View className="manage-section">
+        <View className="manage-compact-row">
+          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-home.svg" mode="aspectFit"/><Text className={`manage-detail-value ${row.company ? "" : "is-empty"}`}>{row.company || "公司"}</Text></View>
+          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-location.svg" mode="aspectFit"/><Text className={`manage-detail-value ${row.servicePlace ? "" : "is-empty"}`}>{row.servicePlace || "地点"}</Text></View>
+        </View>
+        <View className="manage-compact-row">
+          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-user.svg" mode="aspectFit"/><Text className={`manage-detail-value ${row.customerName ? "" : "is-empty"}`}>{row.customerName || "联系人"}</Text></View>
+          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-phone.svg" mode="aspectFit"/>{row.phone ? phone(row.customerName,row.phone) : <Text className="manage-detail-value is-empty">电话</Text>}</View>
+        </View>
+        {(row.contacts || []).map((item,index)=><View className="manage-contact" key={index}>
+          <Text className="manage-contact-role">{item.role}</Text><Text className="manage-detail-value">{item.name}</Text>{item.phone && phone(item.name,item.phone)}
+        </View>)}
+        {row.lat && row.lon && <Button className="manage-text-button" onClick={()=>void Taro.openLocation({latitude:Number(row.lat),longitude:Number(row.lon),name:row.servicePlace}).catch(failure)}>地图导航</Button>}
+      </View>
+      <View className="manage-section manage-price-row">
+        <View className="manage-inline-field"><Text className="manage-price-label">总价</Text><Text className="manage-detail-money">¥{money(row.amount)}</Text></View>
+        <View className="manage-inline-field"><Text className="manage-price-label">已付</Text><Text className="manage-detail-money">¥{money(row.isSettle ? row.amount : row.paidAmount)}</Text></View>
+        <Button className="manage-settled" disabled={saving || row.isSettle===1} aria-label={row.isSettle ? "已结清" : "标记已结清"} onClick={()=>void update({isSettle:1},"确认该档期款项已全部结清？")}><View className={`manage-check ${row.isSettle ? "checked" : ""}`}>{row.isSettle ? "✓" : ""}</View><Text>已结清</Text></Button>
+      </View>
+    </>}
+    <View className="manage-section">
+      <View className="manage-remark-row"><Image className="manage-field-image" src="/static/common/edit.png" mode="aspectFit"/><View className={`manage-detail-remark ${row.remark ? "" : "is-empty"}`}>{row.remark || "档期备注"}</View></View>
+      {row.remarkImages.length>0 && <View className="manage-images">{row.remarkImages.map(url=><Image key={url} src={imageUrl(url,600)} mode="aspectFill" onClick={()=>void Taro.previewImage({current:url,urls:row.remarkImages}).catch(failure)}/>)}</View>}
+    </View>
+    {statusOf(row)==="reserved" && <View className="manage-section"><View className="manage-reservation"><Button className="manage-confirm" disabled={saving} onClick={()=>void update({status:"confirmed"},"将这条预留档期确认为已定订单？")}>确定订单</Button></View></View>}
+    {error && <View className="manage-hint" onClick={()=>void reload()}>刷新失败，点击重试</View>}
     <View className="manage-footer"><Button className="manage-delete schedule-delete" disabled={saving} onClick={()=>void remove()}>删除</Button><Button className="manage-primary schedule-edit" disabled={saving} onClick={()=>go(`edit?id=${encodeURIComponent(String(row.id))}`)}>编辑档期</Button></View>
   </View>;
 }

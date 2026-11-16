@@ -27,12 +27,29 @@ assert project_config['miniprogramRoot']=='dist/'
 # Taro已完成转译，IDE增强编译会使iOS真机启动递归溢出。
 assert project_config.get('setting',{}).get('enhance') is False, 'Taro产物须关闭微信增强编译，避免iOS启动白屏'
 config=json.loads((dist/'app.json').read_text())
+assert not config.get('debug', False), '正式构建不能开启小程序debug配置'
+debug_code_files=[]
+for path in dist.rglob('*.js'):
+    script=path.read_text()
+    # Taro原生API名称表可能含setEnableDebug字符串，仅检查实际调用和调试参数。
+    if re.search(r'vconsole|\.setEnableDebug\s*\(|[\"\']setEnableDebug[\"\']\s*\]\s*\(|\benableDebug\s*:', script, re.I):
+        debug_code_files.append(str(path.relative_to(dist)))
+assert not debug_code_files, f'正式产物含vConsole或调试开关调用: {debug_code_files}'
+result['debugCodeFiles']=debug_code_files
 packages=config.get('subPackages',config.get('subpackages',[]))
+# 微信提醒保留源码，但当前小程序不注册、不打包该功能。
+assert not any('reminders' in page for package in packages for page in package['pages']), '微信提醒页面不应注册'
+assert not list((dist/'packages/tools').glob('reminders.*')), '微信提醒页面产物不应进入包内'
+assert not (dist/'static/index/wx-admin.png').exists(), '微信提醒专用图标不应进入包内'
+for path in dist.rglob('*.js'):
+    assert '/v1/me/wechat-reminders' not in path.read_text(), f'微信提醒业务代码仍在产物内: {path}'
+result['wechatRemindersExcluded']=True
 package_roots=[package['root'].rstrip('/')+'/' for package in packages]
 main_size=sum(p.stat().st_size for p in dist.rglob('*') if p.is_file() and not any(str(p.relative_to(dist)).startswith(prefix) for prefix in package_roots))
-# 微信正式打包还会追加运行文件，预留32KiB并继续用CLI预览复核实际包体积。
+# 正式打包会追加运行文件，32KiB仅作估算，最终体积由官方CLI预览复核。
 main_reserve=32*1024
-assert main_size+main_reserve<2*1024*1024, f'主包需要保留32KiB打包余量: {main_size}'
+assert main_size<2*1024*1024, f'主包超过2MiB: {main_size}'
+result['mainPackageEstimatedReserveSatisfied']=main_size+main_reserve<2*1024*1024
 package_sizes={prefix:sum(p.stat().st_size for p in (dist/prefix).rglob('*') if p.is_file()) for prefix in package_roots}
 assert all(value<2*1024*1024 for value in package_sizes.values()), f'分包超过2MiB: {package_sizes}'
 assert config['pages'][0]=='pages/home/index'

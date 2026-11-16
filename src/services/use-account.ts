@@ -9,7 +9,7 @@ export function useAccount() {
   useDidShow(() => {
     const token = session()?.token;
     const request = ++sequence.current;
-    setAccount(cachedAccount());
+    setAccount(previous => cachedAccount() || (token && previous?.home.id === session()?.homeId ? previous : null));
     if (!token) return;
     void getAccount().then(value => {
       if (request === sequence.current && session()?.token === token) setAccount(value);

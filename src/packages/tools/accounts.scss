@@ -1,0 +1,117 @@
+.accounts-page {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  .accounts-search {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    margin: 24rpx 0;
+  }
+  .accounts-search-input {
+    flex: 1;
+    min-width: 0;
+    height: 80rpx;
+    padding: 0 16rpx;
+    border: 1rpx solid #c5cbd5;
+    border-radius: 10rpx;
+    background: #fff;
+    font-size: 26rpx;
+  }
+  .accounts-search button {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0 18rpx;
+    line-height: 80rpx;
+    font-size: 26rpx;
+  }
+  .accounts-search-submit {
+    background: #4879f3;
+    color: #fff;
+  }
+  .accounts-summary,
+  .account-id {
+    color: #626873;
+    font-size: 24rpx;
+  }
+  .accounts-state {
+    padding: 48rpx 0;
+  }
+  .account-header {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    margin-bottom: 22rpx;
+  }
+  .account-avatar {
+    width: 88rpx;
+    height: 88rpx;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f2f4f7;
+  }
+  .account-identity {
+    flex: 1;
+    min-width: 0;
+  }
+  .account-identity .tools-title {
+    overflow-wrap: anywhere;
+  }
+  .account-role {
+    flex-shrink: 0;
+    color: #2854ba;
+    font-size: 24rpx;
+  }
+  .account-id {
+    overflow-wrap: anywhere;
+    margin: 4rpx 0 0;
+  }
+  .account-facts > view {
+    display: flex;
+    justify-content: space-between;
+    gap: 20rpx;
+    padding: 6rpx 0;
+    font-size: 24rpx;
+    color: #626873;
+  }
+  .account-facts text {
+    color: #30343b;
+    text-align: right;
+  }
+  .account-editor {
+    border-top: 1rpx solid #e5e7eb;
+    margin-top: 24rpx;
+    padding-top: 12rpx;
+  }
+  .account-field {
+    margin: 20rpx 0;
+  }
+  .account-control {
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 88rpx;
+    padding: 18rpx 22rpx;
+    border: 1rpx solid #c5cbd5;
+    border-radius: 10rpx;
+    margin-top: 10rpx;
+    font-size: 28rpx;
+  }
+  .account-control text {
+    color: #2854ba;
+  }
+  .account-editor-actions,
+  .accounts-pagination {
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+    margin-top: 26rpx;
+  }
+  .account-editor-actions button,
+  .accounts-pagination button {
+    flex: 1;
+    margin: 0;
+    font-size: 27rpx;
+  }
+  .accounts-pagination {
+    font-variant-numeric: tabular-nums;
+  }
+}
