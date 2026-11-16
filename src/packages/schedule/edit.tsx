@@ -4,6 +4,7 @@ import {Button, Image, Input, Picker, Text, View} from "@tarojs/components";
 import Taro, {useDidShow, useRouter} from "@tarojs/taro";
 import PageState from "../../components/PageState";
 import {api, dataRevision, getAccount, session} from "../../services/api";
+import {choosePlace} from "../../services/location";
 import {beginRemark, clearRemark, readRemark} from "./draft";
 import {emptySchedule, failure, getSchedule, getTypes, go, notice, payload, root, today, type Schedule, type ScheduleContact, type ScheduleType, type TimeSlot} from "./api";
 import {contactRoles, dateInfo, timeSlots} from "./model";
@@ -19,6 +20,7 @@ export default function ScheduleEditor() {
   const [roleTarget, setRoleTarget] = useState<number | null>(null);
   const busy = useRef(false), token = useRef(session()?.token), draft = useRef(`schedule-${Date.now()}-${Math.random().toString(36).slice(2)}`).current;
   const typesRevision = useRef(dataRevision("schedules/types"));
+  const locating = useRef(false), alive = useRef(true);
   useEffect(()=>{
     let active=true;setReady(false);setError("");
     const owner = token.current, revision = dataRevision("schedules/types");
@@ -41,7 +43,7 @@ export default function ScheduleEditor() {
   useEffect(() => {
     if (ready) void Taro.setNavigationBarTitle({title: params.id ? "编辑档期" : stage === "form" ? "添加档期" : "档期类型"});
   }, [ready, params.id, stage]);
-  useEffect(()=>()=>clearRemark(draft),[]);
+  useEffect(()=>{alive.current=true;return()=>{alive.current=false;clearRemark(draft);};},[]);
   useDidShow(()=>{
     if(token.current!==session()?.token){token.current=session()?.token;clearRemark(draft);setReady(false);setAttempt(value=>value+1);return;}
     const remark=readRemark(draft);if(remark)setRow(value=>({...value,remark:remark.content,remarkImages:remark.images}));
@@ -60,6 +62,32 @@ export default function ScheduleEditor() {
     }
   });
   function patch(value:Partial<Schedule>){setRow(current=>({...current,...value}));}
+  async function location() {
+    if (locating.current || saving) return;
+    locating.current = true;
+    const owner = session()?.token;
+    const current = () => alive.current && owner === session()?.token;
+    try {
+      const {tapIndex} = await Taro.showActionSheet({itemList:["地图选点", "手动填写"]});
+      if (!current()) return;
+      if (tapIndex === 0) {
+        const value = await choosePlace(row.lat === "" ? undefined : Number(row.lat), row.lon === "" ? undefined : Number(row.lon));
+        if (value && current()) patch({servicePlace:value.name || value.address,lat:String(value.latitude),lon:String(value.longitude)});
+      } else if (tapIndex === 1) {
+        const options = {title:"手动填写地点",editable:true,content:row.servicePlace,placeholderText:"输入酒店、场馆或地址",confirmText:"确定"};
+        // 微信原生支持输入框；Taro 4.2.1 的类型尚未包含 editable 和返回的 content。
+        const result = await Taro.showModal(options) as Taro.showModal.SuccessCallbackResult & {content?: string};
+        if (!result.confirm || !current()) return;
+        const servicePlace = (result.content || "").trim();
+        if (servicePlace.length > 200) return notice("地点最多200字");
+        if (servicePlace !== row.servicePlace) patch({servicePlace,lat:"",lon:""});
+      }
+    } catch (reason) {
+      const error = reason as {errMsg?: string; message?: string};
+      if (current() && !/cancel/i.test(error?.errMsg || error?.message || "")) failure(reason);
+    }
+    finally {locating.current = false;}
+  }
   function contact(index:number,value:Partial<ScheduleContact>){patch({contacts:(row.contacts||[]).map((item,i)=>i===index?{...item,...value}:item)});}
   function selectType(status: "confirmed" | "reserved") {
     patch({status});setStage("date");setChoosingDate(true);
@@ -148,7 +176,7 @@ export default function ScheduleEditor() {
       <View className="manage-section">
         <View className="manage-compact-row">
           <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-home.svg" mode="aspectFit"/><Input className="schedule-company" value={row.company||""} maxlength={200} placeholder="公司" onInput={event => patch({company:event.detail.value})}/></View>
-          <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-location.svg" mode="aspectFit"/><Input className="schedule-place" value={row.servicePlace} maxlength={200} placeholder="地点" onInput={event => patch({servicePlace:event.detail.value,lat:"",lon:""})}/></View>
+          <Button className="manage-inline-field manage-location-button" aria-label="选择档期地点" onClick={() => void location()}><Image className="manage-field-image" src="/packages/schedule/static/field-location.svg" mode="aspectFit"/><Text className={`manage-place-label ${row.servicePlace ? "" : "is-empty"}`}>{row.servicePlace || "选择地点"}</Text><Text className="manage-place-chevron">›</Text></Button>
         </View>
         <View className="manage-compact-row">
           <View className="manage-inline-field"><Image className="manage-field-image" src="/packages/schedule/static/field-user.svg" mode="aspectFit"/><Input className="schedule-customerName" value={row.customerName} maxlength={100} placeholder="联系人" onInput={event => patch({customerName:event.detail.value})}/></View>
