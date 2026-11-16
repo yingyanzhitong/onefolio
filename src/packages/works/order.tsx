@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from "react";
 import {Image,View} from "@tarojs/components";
-import Taro,{useRouter,useDidShow} from "@tarojs/taro";
+import Taro,{useRouter} from "@tarojs/taro";
 import PageState from "../../components/PageState";
 import {MediaImage} from "../../components/home";
 import {api} from "../../services/api";
@@ -19,7 +19,7 @@ export default function WorkOrder(){
     const included=new Set(ids);setBusy(true);
     void api('/v1/me/works/order','PATCH',{ids:[...ids,...all.filter(item=>!included.has(item.id)).map(item=>item.id)],categoryId:category,draggedId:id}).then(()=>{retry();void Taro.showToast({title:'排序成功',icon:'none'});}).catch(failure=>{drag.reset();profileFailure(failure);}).finally(()=>setBusy(false));
   },busy);
-  useDidShow(()=>{setVisible(40);drag.reset();void Taro.pageScrollTo({scrollTop:0,duration:0});});
+
   const pageInstance=useRef(Taro.getCurrentInstance().page);
   const pagination=useRef({total:all.length,dragging:Boolean(drag.drag)});
   pagination.current={total:all.length,dragging:Boolean(drag.drag)};

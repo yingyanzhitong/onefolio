@@ -3,7 +3,7 @@ import {useDidHide, useDidShow} from "@tarojs/taro";
 import {session} from "./api";
 import {refreshNotifications, subscribeNotifications, unreadCount} from "./notifications";
 
-export function useUnreadCount() {
+export function useUnreadCount(enabled = true) {
   const [snapshot, setSnapshot] = useState(() => ({token: session()?.token || "", count: unreadCount()}));
   const visible = useRef(true), mounted = useRef(true);
   useEffect(() => {mounted.current = true; return () => {mounted.current = false;};}, []);
@@ -16,7 +16,7 @@ export function useUnreadCount() {
   function start() {
     stop();
     sync();
-    if (!visible.current || !session()) return;
+    if (!visible.current || !session() || !enabled) return;
     const refresh = () => {
       if (!session()) {stop(); sync(); return;}
       void refreshNotifications().catch(sync);
@@ -28,8 +28,8 @@ export function useUnreadCount() {
     const unsubscribe = subscribeNotifications(sync);
     start();
     return () => {stop(); unsubscribe();};
-  }, [token]);
+  }, [token, enabled]);
   useDidShow(() => {visible.current = true; start();});
   useDidHide(() => {visible.current = false; stop();});
-  return token && snapshot.token === token ? snapshot.count : 0;
+  return enabled && token && snapshot.token === token ? snapshot.count : 0;
 }

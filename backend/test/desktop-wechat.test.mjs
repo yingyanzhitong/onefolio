@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { Miniflare, convertV4MiniflareOptions } from "miniflare";
+import {nativeContext} from "./native-context.mjs";
+import {seedHome,failureTrigger} from "./native-model.mjs";
 import {
   createDesktopLogin,
   scanDesktopLogin,
@@ -14,7 +15,7 @@ import {
 import { createDesktopCodeService } from "../.tmp/node/home-code.mjs";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const request = new Request("https://api.test/v1/auth/desktop-wechat", {
-  headers: { "cf-connecting-ip": "127.0.0.10" },
+  headers: { "x-client-ip": "127.0.0.10" },
 });
 const qr = async () => ({
   imageBase64: "iVBORw0KGgo=",
@@ -23,36 +24,9 @@ const qr = async () => ({
   path: "pages/desktop-login/index",
 });
 async function setup(t) {
-  const mf = new Miniflare(
-    convertV4MiniflareOptions({
-      modules: true,
-      script: 'export default {fetch(){return new Response("ok")}}',
-      compatibilityDate: "2026-11-06",
-      d1Databases: ["DB"],
-    }),
-  );
-  t.after(() => mf.dispose());
-  const db = await mf.getD1Database("DB");
-  for (const file of (await readdir("migrations"))
-    .filter((file) => file.endsWith(".sql"))
-    .sort())
-    for (const sql of (await readFile("migrations/" + file, "utf8")).split(
-      /;\n(?=CREATE|PRAGMA)/,
-    ))
-      if (sql.trim()) await db.prepare(sql).run();
-  for (const id of ["a", "b"])
-    await db
-      .prepare(
-        "INSERT INTO tenants(id,plan,home_json,quota_bytes) VALUES(?,?,?,?)",
-      )
-      .bind(id, "basic", JSON.stringify({ id, name: id, works: [] }), 100000)
-      .run();
-  return {
-    DB: db,
-    APP_ENV: "test",
-    WECHAT_APP_ID: "wx-test",
-    WECHAT_APP_SECRET: "test-private-secret",
-  };
+ const context=await nativeContext({seed:false});t.after(()=>context.dispose());
+ for(const id of ['a','b'])await seedHome(context.db,id,{id,name:id,works:[]},{plan:'basic',quota_bytes:100000});
+ return {...context.env,QA_OWNER:context.owner,WECHAT_APP_ID:'wx-test',WECHAT_APP_SECRET:'test-private-secret'};
 }
 const create = (env) =>
   createDesktopLogin(request, env, { agreementAccepted: true }, qr);
@@ -90,7 +64,7 @@ test("扫码、手机确认、PC领取会话，重复轮询返回同一会话且
     2,
   );
   assert.equal(
-    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions").first()).n,
+    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions WHERE revoked_at=0").first()).n,
     1,
   );
   assert.equal(
@@ -102,7 +76,7 @@ test("扫码、手机确认、PC领取会话，重复轮询返回同一会话且
     "a",
   );
   const stored = JSON.stringify(
-    (await env.DB.prepare("SELECT * FROM desktop_wechat_logins").all()).results,
+    await env.STATE.get("desktop-login",ticket.id),
   );
   assert(!stored.includes(ticket.secret));
   assert(!stored.includes(first.token));
@@ -111,7 +85,7 @@ test("扫码、手机确认、PC领取会话，重复轮询返回同一会话且
       first.token,
     ),
   );
-  await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?")
+  await env.DB.prepare("UPDATE sessions SET revoked_at=1 WHERE token_hash=?")
     .bind(hash(first.token))
     .run();
   await assert.rejects(
@@ -145,11 +119,8 @@ test("公开扫码信息不能领取会话，协议、账号和过期状态均�
     approve(env, ticket, "b"),
     (error) => error.status === 409,
   );
-  await env.DB.prepare(
-    "UPDATE desktop_wechat_logins SET expires_at=0 WHERE id=?",
-  )
-    .bind(ticket.id)
-    .run();
+  const old=await env.STATE.get('desktop-login',ticket.id);
+  await env.STATE.put('desktop-login',ticket.id,{...old,expires_at:0},300);
   for (const action of [
     () => pollDesktopLogin(env, ticket.id, { secret: ticket.secret }),
     () => scanDesktopLogin(env, ticket.id),
@@ -157,7 +128,7 @@ test("公开扫码信息不能领取会话，协议、账号和过期状态均�
   ])
     await assert.rejects(action(), (error) => error.status === 410);
   assert.equal(
-    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions").first()).n,
+    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions WHERE revoked_at=0").first()).n,
     0,
   );
 });
@@ -179,7 +150,7 @@ test("手机拒绝、电脑取消和并发取消不遗留可用会话", async (t
   ]);
   assert(results.some((result) => result.status === "fulfilled"));
   assert.equal(
-    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions").first()).n,
+    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions WHERE revoked_at=0").first()).n,
     0,
   );
   assert.equal(
@@ -192,27 +163,16 @@ test("领取会话事务失败全部回滚，可用同一二维码重试", async
   const env = await setup(t),
     ticket = await create(env);
   await approve(env, ticket);
-  await env.DB.prepare(
-    "CREATE TRIGGER reject_desktop_claim BEFORE UPDATE ON desktop_wechat_logins WHEN NEW.status='claimed' BEGIN SELECT RAISE(ABORT,'TEST_ROLLBACK'); END",
-  ).run();
+  await failureTrigger(env.DB,'reject_desktop_claim','sessions');
   await assert.rejects(
     pollDesktopLogin(env, ticket.id, { secret: ticket.secret }),
   );
   assert.equal(
-    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions").first()).n,
+    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions WHERE revoked_at=0").first()).n,
     0,
   );
-  assert.equal(
-    (
-      await env.DB.prepare(
-        "SELECT status FROM desktop_wechat_logins WHERE id=?",
-      )
-        .bind(ticket.id)
-        .first()
-    ).status,
-    "approved",
-  );
-  await env.DB.prepare("DROP TRIGGER reject_desktop_claim").run();
+  assert.equal((await env.STATE.get('desktop-login',ticket.id)).status,'approved');
+  await env.QA_OWNER.query('DROP TRIGGER reject_desktop_claim ON sessions');
   assert.equal(
     (await pollDesktopLogin(env, ticket.id, { secret: ticket.secret })).status,
     "claimed",
@@ -239,18 +199,10 @@ test("二维码创建限流、缺配置与微信取码失败不会签发会话�
       throw new Error("provider failed");
     }),
   );
-  assert.equal(
-    (
-      await env.DB.prepare(
-        "SELECT COUNT(*) n FROM desktop_wechat_logins",
-      ).first()
-    ).n,
-    0,
-  );
   for (let index = 0; index < 9; index++) await create(env);
   await assert.rejects(create(env), (error) => error.status === 429);
   assert.equal(
-    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions").first()).n,
+    (await env.DB.prepare("SELECT COUNT(*) n FROM sessions WHERE revoked_at=0").first()).n,
     0,
   );
 });

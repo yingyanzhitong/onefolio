@@ -55,14 +55,14 @@ async function mock(data=account) {
   p=await launch('/packages/account/login-select');await ready(p,'.login-btn');assert.equal(Boolean(await p.$('.other-btn')),false);pass('登录选择页仅保留微信登录');
   p=await launch('/packages/account/manage');await ready(p,'.logout-button');assert.equal(Boolean(await p.$('.phone')),false);assert(!(await(await p.$('.account-management')).text()).includes('登录密码'));pass('账号管理隐藏手机号和密码登录相关入口，保留注销及退出');
   p=await launch('/packages/membership/index?type=0');await ready(p,'.m-swiper');assert.equal((await p.$$('.swiper-item')).length,3);
-  for(const [index,name,space,price] of [[0,'初级版',20,249],[1,'高级版',40,399],[2,'专业版',60,599]]){
+  for(const [index,name,space,price] of [[0,'初级版',20,199],[1,'高级版',40,329],[2,'专业版',60,499]]){
    await(await p.$('.m-swiper')).swipeTo(index);for(let i=0;i<40&&(await(await p.$('.go-pay__left .price')).text())!==String(price);i++)await p.waitFor(100);
    const text=await(await p.$('.special-items')).text();assert(text.includes('存储空间：'+space+'G'));assert(text.includes('通用展示小程序'));
    for(const hidden of ['专属展示小程序','关联公众号','小程序码','实体码展牌','购买实体相册'])assert(!text.includes(hidden),name+': '+hidden);
    assert.equal(await(await p.$('.go-pay__left .price')).text(),String(price));
   }
   assert.equal((await p.$$('.notice-item')).length,1);assert(!(await(await p.$('.notice-section')).text()).includes('摄影'));pass('会员仅三档20/40/60G，原价及权益联动正确，指定权益和行业提示隐藏');
-  await(await p.$('.fixed-btn')).tap();p=await current('packages/membership/checkout');assert((await(await ready(p,'.checkout-price')).text()).includes('599'));assert((await(await p.$('.membership-checkout')).text()).includes('60G'));pass('专业版开通页同步599元和60G，支付仍未开放');
+  await(await p.$('.fixed-btn')).tap();p=await current('packages/membership/checkout');assert((await(await ready(p,'.checkout-price')).text()).includes('499'));assert((await(await p.$('.membership-checkout')).text()).includes('60G'));pass('专业版开通页同步499元和60G');
   p=await launch('/packages/membership/equity');await ready(p,'.table-head');assert.equal((await p.$$('.table-head .value')).length,3);
   for(const row of await p.$$('.table-row'))assert.equal((await row.$$('.value')).length,3);
   const equity=await(await p.$('.more')).text();for(const hidden of ['团队版','专属小程序','关联公众号','二维码名片','实体码展牌','购买实体相册'])assert(!equity.includes(hidden),hidden);

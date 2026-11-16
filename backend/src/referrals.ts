@@ -1,3 +1,5 @@
+import {loadPortfolio} from "./portfolio-store";
+import {reminderStatements,reminderTime} from "./reminder-events";
 import {randomToken, sha} from "./crypto";
 import {hasActiveMembership, membershipHome} from "./membership";
 import {requireValue, now, type Env, type Tenant} from "./types";
@@ -9,37 +11,35 @@ export const referralRules = [
   "好友付费开通三月、半年、一年会员，对应延期7、15、30天。目前支付尚未开放，暂不产生付费开通奖励。",
 ];
 
-// Must immediately follow the conditional INSERT into tenants, in the same batch.
-// changes() makes a referral possible only for the tenant created by that INSERT.
-export function registrationReferral(env: Env, tenantId: string, code: string) {
-  return env.DB.prepare(`INSERT INTO referrals(invitee_id,inviter_id,created_at)
-    SELECT ?,c.tenant_id,? FROM referral_codes c WHERE changes()=1 AND c.code=? AND c.tenant_id<>?
-    AND NOT EXISTS (SELECT 1 FROM account_security WHERE tenant_id=c.tenant_id AND (closed_at>0 OR closure_requested_at>0))
-    ON CONFLICT(invitee_id) DO NOTHING`).bind(tenantId, now(), code, tenantId);
-}
-
-export function registrationRewards(env: Env, inviteeId: string) {
-  const stamp = now();
-  return [
+// Called only for a newly inserted account inside its registration transaction.
+export async function registrationReferral(env: Env, tenantId: string, code: string) {
+  if(!env.DB.inTransaction) throw new Error("REFERRAL_TRANSACTION_REQUIRED");
+  await env.DB.prepare(`INSERT INTO referrals(invitee_id,inviter_id,created_at)
+    SELECT ?,c.tenant_id,? FROM referral_codes c JOIN tenants t ON t.id=c.tenant_id
+    WHERE c.code=? AND c.tenant_id<>? AND t.status='active' ON CONFLICT(invitee_id) DO NOTHING`).bind(tenantId,now(),code,tenantId).run();
+  await env.DB.batch([
     env.DB.prepare(`INSERT INTO referral_rewards(id,tenant_id,invitee_id,kind,days,created_at)
-      SELECT 'welcome:'||invitee_id,invitee_id,invitee_id,'welcome',3,? FROM referrals WHERE invitee_id=? ON CONFLICT(id) DO NOTHING`).bind(stamp, inviteeId),
+      SELECT 'welcome:'||invitee_id,invitee_id,invitee_id,'welcome',3,? FROM referrals WHERE invitee_id=? ON CONFLICT(id) DO NOTHING`).bind(now(),tenantId),
     env.DB.prepare(`INSERT INTO referral_rewards(id,tenant_id,invitee_id,kind,days,created_at)
-      SELECT 'registration:'||invitee_id,inviter_id,invitee_id,'registration',3,? FROM referrals WHERE invitee_id=? ON CONFLICT(id) DO NOTHING`).bind(stamp, inviteeId),
-    claimStatement(env, `tenant_id IN (SELECT invitee_id FROM referrals WHERE invitee_id=? UNION SELECT inviter_id FROM referrals WHERE invitee_id=?)`, [inviteeId, inviteeId]),
-  ];
-}
-
-function claimStatement(env: Env, condition: string, values: string[]) {
-  const stamp = now();
-  return env.DB.prepare(`UPDATE referral_rewards SET applied_at=? WHERE applied_at=0 AND ${condition}
-    AND NOT EXISTS (SELECT 1 FROM account_security WHERE tenant_id=referral_rewards.tenant_id AND (closed_at>0 OR closure_requested_at>0))
-    AND (kind='welcome' OR EXISTS (SELECT 1 FROM tenants t WHERE t.id=referral_rewards.tenant_id
-      AND COALESCE(json_extract(t.home_json,'$.memberStatus'),CASE t.plan WHEN 'basic' THEN 1 WHEN 'advanced' THEN 2 WHEN 'professional' THEN 3 ELSE 4 END) NOT IN (0,5)
-      AND unixepoch(json_extract(t.home_json,'$.membershipExpiresAt'))>?))`).bind(stamp, ...values, stamp);
+      SELECT 'registration:'||invitee_id,inviter_id,invitee_id,'registration',3,? FROM referrals WHERE invitee_id=? ON CONFLICT(id) DO NOTHING`).bind(now(),tenantId),
+  ]);
+  const owners=(await env.DB.query<{id:string}>("SELECT invitee_id id FROM referrals WHERE invitee_id=$1 UNION SELECT inviter_id id FROM referrals WHERE invitee_id=$1 ORDER BY id",[tenantId])).results;
+  for(const owner of owners) await claimReferralRewards(env,owner.id);
 }
 
 export async function claimReferralRewards(env: Env, tenantId: string) {
-  return claimStatement(env, "tenant_id=?", [tenantId]).run();
+  const claim=async (db: Env["DB"])=>{
+    await db.query("SELECT id FROM tenants WHERE id=$1 FOR UPDATE",[tenantId]);
+    const stamp=now();
+    const result=await db.query<{id:string;days:number}>(`UPDATE referral_rewards r SET applied_at=$1 FROM tenants t
+      WHERE r.tenant_id=$2 AND t.id=r.tenant_id AND r.applied_at=0 AND t.status='active'
+      AND (r.kind='welcome' OR (COALESCE(t.member_status,CASE t.plan WHEN 'basic' THEN 1 WHEN 'advanced' THEN 2 WHEN 'professional' THEN 3 ELSE 4 END) NOT IN (0,5)
+        AND t.membership_expires_at>$1)) RETURNING r.id,r.days`,[stamp,tenantId]);
+    for(const reward of result.results) await db.batch(reminderStatements({...env,DB:db},tenantId,"reward","reward:"+reward.id,
+      {title:"邀请奖励已到账",subject:"邀请奖励",detail:`已获得${reward.days}天会员奖励。`,status:"已到账",time:reminderTime(stamp),page:"/packages/membership/invite",quantity:reward.days}));
+    return result;
+  };
+  return env.DB.inTransaction ? claim(env.DB) : env.DB.transaction(claim);
 }
 
 // Server-only settlement hook for a future verified payment callback. No HTTP
@@ -47,15 +47,19 @@ export async function claimReferralRewards(env: Env, tenantId: string) {
 export async function recordReferralPurchase(env: Env, order: {orderId: string; inviteeId: string; months: 3 | 6 | 12}) {
   requireValue(typeof order.orderId === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(order.orderId) && [3,6,12].includes(order.months), "邀请订单无效");
   const stamp = now();
-  await env.DB.batch([
-    env.DB.prepare(`INSERT INTO referral_purchases(order_id,invitee_id,months,created_at)
+  await env.DB.transaction(async db=>{
+    const context={...env,DB:db};
+    await db.batch([
+    db.prepare(`INSERT INTO referral_purchases(order_id,invitee_id,months,created_at)
       SELECT ?,invitee_id,?,? FROM referrals WHERE invitee_id=? ON CONFLICT(order_id) DO NOTHING`)
       .bind(order.orderId, order.months, stamp, order.inviteeId),
-    env.DB.prepare(`INSERT INTO referral_rewards(id,tenant_id,invitee_id,kind,days,created_at)
+    db.prepare(`INSERT INTO referral_rewards(id,tenant_id,invitee_id,kind,days,created_at)
       SELECT 'purchase:'||p.order_id,r.inviter_id,r.invitee_id,'purchase',CASE p.months WHEN 3 THEN 7 WHEN 6 THEN 15 ELSE 30 END,p.created_at
       FROM referral_purchases p JOIN referrals r ON r.invitee_id=p.invitee_id WHERE p.order_id=? ON CONFLICT(id) DO NOTHING`).bind(order.orderId),
-    claimStatement(env, "tenant_id IN (SELECT r.inviter_id FROM referral_purchases p JOIN referrals r ON r.invitee_id=p.invitee_id WHERE p.order_id=?)", [order.orderId]),
-  ]);
+    ]);
+    const owner=await db.prepare(`SELECT r.inviter_id FROM referral_purchases p JOIN referrals r ON r.invitee_id=p.invitee_id WHERE p.order_id=?`).bind(order.orderId).first<{inviter_id:string}>();
+    if(owner) await claimReferralRewards(context,owner.inviter_id);
+  });
 }
 
 export async function referralInfo(env: Env, tenant: Tenant, page: number) {
@@ -67,11 +71,11 @@ export async function referralInfo(env: Env, tenant: Tenant, page: number) {
     env.DB.prepare("SELECT code FROM referral_codes WHERE tenant_id=?").bind(tenant.id).first<{code: string}>(),
     env.DB.prepare(`SELECT COUNT(*) AS registered,COUNT(DISTINCT p.invitee_id) AS purchased FROM referrals r LEFT JOIN
       (SELECT DISTINCT invitee_id FROM referral_purchases) p ON p.invitee_id=r.invitee_id WHERE r.inviter_id=?`).bind(tenant.id).first(),
-    env.DB.prepare(`SELECT COUNT(*) AS total,COALESCE(SUM(CASE WHEN applied_at>0 THEN days ELSE 0 END),0) AS appliedDays,
-      COALESCE(SUM(CASE WHEN applied_at=0 THEN days ELSE 0 END),0) AS pendingDays FROM referral_rewards WHERE tenant_id=?`).bind(tenant.id).first(),
-    env.DB.prepare(`SELECT id,kind,days,created_at AS createdAt,applied_at AS appliedAt FROM referral_rewards
+    env.DB.prepare(`SELECT COUNT(*) AS total,COALESCE(SUM(CASE WHEN applied_at>0 THEN days ELSE 0 END),0)::bigint AS "appliedDays",
+      COALESCE(SUM(CASE WHEN applied_at=0 THEN days ELSE 0 END),0)::bigint AS "pendingDays" FROM referral_rewards WHERE tenant_id=?`).bind(tenant.id).first(),
+    env.DB.prepare(`SELECT id,kind,days,created_at AS "createdAt",applied_at AS "appliedAt" FROM referral_rewards
       WHERE tenant_id=? ORDER BY created_at DESC,id DESC LIMIT 20 OFFSET ?`).bind(tenant.id, (page - 1) * 20).all(),
-    env.DB.prepare("SELECT * FROM tenants WHERE id=?").bind(tenant.id).first<Tenant>(),
+    loadPortfolio(env.DB,tenant.id),
   ]);
   const home = membershipHome(fresh!);
   return {code: code!.code, ...counts, ...rewards, page, pageSize: 20,

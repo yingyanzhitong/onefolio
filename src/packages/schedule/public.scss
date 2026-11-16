@@ -1,0 +1,10 @@
+page {background:#f5f7fa;}
+.public-agenda {padding:28rpx 24rpx calc(28rpx + env(safe-area-inset-bottom));color:#263142;}
+.public-agenda-owner {font-size:32rpx;font-weight:600;padding:12rpx 8rpx 28rpx;}
+.public-agenda-month {display:flex;align-items:center;justify-content:space-between;min-height:44PX;padding:8rpx 24rpx;background:#fff;border-radius:14rpx;margin-bottom:20rpx;font-size:30rpx;font-weight:500;text {font-size:24rpx;font-weight:400;color:#315fbd;}}
+.public-agenda-list {background:#fff;border-radius:14rpx;overflow:hidden;}
+.public-agenda-row {display:flex;align-items:center;gap:28rpx;min-height:104rpx;padding:16rpx 24rpx;border-bottom:1rpx solid #edf0f5;&:last-child {border:0;}}
+.public-agenda-date {width:110rpx;flex-shrink:0;font-size:36rpx;font-weight:600;view text {font-size:24rpx;margin-left:4rpx;}&>text {font-size:23rpx;color:#657082;font-weight:400;}}
+.public-agenda-time {flex:1;font-size:28rpx;text {margin-left:16rpx;color:#657082;font-variant-numeric:tabular-nums;}}
+.public-agenda-status {font-size:24rpx;padding:6rpx 14rpx;border-radius:6rpx;background:#edf3ff;color:#315fbd;&.is-reserved {background:#fff4de;color:#8c601b;}&.is-blocked {background:#eceef2;color:#5c6778;}}
+.public-agenda-empty {padding:100rpx 24rpx;text-align:center;font-size:28rpx;color:#657082;}

@@ -1,8 +1,16 @@
 name: onefolio
 x-api: &api
-  image: onefolio-api:${API_VERSION:-0.4.32}
+  image: ${API_IMAGE:?需要固定应用镜像ID}
   restart: unless-stopped
   env_file: .env.server
+  networks: [default, data]
+  secrets: [pg_app, pg_read, redis_state, redis_cache]
+  environment: &runtime
+    PGHOST: postgres-primary
+    PGREPLICA_HOST: postgres-replica
+    PGDATABASE: folio
+    REDIS_STATE_HOST: redis-state
+    REDIS_CACHE_HOST: redis-cache
   read_only: true
   tmpfs: [/tmp]
   cap_drop: [ALL]
@@ -21,15 +29,27 @@ x-api: &api
 services:
   api-1:
     <<: *api
-    environment: {INSTANCE_ID: api-1, RUN_CLEANUP: '1', TRUST_PROXY: '1'}
+    environment: {<<: *runtime, INSTANCE_ID: api-1, TRUST_PROXY: '1'}
   api-2:
     <<: *api
-    environment: {INSTANCE_ID: api-2, RUN_CLEANUP: '0', TRUST_PROXY: '1'}
+    environment: {<<: *runtime, INSTANCE_ID: api-2, TRUST_PROXY: '1'}
+  worker:
+    <<: *api
+    command: [node, --enable-source-maps, .tmp/node/worker.mjs]
+    environment: {<<: *runtime, INSTANCE_ID: worker, PGPOOL_MAX: '2'}
+    stop_grace_period: 90s
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD, node, -e, "const fs=require('fs');const age=Date.now()-fs.statSync('/tmp/worker-heartbeat').mtimeMs;if(age>120000)process.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
   ingress:
     image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
     restart: unless-stopped
     ports: ['127.0.0.1:8080:8080']
-    volumes: ['./nginx.conf:/etc/nginx/nginx.conf:ro']
+    volumes: ['./nginx.conf:/etc/nginx/nginx.conf:ro', './control:/etc/nginx/control:ro']
     depends_on:
       api-1: {condition: service_healthy}
       api-2: {condition: service_healthy}
@@ -37,3 +57,11 @@ services:
     logging:
       driver: json-file
       options: {max-size: 10m, max-file: '3'}
+
+networks:
+  data: {external: true, name: onefolio-data}
+secrets:
+  pg_app: {file: ./data-platform/secrets/pg_app}
+  pg_read: {file: ./data-platform/secrets/pg_read}
+  redis_state: {file: ./data-platform/secrets/redis_state}
+  redis_cache: {file: ./data-platform/secrets/redis_cache}

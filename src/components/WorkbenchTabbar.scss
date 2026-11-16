@@ -118,89 +118,97 @@
     opacity: 1;
 }
 
-.mask-publish {
-    background-color: #fff;
-    height: auto;
-    bottom: calc(100rpx + env(safe-area-inset-bottom));
-    left: 0;
+.publish-dismiss {
     position: fixed;
-    top: 0;
-    -webkit-transform: translateY(100%);
-    transform: translateY(100%);
-    transition: transform .3s ease-out, visibility .3s;
+    inset: 0;
+    bottom: calc(100rpx + env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, .32);
+    opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    width: 100vw;
-    z-index: 999
+    transition: opacity 160ms linear, visibility 0s linear 160ms;
+    z-index: 999;
 }
 
-.mask-publish.show {
+.publish-dismiss.show {
+    opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    -webkit-transform: translateY(0);
-    transform: translateY(0)
+    transition: opacity 180ms ease-out, visibility 0s;
 }
 
-.mask-publish .publish-title {
-    color: #67788f;
-    font-size: 24rpx;
-    left: 32rpx;
-    right: 32rpx;
-    text-align: center;
-    position: absolute;
-    top: 292rpx
-}
-
-.mask-publish .action-btns {
-    bottom: 200rpx;
-    display: -webkit-flex;
+.publish-actions {
+    position: fixed;
+    bottom: calc(152rpx + env(safe-area-inset-bottom));
+    left: 50%;
+    width: 476rpx;
+    max-width: calc(100vw - 48rpx);
     display: flex;
-    -webkit-justify-content: space-around;
-    justify-content: space-around;
-    left: 0;
-    position: absolute;
-    width: 100%
+    gap: 20rpx;
+    transform: translateX(-50%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 160ms;
+    z-index: 1001;
 }
 
-.mask-publish .action-btns .action-btn {
-    color: #333;
-    -webkit-flex-direction: column;
-    flex-direction: column;
-    font-size: 24rpx
-}
-
-.mask-publish .action-btns .action-btn .image-wrap,.mask-publish .action-btns .action-btn {
-    -webkit-align-items: center;
+.publish-actions .action-btn {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 104rpx;
+    padding: 0 20rpx;
+    display: flex;
     align-items: center;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-justify-content: center;
-    justify-content: center
+    justify-content: center;
+    gap: 12rpx;
+    background: #fff;
+    color: #333;
+    font-size: 26rpx;
+    white-space: nowrap;
+    border-radius: 16rpx;
+    box-shadow: 0 8rpx 32rpx rgba(20, 47, 87, .16);
+    opacity: 0;
+    transform: translate(40rpx, 28rpx) scale(.86);
+    transition: transform 160ms ease-in, opacity 140ms linear;
 }
 
-.mask-publish .action-btns .action-btn .image-wrap {
-    background: linear-gradient(135deg,#3c72e2,#64bdf2 98%);
-    border-radius: 50%;
-    height: 120rpx;
-    margin-bottom: 20rpx;
-    width: 120rpx
+.publish-actions .action-btn:last-child {
+    transform: translate(-40rpx, 28rpx) scale(.86);
 }
 
-.mask-publish .action-btns .action-btn .image-wrap.orange {
-    background: linear-gradient(138deg,#ee6466 -3%,#ff987c 69%,#ffd9b1 106%)
+.publish-actions .img-icon {
+    flex-shrink: 0;
+    height: 44rpx;
+    width: 44rpx;
 }
 
-.mask-publish .action-btns .action-btn .image-wrap .img-icon {
-    max-height: 52rpx;
-    max-width: 52rpx
+.publish-actions.show {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
 }
 
-.mask-publish .close-icon {
-    bottom: 40rpx;
-    height: 64rpx;
-    left: calc(50% - 32rpx);
-    position: absolute;
-    width: 64rpx
+.publish-actions.show .action-btn {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    transition: transform 220ms cubic-bezier(.16, 1, .3, 1), opacity 180ms linear;
+}
+
+.publish-actions.show .action-btn.is-pressed {
+    background: #edf4ff;
+    transform: scale(.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .publish-icon {
+        transition: none;
+    }
+    .publish-actions .action-btn,
+    .publish-actions.show .action-btn {
+        transform: none;
+        transition: opacity 100ms linear;
+    }
 }
 
 }

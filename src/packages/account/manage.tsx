@@ -1,3 +1,4 @@
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {useRef, useState} from "react";
 import {Button, View} from "@tarojs/components";
 import Taro, {useDidShow} from "@tarojs/taro";
@@ -19,7 +20,7 @@ export default function AccountManagement() {
     try {setSecurity(await getAccountSecurity());}
     catch (failure) {setError((failure as Error).message);}
   }
-  useDidShow(() => {void load();});
+  useRefreshOnShow(["account"], load, true, "");
   function open(path: string) {
     void Taro.navigateTo({url: `/packages/account/${path}`}).catch(profileFailure);
   }

@@ -1,0 +1,16 @@
+name: onefolio-cloudbase
+services:
+  cloudbase-ingress:
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    restart: unless-stopped
+    ports: ['10.0.0.14:8082:8080']
+    volumes: ['./nginx-cloudbase.conf:/etc/nginx/nginx.conf:ro', './control:/etc/nginx/control:ro']
+    networks: [api]
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+networks:
+  api:
+    external: true
+    name: onefolio_default

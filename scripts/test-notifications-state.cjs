@@ -28,7 +28,7 @@ test('未读统计合并并发刷新，取消订阅后停止通知回调', async
   await Promise.all([first, second]);
   assert.equal(service.unreadCount(), 7); assert.equal(changes, 1);
   unsubscribe();
-  const next = service.refreshNotifications();
+  const next = service.refreshNotifications(true);
   requests[1].resolve({unreadCount: 3, throughId: 8}); await next;
   assert.equal(changes, 1);
 });
