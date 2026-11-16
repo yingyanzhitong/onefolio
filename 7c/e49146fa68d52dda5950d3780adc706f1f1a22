@@ -1,0 +1,59 @@
+src/packages/schedule/edit.tsx
+  s_dd53a694d981a9::t_9019fcc0074bda 7,23,46,65-90,179
+CHANGELOG.md
+  s_dd53a694d981a9::t_f2aef851d2272f 2-7
+  s_dd53a694d981a9::t_b7f126fa64f192 1
+src/services/location.ts
+  s_dd53a694d981a9::t_9019fcc0074bda 1-14
+src/components/useScheduleSwipe.ts
+  s_dd53a694d981a9::t_9019fcc0074bda 1-54
+src/packages/schedule/detail.tsx
+  s_dd53a694d981a9::t_9019fcc0074bda 9,35,58
+src/components/ScheduleCalendar.tsx
+  s_dd53a694d981a9::t_9019fcc0074bda 6,9-11,23-41,59-65,67-70,77,86
+scripts/test-schedule-public.cjs
+  s_dd53a694d981a9::t_3855a9d1822363 23-25,28,36-38,42-45,49,55-57,60,138-214
+src/components/ScheduleSwipeGuide.tsx
+  s_dd53a694d981a9::t_9019fcc0074bda 1-50
+src/components/ScheduleCalendar.scss
+  s_dd53a694d981a9::t_9019fcc0074bda 24-31,37-40,43,48,59-68
+scripts/test-schedule-swipe-guide.cjs
+  s_dd53a694d981a9::t_3855a9d1822363 1-41
+src/app.config.ts
+  s_dd53a694d981a9::t_9019fcc0074bda 66-67
+src/assets/original/worklist/location-icon.svg
+  s_dd53a694d981a9::t_9019fcc0074bda 1
+scripts/test-schedule-editor.cjs
+  s_dd53a694d981a9::t_3855a9d1822363 12,31-33,84,88-89,121-122,133,237-293
+src/pages/brand-info/index.tsx
+  s_dd53a694d981a9::t_9019fcc0074bda 7-8,17,60-62,64-67
+src/packages/schedule/location.ts
+  s_dd53a694d981a9::t_9019fcc0074bda 1-19
+src/packages/schedule/manage.scss
+  s_dd53a694d981a9::t_9019fcc0074bda 80-85
+scripts/test-schedule-detail.cjs
+  s_dd53a694d981a9::t_3855a9d1822363 8,13,24-26,45,61-77
+package-lock.json
+  s_dd53a694d981a9::t_3b1da53287cfec 3,9
+package.json
+  s_dd53a694d981a9::t_4afc28ea7ea999 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7ce49146fa68d52dda5950d3780adc706f1f1a22",
+  "prompts": {},
+  "logical_commit_id": "7ce49146fa68d52dda5950d3780adc706f1f1a22",
+  "sessions": {
+    "s_dd53a694d981a9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e402-832c-7aa1-a177-fbfde0ca8a84",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 479,
+      "total_deletions": 27
+    }
+  }
+}
