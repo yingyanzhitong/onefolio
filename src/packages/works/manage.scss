@@ -368,7 +368,12 @@ page {
 }
 
 .p-work .sort-module .search-shadow {
+    background: linear-gradient(90deg,rgba(255,255,255,0),#fff);
+    flex-shrink: 0;
     height: 66rpx;
+    margin-left: -44rpx;
+    pointer-events: none;
+    position: relative;
     width: 44rpx
 }
 

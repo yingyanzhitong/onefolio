@@ -1,3 +1,4 @@
+import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {useEffect, useRef, useState} from "react";
 import {Button, View} from "@tarojs/components";
 import Taro, {useDidShow} from "@tarojs/taro";
@@ -22,7 +23,7 @@ export default function VisitorSettingsPage() {
       if (request === sequence.current && token === session()?.token) setSettings(value);
     } catch (failure) {if (request === sequence.current) setError((failure as Error).message);}
   }
-  useDidShow(() => {void load();});
+  useRefreshOnShow(["visitor-settings"], load, true, "");
   useEffect(() => () => {sequence.current++;}, []);
   async function toggleLogin() {
     if (!settings || busy.current) return;

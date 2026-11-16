@@ -1,0 +1,21 @@
+page {background:#f5f7fa;}
+.schedule-card-page {padding:24rpx 24rpx calc(140rpx + env(safe-area-inset-bottom));color:#263142;font-size:27rpx;
+  button {margin:0;&::after {border:0;}}
+  .card-controls {background:#fff;border-radius:16rpx;padding:24rpx;}
+  .card-heading {font-size:32rpx;font-weight:600;margin-bottom:16rpx;}
+  .card-control {display:flex;justify-content:space-between;align-items:center;min-height:90rpx;gap:24rpx;border-bottom:1rpx solid #f0f2f6;input {text-align:right;flex:1;font-size:27rpx;}text {flex-shrink:0;}}
+  .card-picker {color:#315fbd;padding:20rpx 0;}
+  .card-textarea {box-sizing:border-box;width:100%;height:150rpx;background:#f6f8fb;padding:20rpx;font-size:26rpx;border-radius:8rpx;margin-top:24rpx;}
+  .card-hint {color:#657082;font-size:23rpx;line-height:1.8;margin-top:20rpx;}
+  .card-preview {background:#fff;border-radius:16rpx;margin-top:24rpx;padding:28rpx 24rpx;}
+  .card-preview-title {font-size:36rpx;font-weight:600;}
+  .card-preview-month {font-size:25rpx;color:#657082;margin:12rpx 0 24rpx;}
+  .card-preview-row {display:flex;align-items:center;gap:16rpx;padding:22rpx 0;border-bottom:1rpx solid #edf0f5;&.excluded {opacity:.45;}}
+  .card-preview-content {flex:1;min-width:0;word-break:break-all;line-height:1.8;font-size:25rpx;}
+  .card-preview-status {margin-left:14rpx;color:#315fbd;font-size:23rpx;}
+  .card-preview-note {font-size:25rpx;color:#657082;line-height:1.8;margin-top:24rpx;white-space:pre-wrap;}
+  .card-empty {padding:60rpx 0;color:#657082;text-align:center;}
+  .card-footer {position:fixed;bottom:0;left:0;right:0;padding:20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));background:#fff;border-top:1rpx solid #edf0f5;}
+  .card-generate {width:100%;background:#3c72e2;color:#fff;min-height:46PX;line-height:46PX;border-radius:12rpx;font-size:28rpx;}
+  .card-canvas {position:fixed;left:-10000PX;top:0;pointer-events:none;}
+}

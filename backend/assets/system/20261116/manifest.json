@@ -1,0 +1,146 @@
+{
+  "assets": [
+    {
+      "file": "coast.jpg",
+      "key": "/yingji/published/_system/20261116/coast.jpg",
+      "bytes": 525290,
+      "sha256": "525f21300732c8480ffcf10825cd9b6b367be799683290b92cb44b9248f536c9",
+      "readBackVerified": true
+    },
+    {
+      "file": "default-watermark.png",
+      "key": "/yingji/published/_system/20261116/default-watermark.png",
+      "bytes": 11078,
+      "sha256": "c93cb9ab6d56fce8472c1aeb146eeb6ce2e108cb3b171af72c2ce92b95e6ea9d",
+      "readBackVerified": true
+    },
+    {
+      "file": "introduction-home.jpg",
+      "key": "/yingji/published/_system/20261116/introduction-home.jpg",
+      "bytes": 94885,
+      "sha256": "ab7dde2a8b7fab5b3c2a5c47d9dfb1ef7c5b112d53048eae6ba0392dcce60cff",
+      "readBackVerified": true
+    },
+    {
+      "file": "introduction-templates-v2.jpg",
+      "key": "/yingji/published/_system/20261116/introduction-templates-v2.jpg",
+      "bytes": 99386,
+      "sha256": "4b03bfab19e08aa836ce656d94abbbfd805b36b5435e6b2d63bc2ac7962a1438",
+      "readBackVerified": true
+    },
+    {
+      "file": "introduction-visitors.jpg",
+      "key": "/yingji/published/_system/20261116/introduction-visitors.jpg",
+      "bytes": 50116,
+      "sha256": "b5db1f20606968b021b35a03d2ae30f6e5166bf5a41a56908d9409fe5d34f028",
+      "readBackVerified": true
+    },
+    {
+      "file": "introduction-works.jpg",
+      "key": "/yingji/published/_system/20261116/introduction-works.jpg",
+      "bytes": 65167,
+      "sha256": "d7f8c7179abdcbdb25b01e709be283592ea260421aca87a7e98cfe7597e61920",
+      "readBackVerified": true
+    },
+    {
+      "file": "official-account-1.png",
+      "key": "/yingji/published/_system/20261116/official-account-1.png",
+      "bytes": 88946,
+      "sha256": "ced19412feaf482ddd067e3bb7710d379d4bae9e070ba566a4783835c6ac1854",
+      "readBackVerified": true
+    },
+    {
+      "file": "official-account-2.png",
+      "key": "/yingji/published/_system/20261116/official-account-2.png",
+      "bytes": 89794,
+      "sha256": "c523e452afc93a0a903e307c2b28311cc40e4d32bd5d19fb2aa1f625a2880eae",
+      "readBackVerified": true
+    },
+    {
+      "file": "official-account-3.png",
+      "key": "/yingji/published/_system/20261116/official-account-3.png",
+      "bytes": 93841,
+      "sha256": "41bcdd39e785dfc883ca367c16e32bc699bc47e15ddefc9cefc0ac9fdf015b9a",
+      "readBackVerified": true
+    },
+    {
+      "file": "still-life.jpg",
+      "key": "/yingji/published/_system/20261116/still-life.jpg",
+      "bytes": 163995,
+      "sha256": "f5d7c275b143fb7dff1229a98e94598097541c32957d2f8b485b33f12ddd6527",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-1.jpg",
+      "key": "/yingji/published/_system/20261116/template-1.jpg",
+      "bytes": 110515,
+      "sha256": "f157a1fc9c7b2cc4b63a2f38250995fcc648364cadba19716ef66ad4927bd562",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-10.jpg",
+      "key": "/yingji/published/_system/20261116/template-10.jpg",
+      "bytes": 111238,
+      "sha256": "d1a939639d832fa13f172e12ad4b5ed35316c13c043fcb020e95ef70609340d4",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-2.jpg",
+      "key": "/yingji/published/_system/20261116/template-2.jpg",
+      "bytes": 94816,
+      "sha256": "2564e66270305fe0a2b96b5a479daafc19de217205236975115474c1415d3c8d",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-3.jpg",
+      "key": "/yingji/published/_system/20261116/template-3.jpg",
+      "bytes": 112227,
+      "sha256": "23d5aca54d6cd07cc79f6e72f6421a106a4500568cb73acc823c4cf3380a5b88",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-4.jpg",
+      "key": "/yingji/published/_system/20261116/template-4.jpg",
+      "bytes": 89528,
+      "sha256": "d16ef935497364d60c5346b3cdeb9b1e0857596eee2c2fe99f84cdfad67b3f22",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-5.jpg",
+      "key": "/yingji/published/_system/20261116/template-5.jpg",
+      "bytes": 96789,
+      "sha256": "4e0fc032f7812d3f391070a3f180338c91bbff0a055f69f524f12ffb2ecac01d",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-6.jpg",
+      "key": "/yingji/published/_system/20261116/template-6.jpg",
+      "bytes": 104701,
+      "sha256": "b2fa22a3d19845282b0112c50ac34cc45ebe0e5c31b392c08bbb5d579f084464",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-7.jpg",
+      "key": "/yingji/published/_system/20261116/template-7.jpg",
+      "bytes": 97594,
+      "sha256": "b1b3a3ce697833570595e9466c98d969a18b8d426f5a6ce00ec930806ed34b7a",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-8.jpg",
+      "key": "/yingji/published/_system/20261116/template-8.jpg",
+      "bytes": 111827,
+      "sha256": "128b1a6800ad6b17dd34cb8690fc8d774f021aef810c59b1a0b07b496ad04d31",
+      "readBackVerified": true
+    },
+    {
+      "file": "template-9.jpg",
+      "key": "/yingji/published/_system/20261116/template-9.jpg",
+      "bytes": 94723,
+      "sha256": "77d20d657203421cad914c620fccefdc66390681da5c524985e98b082163f0a2",
+      "readBackVerified": true
+    }
+  ],
+  "count": 20,
+  "bytes": 2306456
+}

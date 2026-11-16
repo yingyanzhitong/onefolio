@@ -2,27 +2,29 @@ import Taro, { useDidShow } from "@tarojs/taro";
 import { useEffect, useRef, useState } from "react";
 import type { HomePage } from "../types/home";
 import {recordRuntimeError} from "./diagnostics";
-import { api, getAccount, uploadProfileImage, type Account } from "./api";
+import { api, cachedAccount, getAccount, session, uploadProfileImage, type Account } from "./api";
 
 export type ProfilePatch = Partial<Pick<HomePage, "name" | "synopsis" | "phone" | "wechat" | "address" | "district" | "latitude" | "longitude" | "finderUserName">> & {logoMediaId?: string; qrCodeMediaId?: string | null; redbookQrMediaId?: string | null; douyinQrMediaId?: string | null};
 export const updateProfile = (patch: ProfilePatch) => api<{home: HomePage; version: number}>("/v1/me/home", "PATCH", patch);
 
 export function useAccount() {
-  const [account, setAccount] = useState<Account | null>(null);
+  const [account, setAccount] = useState<Account | null>(cachedAccount);
   const [error, setError] = useState("");
   const request = useRef(0);
-  function refresh() {
+  function refresh(force = false) {
     const current = ++request.current;
+    const token = session()?.token;
+    setAccount(previous => cachedAccount() || (token && previous?.home.id === session()?.homeId ? previous : null));
     setError("");
-    void getAccount().then(value => {
-      if (request.current === current) {refreshBrandDraft(value.home); setAccount(value);}
+    void getAccount(force).then(value => {
+      if (request.current === current && token === session()?.token) {refreshBrandDraft(value.home); setAccount(value);}
     }).catch((failure: Error) => {
       if (request.current === current) {setAccount(null); setError(failure.message);}
     });
   }
-  useDidShow(refresh);
+  useDidShow(() => refresh());
   useEffect(() => () => {request.current++;}, []);
-  return {account, error, retry: refresh};
+  return {account, error, retry: () => refresh(true)};
 }
 
 interface BrandDraft {

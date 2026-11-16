@@ -1,5 +1,0 @@
-import {View} from "@tarojs/components";
-import {go, type Schedule} from "./api";
-export default function Cards({items}: {items: Schedule[]}) {
-  return <View className="content"><View className="list-box">{items.map(row=><View key={row.id} className="item schedule-card" data-id={row.id} style={{background:row.isSettle===1?"#EBFFE7":row.paidAmount?"#EAF7FF":"#FEFBDC"}} onClick={()=>go(`detail?id=${row.id}`)}><View className="left"><View className="time"><View className="top">{row.startTime?.split(" ")[1]?.slice(0,5)||"待定"}</View></View><View className="line" style={{background:row.isSettle===1?"#9AD122":row.paidAmount?"#4099FF":"#F4A738"}} /></View><View className="right" style={{height:row.remark?"115rpx":"90rpx"}}><View className="one"><View style={{color:"#333333"}}>{row.customerName}</View><View className="sub">（{row.phone||"未填写号码"}）</View></View><View className="one">{(row.typeName||"无")+" 丨"} {(row.amount?"￥ "+row.amount:"￥ 0")+(row.amount?row.isSettle===1?"（已付尾款）":row.paidAmount?"（已付定金）":"（未付款）":"")}</View>{row.remark&&<View className="one subone">{row.remark}</View>}</View></View>)}</View></View>;
-}

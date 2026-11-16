@@ -16,10 +16,11 @@ async function fixture(t, failure) {
   const root = await mkdtemp(resolve(tmpdir(), 'onefolio-rollout-test-'));
   const staging = await mkdtemp('/tmp/onefolio-deploy.test-');
   t.after(() => Promise.all([rm(root, {recursive:true, force:true}), rm(staging, {recursive:true, force:true})]));
-  await Promise.all(['deploy','.tmp/node','bin'].map(path => mkdir(resolve(root,path), {recursive:true})));
-  await mkdir(resolve(staging,'.tmp/node'), {recursive:true});
+  await Promise.all(['deploy','.tmp/node','bin','scripts','migrations-postgres'].map(path => mkdir(resolve(root,path), {recursive:true})));
+  await Promise.all(['.tmp/node','scripts','migrations-postgres'].map(path=>mkdir(resolve(staging,path),{recursive:true})));
+  for(const file of ['scripts/migrate-postgres.mjs','migrations-postgres/0001.sql']){await writeFile(resolve(root,file),'old');await writeFile(resolve(staging,file),'new');}
   await writeFile(resolve(root,'deploy/compose.yaml'), 'name: fixture\n');
-  await writeFile(resolve(root,'deploy/.env.server'), 'API_VERSION=1.0.0\nPRIVATE_KEY=local-test-only\n', {mode:0o600});
+  await writeFile(resolve(root,'deploy/.env.server'), 'API_VERSION=1.0.0\nPRIVATE_KEY=local-test-only\nDATA_BACKEND=postgresql\nAPI_IMAGE=sha256:0000000000000000000000000000000000000000000000000000000000000000\n', {mode:0o600});
   for (const file of ['Dockerfile','.dockerignore','package-lock.json','.tmp/node/server.mjs.map']) {
     await writeFile(resolve(root,file), 'old');
     await writeFile(resolve(staging,file), 'new');
@@ -39,6 +40,7 @@ if(args[0]==='compose'){
  if(command==='config')process.exit(0);
  const service=args.at(-1);
  if(command==='ps'){console.log(service);process.exit(0);}
+ if(command==='stop')process.exit(0);
  if(command==='up'){
   const version=fs.readFileSync('.env.server','utf8').match(/^API_VERSION=(.+)$/m)[1];
   state.instances[service]=version;state.updates.push(service+':'+version);save();
@@ -46,7 +48,8 @@ if(args[0]==='compose'){
   process.exit(0);
  }
 }
-if(args[0]==='image'&&args[1]==='inspect')process.exit(state.images[args[2].split(':')[1]]?0:1);
+if(args[0]==='run')process.exit(0);
+if(args[0]==='image'&&args[1]==='inspect'){if(args.includes('--format'))console.log('sha256:'+'1'.repeat(64));process.exit(state.images[args[2].split(':')[1]]?0:1);}
 if(args[0]==='build'){
  const version=args[2].split(':')[1],source=fs.readFileSync(args[3]+'/.tmp/node/server.mjs');
  state.images[version]=crypto.createHash('sha256').update(source).digest('hex');save();process.exit(0);
@@ -92,7 +95,7 @@ test('部署预检只读取状态，成功后逐实例更新并保留私有备�
   const checked=await f.run('--check');assert.equal(checked.code,0,checked.stderr);
   assert.equal(JSON.parse(checked.stdout).version,'1.0.0');assert.deepEqual((await f.state()).updates,[]);
   const result=await f.run();assert.equal(result.code,0,result.stderr);
-  assert.deepEqual((await f.state()).updates,['api-1:1.0.1','api-2:1.0.1']);
+  assert.deepEqual((await f.state()).updates,['api-1:1.0.1','api-2:1.0.1','worker:1.0.1']);
   assert.match(await readFile(resolve(f.root,'deploy/.env.server'),'utf8'),/^API_VERSION=1.0.1/m);
   assert.equal(await readFile(resolve(f.root,'.tmp/node/server.mjs'),'utf8'),'new server');
   const backups=resolve(f.root,'.tmp/deploy-backups'),[name]=await readdir(backups);
@@ -105,10 +108,10 @@ for (const failure of ['health-api-1','compose-api-2']) test(`部署失败逐实
   const f=await fixture(t,failure),result=await f.run();
   assert.notEqual(result.code,0);assert.match(result.stderr,/已回滚至1.0.0/);
   const expected=failure==='health-api-1'
-    ?['api-1:1.0.1','api-1:1.0.0','api-2:1.0.0']
-    :['api-1:1.0.1','api-2:1.0.1','api-2:1.0.0','api-1:1.0.0'];
+    ?['api-1:1.0.1','api-1:1.0.0','api-2:1.0.0','worker:1.0.0']
+    :['api-1:1.0.1','api-2:1.0.1','api-2:1.0.0','api-1:1.0.0','worker:1.0.0'];
   assert.deepEqual((await f.state()).updates,expected);
-  assert.equal(await readFile(resolve(f.root,'deploy/.env.server'),'utf8'),'API_VERSION=1.0.0\nPRIVATE_KEY=local-test-only\n');
+  assert.equal(await readFile(resolve(f.root,'deploy/.env.server'),'utf8'),'API_VERSION=1.0.0\nPRIVATE_KEY=local-test-only\nDATA_BACKEND=postgresql\nAPI_IMAGE=sha256:0000000000000000000000000000000000000000000000000000000000000000\n');
   assert.equal(await readFile(resolve(f.root,'.tmp/node/server.mjs'),'utf8'),'old server');
 });
 

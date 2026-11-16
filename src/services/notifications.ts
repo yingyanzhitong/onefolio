@@ -6,6 +6,7 @@ export interface NotificationItem {
   title: string;
   content: string;
   destination: "" | "membership" | "referrals" | "storage";
+  path?: string;
   createdAt: number;
   readAt: number;
 }
@@ -14,6 +15,7 @@ const listeners = new Set<() => void>();
 let cached: {token: string; summary: NotificationSummary} | null = null;
 let pending: {token: string; promise: Promise<void>} | null = null;
 let revision = 0;
+let refreshedAt = 0;
 
 export function unreadCount() {
   return cached?.token === session()?.token ? cached?.summary.unreadCount || 0 : 0;
@@ -25,12 +27,14 @@ export function subscribeNotifications(listener: () => void) {
 function publish(token: string, summary: NotificationSummary) {
   if (token !== session()?.token) return;
   cached = {token, summary};
+  refreshedAt = Date.now();
   listeners.forEach(listener => listener());
 }
-export function refreshNotifications() {
+export function refreshNotifications(force = false) {
   const token = session()?.token;
   if (!token) return Promise.resolve();
   if (pending?.token === token) return pending.promise;
+  if (!force && cached?.token === token && Date.now() - refreshedAt < 30000) return Promise.resolve();
   const requestRevision = revision;
   const promise = api<NotificationSummary>("/v1/me/notifications/summary").then(summary => {
     if (requestRevision === revision) publish(token, summary);

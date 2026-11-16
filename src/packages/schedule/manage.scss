@@ -1,0 +1,104 @@
+page {background:#f5f7fa;}
+.schedule-manage {padding:24rpx 24rpx calc(150rpx + env(safe-area-inset-bottom));color:#263142;font-size:28rpx;
+  button {margin:0;padding:0;line-height:1.5;font-size:27rpx;background:none;color:inherit;border-radius:0;&::after {border:0;}}
+  input {font-size:28rpx;min-height:44PX;width:100%;}
+  .manage-section {background:#fff;border-radius:16rpx;margin-bottom:20rpx;overflow:hidden;}
+  .manage-status {display:flex;padding:20rpx;gap:12rpx;button {flex:1;background:#f1f4f8;color:#5c6778;padding:18rpx 8rpx;border-radius:10rpx;}button.selected {background:#eaf1ff;color:#315fbd;font-weight:600;}}
+  .manage-field {display:flex;align-items:center;gap:16rpx;padding:10rpx 24rpx;min-height:86rpx;border-bottom:1rpx solid #f0f2f6;}
+  .manage-label {flex:0 0 142rpx;color:#5d6878;font-size:27rpx;}
+  .manage-value {flex:1;min-width:0;}
+  .manage-picker {min-height:44PX;display:flex;align-items:center;justify-content:space-between;&::after {content:'›';color:#697485;margin-left:10rpx;}}
+  .manage-date-row {display:flex;align-items:center;gap:20rpx;padding:10rpx 24rpx 24rpx;}
+  .manage-date-button {flex:1;min-width:0;min-height:56PX;text-align:left;}
+  .manage-date-title {font-size:30rpx;font-weight:600;color:#263142;}
+  .manage-date-lunar {font-size:24rpx;color:#657082;margin-top:8rpx;}
+  .manage-start-time-picker {flex:0 0 164rpx;}
+  .manage-start-time {min-height:56PX;display:flex;flex-direction:column;justify-content:center;border-left:1rpx solid #edf0f5;padding-left:24rpx;}
+  .manage-time-label {font-size:23rpx;color:#657082;}
+  .manage-time-value {font-size:36rpx;font-weight:600;color:#315fbd;font-variant-numeric:tabular-nums;}
+  .manage-type-header {display:flex;align-items:center;justify-content:space-between;padding:8rpx 24rpx 0;color:#5d6878;}
+  .manage-type-manager {min-height:44PX;color:#315fbd;font-size:25rpx;display:flex;align-items:center;}
+  .manage-type-options {display:flex;flex-wrap:wrap;gap:12rpx;padding:0 24rpx 24rpx;button {min-width:100rpx;min-height:44PX;padding:14rpx 22rpx;border-radius:10rpx;background:#f1f4f8;color:#586476;display:flex;align-items:center;justify-content:center;}button.selected {background:#eaf1ff;color:#315fbd;font-weight:600;}}
+  .manage-section-heading {padding:24rpx 24rpx 12rpx;font-weight:500;}
+  .manage-contact {display:flex;align-items:center;gap:12rpx;padding:12rpx 20rpx;border-bottom:1rpx solid #f0f2f6;input {flex:1;min-width:0;font-size:24rpx;}.schedule-contact-phone {flex:1.5;}}
+  .manage-contact-role {flex:0 0 90rpx;font-size:24rpx;color:#315fbd;min-height:44PX;display:flex;align-items:center;}
+  .manage-remove {color:#ae4039;font-size:23rpx;min-height:44PX;min-width:60rpx;display:flex;align-items:center;}
+  .manage-add-contact,.manage-text-button {color:#315fbd;min-height:44PX;padding:20rpx 24rpx;text-align:left;}
+  .manage-hint {padding:18rpx 24rpx;color:#657082;font-size:24rpx;text-align:right;}
+  .manage-remark {text-align:left;min-height:44PX;display:flex;align-items:center;word-break:break-all;}
+  .manage-footer {position:fixed;bottom:0;left:0;right:0;padding:20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));background:#fff;display:flex;gap:20rpx;border-top:1rpx solid #edf0f5;z-index:10;}
+  .manage-primary {flex:1;background:#3c72e2;color:#fff;min-height:46PX;border-radius:12rpx;display:flex;align-items:center;justify-content:center;}
+  .manage-secondary {flex:1;background:#edf3ff;color:#315fbd;min-height:46PX;border-radius:12rpx;display:flex;align-items:center;justify-content:center;}
+  .manage-delete {color:#ae4039;min-height:46PX;padding:0 24rpx;display:flex;align-items:center;}
+  .manage-title {font-size:36rpx;font-weight:600;padding:28rpx 24rpx 10rpx;}
+  .manage-subtitle {font-size:25rpx;color:#657082;padding:0 24rpx 24rpx;}
+  .manage-readonly {padding:18rpx 0;overflow-wrap:anywhere;}
+  .manage-call {color:#315fbd;min-height:44PX;display:flex;align-items:center;gap:12rpx;text-align:left;}
+  .manage-remark-text {padding:24rpx;white-space:pre-wrap;word-break:break-all;}
+  .manage-images {display:flex;flex-wrap:wrap;gap:12rpx;padding:0 24rpx 24rpx;image {width:180rpx;height:180rpx;border-radius:8rpx;}}
+  .manage-reservation {display:flex;gap:20rpx;padding:24rpx;button {flex:1;min-height:44PX;border-radius:10rpx;color:#315fbd;background:#edf3ff;padding:16rpx;}}
+  .manage-overlay {position:fixed;inset:0;z-index:1000;background:rgba(20,29,43,.45);display:flex;align-items:flex-end;}
+  .manage-sheet {width:100%;background:#fff;border-radius:24rpx 24rpx 0 0;padding-bottom:env(safe-area-inset-bottom);overflow:hidden;}
+  .manage-sheet-header {display:flex;align-items:center;justify-content:space-between;gap:12rpx;padding:12rpx 24rpx;border-bottom:1rpx solid #edf0f5;button {min-width:70rpx;min-height:44PX;display:flex;align-items:center;} .manage-date-confirm {color:#315fbd;font-weight:600;justify-content:flex-end;}}
+  .manage-sheet-title {font-size:29rpx;font-weight:500;}
+  .manage-sheet-cancel {color:#657082;}
+  .manage-date-wheel {width:100%;height:260PX;}
+  .manage-wheel-item {height:48PX;line-height:48PX;text-align:center;font-size:29rpx;}
+  .manage-date-pending {width:100%;min-height:44PX;border-top:1rpx solid #edf0f5;color:#315fbd;}
+  .manage-role-title {padding:28rpx 24rpx;text-align:center;font-size:29rpx;font-weight:500;}
+  .manage-role-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));button {height:100rpx;min-height:44PX;display:flex;align-items:center;justify-content:center;font-size:28rpx;border-top:1rpx solid #edf0f5;border-right:1rpx solid #edf0f5;}button:nth-child(4n) {border-right:0;}}
+  .manage-role-cancel {width:100%;min-height:48PX;border-top:12rpx solid #f5f7fa;color:#657082;display:flex;align-items:center;justify-content:center;}
+}
+
+.schedule-manage.schedule-create-type {
+  min-height:100vh;box-sizing:border-box;background:#fff;display:flex;align-items:center;justify-content:center;padding:40rpx 120rpx 180rpx;
+  .manage-create-options {width:100%;display:flex;flex-direction:column;gap:32rpx;}
+  .manage-create-prompt {font-size:32rpx;text-align:center;margin-bottom:24rpx;}
+  .manage-create-confirmed,.manage-create-reserved {min-height:96rpx;display:flex;align-items:center;justify-content:center;border-radius:10rpx;font-size:34rpx;color:#fff;}
+  .manage-create-confirmed {background:#3c72e2;}
+  .manage-create-reserved {background:#7f858f;}
+}
+
+.schedule-manage.schedule-editor {
+  padding:16rpx 20rpx calc(124rpx + env(safe-area-inset-bottom));
+  .manage-section {margin-bottom:16rpx;}
+  .manage-date-row {padding:14rpx 22rpx;gap:12rpx;}
+  .manage-date-button {display:flex;align-items:center;gap:16rpx;}
+  .manage-date-icon {width:36rpx;height:36rpx;flex-shrink:0;}
+  .manage-date-title {font-size:29rpx;}
+  .manage-date-lunar {margin-top:4rpx;}
+  .manage-start-time-picker {flex:0 0 144rpx;}
+  .manage-start-time {padding-left:20rpx;}
+  .manage-time-value {font-size:34rpx;}
+  .manage-date-options {display:flex;align-items:center;gap:16rpx;padding:0 22rpx;border-top:1rpx solid #f0f2f6;}
+  .manage-date-options picker {flex:1;min-width:0;}
+  .manage-option-text {height:44PX;line-height:44PX;font-size:24rpx;color:#657082;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .manage-compact-row {display:flex;gap:20rpx;padding:4rpx 22rpx;border-bottom:1rpx solid #f0f2f6;}
+  .manage-inline-field {display:flex;align-items:center;gap:14rpx;flex:1;min-width:0;}
+  .manage-inline-field input {flex:1;min-width:0;width:0;}
+  .manage-field-image {flex-shrink:0;width:20PX;height:20PX;}
+  .manage-service-empty {flex:1;min-width:0;margin:0;padding:0;text-align:left;background:transparent;border-radius:0;}
+  .manage-service-empty::after {border:0;}
+  .manage-currency {flex-shrink:0;width:20PX;text-align:center;font-size:38rpx;color:#71829b;}
+  .manage-contact {padding:4rpx 22rpx;}
+  .manage-contact-role {font-size:24rpx;}
+  .manage-add-contact {width:100%;min-height:44PX;padding:8rpx 22rpx;text-align:center;}
+  .manage-price-row {display:flex;align-items:center;gap:16rpx;padding:4rpx 22rpx;}
+  .manage-price-label {flex-shrink:0;color:#657082;font-size:26rpx;}
+  .manage-settled {display:flex;align-items:center;gap:8rpx;flex-shrink:0;min-height:44PX;font-size:25rpx;}
+  .manage-check {width:28rpx;height:28rpx;border:2rpx solid #c6ccd5;border-radius:4rpx;display:flex;align-items:center;justify-content:center;font-size:24rpx;color:#fff;}
+  .manage-check.checked {background:#3c72e2;border-color:#3c72e2;}
+  .manage-remark-row {display:flex;align-items:center;gap:14rpx;padding:4rpx 22rpx;}
+  .manage-remark {flex:1;min-width:0;gap:12rpx;}
+  .manage-remark-preview {flex:1;min-width:0;color:#657082;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .manage-footer {padding:12rpx 24rpx calc(12rpx + env(safe-area-inset-bottom));}
+}
+
+.schedule-manage.schedule-detail {
+  .manage-date-options > .manage-option-text {flex:1;min-width:0;}
+  .manage-detail-value {flex:1;min-width:0;min-height:44PX;display:flex;align-items:center;overflow-wrap:anywhere;}
+  .is-empty {color:#657082;}
+  .manage-call {flex:1;min-width:0;overflow-wrap:anywhere;}
+  .manage-detail-money {min-width:0;overflow-wrap:anywhere;font-size:26rpx;}
+  .manage-detail-remark {flex:1;min-width:0;padding:12PX 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+}

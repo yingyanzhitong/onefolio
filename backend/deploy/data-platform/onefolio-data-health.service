@@ -1,0 +1,9 @@
+[Unit]
+Description=Onefolio database and cache health
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/onefolio/deploy/data-platform/health.py
+Nice=10
+TimeoutStartSec=45

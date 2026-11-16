@@ -1,11 +1,12 @@
+import {systemAsset} from "./system-assets";
 import type {Tenant} from "./types";
 import {hasActiveMembership} from "./membership";
 
 export const officialAccountGuide = {
   images: [
-    "https://image.toshow.cc/qiniu/v_home/1/homeCover/1f205a3295e043cf8e8c6eb0c14cf1c5.png",
-    "https://image.toshow.cc/qiniu/v_home/1/homeCover/cdb76c9d268d41a6b47c0db262542463.png",
-    "https://image.toshow.cc/qiniu/v_home/1/homeCover/6905227e0e9448bab58f185397fd2a35.png",
+    systemAsset("official-account-1.png"),
+    systemAsset("official-account-2.png"),
+    systemAsset("official-account-3.png"),
   ],
 };
 

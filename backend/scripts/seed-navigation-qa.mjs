@@ -1,17 +1,15 @@
 import {readFile, writeFile, chmod} from "node:fs/promises";
 import {randomBytes, createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
-import {Miniflare, convertV4MiniflareOptions} from "miniflare";
+import {localContext,seedNewHome} from "./local-context.mjs";
 
 if (spawnSync("lsof", ["-tiTCP:8787", "-sTCP:LISTEN"]).status === 0)
   throw new Error("请先停止8787服务，避免同时打开持久数据库");
 const references = JSON.parse(await readFile(".tmp/reference-homes.json", "utf8"));
 const base = references["reference-3"];
-const mf = new Miniflare(convertV4MiniflareOptions({modules: true, scriptPath: ".tmp/index.js", compatibilityDate: "2026-11-03",
-  d1Databases: ["DB"], resourcePersistencePath: ".wrangler/state/local-cos",
-  bindings: {APP_ENV: "local-cos", DEFAULT_HOME_ID: "demo", COS_BUCKET: "", COS_REGION: "", CDN_BASE_URL: ""}}));
+const context=await localContext();
 try {
-  const db = await mf.getD1Database("DB");
+  const {db,state}=context;
   if (!await db.prepare("SELECT id FROM tenants WHERE id='demo'").first()) throw new Error("原持久数据库不存在");
   const credentials = {};
   for (const kind of ["basic", "limit"]) {
@@ -34,14 +32,12 @@ try {
     }
     const home = {...base, id, name: kind === "basic" ? "导航基础版验收" : "导航上限验收", menus, works, categories, workTitle: "作品", serviceTitle: "套餐",
       memberStatus: kind === "basic" ? 1 : 2, workDisplay: {classifyStyle: 0, layoutType: 0, opusShowPosition: 0, hideAll: false}};
-    await db.prepare("INSERT INTO tenants(id,plan,home_json,published,quota_bytes) VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING")
-      .bind(id, plan, JSON.stringify(home), 1, (kind === "basic" ? 20 : 40) * 1024 ** 3).run();
+    await seedNewHome(db,id,home,plan,(kind === "basic" ? 20 : 40) * 1024 ** 3);
     const code = randomBytes(32).toString("hex"), expiresAt = Math.floor(Date.now() / 1000) + 86400;
-    await db.prepare("INSERT INTO access_codes(code_hash,tenant_id,expires_at) VALUES(?,?,?)")
-      .bind(createHash("sha256").update(code).digest("hex"), id, expiresAt).run();
+    await state.put("access-code",createHash("sha256").update(code).digest("hex"),{tenant_id:id,auth_version:1,expires_at:expiresAt},expiresAt-Math.floor(Date.now()/1000));
     credentials[kind] = {code, homeId: id, expiresAt};
   }
   const file = ".tmp/navigation-qa-access.json";
   await writeFile(file, JSON.stringify(credentials, null, 2) + "\n", {mode: 0o600}); await chmod(file, 0o600);
   console.log(JSON.stringify({tenants: Object.values(credentials).map(item => item.homeId), originalRowsPreserved: true, credentialFile: file}));
-} finally {await mf.dispose();}
+} finally {await context.dispose();}

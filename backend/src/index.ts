@@ -1,30 +1,43 @@
+import {adminOverview} from "./admin-overview";
+import {adminResources} from "./admin-resources";
+import {platformSettings, webClientUrl} from "./platform-settings";
+import {authenticateSession,redeemAccessTicket,revokeSession,cleanupSessions} from "./auth-store";
+import {adminAccounts,updateAdminAccount} from "./admin-accounts";
+import {loadPortfolio,writePortfolio,pageWorks,loadWork} from "./portfolio-store";
+import {desktopDownloads} from "./desktop-downloads";
+import {selectionList, selectionDetail, saveSelection, changeSelectionStatus, selectionShare, publicSelection, unlockSelection, submitSelection, selectionDraftPhotos, downloadSelectionPhoto} from "./selection";
+import {SELECTION_SUBMIT_BODY_LIMIT, SELECTION_DRAFT_BODY_LIMIT} from "./selection-limits";
+import {reminderSettings, updateReminderSettings, authorizeReminder, reminderHistory} from "./wechat-reminders";
 import {createDesktopLogin, scanDesktopLogin, decideDesktopLogin, pollDesktopLogin, cancelDesktopLogin, denyDesktopLogin} from "./desktop-wechat";
 import {APP_NAME_EN} from "../../src/config/brand";
 import { randomToken, sha } from "./crypto";
 import {observe, safeError} from "./observation";
 import {desktopRequest} from "./desktop";
 import { passwordLogin } from "./password-auth";
-import {accountSecurity, changeAccountPassword, requestAccountClosure, cleanupClosedAccounts, completeAccountLogin} from "./account-security";
+import {accountSecurity, changeAccountPassword, requestAccountClosure, cleanupClosedAccounts} from "./account-security";
 import { wechatLogin } from "./wechat-auth";
 import {homeCode} from "./home-code";
 import {hasActiveMembership, membershipHome} from "./membership";
 import {claimReferralRewards, referralInfo} from "./referrals";
-import {reserveFeedbackImage, completeFeedbackImage, cleanupFeedbackImages, feedbackCleanupCron} from "./feedback-images";
+import {reserveFeedbackImage, completeFeedbackImage} from "./feedback-images";
 import {submitFeedback} from "./feedback";
 import {storageInfo, requestStorage, cancelStorage} from "./storage";
-import {cleanupReleasedMedia, deleteWorkAndReleaseMedia, mediaReleaseEnabled} from "./media-lifecycle";
-import {ownerHome, ownerWork, setWorkPassword, unlockWork, rememberedWorkAccess} from "./work-password";
+import {createPaymentOrder, checkPaymentOrder, paymentOrders, paymentQuote, membershipPaymentCode} from "./virtual-payments";
+import {refreshPaymentEntitlements} from "./payment-entitlements";
+import {requestMediaRelease,cleanupAbandonedUploads,cleanupReleasedMedia, deleteWorkAndReleaseMedia, mediaReleaseEnabled} from "./media-lifecycle";
+import {ownerHome, ownerWork, visitorWork, setWorkPassword, unlockWork, rememberedWorkAccess} from "./work-password";
 import { recordVisit, visitorReport } from "./visitors";
 import {visitorSettings, updateVisitorSettings, requireVisitorAccess, visitorBlocks, blockVisitor, unblockVisitor} from "./visitor-settings";
 import {notificationSummary, notificationList, readNotifications} from "./notifications";
 import { templateCatalog } from "./templates";
 import { guideAssets } from "./guide";
-import { collaborationInfo } from "./collaboration";
+import {collaborationInfo, workspaceTenant, collaborationWorkspaces, switchWorkspace, createCollaborationInvitation, collaborationInvitation, acceptCollaborationInvitation, updateCollaborationMember, revokeCollaborationInvitation} from "./collaboration";
 import { exampleCategories, examplePage } from "./examples";
 import { officialAccountGuide, officialAccountPaths } from "./official-account";
 import {requireWatermarkMember, validateWatermark, watermarkInfo, watermarkPreview, watermarkedHome} from "./watermark";
 import {photoCalendar} from "./photo-calendar";
 import {homeIntroduction} from "./onboarding";
+import {systemAssets} from "./system-assets";
 import { normalizeContactPhones } from "../../src/domain/profile";
 import { navigationMenus } from "../../src/domain/navigation";
 import { navigationGuide } from "./navigation";
@@ -36,7 +49,8 @@ import { workRecommendations } from "../../src/domain/work-recommendations";
 import { workCategory } from "../../src/domain/work-categories";
 import { servicePackages } from "../../src/domain/services";
 import { changeLike, likeStates, likesList, prepareLikesShare, publishedHome, sharedLikes } from "./likes";
-import {scheduleRequest} from "./schedule";
+import {bookingOptions, createBooking, bookingList, getBooking, updateBooking} from "./bookings";
+import {publicSchedules, scheduleRequest} from "./schedule";
 import type { ServicePackage } from "../../src/types/home";
 import {
   confirmAndPublish,
@@ -56,6 +70,7 @@ import {
   type Upload,
 } from "./types";
 const MiB = 1024 * 1024;
+const workImageMaxBytes = 100 * MiB;
 function workImageLimit(tenant: Tenant) {
   const home = JSON.parse(tenant.home_json) as HomePage;
   return home.memberStatus === 0 || home.memberStatus === 5 ? 20 : tenant.plan === "basic" ? 150 : 300;
@@ -125,21 +140,37 @@ async function tenantFor(request: Request, env: Env) {
     .get("authorization")
     ?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
   if (!token) throw new ApiError(401, "UNAUTHORIZED", "请先登录");
-  const tenant = await env.DB.prepare(
-    "SELECT t.* FROM tenants t JOIN sessions s ON s.tenant_id=t.id WHERE s.token_hash=? AND s.expires_at>? AND NOT EXISTS (SELECT 1 FROM account_security a WHERE a.tenant_id=t.id AND (a.closed_at>0 OR a.closure_requested_at>0))",
-  )
-    .bind(await sha(token), now())
-    .first<Tenant>();
+  const path=new URL(request.url).pathname;
+  const needsWorks=path==='/v1/me' || path.startsWith('/v1/desktop/')
+    || /^\/v1\/me\/(home|categories|covers|introduction|works|work-settings|work-display|services|service-settings|navigation|watermark)(?:\/|$)/.test(path);
+  const tenant=await env.DB.transaction(async tx=>{
+    const identity=await authenticateSession(tx,await sha(token));
+    return identity ? workspaceTenant(tx,identity,path,needsWorks?false:"none") : null;
+  },{readOnly:true,repeatableRead:true});
   if (!tenant)
     throw new ApiError(401, "UNAUTHORIZED", "登录已过期，请重新登录");
+  const actorRole = tenant.role;
+  const quotaLimit = await refreshPaymentEntitlements(env.DB, tenant.id);
+  if (quotaLimit !== undefined) {
+    Object.assign(tenant, await loadPortfolio(env.DB, tenant.id, needsWorks ? false : "none"));
+    tenant.quota_bytes = quotaLimit;
+  }
+  tenant.role = actorRole;
   tenant.home_json = JSON.stringify(membershipHome(tenant));
   return tenant;
 }
 function account(tenant: Tenant, env: Env) {
+  const fullHome = watermarkedHome(ownerHome(JSON.parse(tenant.home_json) as HomePage));
+  const home = tenant.collaboration_role === "limited" ? {covers: [], coverVideo: "", videoUrl: "", synopsis: "", phone: "", wechat: "", qrCode: "", address: "", latitude: null, longitude: null, ...Object.fromEntries([
+    "id", "name", "logo", "memberStatus", "membershipExpiresAt", "categories", "works", "services", "serviceCategories",
+    "workDefaults", "workDisplay", "watermark", "watermarkSuffix", "serviceSort", "showWorkNames", "workTitle", "serviceTitle", "templateId",
+  ].map(key => [key, fullHome[key as keyof HomePage]]))} : fullHome;
   return {
-    home: watermarkedHome(ownerHome(JSON.parse(tenant.home_json) as HomePage)),
+    home,
+    workspace: {ownerId: tenant.id, actorId: tenant.actor_id || tenant.id, permission: tenant.collaboration_role || "owner"},
     version: tenant.version,
     plan: tenant.plan,
+    role: tenant.role || "user",
     published: Boolean(tenant.published),
     quota: {
       totalBytes: tenant.quota_bytes,
@@ -150,7 +181,7 @@ function account(tenant: Tenant, env: Env) {
       mediaConfigured: mediaConfigured(env),
       localMock: env.APP_ENV === "local",
       imageMaxBytes: 20 * MiB,
-      workImageMaxBytes: 30_720_000,
+      workImageMaxBytes,
       workImageMaxCount: workImageLimit(tenant),
       videoMaxBytes: videoLimits[tenant.plan],
       introductionVideoMaxBytes: introductionVideoLimits[tenant.plan],
@@ -164,37 +195,14 @@ async function saveHome(
   home: HomePage,
   published = tenant.published,
 ) {
-  const result = await env.DB.prepare(
-    "UPDATE tenants SET home_json=?,version=version+1,published=? WHERE id=? AND version=?",
-  )
-    .bind(JSON.stringify(home), published, tenant.id, tenant.version)
-    .run();
-  if (result.meta.changes !== 1)
-    throw new ApiError(409, "VERSION_CONFLICT", "内容已更新，请刷新后重试");
-  return { home: ownerHome(home), version: tenant.version + 1 };
+  await env.DB.transaction(tx=>writePortfolio(tx,tenant,home,published));
+  return {home:ownerHome(home),version:tenant.version+1};
 }
 async function redeem(request: Request, env: Env) {
-  const input = await body(request),
-    code = text(input.code, "登录口令", 100);
-  requireValue(/^[a-f0-9]{64}$/.test(code), "登录口令格式不正确");
-  const token = randomToken(),
-    tokenHash = await sha(token),
-    codeHash = await sha(code),
-    expiresAt = now() + 7 * 86400;
-  const results = await env.DB.batch([
-    env.DB.prepare(
-      "INSERT INTO sessions(token_hash,tenant_id,expires_at) SELECT ?,tenant_id,? FROM access_codes WHERE code_hash=? AND used_at IS NULL AND expires_at>?",
-    ).bind(tokenHash, expiresAt, codeHash, now()),
-    env.DB.prepare(
-      "UPDATE access_codes SET used_at=? WHERE code_hash=? AND used_at IS NULL AND expires_at>? RETURNING tenant_id",
-    ).bind(now(), codeHash, now()),
-  ]);
-  if (results[0].meta.changes !== 1)
-    throw new ApiError(401, "INVALID_ACCESS_CODE", "口令无效、已使用或已过期");
-  const row = results[1].results[0] as { tenant_id: string };
-  await completeAccountLogin(env, row.tenant_id, tokenHash);
-  return json({ token, expiresAt, homeId: row.tenant_id });
+  const input=await body(request),code=text(input.code,"登录口令",100);
+  return json(await redeemAccessTicket(env.DB,env.STATE,code));
 }
+
 async function reserveUpload(request: Request, env: Env, tenant: Tenant) {
   const input = await body(request);
   if (typeof input.requestKey === "string" && input.requestKey.startsWith("feedback-"))
@@ -211,7 +219,7 @@ async function reserveUpload(request: Request, env: Env, tenant: Tenant) {
     typeof size === "number" && Number.isSafeInteger(size) && size > 0,
     "文件大小不正确",
   );
-  const max = mime.startsWith("video/") ? (input.purpose === "home-video" ? homeVideoLimit(tenant) : input.purpose === "introduction-video" ? introductionVideoLimits[tenant.plan] : videoLimits[tenant.plan]) : ["home-cover", "work-image"].includes(String(input.purpose)) ? 30_720_000 : 20 * MiB;
+  const max = mime.startsWith("video/") ? (input.purpose === "home-video" ? homeVideoLimit(tenant) : input.purpose === "introduction-video" ? introductionVideoLimits[tenant.plan] : videoLimits[tenant.plan]) : input.purpose === "work-image" ? workImageMaxBytes : input.purpose === "home-cover" ? 30_720_000 : 20 * MiB;
   if (max === 0)
     throw new ApiError(403, "VIDEO_NOT_IN_PLAN", input.purpose === "home-video" ? "上传视频为会员专属服务，请开通后使用" : "当前套餐仅支持外链视频");
   if (size > max)
@@ -300,7 +308,11 @@ async function completeUpload(env: Env, tenant: Tenant, id: string) {
   )
     .bind(id, tenant.id)
     .first<Upload>();
-  if (!upload) return json(await completeFeedbackImage(env, tenant, id));
+  if (!upload) {
+    const foreign=await env.DB.prepare("SELECT 1 FROM uploads WHERE id=?").bind(id).first();
+    if(foreign) throw new ApiError(404,"UPLOAD_NOT_FOUND","文件不存在");
+    return json(await completeFeedbackImage(env,tenant,id));
+  }
   if (upload.released_at != null) throw new ApiError(410, "MEDIA_RELEASED", "文件已删除，请重新选择文件");
   if (upload.status === "complete") {
     observe(env, "info", "upload.confirm.replayed", {tenantId: tenant.id});
@@ -420,7 +432,7 @@ async function changeWorkMedia(env: Env, tenant: Tenant, work: HomePage["works"]
     const ref = reference as {mediaId?: unknown; url?: unknown};
     if (typeof ref.mediaId === "string") {
       const file = files.find(item=>item.id===ref.mediaId)!;
-      if (file.mime.startsWith("image/")) requireValue(file.expected_size <= 30_720_000, "作品图片不能超过30MB");
+      if (file.mime.startsWith("image/")) requireValue(file.expected_size <= workImageMaxBytes, "作品图片不能超过100MB");
       else requireValue(!cover && file.expected_size <= videoLimits[tenant.plan] && videoLimits[tenant.plan] > 0, "视频超过当前套餐限制");
       return {id:file.id,type:file.mime.startsWith("image/") ? 0 as const : 1 as const,url:file.url!};
     }
@@ -522,8 +534,8 @@ async function createWork(request: Request, env: Env, tenant: Tenant) {
     home = JSON.parse(tenant.home_json) as HomePage,
     videos = files.filter((file) => file.mime.startsWith("video/")), images = files.filter(file => file.mime.startsWith("image/"));
   requireValue(images.length <= workImageLimit(tenant), `作品最多${workImageLimit(tenant)}张图片`);
-  if (files.some(file => file.mime.startsWith("image/") && file.expected_size > 30_720_000))
-    throw new ApiError(413, "FILE_TOO_LARGE", "作品图片不能超过30MB");
+  if (files.some(file => file.mime.startsWith("image/") && file.expected_size > workImageMaxBytes))
+    throw new ApiError(413, "FILE_TOO_LARGE", "作品图片不能超过100MB");
   requireValue(
     videos.length <= (tenant.plan === "team" ? 5 : 1),
     tenant.plan === "team" ? "视频作品最多支持5个视频" : "视频作品暂时只支持单个视频",
@@ -534,8 +546,8 @@ async function createWork(request: Request, env: Env, tenant: Tenant) {
   if (input.coverMediaId !== undefined) {
     [coverFile] = await mediaByIds(env, tenant, [input.coverMediaId]);
     requireValue(coverFile.mime.startsWith("image/"), "作品封面必须是已上传图片");
-    if (coverFile.expected_size > 30_720_000)
-      throw new ApiError(413, "FILE_TOO_LARGE", "作品图片不能超过30MB");
+    if (coverFile.expected_size > workImageMaxBytes)
+      throw new ApiError(413, "FILE_TOO_LARGE", "作品图片不能超过100MB");
   }
   requireValue(home.works.length < 100, "联调版最多100个作品");
   const categoryId = text(input.categoryId ?? "", "分类", 100, false);
@@ -912,14 +924,10 @@ async function updateNavigation(request: Request, env: Env, tenant: Tenant, id: 
 }
 export async function cleanup(env: Env) {
   await cleanupClosedAccounts(env);
-  await env.DB.batch([
-    env.DB.prepare("DELETE FROM sessions WHERE expires_at<?").bind(now()),
-    env.DB.prepare("DELETE FROM auth_attempts WHERE window_start<?").bind(now() - 86400),
-    env.DB.prepare("DELETE FROM access_codes WHERE expires_at<?").bind(
-      now() - 86400,
-    ),
-  ]);
+  await cleanupSessions(env.DB);
+  await env.DB.prepare("DELETE FROM selection_access WHERE expires_at<=?").bind(now()).run();
   if (!mediaConfigured(env)) return;
+  await cleanupAbandonedUploads(env);
   await cleanupReleasedMedia(env);
   const rows = await env.DB.prepare(
     "SELECT * FROM uploads WHERE expires_at<? AND (lease_until IS NULL OR lease_until<?) AND status IN ('reserved','complete') ORDER BY expires_at LIMIT 30",
@@ -981,6 +989,9 @@ async function route(request: Request, env: Env) {
   }
   if (path === "/v1/public/templates" && request.method === "GET")
     return json(templateCatalog);
+  const systemAssetName = path.match(/^\/v1\/public\/system-assets\/([^/]+)$/)?.[1];
+  if (systemAssetName && request.method === "GET" && Object.hasOwn(systemAssets, systemAssetName))
+    return json({image: systemAssets[systemAssetName as keyof typeof systemAssets]});
   if (path === "/v1/public/example-categories" && request.method === "GET")
     return json(await exampleCategories(env));
   if (path === "/v1/public/official-account-guide" && request.method === "GET")
@@ -997,9 +1008,7 @@ async function route(request: Request, env: Env) {
     return json(await wechatLogin(request, env, await body(request)));
   if (path === "/v1/auth/logout" && request.method === "POST") {
     await tenantFor(request, env);
-    await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?")
-      .bind(await sha(request.headers.get("authorization")!.slice(7)))
-      .run();
+    await revokeSession(env.DB,await sha(request.headers.get("authorization")!.slice(7)));
     return json({ ok: true });
   }
   const visitorHome = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})(?:\/|$)/);
@@ -1015,8 +1024,34 @@ async function route(request: Request, env: Env) {
     /^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})$/,
   );
   if (publicMatch && request.method === "GET") {
-    return json(await publishedHome(env, publicMatch[1], visitorActor));
+    const cards=new URL(request.url).searchParams.get("view")==="cards";
+    const home=await publishedHome(env,publicMatch[1],visitorActor,cards);
+    return json(cards?{...home,worksPaged:true}:home);
   }
+  const publicWork=path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/works(?:\/([a-zA-Z0-9_-]{1,100}))?$/);
+  if(publicWork && request.method==="GET") {
+    const [,homeId,workId]=publicWork;
+    const home=await publishedHome(env,homeId,visitorActor,true);
+    if(workId) {
+      const entry=await env.DB.readReplica(db=>loadWork(db,homeId,workId,true));
+      if(!entry) throw new ApiError(404,"WORK_NOT_FOUND","作品不存在或已隐藏");
+      return json({work:watermarkedHome({...home,works:[visitorWork(entry.work)]}).works[0]});
+    }
+    const params=new URL(request.url).searchParams;
+    const result=await env.DB.readReplica(db=>pageWorks(db,homeId,{public:true,limit:Number(params.get("limit") || 30),cursor:params.get("cursor") || undefined,category:params.get("category") || "",query:params.get("query") || "",collection:params.get("collection") || ""}));
+    return json({...result,items:watermarkedHome({...home,works:result.items.map(visitorWork)}).works});
+  }
+  const publicBooking = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/(booking-options|bookings)(?:\/([a-zA-Z0-9_-]{1,80}))?$/);
+  if (publicBooking) {
+    const [,owner,resource,id] = publicBooking;
+    if (resource === "booking-options" && !id && request.method === "GET") return json(await bookingOptions(env,owner,new URL(request.url).searchParams));
+    const actor = (await tenantFor(request,env)).id;
+    if (resource === "bookings" && !id && request.method === "POST") return json(await createBooking(env,owner,actor,await body(request)),201);
+    if (resource === "bookings" && !id && request.method === "GET") return json(await bookingList(env,owner,new URL(request.url).searchParams,actor));
+    if (resource === "bookings" && id && request.method === "PATCH") return json(await updateBooking(env,owner,id,await body(request),actor));
+  }
+  const publicSchedule = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/schedules$/);
+  if (publicSchedule && request.method === "GET") return json(await publicSchedules(env, publicSchedule[1]));
   const workUnlock = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/works\/([a-zA-Z0-9_-]{1,100})\/unlock$/);
   if (workUnlock && request.method === "POST") return json(await unlockWork(request, env, workUnlock[1], workUnlock[2], await body(request), visitorActor));
   const likesShare = path.match(/^\/v1\/public\/homes\/([a-zA-Z0-9_-]{1,80})\/likes\/([a-f0-9]{64})$/);
@@ -1026,6 +1061,15 @@ async function route(request: Request, env: Env) {
   if (visit && request.method === "POST") {
     const result = await recordVisit(env, visit[1], await body(request), visitorActor);
     return json(result, result.duplicate ? 200 : 201);
+  }
+  const publicSelectionRoute = path.match(/^\/v1\/public\/selections\/([a-f0-9]{32})(?:\/(unlock|submit|photos|download))?$/);
+  if (publicSelectionRoute) {
+    const [, key, action] = publicSelectionRoute;
+    if (!action && request.method === "GET") return json(await publicSelection(request, env, key, new URL(request.url)));
+    if (action === "unlock" && request.method === "POST") return json(await unlockSelection(request, env, key, await body(request)));
+    if (action === "submit" && request.method === "POST") return json(await submitSelection(request, env, key, await body(request, false, SELECTION_SUBMIT_BODY_LIMIT)));
+    if (action === "photos" && request.method === "POST") return json(await selectionDraftPhotos(request, env, key, await body(request, false, SELECTION_DRAFT_BODY_LIMIT)));
+    if (action === "download" && request.method === "POST") return json(await downloadSelectionPhoto(request, env, key, await body(request)));
   }
   if (path.startsWith("/v1/desktop/")) {
     const endpoint = path.slice('/v1/desktop/'.length);
@@ -1044,8 +1088,57 @@ async function route(request: Request, env: Env) {
     }
     return json(await desktopRequest(env, await tenantFor(request, env), endpoint, input, request.method));
   }
+  if (path === "/v1/admin/accounts" && request.method === "GET")
+    return json(await adminAccounts(env, await tenantFor(request, env), new URL(request.url)));
+  if (path === "/v1/admin/settings" && ["GET", "PATCH"].includes(request.method))
+    return json(await platformSettings(env, await tenantFor(request, env), request.method === "PATCH" ? await body(request) : undefined));
+  const adminSection = path.match(/^\/v1\/admin\/(payments|referrals|feedback)$/);
+  if (adminSection && request.method === "GET")
+    return json(await adminOverview(env, await tenantFor(request, env), adminSection[1] as "payments" | "referrals" | "feedback", new URL(request.url)));
+  if (["/v1/admin/resources/cos", "/v1/admin/resources/cdn"].includes(path) && request.method === "GET")
+    return json(await adminResources(env, await tenantFor(request, env), path.endsWith("/cos") ? "cos" : "cdn"));
+  const adminAccount = path.match(/^\/v1\/admin\/accounts\/([a-zA-Z0-9_-]{1,80})$/);
+  if (adminAccount && request.method === "PATCH")
+    return json(await updateAdminAccount(env, await tenantFor(request, env), adminAccount[1], await body(request)));
+  const publicInvite = path.match(/^\/v1\/collaboration\/invitations\/([a-f0-9]{64})$/);
+  if (publicInvite && request.method === "GET") return json(await collaborationInvitation(env, publicInvite[1]));
   if (path.startsWith("/v1/me")) {
     const tenant = await tenantFor(request, env);
+    if (path === "/v1/me/collaboration/workspaces" && request.method === "GET") return json(await collaborationWorkspaces(env,tenant));
+    if (path === "/v1/me/collaboration/switch" && request.method === "POST") return json(await switchWorkspace(env,tenant,await body(request)));
+    if (path === "/v1/me/collaboration/invitations" && request.method === "POST") return json(await createCollaborationInvitation(env,tenant,await body(request)),201);
+    const acceptInvite=path.match(/^\/v1\/me\/collaboration\/invitations\/([a-f0-9]{64})\/accept$/);
+    if (acceptInvite && request.method === "POST") return json(await acceptCollaborationInvitation(env,tenant,acceptInvite[1]));
+    const invitation=path.match(/^\/v1\/me\/collaboration\/invitations\/([a-f0-9]{32})$/);
+    if (invitation && request.method === "DELETE") return json(await revokeCollaborationInvitation(env,tenant,invitation[1]));
+    const member=path.match(/^\/v1\/me\/collaboration\/members\/([a-zA-Z0-9_-]{1,80})$/);
+    if (member && ["PATCH","DELETE"].includes(request.method)) return json(await updateCollaborationMember(env,tenant,member[1],request.method === "PATCH" ? await body(request) : undefined));
+
+    if (path === "/v1/me/payment-quote" && request.method === "GET") return json(paymentQuote(env, tenant, new URL(request.url).searchParams.get("productId") || ""));
+    if (path === "/v1/me/membership-payment-code" && request.method === "GET") {
+      const query = new URL(request.url).searchParams;
+      return json(await membershipPaymentCode(env, tenant, query.get("productId") || "", Number(query.get("expectedTotalFen"))));
+    }
+    if (path === "/v1/me/payment-orders" && request.method === "GET") return json(await paymentOrders(env, tenant.id));
+    if (path === "/v1/me/payment-orders" && request.method === "POST") return json(await createPaymentOrder(env, tenant, await body(request)), 201);
+    const paymentOrder = path.match(/^\/v1\/me\/payment-orders\/([a-f0-9]{32})$/);
+    if (paymentOrder && request.method === "GET") return json(await checkPaymentOrder(env, tenant.id, paymentOrder[1]));
+    if (path === "/v1/me/web-client" && request.method === "GET") return json({url: await webClientUrl(env)});
+    if (path === "/v1/me/desktop-downloads" && request.method === "GET") return json(await desktopDownloads());
+    if (path === "/v1/me/wechat-reminders" && request.method === "GET") return json(await reminderSettings(env, tenant));
+    if (path === "/v1/me/wechat-reminders" && request.method === "PATCH") return json(await updateReminderSettings(env, tenant, await body(request)));
+    if (path === "/v1/me/wechat-reminders/authorize" && request.method === "POST") return json(await authorizeReminder(env, tenant, await body(request)));
+    if (path === "/v1/me/wechat-reminders/history" && request.method === "GET") return json(await reminderHistory(env, tenant));
+    const selectionRoute = path.match(/^\/v1\/me\/selections(?:\/([a-zA-Z0-9_-]{1,100}))?(?:\/(status|share))?$/);
+    if (selectionRoute) {
+      const [, id, action] = selectionRoute;
+      if (!id && request.method === "GET") return json(await selectionList(env, tenant, new URL(request.url)));
+      if (!id && request.method === "POST") return json(await saveSelection(env, tenant, await body(request)), 201);
+      if (id && !action && request.method === "GET") return json(await selectionDetail(env, tenant, id));
+      if (id && !action && request.method === "PATCH") return json(await saveSelection(env, tenant, await body(request), id));
+      if (id && action === "status" && request.method === "PATCH") return json(await changeSelectionStatus(env, tenant, id, await body(request)));
+      if (id && action === "share" && request.method === "POST") return json(await selectionShare(env, tenant, id));
+    }
     if (path === "/v1/me/visitor-settings" && request.method === "GET") return json(await visitorSettings(env, tenant.id));
     if (path === "/v1/me/visitor-settings" && request.method === "PATCH") return json(await updateVisitorSettings(env, tenant, await body(request)));
     if (path === "/v1/me/visitor-blocks" && request.method === "GET") return json(await visitorBlocks(env, tenant));
@@ -1055,6 +1148,7 @@ async function route(request: Request, env: Env) {
     if (path === "/v1/me/notifications/summary" && request.method === "GET") return json(await notificationSummary(env, tenant));
     if (path === "/v1/me/notifications" && request.method === "GET") return json(await notificationList(env, tenant, new URL(request.url)));
     if (path === "/v1/me/notifications/read" && request.method === "POST") return json(await readNotifications(env, tenant, await body(request)));
+    if(path==="/v1/me/media/releases" && request.method==="POST") return json(await requestMediaRelease(env,tenant,await body(request)),202);
     if (path === "/v1/me/feedback/images" && request.method === "POST")
       return json(await reserveFeedbackImage(env, tenant, await body(request)), 201);
     const feedbackImage = path.match(/^\/v1\/me\/feedback\/images\/([a-f0-9-]{36})\/complete$/);
@@ -1075,6 +1169,13 @@ async function route(request: Request, env: Env) {
       return json(await requestAccountClosure(env, tenant, await body(request)));
     if (["/v1/me/account/mobile", "/v1/me/account/sms/code"].includes(path) && request.method === "POST")
       throw new ApiError(503, "SMS_NOT_CONFIGURED", "短信服务尚未开通，暂时无法换绑手机号或找回密码");
+    const bookings = path.match(/^\/v1\/me\/bookings(?:\/([a-zA-Z0-9_-]{1,80}))?$/);
+    if (bookings) {
+      const id=bookings[1];
+      if (!id && request.method === "GET") return json(await bookingList(env,tenant.id,new URL(request.url).searchParams));
+      if (id && request.method === "GET") return json(await getBooking(env,tenant.id,id));
+      if (id && request.method === "PATCH") return json(await updateBooking(env,tenant.id,id,await body(request)));
+    }
     const schedule = path.match(/^\/v1\/me\/schedules(?:\/(types|settings))?(?:\/([a-zA-Z0-9_-]{1,80}))?$/);
     if (schedule) return json(await scheduleRequest(env, tenant, schedule[1] || "schedule", schedule[2], request.method, ["GET", "DELETE"].includes(request.method) ? {} : await body(request), new URL(request.url).searchParams));
     const workAccess = path.match(/^\/v1\/me\/work-access\/([a-zA-Z0-9_-]{1,80})\/([a-zA-Z0-9_-]{1,100})$/);
@@ -1197,7 +1298,7 @@ function desktopCors(request: Request, response: Response, env: Env): Response {
   const headers = new Headers(response.headers);
   headers.set('access-control-allow-origin', origin); headers.set('vary', 'Origin');
   headers.set('access-control-allow-methods', 'GET,POST,PATCH,DELETE,OPTIONS');
-  headers.set('access-control-allow-headers', 'Authorization,Content-Type');
+  headers.set('access-control-allow-headers', 'Authorization,Content-Type,X-Selection-Access');
   return new Response(response.body, {status: response.status, headers});
 }
 export default {
@@ -1221,7 +1322,5 @@ export default {
       );
     }
   },
-  async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
-    ctx.waitUntil(event.cron === feedbackCleanupCron ? cleanupFeedbackImages(env) : cleanup(env));
-  },
+
 };

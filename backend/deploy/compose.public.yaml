@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     ports: ['80:80', '443:443']
     volumes:
+      - ./control:/etc/nginx/control:ro
       - ./nginx-public.conf:/etc/nginx/nginx.conf:ro
       - ./tls/api.one-folio.cloud:/etc/nginx/tls:ro
     depends_on:

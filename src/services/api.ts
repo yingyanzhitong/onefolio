@@ -15,12 +15,15 @@ export class ApiRequestError extends Error {
   }
 }
 export interface Session {
+  actorHomeId?: string;
   token: string;
   expiresAt: number;
   homeId: string;
   mobile?: string;
 }
 export interface Account {
+  workspace?: {ownerId: string; actorId: string; permission: "owner" | "full" | "limited"};
+  role?: "user" | "admin";
   published?: boolean;
   homePageCompletion?: number;
   home: HomePage;
@@ -43,9 +46,21 @@ export function session(): Session | null {
   const value = Taro.getStorageSync("yingji.session") as Session;
   return value?.token && value.expiresAt > Date.now() / 1000 ? value : null;
 }
-let accountCache: {token: string; account: Account} | null = null;
+const dataVersions = new Map<string, number>();
+const accountResources = ["home", "covers", "categories", "works", "services", "service-settings", "navigation", "introduction", "work-display", "work-settings", "watermark", "uploads", "storage", "account"];
+export function dataRevision(...resources: string[]) {
+  return resources.map(resource => dataVersions.get(resource) || 0).join(",");
+}
+const accountRevision = () => dataRevision(...accountResources);
+let accountCache: {token: string; account: Account; revision: string; loadedAt: number} | null = null;
+let accountPending: {token: string; revision: string; promise: Promise<Account>} | null = null;
 export function cachedAccount(): Account | null {
-  return accountCache?.token === session()?.token ? accountCache?.account || null : null;
+  return accountCache && accountCache.token === session()?.token && accountCache.revision === accountRevision() && Date.now() - accountCache.loadedAt < 60000 ? accountCache.account : null;
+}
+export function saveSession(value: Session) {
+  accountCache = null;
+  accountPending = null;
+  Taro.setStorageSync("yingji.session", value);
 }
 export function logoutLocal() {
   accountCache = null;
@@ -57,10 +72,12 @@ export async function api<T>(
   method: "GET" | "POST" | "PATCH" | "DELETE" = "GET",
   data?: Record<string, unknown>,
   authenticated = true,
+  headers?: Record<string, string>,
 ): Promise<T> {
   if (!API_BASE_URL) throw new Error("尚未配置业务接口");
-  // HTTP联调需要手机开启调试，等待开关生效后再发请求。
-  if (API_BASE_URL.startsWith("http://") && Taro.getDeviceInfo().platform !== "devtools" &&
+  // 仅开发构建的HTTP联调开启调试，正式构建由压缩器剔除此分支。
+  if (process.env.NODE_ENV === "development" && API_BASE_URL.startsWith("http://") &&
+      Taro.getDeviceInfo().platform !== "devtools" &&
       Taro.getAccountInfoSync().miniProgram.envVersion !== "release") {
     httpDebugReady ??= Taro.setEnableDebug({enableDebug: true}).catch(failure => {
       httpDebugReady = undefined;
@@ -79,6 +96,7 @@ export async function api<T>(
     timeout: 15000,
     header: {
       "content-type": "application/json",
+      ...headers,
       ...((authenticated || path.startsWith("/v1/public/homes/")) && current
         ? { Authorization: `Bearer ${current.token}` }
         : {}),
@@ -97,6 +115,22 @@ export async function api<T>(
       result.statusCode,
       result.data?.error?.code,
     );
+  if (current?.token === session()?.token && path.startsWith("/v1/me/payment-orders/") &&
+      result.data && typeof result.data === "object" && "status" in result.data &&
+      ["delivered", "refunded"].includes(String(result.data.status))) {
+    for (const resource of ["account", "storage"])
+      dataVersions.set(resource, (dataVersions.get(resource) || 0) + 1);
+  }
+  if (method !== "GET" && path.startsWith("/v1/me/") && current?.token === session()?.token &&
+      !/\/(likes\/[^/]+\/share|watermark\/preview)(\?|$)/.test(path)) {
+    const parts = path.split("?")[0].split("/").slice(3);
+    parts.forEach((_, index) => {
+      const resource = parts.slice(0, index + 1).join("/");
+      dataVersions.set(resource, (dataVersions.get(resource) || 0) + 1);
+    });
+  }
+  if (method !== "GET" && /\/v1\/public\/homes\/[^/]+\/bookings/.test(path) && current?.token === session()?.token)
+    dataVersions.set("bookings", (dataVersions.get("bookings") || 0) + 1);
   return result.data;
 }
 export async function loginWithCode(code: string) {
@@ -124,11 +158,28 @@ export async function logout() {
     logoutLocal();
   }
 }
-export async function getAccount() {
+export async function getAccount(force = false): Promise<Account> {
   const token = session()?.token;
-  const account = await api<Account>("/v1/me");
-  if (token && token === session()?.token) accountCache = {token, account};
-  return account;
+  const revision = accountRevision();
+  if (!force && accountCache && accountCache.token === token && accountCache.revision === revision && Date.now() - accountCache.loadedAt < 60000) return accountCache.account;
+  if (accountPending && accountPending.token === token && accountPending.revision === revision) return accountPending.promise;
+  const promise = api<Account>("/v1/me").then(account => {
+    if (!token || token !== session()?.token) return account;
+    if (revision !== accountRevision()) return getAccount(true);
+    accountCache = {token, account, revision, loadedAt: Date.now()};
+    return account;
+  }).catch(async failure => {
+    const current = session();
+    if (failure instanceof ApiRequestError && failure.errorCode === "WORKSPACE_ACCESS_REVOKED" && current && token === current.token && current.actorHomeId) {
+      saveSession(await api<Session>("/v1/me/collaboration/switch", "POST", {workspaceId: current.actorHomeId}));
+      const account = await getAccount(true);
+      void Taro.reLaunch({url: "/pages/home/index"});
+      return account;
+    }
+    throw failure;
+  }).finally(() => {if (accountPending?.promise === promise) accountPending = null;});
+  accountPending = {token: token || "", revision, promise};
+  return promise;
 }
 export const updateTemplate = (templateId: number) =>
   api<{ home: HomePage }>("/v1/me/home", "PATCH", { templateId });

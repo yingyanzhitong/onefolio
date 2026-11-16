@@ -141,7 +141,7 @@ const result = {
   checks,
 };
 await writeFile(
-  `../evidence/cloudflare/${local ? realCos ? "local-cos" : "local" : "remote"}-smoke.json`,
+  `../evidence/server/${local ? realCos ? "local-cos" : "local" : "remote"}-smoke.json`,
   JSON.stringify(result, null, 2),
 );
 console.log(JSON.stringify(result));
