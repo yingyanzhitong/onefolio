@@ -1,5 +1,47 @@
 import {createHash, createHmac} from 'node:crypto';
 import {ApiError, now, type Env, type Tenant} from './types';
+import {signedCosHeaders} from './cos';
+
+async function cosStorage(env: Env) {
+  const credentials = {COS_SECRET_ID:env.CLOUD_SECRET_ID || env.COS_SECRET_ID, COS_SECRET_KEY:env.CLOUD_SECRET_KEY || env.COS_SECRET_KEY};
+  if (!credentials.COS_SECRET_ID || !credentials.COS_SECRET_KEY || !/^[a-z0-9-]+-\d+$/.test(env.COS_BUCKET) || !/^ap-[a-z0-9-]+$/.test(env.COS_REGION))
+    throw new ApiError(503, 'CLOUD_NOT_CONFIGURED', '请配置COS用量查询凭据');
+  const groups = [
+    {name:'数据库备份', prefix:'yingji/backups/', usedBytes:0, objectCount:0},
+    {name:'已发布文件', prefix:'yingji/published/', usedBytes:0, objectCount:0},
+    {name:'上传暂存文件', prefix:'yingji/staging/', usedBytes:0, objectCount:0},
+    {name:'其他对象', prefix:'', usedBytes:0, objectCount:0},
+  ];
+  let marker = '', usedBytes = 0, objectCount = 0;
+  const markers = new Set<string>(), signal = AbortSignal.timeout(25000);
+  try {
+    do {
+      const url = new URL(`https://${env.COS_BUCKET}.cos.${env.COS_REGION}.myqcloud.com/`);
+      url.search = new URLSearchParams({'max-keys':'1000', 'encoding-type':'url', ...(marker ? {marker} : {})}).toString();
+      const response = await (env.COS_FETCH || fetch)(url, {
+        headers:await signedCosHeaders(credentials,url,'GET'), signal, redirect:'error',
+      });
+      const xml = await response.text();
+      if (!response.ok || !/<ListBucketResult[\s>]/.test(xml) || !/<\/ListBucketResult>/.test(xml)) throw new Error('COS_RESPONSE_INVALID');
+      const truncated = xml.match(/<IsTruncated>(true|false)<\/IsTruncated>/)?.[1];
+      if (!truncated) throw new Error('COS_PAGINATION_INVALID');
+      for (const [,entry] of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
+        const encodedKey = entry.match(/<Key>([^<]*)<\/Key>/)?.[1], size = entry.match(/<Size>(\d+)<\/Size>/)?.[1];
+        if (encodedKey == null || size == null) throw new Error('COS_OBJECT_INVALID');
+        const key = decodeURIComponent(encodedKey), bytes = Number(size);
+        if (!Number.isSafeInteger(bytes) || !Number.isSafeInteger(usedBytes + bytes)) throw new Error('COS_SIZE_INVALID');
+        const group = groups.find(item=>key.startsWith(item.prefix))!;
+        group.usedBytes += bytes; group.objectCount++; usedBytes += bytes; objectCount++;
+      }
+      marker = truncated === 'true' ? decodeURIComponent(xml.match(/<NextMarker>([^<]+)<\/NextMarker>/)?.[1] || '') : '';
+      if (truncated === 'true' && (!marker || markers.has(marker))) throw new Error('COS_PAGINATION_INVALID');
+      markers.add(marker);
+    } while (marker);
+  } catch {
+    throw new ApiError(502, 'COS_USAGE_QUERY_FAILED', 'COS实时用量查询失败，请检查存储桶列举权限后重试');
+  }
+  return {bucket:env.COS_BUCKET, region:env.COS_REGION, usedBytes, objectCount, breakdown:groups};
+}
 
 type TrafficPackage = {Id: number; Type: string; Bytes: number; BytesUsed: number; Status: string; Area: string; EnableTime: string; ExpireTime: string};
 async function trafficPackages(env: Env, offset: number) {
@@ -32,15 +74,14 @@ async function trafficPackages(env: Env, offset: number) {
 export async function adminResources(env: Env, actor: Tenant, kind: 'cos' | 'cdn') {
   if (actor.role !== 'admin') throw new ApiError(403, 'ADMIN_REQUIRED', '仅管理员可查看云资源');
   if (kind === 'cos') {
+    const startedAt = now();
+    const storage = await cosStorage(env);
     const usage = (await env.DB.query(`SELECT COALESCE(SUM(used_bytes),0)::bigint "usedBytes",
       COALESCE(SUM(reserved_bytes),0)::bigint "reservedBytes",COUNT(*) "accountCount" FROM tenants WHERE status<>'closed'`)).results[0];
-    return {status: 'unavailable', checkedAt: now(), remainingBytes: null, usage,
-      message: 'COS资源包余额暂未接通查询，请前往腾讯云控制台查看。平台已用存储量按账号计费记录统计。',
+    return {status: 'available', startedAt, checkedAt: now(), remainingBytes: null, usage, storage,
+      message: '每次刷新直接列举当前业务桶全部对象，包含数据库备份和上传暂存文件；不含历史版本及未完成分片，扫描期间仍可能有新增。账号计费用量为独立配额账本，不代表COS实际用量。资源包抵扣余额请到腾讯云控制台核对。',
       consoleUrl: 'https://console.cloud.tencent.com/cos/package'};
   }
-  const cacheKey = `admin-cdn-packages:${env.CLOUD_SECRET_ID || env.COS_SECRET_ID || ''}`;
-  const cached = await env.CACHE.get('page', cacheKey);
-  if (cached) return cached;
   const rows: TrafficPackage[] = [];
   let total = 1;
   while (rows.length < total) {
@@ -67,6 +108,5 @@ export async function adminResources(env: Env, actor: Tenant, kind: 'cos' | 'cdn
     usedBytes: active.reduce((sum,item) => sum+item.usedBytes,0),
     remainingBytes: active.reduce((sum,item) => sum+item.remainingBytes,0),
     consoleUrl: 'https://console.cloud.tencent.com/cdn/package'};
-  await env.CACHE.put('page', cacheKey, result, 60);
   return result;
 }
