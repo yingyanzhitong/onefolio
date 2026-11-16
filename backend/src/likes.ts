@@ -1,3 +1,7 @@
+import {bookingEnabled} from "./bookings";
+import {publicScheduleEnabled} from "./schedule";
+import {loadPortfolio} from "./portfolio-store";
+import {reminderStatements, reminderTime} from "./reminder-events";
 import { randomToken } from "./crypto";
 import { servicePackages } from "../../src/domain/services";
 import { ApiError, requireValue, type Env, type HomePage, type Tenant } from "./types";
@@ -6,15 +10,28 @@ import {hasActiveMembership, membershipHome} from "./membership";
 import {visitorWork} from "./work-password";
 import {requireVisitorAccess} from "./visitor-settings";
 
-export async function publishedHome(env: Env, id: string, actorId?: string): Promise<HomePage> {
+export async function publishedHome(env: Env, id: string, actorId?: string, cards = false): Promise<HomePage> {
   await requireVisitorAccess(env, id, actorId);
-  const row = await env.DB.prepare("SELECT home_json,plan FROM tenants WHERE id=? AND published=1")
-    .bind(id).first<Pick<Tenant, "home_json" | "plan">>();
-  if (!row) throw new ApiError(404, "NOT_FOUND", "主页不存在或尚未发布");
+  const account=(await env.DB.query<Tenant & {status:string;published:number}>(`SELECT t.*,h.published FROM tenants t JOIN home_settings h ON h.tenant_id=t.id WHERE t.id=$1`,[id])).results[0];
+  if(!account || !account.published || account.status!=='active') throw new ApiError(404,"NOT_FOUND","主页不存在或尚未发布");
+  const cacheKey=`public-home:${id}:${account.version}:${cards?'cards':'full'}`;
+  const cached=cards?await env.CACHE.get<HomePage>('page',cacheKey):null;
+  let row:Tenant | null;
+  if(cached) row={...account,home_json:JSON.stringify(cached)};
+  else {
+    row=await env.DB.readReplica(db=>loadPortfolio(db,id,cards));
+    if(row && row.version!==account.version) row=await loadPortfolio(env.DB,id,cards);
+  }
+  if (!row || !row.published || row.status !== "active") throw new ApiError(404, "NOT_FOUND", "主页不存在或尚未发布");
+  if(cards && !cached && row.version===account.version) {
+    const safe=JSON.parse(row.home_json) as HomePage;
+    safe.works=safe.works.filter(work=>work.published!==false).map(visitorWork);
+    await env.CACHE.put('page',cacheKey,safe,60);
+  }
   const home = watermarkedHome(membershipHome(row));
-  return {...home, works: home.works.filter(item => item.published !== false).sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))).map(visitorWork), services: servicePackages(home).filter(item => item.published !== false),
+  return {...home, works: home.works.filter(item => item.published !== false).sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))).map(work=>work.locked?work:visitorWork(work)), services: servicePackages(home).filter(item => item.published !== false),
     menus: home.menus?.filter(menu => menu.enabled !== false), visitorAnalyticsEnabled: true,
-    workListMemberActive: hasActiveMembership(row)};
+    workListMemberActive: hasActiveMembership(row), scheduleVisible: await publicScheduleEnabled(env, id), bookingEnabled: await bookingEnabled(env,id)};
 }
 
 export async function changeLike(env: Env, actor: string, homeId: string, kind: "work" | "service", id: string, data: Record<string, unknown>) {
@@ -23,10 +40,12 @@ export async function changeLike(env: Env, actor: string, homeId: string, kind: 
   const resources = kind === "work" ? home.works : home.services;
   if (!resources.some(item => item.id === id))
     throw new ApiError(404, "RESOURCE_NOT_FOUND", "内容不存在或已下架");
-  await env.DB.prepare(`INSERT INTO resource_likes(actor_id,home_id,kind,resource_id,liked,liked_at)
+  await env.DB.batch([env.DB.prepare(`INSERT INTO resource_likes(actor_id,home_id,kind,resource_id,liked,liked_at)
     VALUES(?,?,?,?,?,?) ON CONFLICT(actor_id,home_id,kind,resource_id) DO UPDATE SET
     liked=excluded.liked, liked_at=CASE WHEN resource_likes.liked=0 AND excluded.liked=1 THEN excluded.liked_at ELSE resource_likes.liked_at END`)
-    .bind(actor, homeId, kind, id, Number(data.liked), Date.now()).run();
+    .bind(actor, homeId, kind, id, Number(data.liked), Date.now()),
+    ...(data.liked && actor !== homeId ? reminderStatements(env, homeId, "like", `like:${actor}:${kind}:${id}:${Math.floor((Date.now()/1000 + 28800)/86400)}`, {title: "有访客点赞", subject: resources.find(item => item.id === id)!.name, detail: "有访客点赞了你的" + (kind === "work" ? "作品" : "套餐"), status: "新点赞", time: reminderTime(), page: "/packages/visitor/likes"}) : []),
+  ]);
   return {liked: data.liked};
 }
 

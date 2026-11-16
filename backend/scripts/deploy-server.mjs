@@ -64,7 +64,7 @@ try {
   await run("npm", ["test"]);
   const checksum = createHash("sha256").update(await readFile(resolve(backend, ".tmp/node/server.mjs"))).digest("hex");
   const archive = resolve(output, "server.tar");
-  await run("tar", ["-cf", archive, "Dockerfile", ".dockerignore", "package.json", "package-lock.json", ".tmp/node/server.mjs", ".tmp/node/server.mjs.map"]);
+  await run("tar", ["-cf", archive, "Dockerfile", ".dockerignore", "package.json", "package-lock.json", ".tmp/node", "migrations-postgres", "scripts"]);
   const staging = await run("ssh", [...sshArgs, "mktemp -d /tmp/onefolio-deploy.XXXXXXXX"]);
   if (!/^\/tmp\/onefolio-deploy\.[A-Za-z0-9]+$/.test(staging)) throw new Error("服务器临时目录无效");
   try {

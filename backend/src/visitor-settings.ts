@@ -21,8 +21,8 @@ export async function requireVisitorAccess(env: Env, homeId: string, actorId?: s
 }
 
 export async function visitorBlocks(env: Env, tenant: Tenant) {
-  const rows = await env.DB.prepare(`SELECT b.actor_id id,b.created_at createdAt,t.home_json FROM visitor_blocks b
-    JOIN tenants t ON t.id=b.actor_id WHERE b.tenant_id=? ORDER BY b.created_at DESC,b.actor_id`).bind(tenant.id).all<{id: string; createdAt: number; home_json: string}>();
+  const rows = await env.DB.prepare(`SELECT b.actor_id id,b.created_at "createdAt",h.profile::text home_json FROM visitor_blocks b
+    JOIN home_settings h ON h.tenant_id=b.actor_id WHERE b.tenant_id=? ORDER BY b.created_at DESC,b.actor_id`).bind(tenant.id).all<{id: string; createdAt: number; home_json: string}>();
   return {items: rows.results.map(row => {
     const home = JSON.parse(row.home_json);
     return {id: row.id, createdAt: row.createdAt, name: home.name || "访客", avatarUrl: home.logo || ""};
@@ -34,7 +34,7 @@ export async function blockVisitor(env: Env, tenant: Tenant, input: Record<strin
   const visitor = await env.DB.prepare("SELECT actor_id FROM visitor_accounts WHERE tenant_id=? AND visitor_hash=?")
     .bind(tenant.id, input.visitorId).first<{actor_id: string}>();
   requireValue(visitor && visitor.actor_id !== tenant.id, "匿名访客无法加入黑名单，请先开启访客授权登录");
-  await env.DB.prepare("INSERT OR IGNORE INTO visitor_blocks(tenant_id,actor_id,created_at) VALUES(?,?,?)").bind(tenant.id, visitor!.actor_id, now()).run();
+  await env.DB.prepare("INSERT INTO visitor_blocks(tenant_id,actor_id,created_at) VALUES(?,?,?) ON CONFLICT DO NOTHING").bind(tenant.id, visitor!.actor_id, now()).run();
   return {blocked: true};
 }
 

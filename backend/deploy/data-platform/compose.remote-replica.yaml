@@ -1,0 +1,11 @@
+# 第二台服务器仅启动postgres-replica，不启动本地主库或Redis。
+services:
+  postgres-replica:
+    depends_on: !reset {}
+    environment:
+      PG_REPLICATION_SLOT: onefolio_remote_replica
+      PG_REPLICATION_SSLMODE: verify-full
+      PG_REPLICATION_SSLROOTCERT: /etc/folio/tls/ca.crt
+    volumes: ['./tls/ca.crt:/etc/folio/tls/ca.crt:ro']
+networks:
+  data: {internal: false}

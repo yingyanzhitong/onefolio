@@ -1,13 +1,17 @@
 import {ApiError, requireValue, text, type Env, type Tenant} from "./types";
 import {loadDesktop, commitDesktop, type Row} from "./desktop-store";
 
-const fields = new Set(["customerName", "phone", "typeId", "typeName", "servicePackageId", "servicePackageName", "servicePlace", "lat", "lon", "startTime", "isPending", "amount", "paidAmount", "unpaidAmount", "isSettle", "remark", "remarkPic", "status", "timeSlot", "company", "contacts", "reservedDays"]);
+const fields = new Set(["customerName", "phone", "typeId", "typeName", "servicePackageId", "servicePackageName", "servicePlace", "lat", "lon", "startTime", "isPending", "amount", "paidAmount", "unpaidAmount", "isSettle", "remark", "remarkPic", "status", "timeSlot", "company", "contacts", "reservedDays", "onlineBookingId"]);
 const dateTime = (value: unknown) => typeof value === "string" && /^\d{4}-\d{2}-\d{2} (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(value) && !Number.isNaN(Date.parse(value.replace(" ", "T") + "Z")) && new Date(value.replace(" ", "T") + "Z").toISOString().slice(0, 19).replace("T", " ") === value;
 const present = (row: Row): Row => ({...row, status: row.status || "confirmed", timeSlot: row.timeSlot || "specific", company: row.company || "", contacts: row.contacts || [], reservedDays: row.reservedDays || 3, remarkPic: undefined, remarkImages: String(row.remarkPic || "").split(",").filter(Boolean), customerName: row.userCustomerInfos?.map((item: Row) => item.name).filter(Boolean).join("、") || row.customerName || "", phone: row.userCustomerInfos?.[0]?.phone ?? row.phone ?? ""});
-const settings = (value: Row = {}): Row => ({openSchedule: "1;2;3;4;5;6;7", dailySingleQuantity: 10, onlineBooking: 0, cusSessions: [], ...value});
+const settings = (value: Row = {}): Row => ({openSchedule: "1;2;3;4;5;6;7", dailySingleQuantity: 10, onlineBooking: 0, cusSessions: [], ...value, isPublic: value.isPublic === 1 ? 1 : 0});
 
 // 与既有桌面兼容接口共用租户记录和版本事务，不创建第二份档期数据。
-export async function scheduleRequest(env: Env, tenant: Tenant, resource: string, id: string | undefined, method: string, input: Row, query: URLSearchParams) {
+export async function scheduleRequest(env: Env, tenant: Tenant, resource: string, id: string | undefined, method: string, input: Row, query: URLSearchParams): Promise<unknown> {
+  if (resource === "schedule" && ["POST","PATCH"].includes(method) && !env.DB.inTransaction) return env.DB.transaction(async db => {
+    await db.query("SELECT id FROM tenants WHERE id=$1 FOR UPDATE",[tenant.id]);
+    return scheduleRequest({...env,DB:db},tenant,resource,id,method,input,query);
+  });
   const loaded = await loadDesktop(env, tenant, "schedule", {}), {repo, stored, home} = loaded;
   // 旧兼容层的“拍摄”是虚拟回退，不把未入库的类型当作原版账号数据。
   repo.state.tables.scheduleType = repo.rows("scheduleType").filter(row => {
@@ -38,12 +42,13 @@ export async function scheduleRequest(env: Env, tenant: Tenant, resource: string
     const current = settings(repo.state.settings.schedule);
     if (method === "GET") return current;
     requireValue(method === "PATCH", "请求方式无效");
-    requireValue(Object.keys(input).every(key => ["openSchedule", "dailySingleQuantity", "onlineBooking", "cusSessions"].includes(key)), "设置字段无效");
+    requireValue(Object.keys(input).every(key => ["openSchedule", "dailySingleQuantity", "onlineBooking", "cusSessions", "isPublic"].includes(key)), "设置字段无效");
     const next = {...current, ...input};
     requireValue(typeof next.openSchedule === "string" && /^(?:[1-7](?:;[1-7])*)?$/.test(next.openSchedule) && new Set(next.openSchedule.split(";")).size === next.openSchedule.split(";").length, "开放星期无效");
     requireValue(Number.isInteger(next.dailySingleQuantity) && next.dailySingleQuantity >= 0 && next.dailySingleQuantity <= 99, "每日单量须为0至99");
+    requireValue(next.isPublic === 0 || next.isPublic === 1, "公开档期开关无效");
     requireValue(next.onlineBooking === 0 || next.onlineBooking === 1, "预约开关无效");
-    if (next.onlineBooking && ![2,3,4].includes(level)) throw new ApiError(403, "BOOKING_PLAN_REQUIRED", "线上预约功能为高级版及以上会员功能，请升级会员后使用");
+    if (input.onlineBooking === 1 && ![2,3,4].includes(level)) throw new ApiError(403, "BOOKING_PLAN_REQUIRED", "线上预约功能为高级版及以上会员功能，请升级会员后使用");
     requireValue(Array.isArray(next.cusSessions) && next.cusSessions.length <= 50, "场次无效");
     const times = new Set<string>();
     for (const item of next.cusSessions) {requireValue(item && typeof item === "object", "场次无效");requireValue(typeof item.startTime === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(item.startTime) && Number.isSafeInteger(item.maxQuantity) && item.maxQuantity >= 0 && item.maxQuantity <= 99 && !times.has(item.startTime), "场次时间或单量无效"); times.add(item.startTime);}
@@ -73,6 +78,14 @@ export async function scheduleRequest(env: Env, tenant: Tenant, resource: string
     else {
       requireValue((method === "POST" && !id) || (method === "PATCH" && !!id), "请求方式无效");
       requireValue(Object.keys(input).every(key => fields.has(key)), "档期字段无效");
+      if (input.onlineBookingId !== undefined) {
+        requireValue(typeof input.onlineBookingId === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(input.onlineBookingId),"预约关联无效");
+        const booking=repo.rows("onlineBooking").find(row=>String(row.id)===String(input.onlineBookingId));
+        requireValue(booking && Number(booking.status)===1,"请先确认预约后再创建档期");
+        requireValue(!existing || String(existing.onlineBookingId||"")===String(input.onlineBookingId),"不可更换档期关联预约");
+        const linked=rows.find(row=>String(row.onlineBookingId||"")===String(input.onlineBookingId)&&String(row.id)!==id);
+        if(linked) return present(linked);
+      }
       const next = {...existing, ...input};
       next.status = next.status ?? "confirmed";
       next.timeSlot = next.timeSlot ?? "specific";
@@ -89,7 +102,7 @@ export async function scheduleRequest(env: Env, tenant: Tenant, resource: string
       });
       next.reservedDays = next.reservedDays ?? 3;
       requireValue(Number.isInteger(next.reservedDays) && next.reservedDays >= 1 && next.reservedDays <= 365, "预留天数须为1至365");
-      next.customerName = text(next.customerName ?? "", "客户姓名", 100, next.status !== "blocked");
+      next.customerName = text(next.customerName ?? "", "客户姓名", 100, next.status === "confirmed");
       for (const key of ["phone", "typeName", "servicePackageName", "servicePlace", "remark"]) next[key] = text(next[key] ?? "", key, key === "remark" ? 10000 : 200, false);
       requireValue(!next.phone || /^\d{1,20}$/.test(next.phone), "电话号码无效");
       requireValue(next.isPending === 0 || next.isPending === 1, "待定状态无效");
@@ -114,4 +127,23 @@ export async function scheduleRequest(env: Env, tenant: Tenant, resource: string
   }
   await commitDesktop(env, tenant, repo, stored, home);
   return result;
+}
+
+export async function publicScheduleEnabled(env: Env, homeId: string): Promise<boolean> {
+  const row = await env.DB.prepare("SELECT business_settings FROM tenants WHERE id=?").bind(homeId).first<{business_settings: Row}>();
+  return row?.business_settings?.["$settings"]?.[0]?.schedule?.isPublic === 1;
+}
+
+export async function publicSchedules(env: Env, homeId: string) {
+  const tenant = (await env.DB.query<{name: string}>(
+    "SELECT h.profile->>'name' name FROM tenants t JOIN home_settings h ON h.tenant_id=t.id WHERE t.id=$1 AND t.status='active' AND h.published=1", [homeId],
+  )).results[0];
+  if (!tenant || !await publicScheduleEnabled(env, homeId)) throw new ApiError(404, "SCHEDULE_NOT_PUBLIC", "档期尚未公开");
+  const rows = await env.DB.query<{startTime: string; status: string; timeSlot: string}>(
+    `SELECT to_char(to_timestamp(start_at) AT TIME ZONE 'Asia/Shanghai','YYYY-MM-DD HH24:MI:SS') "startTime",
+      metadata->'legacy'->>'status' status, metadata->'legacy'->>'timeSlot' "timeSlot"
+     FROM schedules WHERE tenant_id=$1 AND is_pending=0 AND start_at IS NOT NULL ORDER BY start_at,id`, [homeId],
+  );
+  const items = rows.results.map(row => ({startTime: row.startTime, status: ["confirmed", "reserved", "blocked"].includes(row.status) ? row.status : "confirmed", timeSlot: ["morning", "noon", "afternoon", "evening", "all-day", "specific"].includes(row.timeSlot) ? row.timeSlot : "specific"}));
+  return {name: tenant.name || "", items};
 }

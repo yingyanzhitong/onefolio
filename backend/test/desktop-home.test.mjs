@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {nativeContext, nativeHome} from './native-context.mjs';
+import {seedHome, inspectTenant} from './native-model.mjs';
+
+test('电脑主页字段写入共享主页，刷新返回原界面需要的字段', async t => {
+  const s = await nativeContext();
+  t.after(() => s.dispose());
+  const data = {name: '电脑配置工作室', synopsis: ' 主页简介\n第二行 ', contactMobile: '13800138000,13900139000', wechatNumber: 'studio-wechat'};
+  let response = await s.request('/v1/desktop/homeBasic/edit', {method: 'POST', data});
+  assert.equal(response.status, 200, await response.clone().text());
+  const saved = JSON.parse((await inspectTenant(s.db, 'a')).home_json);
+  assert.equal(saved.name, data.name);
+  assert.equal(saved.synopsis, data.synopsis);
+  assert.equal(saved.wechat, data.wechatNumber);
+  response = await s.request('/v1/desktop/homeBasic/getCurrentLogin');
+  const profile = (await response.json()).data;
+  assert.equal(profile.synopsis, data.synopsis);
+  assert.equal(profile.contactMobile, data.contactMobile);
+  assert.equal(profile.wechatNumber, data.wechatNumber);
+  response = await s.request('/v1/desktop/template/getHomeConfigById?id=2');
+  const modules = (await response.json()).data;
+  assert(Array.isArray(modules));
+  assert.deepEqual(modules.map(item => item.type), [1, 2, 3, 4, 5]);
+  assert.equal(modules[0].uploadTotal, 0);
+  response = await s.request('/v1/desktop/config/queryShareLinkCover');
+  const share = (await response.json()).data;
+  response = await s.request('/v1/desktop/config/edit', {method:'POST', data:{id:share.id, configValue:''}});
+  assert.equal(response.status,200,await response.clone().text());
+});
+
+test('电脑品牌正文、封面和图库共享且兼容旧字段，外部图片仍需验证', async t => {
+  const s = await nativeContext();
+  t.after(() => s.dispose());
+  const cover = 'https://example.com/existing-cover.jpg';
+  const image = 'https://example.com/existing-image.jpg';
+  await seedHome(s.db, 'a', {...nativeHome('a'), covers:[cover, image]});
+  let response = await s.request('/v1/desktop/imageText/getCurrentLogin');
+  assert.equal((await response.json()).data.id, undefined);
+  response = await s.request('/v1/desktop/imageText/add', {method:'POST', data:{title:'品牌故事', subtitle:'Our story', synopsis:' 保留换行\n内容 ', coverImage:cover, coverCutImage:'', imageTextDetailsInfos:[{url:image}]}});
+  assert.equal(response.status, 200, await response.clone().text());
+  const home = JSON.parse((await inspectTenant(s.db, 'a')).home_json);
+  assert.equal(home.brandIntroduction.synopsis, ' 保留换行\n内容 ');
+  assert.equal(home.brandIntroduction.cover, cover);
+  assert.deepEqual(home.brandIntroduction.images, [image]);
+  response = await s.request('/v1/desktop/imageText/getCurrentLogin');
+  const value = (await response.json()).data;
+  assert.equal(value.synopsis, home.brandIntroduction.synopsis);
+  assert.equal(value.coverImage, cover);
+  assert.equal(value.imageTextDetailsInfos[0].url, image);
+  response = await s.request('/v1/desktop/imageText/edit', {method:'POST', data:{id:1, title:'旧接口标题', content:'旧接口正文', imageUrl:cover}});
+  assert.equal(response.status, 200, await response.clone().text());
+  response = await s.request('/v1/desktop/imageText/edit', {method:'POST', data:{id:1, coverImage:'https://outside.example/unapproved.jpg'}});
+  assert.equal(response.status, 400);
+});

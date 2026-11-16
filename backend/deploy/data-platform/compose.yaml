@@ -1,0 +1,137 @@
+name: onefolio-data
+x-postgres: &postgres
+  image: postgres:18-bookworm@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5
+  restart: unless-stopped
+  shm_size: 128m
+  networks: [data]
+  security_opt: [no-new-privileges:true]
+  logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
+services:
+  postgres-backup:
+    <<: *postgres
+    profiles: [maintenance]
+    restart: 'no'
+    mem_limit: 256m
+    entrypoint: [/etc/folio/base-backup.sh]
+    volumes:
+      - ${BACKUP_ROOT:-/opt/onefolio/backups/postgres}:/backups
+      - ./base-backup.sh:/etc/folio/base-backup.sh:ro
+    secrets: [pg_replication]
+  backup-upload:
+    image: node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85
+    profiles: [maintenance]
+    restart: 'no'
+    mem_limit: 128m
+    networks: [backup-egress]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    entrypoint: [node, /etc/folio/backup-cos.mjs]
+    env_file: [.env.backup]
+    environment:
+      BACKUP_SPOOL: /backups/spool
+      BACKUP_KEY_FILE: /run/secrets/backup_key
+      BACKUP_COS_PREFIX: yingji/backups/postgres
+    volumes:
+      - ${BACKUP_ROOT:-/opt/onefolio/backups/postgres}:/backups
+      - ./backup-cos.mjs:/etc/folio/backup-cos.mjs:ro
+    secrets: [backup_key]
+  postgres-primary:
+    <<: *postgres
+    mem_limit: 768m
+    environment:
+      POSTGRES_USER: folio_admin
+      POSTGRES_DB: folio
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_admin
+      POSTGRES_INITDB_ARGS: --data-checksums --auth-host=scram-sha-256
+      PGDATA: /var/lib/postgresql/18/docker
+    command: [postgres, -c, shared_buffers=128MB, -c, work_mem=2MB, -c, max_connections=30, -c, wal_level=replica, -c, max_wal_senders=4, -c, max_replication_slots=4, -c, max_slot_wal_keep_size=1GB, -c, wal_keep_size=256MB, -c, archive_mode=on, -c, archive_timeout=60, -c, "archive_command=/etc/folio/archive-wal.sh %p %f"]
+    volumes:
+      - type: bind
+        source: ${DATA_ROOT:-/opt/onefolio/data}/postgres-primary
+        target: /var/lib/postgresql
+      - type: bind
+        source: ${BACKUP_ROOT:-/opt/onefolio/backups/postgres}/wal
+        target: /wal-archive
+      - ./init-primary.sh:/docker-entrypoint-initdb.d/10-folio.sh:ro
+      - ./archive-wal.sh:/etc/folio/archive-wal.sh:ro
+    secrets: [pg_admin, pg_app, pg_read, pg_replication]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U folio_admin -d folio && test -f $$PGDATA/PG_VERSION"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+  postgres-replica:
+    <<: *postgres
+    mem_limit: 512m
+    environment:
+      PGDATA: /var/lib/postgresql/18/docker
+      PG_PRIMARY_HOST: ${PG_PRIMARY_HOST:-postgres-primary}
+      PG_PRIMARY_PORT: ${PG_PRIMARY_PORT:-5432}
+      PG_REPLICATION_SSLMODE: ${PG_REPLICATION_SSLMODE:-prefer}
+    entrypoint: [/etc/folio/replica-entrypoint.sh]
+    volumes:
+      - type: bind
+        source: ${DATA_ROOT:-/opt/onefolio/data}/postgres-replica
+        target: /var/lib/postgresql
+      - ./replica-entrypoint.sh:/etc/folio/replica-entrypoint.sh:ro
+    secrets: [pg_replication]
+    depends_on:
+      postgres-primary: {condition: service_healthy}
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U folio_admin -d folio && test -f $$PGDATA/standby.signal"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+  redis-state:
+    image: redis:8-bookworm@sha256:b0b01167ff47bc3868e56a967895a26be4230891a1f42a78ab61cdd227accc8d
+    restart: unless-stopped
+    mem_limit: 256m
+    networks: [data]
+    entrypoint: [/etc/folio/redis-entrypoint.sh]
+    environment: {REDIS_ROLE: state}
+    volumes:
+      - type: bind
+        source: ${DATA_ROOT:-/opt/onefolio/data}/redis-state
+        target: /data
+      - ./redis-entrypoint.sh:/etc/folio/redis-entrypoint.sh:ro
+    secrets: [redis_state]
+    healthcheck:
+      test: [CMD-SHELL, "REDISCLI_AUTH=$$(cat /run/secrets/redis_state) redis-cli ping | grep -qx PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
+  redis-cache:
+    image: redis:8-bookworm@sha256:b0b01167ff47bc3868e56a967895a26be4230891a1f42a78ab61cdd227accc8d
+    restart: unless-stopped
+    mem_limit: 128m
+    networks: [data]
+    entrypoint: [/etc/folio/redis-entrypoint.sh]
+    environment: {REDIS_ROLE: cache}
+    volumes:
+      - type: bind
+        source: ${DATA_ROOT:-/opt/onefolio/data}/redis-cache
+        target: /data
+      - ./redis-entrypoint.sh:/etc/folio/redis-entrypoint.sh:ro
+    secrets: [redis_cache]
+    healthcheck:
+      test: [CMD-SHELL, "REDISCLI_AUTH=$$(cat /run/secrets/redis_cache) redis-cli ping | grep -qx PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
+networks:
+  backup-egress: {}
+  data:
+    name: ${DATA_NETWORK:-onefolio-data}
+    internal: true
+secrets:
+  pg_admin: {file: ./secrets/pg_admin}
+  pg_app: {file: ./secrets/pg_app}
+  pg_read: {file: ./secrets/pg_read}
+  pg_replication: {file: ./secrets/pg_replication}
+  redis_state: {file: ./secrets/redis_state}
+  redis_cache: {file: ./secrets/redis_cache}
+  backup_key: {file: ./secrets/backup_key}

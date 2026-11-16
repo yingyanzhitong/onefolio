@@ -1,0 +1,17 @@
+{
+  "createdAt": "2026-11-16",
+  "provider": "内置 imagegen",
+  "file": "coast.png",
+  "prompt": "Create one original fine-art landscape photograph for the demonstration portfolio of a photography application. A quiet rocky cove on the coast at blue hour, pale sea mist around distant layered headlands, a small soft amber reflection from sunrise on calm teal water, foreground dune grasses at lower left, subtle natural film grain and restrained blue-grey and warm sand palette. Vertical portrait 3:4 composition with clear photographic depth, editorial travel photography, no people, no text, no logo, no watermark, no typography, no frame, no recognizable branded property. This is a new original demonstration photo, not a recreation of any existing photo.",
+  "reusedPhotography": "../../guide/20261110/still-life.jpg",
+  "screenshots": {
+    "provider": "微信官方 CLI auto + miniprogram-automator",
+    "syntheticData": true,
+    "studioName": "光隙摄影·示例",
+    "method": "当前 1.0.8 小程序真实模板界面；wx.request 返回自有 AI 摄影和合成资料。未写入真实账号或数据库。"
+  },
+  "graphics": {
+    "method": "代码绘制原创中文指引卡和片刻留光透明水印，不使用第三方品牌素材。"
+  },
+  "scope": "只替换系统素材；按用户要求保留43个历史导入案例及其原图URL。"
+}

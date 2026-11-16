@@ -1,9 +1,10 @@
+import {systemAsset} from "./system-assets";
 import {hasActiveMembership} from "./membership";
 import {ApiError, requireValue, type HomePage, type Tenant} from "./types";
 import type {WatermarkSettings} from "../../src/types/watermark";
 import {APP_NAME} from "../../src/config/brand";
 
-const template = "https://image.toshow.cc/config/xcx/watemarkTemV2.jpg";
+const template = systemAsset("coast.jpg");
 const previewBase = template + "?imageMogr2/thumbnail/1000x/quality/75/interlace/1";
 
 export function watermarkSettings(home: HomePage): WatermarkSettings {

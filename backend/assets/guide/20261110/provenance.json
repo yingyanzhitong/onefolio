@@ -1,0 +1,149 @@
+{
+  "createdAt": "2026-11-10",
+  "photography": {
+    "provider": "内置 imagegen",
+    "use": "AI生成静物摄影，仅作教程演示",
+    "prompt": "Generate an original photographic sample for the onboarding tutorial of a Chinese photographer portfolio mini app. One polished fine-art still-life photograph, portrait 3:4 composition. A clear cylindrical glass vase holding three white cosmos flowers and one airy pale-yellow stem, standing on a matte pale blue table, warm oblique late-afternoon sunlight from left casting delicate crisp leaf shadows across a subtly textured ivory wall, with a small folded cobalt blue linen cloth in the lower right. Realistic editorial product photography, natural lens character, quiet sophisticated composition, enough space above the flowers, no text, no logos, no watermark, no people, no recognizable artwork or branded products. This is a newly generated demonstration photograph, use no external reference images.",
+    "file": "still-life.jpg"
+  },
+  "screenshots": {
+    "provider": "微信官方 miniprogram-automator",
+    "syntheticData": true,
+    "studioName": "光隙摄影·示例",
+    "method": "当前小程序实际界面，wx.request返回合成演示资料，未写入真实账号或业务数据库。截图经JPEG编码，分类缩略图截取列表区域。"
+  },
+  "animations": [
+    {
+      "file": "categories.gif",
+      "frames": 3,
+      "durationMs": 5800,
+      "sourceScreens": [
+        "categories-list",
+        "category-edit",
+        "categories-list"
+      ]
+    },
+    {
+      "file": "category-styles.gif",
+      "frames": 3,
+      "durationMs": 5800,
+      "sourceScreens": [
+        "classification-0",
+        "classification-1",
+        "classification-0"
+      ]
+    },
+    {
+      "file": "create-work.gif",
+      "frames": 3,
+      "durationMs": 5800,
+      "sourceScreens": [
+        "work-media",
+        "work-settings",
+        "layout-1"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "brand-name.jpg",
+      "bytes": 16641,
+      "sha256": "385c88f9376dc40509b693ff227eb228e22643ff194ebe8acdf02a91e028a4a5"
+    },
+    {
+      "file": "brand.jpg",
+      "bytes": 27854,
+      "sha256": "d6620656deb51da3926a2eca7e79c026e9e66a4b969c0cdab374652028a617d3"
+    },
+    {
+      "file": "categories.gif",
+      "bytes": 58681,
+      "sha256": "16af734923c32a1209e586e944b62cec613e7d745b27829f469dd2b6a6b52396"
+    },
+    {
+      "file": "category-styles.gif",
+      "bytes": 213020,
+      "sha256": "fc9be7835c2932e14a8d8e14049bf826a41307d36b9da2d458fc8cc260060cd7"
+    },
+    {
+      "file": "classification-0.jpg",
+      "bytes": 27211,
+      "sha256": "d21a72ad1b48c289d9857901f5193df5a4207594fe5ba9fa145c3d2a474e6ef8"
+    },
+    {
+      "file": "classification-1.jpg",
+      "bytes": 20302,
+      "sha256": "51343e2bdca3b60a033c40ac9b7c33112967220623d378cc56caab39326c710e"
+    },
+    {
+      "file": "create-work.gif",
+      "bytes": 173469,
+      "sha256": "b1f6c86ea097a31a98af949d66f7906674d020146c421e99558a3376c82107ab"
+    },
+    {
+      "file": "display-help.jpg",
+      "bytes": 34638,
+      "sha256": "538114531b2e824ec5bc4322f9b0d336cdf43ad5e6fe98664653017c51faee31"
+    },
+    {
+      "file": "finished.png",
+      "bytes": 559,
+      "sha256": "98a1355f38f3b7fa4b6547d20dadc0791222cc9a70054b0f9abed80f70c15b22"
+    },
+    {
+      "file": "header-false.jpg",
+      "bytes": 41744,
+      "sha256": "2060073905175b0d9ab9b911c94e8345ae7d8d1d728a872205e746addcbdd698"
+    },
+    {
+      "file": "header-true.jpg",
+      "bytes": 27710,
+      "sha256": "4b1e8b6eff22dcfc95f79aed7029f1665cddac1c72467a99ab7cdbab9c71e463"
+    },
+    {
+      "file": "home-2.jpg",
+      "bytes": 41527,
+      "sha256": "ad9ff7634965fafd8682a929f0d040e77498a518e50927bc7c2e1cf1e21352c9"
+    },
+    {
+      "file": "home-7.jpg",
+      "bytes": 42138,
+      "sha256": "a89f5937c2de4cecd144a24b75def7e0be740ed92d96c12e7928bbc3e75e3a23"
+    },
+    {
+      "file": "home-9.jpg",
+      "bytes": 49923,
+      "sha256": "efa9615893f36a3ff6fa15f503ae56eb1a6b9c3c6929b8a04194e3d566f5f86a"
+    },
+    {
+      "file": "layout-0.jpg",
+      "bytes": 46427,
+      "sha256": "79871fa8a072cb8731feb5ad603629f738621d174fa9f0d58a10824c5d2247db"
+    },
+    {
+      "file": "layout-1.jpg",
+      "bytes": 34638,
+      "sha256": "538114531b2e824ec5bc4322f9b0d336cdf43ad5e6fe98664653017c51faee31"
+    },
+    {
+      "file": "layout-2.jpg",
+      "bytes": 52418,
+      "sha256": "654157ebcc0894769683641686f7b7f3b6a910cec0221020c8d24827826da2f8"
+    },
+    {
+      "file": "layout-3.jpg",
+      "bytes": 43553,
+      "sha256": "7eb700d8a445f2448aa509b7395fe1a9e95b8d151daeca46793a5c80c531686f"
+    },
+    {
+      "file": "layout-4.jpg",
+      "bytes": 45710,
+      "sha256": "c2b67b70e02959ed6dff447336d6d2dbe7db39b2d7b70991261ec4e5552799ab"
+    },
+    {
+      "file": "still-life.jpg",
+      "bytes": 163995,
+      "sha256": "f5d7c275b143fb7dff1229a98e94598097541c32957d2f8b485b33f12ddd6527"
+    }
+  ]
+}

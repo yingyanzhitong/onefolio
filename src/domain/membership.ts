@@ -1,9 +1,10 @@
+import {features} from "../config/features";
 import type {HomePage} from "../types/home";
 
 const allMembershipPlans = [
-  {id: 1, plan: "basic", name: "初级版", audience: "适合兼职工作者", price: 249, space: 20, templates: 5, video: "仅外链", photos: "4万张", selection: "500张", delivery: "80张", devices: "2台", gradient: "linear-gradient(126deg, #F3F5F5 9%, #C9E5FF 84%)", color: "#27678C"},
-  {id: 2, plan: "advanced", name: "高级版", audience: "适合全职工作者", price: 399, space: 40, templates: 10, video: "200M", photos: "8万张", selection: "1200张", delivery: "150张", devices: "5台", gradient: "linear-gradient(128deg, #FEE4B6 9%, #FDCD79 51%, #F8D48C 80%)", color: "#56381E"},
-  {id: 3, plan: "professional", name: "专业版", audience: "适合品牌工作室", price: 599, space: 60, templates: 10, video: "500M", photos: "12万张", selection: "1500张", delivery: "200张", devices: "10台", gradient: "linear-gradient(115deg, #ED6670 34%, #EF767E 49%, #ED6670 69%)", color: "#FFFFFF"},
+  {id: 1, plan: "basic", name: "初级版", audience: "适合兼职工作者", price: 199, space: 20, templates: 5, video: "仅外链", photos: "4万张", selection: "500张", delivery: "80张", devices: "2台", gradient: "linear-gradient(126deg, #F3F5F5 9%, #C9E5FF 84%)", color: "#27678C"},
+  {id: 2, plan: "advanced", name: "高级版", audience: "适合全职工作者", price: 329, space: 40, templates: 10, video: "200M", photos: "8万张", selection: "1200张", delivery: "150张", devices: "5台", gradient: "linear-gradient(128deg, #FEE4B6 9%, #FDCD79 51%, #F8D48C 80%)", color: "#56381E"},
+  {id: 3, plan: "professional", name: "专业版", audience: "适合品牌工作室", price: 499, space: 60, templates: 10, video: "500M", photos: "12万张", selection: "1500张", delivery: "200张", devices: "10台", gradient: "linear-gradient(115deg, #ED6670 34%, #EF767E 49%, #ED6670 69%)", color: "#FFFFFF"},
   {id: 4, plan: "team", name: "团队版", audience: "适合团队影楼", price: 999, space: 100, templates: 10, video: "800M", photos: "20万张", selection: "不限", delivery: "300张", devices: "不限", gradient: "linear-gradient(115deg, #1C2027 34%, #2E2E2E 49%, #0A0A0A 69%)", color: "#FFFFFF"},
 ] as const;
 
@@ -47,7 +48,7 @@ export function membershipBenefits(plan: MembershipPlan) {
     {id: "official", title: "关联公众号", description: "通过公众号访问作品小程序"},
     {id: "code", title: "小程序码、实体码展牌", description: "生成主页名片，用于传单、海报和扫码访问"},
     ...(plan.id > 2 ? [{id: "team", title: "子账号协作", description: plan.id === 3 ? "2个协作账号" : "5个协作账号，可扩充"}] : []),
-  ].filter(item => !["official", "code"].includes(item.id));
+  ].filter(item => !["official", "code"].includes(item.id) && (features.onlineBooking || item.id !== "booking"));
 }
 
 export const membershipComparison = [
@@ -65,7 +66,7 @@ export const membershipComparison = [
   {section: "经营管理", rows: [
     {title: "子账号协作", values: [false, false, "2个", "5个"]},
     {title: "上架套餐", values: [false, true, true, true]},
-    {title: "线上预约", values: [false, true, true, true]},
+    ...(features.onlineBooking ? [{title: "线上预约", values: [false, true, true, true]}] : []),
     {title: "在线选片", note: "单项目底片数量", values: membershipPlans.map(item => item.selection)},
     {title: "精修交付", note: "单项目精修片数量", values: membershipPlans.map(item => item.delivery)},
     {title: "档期管理", values: [true, true, true, true]},

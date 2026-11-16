@@ -112,6 +112,7 @@ export const desktopEndpoints = new Set([
   "selectPhoto/updateShootingTime",
   "selectPhoto/updateSortSetting",
   "selectPhoto/updateStatus",
+  "selectPhoto/reopen",
   "selectPhoto/updateTriggerProtect",
   "selectPhoto/uploadSelectPhotoDetail",
   "selectPhotoPreset/add",
