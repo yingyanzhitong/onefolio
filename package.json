@@ -1,6 +1,6 @@
 {
   "name": "folio",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "private": true,
   "description": "Taro 4 + React 18 + NutUI 摄影作品集微信小程序",
   "scripts": {
