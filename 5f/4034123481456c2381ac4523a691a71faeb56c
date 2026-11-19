@@ -1,0 +1,87 @@
+src/pages/home/original.scss
+  s_aa7a0383067576::t_c616333241c844 210-244
+backend/src/node-media.ts
+  s_aa7a0383067576::t_18c07159cef2d4 11,13,28,32
+  s_aa7a0383067576::t_388247760d4aa6 43-44,57
+backend/test/postgres.test.mjs
+  s_aa7a0383067576::t_b20dfe300dbdbc 30-31
+scripts/test-home-scroll.cjs
+  s_aa7a0383067576::t_b02aa203afb7ef 32
+backend/package.json
+  s_aa7a0383067576::t_38d02ec3306320 3
+backend/migrations-postgres/0012_home_follows.sql
+  s_aa7a0383067576::t_7f0b1e3b088def 1-70
+backend/src/follows.ts
+  s_aa7a0383067576::t_7f0b1e3b088def 1-45,47-65
+  s_aa7a0383067576::t_b58ff789ca3a1f 46
+src/packages/account/follows.config.ts
+  s_aa7a0383067576::t_1c70b0aa1a3706 1-5
+backend/test/follows.test.mjs
+  s_aa7a0383067576::t_9400159bca4627 82-103
+  s_aa7a0383067576::t_b58ff789ca3a1f 18
+  s_aa7a0383067576::t_a643ede75f3101 1-17,19-81
+src/packages/visitor/login.tsx
+  s_aa7a0383067576::t_c3c505f5184bfe 3,10,25
+src/packages/account/follows.scss
+  s_aa7a0383067576::t_1c70b0aa1a3706 1-96
+src/services/follows.ts
+  s_aa7a0383067576::t_c616333241c844 1-14
+src/templates/styles/compat.scss
+  s_aa7a0383067576::t_c3c505f5184bfe 55-76
+backend/src/collaboration.ts
+  s_aa7a0383067576::t_afaf90b705ca4a 27,42
+src/components/home/follow-action.ts
+  s_aa7a0383067576::t_c3c505f5184bfe 1-72
+src/components/home/index.tsx
+  s_aa7a0383067576::t_c3c505f5184bfe 1,24,88-90,96,115-118
+package.json
+  s_aa7a0383067576::t_38d02ec3306320 3
+backend/src/index.ts
+  s_aa7a0383067576::t_afaf90b705ca4a 32,1152-1156
+src/app.config.ts
+  s_aa7a0383067576::t_c616333241c844 48
+backend/src/notifications.ts
+  s_aa7a0383067576::t_afaf90b705ca4a 32-40,59
+  s_aa7a0383067576::t_054bc5bd4e47c7 41-44,46,51,60-61,76,78
+src/components/Workbench.tsx
+  s_aa7a0383067576::t_c616333241c844 11,26-27,52-62,160-172
+src/packages/account/follows.tsx
+  s_aa7a0383067576::t_1c70b0aa1a3706 1-103
+src/packages/account/notifications.tsx
+  s_aa7a0383067576::t_c616333241c844 13,56
+backend/test/cdn-media.test.mjs
+  s_aa7a0383067576::t_b58ff789ca3a1f 89-94,96-100
+  s_aa7a0383067576::t_18c07159cef2d4 95
+scripts/test-follow-action.cjs
+  s_aa7a0383067576::t_9400159bca4627 1-78,81-91
+  s_aa7a0383067576::t_9e614948a0da90 79-80
+src/pages/portfolio/Portfolio.tsx
+  s_aa7a0383067576::t_c3c505f5184bfe 14,33,74-76
+CHANGELOG.md
+  s_aa7a0383067576::t_b6448c4fbc2073 1-7
+scripts/test-visitor-settings.cjs
+  s_aa7a0383067576::t_054bc5bd4e47c7 45
+backend/package-lock.json
+  s_aa7a0383067576::t_e8fa501c119df9 3,9
+package-lock.json
+  s_aa7a0383067576::t_2d88e0752aae74 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "5f4034123481456c2381ac4523a691a71faeb56c",
+  "prompts": {},
+  "logical_commit_id": "5f4034123481456c2381ac4523a691a71faeb56c",
+  "sessions": {
+    "s_aa7a0383067576": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f286-f5c5-7b03-9dab-89866ab09d0f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 799,
+      "total_deletions": 42
+    }
+  }
+}
