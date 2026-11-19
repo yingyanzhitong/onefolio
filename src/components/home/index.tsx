@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { ImageProps } from "@tarojs/components";
 import {
@@ -21,6 +21,7 @@ import type { HomeMenu, HomePage, ServicePackage, Work } from "../../types/home"
 import { workDisplay } from "../../domain/work-display";
 import {imageUrl} from "../../domain/image-url";
 import {APP_NAME} from "../../config/brand";
+import {PortfolioFollowContext} from "./follow-action";
 import {
   callPhone,
   notice,
@@ -84,12 +85,15 @@ export function BrandHeader({
 }) {
   const params = useRouter().params;
   const hidden = hideBack ?? params.isShare === "1";
-  const status = Taro.getWindowInfo().statusBarHeight || 0;
+  const follow = useContext(PortfolioFollowContext);
+  const window = Taro.getWindowInfo();
+  const status = window.statusBarHeight || 0;
   const menu = Taro.getMenuButtonBoundingClientRect();
   const menuTop = menu.top ?? status + 7;
   const menuHeight = menu.height ?? 32;
   const headerHeight = status + 2 * Math.max(menuTop - status, 4) + menuHeight + 4;
   const menuCenter = menuTop + menuHeight / 2;
+  const followRight = menu.left > 0 ? window.windowWidth - menu.left + 8 : 98;
   return (
     <>
       <View
@@ -108,7 +112,10 @@ export function BrandHeader({
             onClick={onBack || (() => void Taro.navigateBack())}
           />
         )}
-        <Text className="brand-title" style={{top: `${menuCenter}px`}}>{title.length > 10 ? `${title.slice(0, 10)}...` : title}</Text>
+        <Text className={`brand-title ${follow ? "with-follow" : ""}`} style={{top: `${menuCenter}px`, ...(follow ? {right: `${followRight + 76}px`} : {})}}>{title.length > 10 ? `${title.slice(0, 10)}...` : title}</Text>
+        {follow && <Button className={`brand-follow ${follow.following ? "is-following" : ""}`}
+          style={{top: `${menuCenter}px`, right: `${followRight}px`}} disabled={follow.busy}
+          onClick={follow.toggle}>{follow.following ? "已关注" : "＋关注"}</Button>}
       </View>
       {!overlay && spacer && <View className="header-spacer" style={{height: `${headerHeight}px`}} />}
     </>

@@ -1,0 +1,96 @@
+.follows-page {
+    min-height: 100vh;
+    background: #f5f5f5;
+    color: #232832;
+    font-size: 28rpx;
+}
+
+.follows-tabs {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+
+    button {
+        position: relative;
+        flex: 1;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        color: #525966;
+        font-size: 30rpx;
+        line-height: 88rpx;
+    }
+
+    button::after { border: 0; }
+    .active { color: #326bd0; font-weight: 600; }
+    .active::after {
+        position: absolute;
+        inset: auto 0 0;
+        width: 36rpx;
+        height: 5rpx;
+        margin: auto;
+        border-radius: 3rpx;
+        background: #326bd0;
+    }
+}
+
+.follows-list {
+    margin: 20rpx 28rpx;
+    padding: 0 24rpx;
+    background: #fff;
+    border-radius: 16rpx;
+}
+
+.follow-person {
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+    min-height: 112rpx;
+}
+
+.follow-person + .follow-person { border-top: 1rpx solid #edf0f4; }
+.follow-person-profile {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    flex: 1;
+    min-width: 0;
+    min-height: 106rpx;
+}
+
+.follow-avatar {
+    flex-shrink: 0;
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 50%;
+}
+
+.follow-person-info { flex: 1; min-width: 0; }
+.follow-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.follow-unavailable { margin-top: 6rpx; color: #757d89; font-size: 24rpx; }
+.follow-arrow { flex-shrink: 0; width: 22rpx; height: 22rpx; }
+.follow-remove {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0 18rpx;
+    background: #f3f5f8;
+    color: #434c58;
+    font-size: 24rpx;
+    line-height: 64rpx;
+}
+
+.follow-remove::after { border: 0; }
+.follows-state {
+    padding: 48rpx 24rpx;
+    color: #606979;
+    text-align: center;
+
+    button {
+        width: 160rpx;
+        margin-top: 20rpx;
+        font-size: 26rpx;
+    }
+}

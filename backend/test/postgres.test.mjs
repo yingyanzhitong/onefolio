@@ -27,8 +27,8 @@ test("PostgreSQL真实主从、事务、角色和整数转换", {skip: !file}, a
   t.after(() => db.close());
   await t.test("业务表、支付订单表和迁移校验和可重复执行", async () => {
     const result = await db.query("SELECT COUNT(*) total FROM information_schema.tables WHERE table_schema=$1", [schema]);
-    assert.equal(result.results[0].total, 45);
-    assert.equal((await db.query("SELECT COUNT(*) total FROM schema_migrations")).results[0].total, 11);
+    assert.equal(result.results[0].total, 47);
+    assert.equal((await db.query("SELECT COUNT(*) total FROM schema_migrations")).results[0].total, 12);
   });
   await t.test("批次按顺序执行且任意失败整体回滚", async () => {
     await assert.rejects(db.batch([

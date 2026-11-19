@@ -52,6 +52,28 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .brand-title.with-follow {
+    left: 40PX;
+    width: auto;
+    transform: translateY(-50%);
+  }
+  .brand-follow {
+    position: absolute;
+    width: 66PX;
+    height: 30PX;
+    line-height: 30PX;
+    transform: translateY(-50%);
+    padding: 0;
+    margin: 0;
+    border-radius: 15PX;
+    background: #326bd0;
+    color: #fff;
+    font-size: 13PX;
+    font-weight: 600;
+    text-align: center;
+  }
+  .brand-follow.is-following { background: #eff4fb; color: #315c97; }
+  .brand-follow::after { border: 0; }
   .brand-header.is-overlay {
     background: transparent;
   }

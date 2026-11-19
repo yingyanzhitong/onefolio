@@ -45,7 +45,7 @@ export default defineAppConfig({
     {root: "packages/services", pages: ["index", "edit", "description", "sort", "search", "detail"]},
     {root: "packages/visitor", pages: ["index", "likes", "settings", "blacklist", "login"]},
     {root: "packages/media", pages: ["overview", "home-video"]},
-    {root: "packages/account", pages: ["notifications", "login-select", "login", "legal", "base-info", "debug", "manage", "change-mobile", "password", "forget-password", "logoff", "help", "about"]},
+    {root: "packages/account", pages: ["notifications", "follows", "login-select", "login", "legal", "base-info", "debug", "manage", "change-mobile", "password", "forget-password", "logoff", "help", "about"]},
     {root: "packages/works", pages: ["detail", "list", "manage", "create", "channel-video", "password", "categories", "category-edit", "order", "settings"]},
     {root: "packages/guide", pages: ["index", "categories"]},
     {root: "packages/sharing", pages: ["card", "poster"]},

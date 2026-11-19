@@ -29,14 +29,26 @@ async function syncNotifications(env: Env, tenant: Tenant) {
   ]);
 }
 
-function summaryStatement(env: Env, tenantId: string) {
+// 作品下架、加密或主页禁止访问后，通知也停止展示。
+const notificationVisible = `(n.kind<>'followed-work' OR EXISTS (
+  SELECT 1 FROM works w JOIN tenants t ON t.id=w.tenant_id AND t.status='active'
+    JOIN home_settings h ON h.tenant_id=w.tenant_id AND h.published=1
+  WHERE w.tenant_id=n.payload->>'homeId' AND w.id=n.payload->>'workId'
+    AND w.published=1 AND w.access_password_hash IS NULL
+    AND NOT EXISTS (SELECT 1 FROM visitor_blocks b WHERE b.tenant_id=w.tenant_id AND b.actor_id=n.tenant_id)
+))`;
+
+const visibleFor = (tenant: Tenant) => tenant.actor_id && tenant.actor_id !== tenant.id
+  ? "n.kind<>'followed-work'" : notificationVisible;
+
+function summaryStatement(env: Env, tenant: Tenant) {
   return env.DB.prepare(`SELECT COUNT(*) FILTER (WHERE read_at=0) "unreadCount",COALESCE(MAX(id),0) "throughId"
-    FROM notifications WHERE tenant_id=? AND visible_at<=?`).bind(tenantId,now());
+    FROM notifications n WHERE tenant_id=? AND visible_at<=? AND ${visibleFor(tenant)}`).bind(tenant.id,now());
 }
 
 export async function notificationSummary(env: Env, tenant: Tenant) {
   await syncNotifications(env, tenant);
-  return (await summaryStatement(env, tenant.id).first())!;
+  return (await summaryStatement(env, tenant).first())!;
 }
 
 export async function notificationList(env: Env, tenant: Tenant, url: URL) {
@@ -44,9 +56,9 @@ export async function notificationList(env: Env, tenant: Tenant, url: URL) {
   requireValue(Number.isSafeInteger(before) && before >= 0, "通知分页参数无效");
   await syncNotifications(env, tenant);
   const results = await env.DB.batch([
-    env.DB.prepare(`SELECT id,title,content,destination,path,created_at,read_at FROM notifications
-      WHERE tenant_id=? AND visible_at<=? AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21`).bind(tenant.id, now(), before, before),
-    summaryStatement(env, tenant.id),
+    env.DB.prepare(`SELECT id,title,content,destination,path,created_at,read_at FROM notifications n
+      WHERE tenant_id=? AND visible_at<=? AND ${visibleFor(tenant)} AND (?=0 OR id<?) ORDER BY id DESC LIMIT 21`).bind(tenant.id, now(), before, before),
+    summaryStatement(env, tenant),
   ]);
   const rows = results[0].results as unknown as NotificationRow[];
   const items = rows.slice(0, 20).map(row => ({id: row.id, title: row.title, content: row.content,
@@ -61,9 +73,9 @@ export async function readNotifications(env: Env, tenant: Tenant, input: Record<
   requireValue(typeof input[keys[0]] === "number" && Number.isSafeInteger(id) && id > 0, "通知编号无效");
   const condition = keys[0] === "id" ? "id=?" : "id<=?";
   const results = await env.DB.batch([
-    env.DB.prepare(`UPDATE notifications SET read_at=? WHERE tenant_id=? AND read_at=0 AND visible_at<=? AND ${condition}`)
+    env.DB.prepare(`UPDATE notifications n SET read_at=? WHERE tenant_id=? AND read_at=0 AND visible_at<=? AND ${visibleFor(tenant)} AND ${condition}`)
       .bind(now(), tenant.id, now(), id),
-    summaryStatement(env, tenant.id),
+    summaryStatement(env, tenant),
   ]);
   return results[1].results[0];
 }

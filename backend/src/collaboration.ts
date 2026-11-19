@@ -24,6 +24,7 @@ function eligible(tenant: Tenant) {
 export function personalWorkspaceRoute(path: string) {
   return path === "/v1/me/collaboration/workspaces" || path === "/v1/me/collaboration/switch"
     || /^\/v1\/me\/collaboration\/invitations\/[a-f0-9]{64}\/accept$/.test(path)
+    || /^\/v1\/me\/follows\/home\/[a-zA-Z0-9_-]{1,80}$/.test(path)
     || !path.startsWith("/v1/me") && !path.startsWith("/v1/desktop/");
 }
 export async function workspaceTenant(db: PostgresDatabase, identity: {id: string; selected_workspace_id?: string | null; role?: "user" | "admin"}, path: string, works: boolean | "none") {
@@ -38,7 +39,7 @@ export async function workspaceTenant(db: PostgresDatabase, identity: {id: strin
   if (!tenant || tenant.status !== "active" || role !== "owner" && !collaborationEligible(tenant))
     throw new ApiError(403, "WORKSPACE_ACCESS_REVOKED", "协作工作台暂不可用，请返回本人工作台");
   if (role !== "owner") {
-    if (/^\/v1\/me\/(account|collaboration)(?:\/|$)/.test(path))
+    if (/^\/v1\/me\/(account|collaboration|follows)(?:\/|$)/.test(path))
       throw new ApiError(403, "COLLABORATION_OWNER_REQUIRED", "此操作仅主账号可用");
     if (role === "limited" && path !== "/v1/me" && !/^\/v1\/me\/(works|categories|work-settings|work-display|watermark|services|service-settings|schedules|bookings|uploads)(?:\/|$)/.test(path))
       throw new ApiError(403, "COLLABORATION_PERMISSION_DENIED", "当前权限仅支持作品、套餐和档期管理");

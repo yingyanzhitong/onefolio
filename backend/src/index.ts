@@ -29,6 +29,7 @@ import {ownerHome, ownerWork, visitorWork, setWorkPassword, unlockWork, remember
 import { recordVisit, visitorReport } from "./visitors";
 import {visitorSettings, updateVisitorSettings, requireVisitorAccess, visitorBlocks, blockVisitor, unblockVisitor} from "./visitor-settings";
 import {notificationSummary, notificationList, readNotifications} from "./notifications";
+import {changeFollow, followList, followState, followSummary} from "./follows";
 import { templateCatalog } from "./templates";
 import { guideAssets } from "./guide";
 import {collaborationInfo, workspaceTenant, collaborationWorkspaces, switchWorkspace, createCollaborationInvitation, collaborationInvitation, acceptCollaborationInvitation, updateCollaborationMember, revokeCollaborationInvitation} from "./collaboration";
@@ -1148,6 +1149,11 @@ async function route(request: Request, env: Env) {
     if (path === "/v1/me/notifications/summary" && request.method === "GET") return json(await notificationSummary(env, tenant));
     if (path === "/v1/me/notifications" && request.method === "GET") return json(await notificationList(env, tenant, new URL(request.url)));
     if (path === "/v1/me/notifications/read" && request.method === "POST") return json(await readNotifications(env, tenant, await body(request)));
+    if (path === "/v1/me/follows/summary" && request.method === "GET") return json(await followSummary(env, tenant.id));
+    if (path === "/v1/me/follows" && request.method === "GET") return json(await followList(env, tenant.id, new URL(request.url)));
+    const followHome = path.match(/^\/v1\/me\/follows\/home\/([a-zA-Z0-9_-]{1,80})$/)?.[1];
+    if (followHome && request.method === "GET") return json(await followState(env, tenant.id, followHome));
+    if (followHome && request.method === "PATCH") return json(await changeFollow(env, tenant.id, followHome, await body(request)));
     if(path==="/v1/me/media/releases" && request.method==="POST") return json(await requestMediaRelease(env,tenant,await body(request)),202);
     if (path === "/v1/me/feedback/images" && request.method === "POST")
       return json(await reserveFeedbackImage(env, tenant, await body(request)), 201);

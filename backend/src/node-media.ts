@@ -8,8 +8,9 @@ export async function signMediaResponse(data: unknown, path: string, bearer: str
   const adminResponse = /^\/v1\/admin\/(?:accounts(?:\/[a-zA-Z0-9_-]{1,80})?|payments|referrals|feedback)$/.test(path.split("?")[0]);
   const collaborationResponse = /^\/v1\/me\/collaboration(?:\/workspaces)?$/.test(path.split("?")[0])
     || /^\/v1\/collaboration\/invitations\/[a-f0-9]{64}$/.test(path.split("?")[0]);
+  const followAvatars = path.split("?")[0] === "/v1/me/follows";
   const signCdn = cdnConfigured && Boolean(env.CDN_AUTH_KEY);
-  if ((!guideResponse && !adminResponse && !collaborationResponse && cdnConfigured && !signCdn) ||
+  if ((!guideResponse && !adminResponse && !collaborationResponse && !followAvatars && cdnConfigured && !signCdn) ||
     (!signCdn && (!env.COS_SECRET_ID || !env.COS_SECRET_KEY))) return data;
   const origin = `https://${env.COS_BUCKET}.cos.${env.COS_REGION}.myqcloud.com`;
   const origins = signCdn ? [origin, env.CDN_BASE_URL.replace(/\/$/, "")] : [origin];
@@ -24,11 +25,11 @@ export async function signMediaResponse(data: unknown, path: string, bearer: str
     || path.match(/^\/v1\/me\/work-access\/([a-zA-Z0-9_-]{1,80})\//)?.[1]
     || path.match(/^\/v1\/me\/likes\/([a-zA-Z0-9_-]{1,80})(?:[/?]|$)/)?.[1];
   const token = bearer.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
-  if (!homeId && token && !adminResponse && !collaborationResponse) {
+  if (!homeId && token && !adminResponse && !collaborationResponse && !followAvatars) {
     const owner=await authenticateSession(env.DB,createHash("sha256").update(token).digest("hex"));
     homeId=owner?.selected_workspace_id || owner?.id;
   }
-  if ((!homeId || !/^[a-zA-Z0-9_-]{1,80}$/.test(homeId)) && !guideResponse && !adminResponse && !collaborationResponse && !legacyResponse && !systemResponse) return data;
+  if ((!homeId || !/^[a-zA-Z0-9_-]{1,80}$/.test(homeId)) && !guideResponse && !adminResponse && !collaborationResponse && !followAvatars && !legacyResponse && !systemResponse) return data;
   const visitorAvatars = ["/v1/me/visitors", "/v1/me/visitor-blocks"].includes(path.split("?")[0]);
   const cache = new Map<string, string>();
   return JSON.parse(JSON.stringify(data, function(this: {id?: unknown; ownerId?: unknown}, _key, value) {
@@ -39,6 +40,8 @@ export async function signMediaResponse(data: unknown, path: string, bearer: str
     const prefix = homeId ? `/yingji/published/${homeId}/` : null;
     // 这两个鉴权接口返回已关联访客的头像，头像属于访客自己的发布目录。
     const visitorAvatar = visitorAvatars && _key === "avatarUrl" && url.pathname.startsWith("/yingji/published/");
+    const followAvatar = followAvatars && _key === "avatarUrl" && typeof this.id === "string" &&
+      /^[a-zA-Z0-9_-]{1,80}$/.test(this.id) && url.pathname.startsWith(`/yingji/published/${this.id}/`);
     const adminRow = this as {accountId?: unknown; inviterId?: unknown; inviteeId?: unknown};
     const adminOwner = _key === "inviterAvatarUrl" ? adminRow.inviterId
       : _key === "inviteeAvatarUrl" ? adminRow.inviteeId : adminRow.accountId || this.id;
@@ -51,7 +54,7 @@ export async function signMediaResponse(data: unknown, path: string, bearer: str
       (legacyResponse && value.startsWith(source + legacyPrefix) && url.pathname.startsWith(legacyPrefix)) ||
       (collaborationResponse ? collaborationAvatar : adminResponse ? adminAvatar :
       Boolean(prefix && value.startsWith(source + prefix) && url.pathname.startsWith(prefix)) ||
-      (guideResponse && url.pathname.startsWith("/yingji/published/_guide/20261110/")) || visitorAvatar);
+      (guideResponse && url.pathname.startsWith("/yingji/published/_guide/20261110/")) || visitorAvatar || followAvatar);
     if (!permitted) return value;
     if (cache.has(value)) return cache.get(value);
     if (signCdn) {
