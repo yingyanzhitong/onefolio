@@ -86,6 +86,18 @@ test('拉新双方头像分别按账号签名，拒绝串用目录和签发私�
  assert(new URL(account.items[0].avatarUrl).searchParams.has('sign'));
 });
 
+test('关注与粉丝仅签发名单中对应账号的头像', async () => {
+ const data = {items: [
+   {id: 'photographer', avatarUrl: cdn + '/yingji/published/photographer/avatar.jpg', image: cdn + '/yingji/published/photographer/other.jpg'},
+   {id: 'other', avatarUrl: cdn + '/yingji/published/photographer/avatar.jpg'},
+   {id: 'other', avatarUrl: cdn + '/yingji/published/other/../photographer/avatar.jpg'},
+ ]};
+ const output = await signMediaResponse(data, '/v1/me/follows?kind=following', 'Bearer ' + 'a'.repeat(64), env, true);
+ assert(new URL(output.items[0].avatarUrl).searchParams.has('sign'));
+ assert.equal(output.items[0].image, data.items[0].image);
+ assert.deepEqual(output.items.slice(1), data.items.slice(1));
+});
+
 test('默认水印入口只重定向预设素材，签名不缓存且不接受任意对象地址',async()=>{
  const server=createApiServer({...env,DB:{},DESKTOP_ORIGINS:'https://folio-pc.one-folio.cloud'},{instanceId:'asset-test',cdnConfigured:true,
   logDestination:new Writable({write(_chunk,_encoding,done){done();}})});

@@ -42,7 +42,7 @@ function page(name) {
     React: react,
     require(dependency) {
       if (dependency === 'react') return {...react, default: react};
-      if (dependency === '@tarojs/taro') return {default: taro, useDidShow: callback => {shown = callback;}};
+      if (dependency === '@tarojs/taro') return {default: taro, useRouter: () => ({params: {}}), useDidShow: callback => {shown = callback;}};
       if (dependency === '@tarojs/components') return {Button: 'button', View: 'view', Image: 'image'};
       if (dependency.endsWith('/api')) return {session: () => token ? {token} : null, loginWithWechat: () => request('login')};
       if (dependency.endsWith('/visitors')) return services;

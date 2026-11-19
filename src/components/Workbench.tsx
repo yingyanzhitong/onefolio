@@ -8,6 +8,7 @@ import WorkbenchHeader, {workbenchContentTop} from "./WorkbenchHeader";
 import {useAccount} from "../services/use-account";
 import {useRefreshOnShow} from "../services/use-refresh-on-show";
 import {getCollaborationWorkspaces} from "../services/collaboration";
+import {getFollowSummary, type FollowKind, type FollowSummary} from "../services/follows";
 import WorkbenchTabbar from "./WorkbenchTabbar";
 import ScheduleCalendar from "./ScheduleCalendar";
 import { profileFailure } from "../services/profile";
@@ -22,6 +23,8 @@ import SelectionGuide from "./SelectionGuide";
 import "../pages/home/original.scss";
 
 const asset = (name: string) => `/static/${name}`;
+const followCount = (value?: number) => value === undefined ? "–" : value < 10000 ? String(value)
+  : value >= 100000000 ? "1亿+" : `${Math.floor(value / 1000) / 10}万`;
 const unavailable = () => void Taro.showToast({ title: "暂不可用", icon: "none" });
 const management = [
   ["主页管理", "index/edit.png"], ["作品管理", "index/work-show.png"],
@@ -46,6 +49,17 @@ export default function Workbench() {
   const hasMultipleSpaces = authenticated && spaceAccess.token === sessionToken && spaceAccess.multiple;
   const limited = account?.workspace?.permission === "limited";
   const ownerWorkspace = !account?.workspace || account.workspace.permission === "owner";
+  const showFollows = Boolean(account && ownerWorkspace && authenticated);
+  const [followSummary, setFollowSummary] = useState<{token: string; value: FollowSummary} | null>(null);
+  useRefreshOnShow(["follows", "visitor-blocks"], async () => {
+    const token = session()?.token;
+    if (!token) return;
+    const value = await getFollowSummary();
+    if (session()?.token === token) setFollowSummary({token, value});
+  }, showFollows);
+  const follows = followSummary?.token === sessionToken ? followSummary.value : undefined;
+  const openFollows = (kind: FollowKind) =>
+    void Taro.navigateTo({url: `/packages/account/follows?kind=${kind}`}).catch(profileFailure);
   const availableManagement = limited ? management.filter(([name]) => ["作品管理", "套餐管理"].includes(name)) : management;
   const [scrolling, setScrolling] = useState(false);
   const [sharing, setSharing] = useState(false);
@@ -143,7 +157,19 @@ export default function Workbench() {
           <View className="user-content"><View className="user-name-row"><View className="name">{home?.name || (authenticated ? "资料待加载" : "未登录")}</View>{hasMultipleSpaces && <Button className="user-switch-space" aria-label="切换空间" onClick={event => {event.stopPropagation(); void Taro.navigateTo({url: "/packages/collaboration/workspaces"}).catch(profileFailure);}}><Image className="switch-space-icon" src={asset("common/switch-space-sort.png")} /></Button>}</View><View className="label"><Image src={asset(vipIcon)} mode="aspectFill" style={{width: "30rpx", height: "30rpx", marginRight: "6rpx"}} />{plan}<Image className="arrow-icon" src={asset("common/arrow-icon.png")} /></View></View>
           <View className="user-index_entry">{account ? limited ? "协作账号" : "个人中心" : authenticated ? "刷新资料" : "点击登录"}<Image src={asset("index/arraw-back.png")} /></View>
         </View>
-        {!limited && <View className="user-work"><View className="data-item" onClick={openVisitors}>浏览量<Image className="jump-icon" src={asset("common/jump-icon.png")} /></View><View className="data-item" onClick={openHome}>作品<Image className="jump-icon" src={asset("common/jump-icon.png")} /></View><Image className="code-icon" src={asset("index/code-icon.png")} onClick={openCard} /></View>}
+        {!limited && <View className={`user-work ${showFollows ? "has-follows" : ""}`}>
+          <View className="data-item" onClick={openVisitors}>浏览量<Image className="jump-icon" src={asset("common/jump-icon.png")} /></View>
+          <View className="data-item" onClick={openHome}>作品<Image className="jump-icon" src={asset("common/jump-icon.png")} /></View>
+          {showFollows && <>
+            <Button className="data-item follow-entry" aria-label={`关注${follows?.followingCount ?? ""}`} onClick={() => openFollows("following")}>
+              关注<Text className="follow-count">{followCount(follows?.followingCount)}</Text><Image className="jump-icon" src={asset("common/jump-icon.png")} />
+            </Button>
+            <Button className="data-item follow-entry" aria-label={`粉丝${follows?.followerCount ?? ""}`} onClick={() => openFollows("followers")}>
+              粉丝<Text className="follow-count">{followCount(follows?.followerCount)}</Text><Image className="jump-icon" src={asset("common/jump-icon.png")} />
+            </Button>
+          </>}
+          <Image className="code-icon" src={asset("index/code-icon.png")} onClick={openCard} />
+        </View>}
         {account && !limited ? <View className="my-btns"><View className="my-index" onClick={openHome}>我的主页</View><View className="share-btn" onClick={() => setShareOpen(true)}><Image src={asset("share-icon__white.png")} /><Text className="txt">分享主页</Text></View></View> : limited ? null : authenticated ? <Button className="global-btn home-account-retry" loading={loggingIn} disabled={loggingIn} onClick={login}>重新加载账号资料</Button> : <><Button className="global-btn home-login-button" loading={loggingIn} disabled={loggingIn} onClick={login}>登录/注册</Button><Agreement accepted={accepted} tips={agreementTips} onChange={value => {setAccepted(value); if (value) setAgreementTips(false);}} /></>}
       </View>
       {!limited && <View className="step-to" onClick={() => void Taro.navigateTo({url: "/packages/guide/index"})}><Image className="guide-img" src={asset("reference/guide.png")} /><View className="step-txt">仅需3步，轻松打造品牌主页</View><Image className="arrow-icon" src={asset("index/arraw-back.png")} /></View>}

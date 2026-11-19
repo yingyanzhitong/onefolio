@@ -29,6 +29,7 @@ function migratedScroll() {
     react: {useState: initial => [initial, value => {collapsed = value;}], useRef: value => {const ref = {current: value}; refs.push(ref); return ref;}, useEffect() {}},
     'react/jsx-runtime': {jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props})},
     '../../services/home': {useHome: () => ({home: null}), isTemplateId: () => false, readTemplate: () => 9},
+    '../../components/home/follow-action': {usePortfolioFollow: () => null},
     '../../domain/visitor-route': {visitorHomeId: () => 'qa-home'},
   };
   const exports = {};

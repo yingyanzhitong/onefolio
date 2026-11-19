@@ -10,6 +10,7 @@ import {profileFailure} from "../../services/profile";
 import "./notifications.scss";
 
 const destinations = {membership: "/packages/membership/index", referrals: "/packages/membership/invite", storage: "/packages/membership/storage"};
+const followedWorkPath = /^\/packages\/works\/detail\?id=[a-zA-Z0-9_-]{1,100}&home=[a-zA-Z0-9_-]{1,80}$/;
 const back = () => void Taro.navigateBack().catch(() => Taro.redirectTo({url: "/pages/home/index"}));
 export default function Notifications() {
   const [account] = useAccount();
@@ -52,7 +53,7 @@ export default function Notifications() {
         setPage(current => current && {...current, ...summary});
         setItems(previous => previous.map(row => (item ? row.id === item.id : row.id <= throughId) ? {...row, readAt: row.readAt || Math.floor(Date.now() / 1000)} : row));
       }
-      if (item?.path && /^\/(packages\/(selection|schedule|membership)\/|pages\/(home|visitors)\/|packages\/visitor\/likes)/.test(item.path)) await Taro.navigateTo({url: item.path});
+      if (item?.path && (followedWorkPath.test(item.path) || /^\/(packages\/(selection|schedule|membership)\/|pages\/(home|visitors)\/|packages\/visitor\/likes)/.test(item.path))) await Taro.navigateTo({url: item.path});
       else if (item?.destination) await Taro.navigateTo({url: destinations[item.destination]});
     } catch (failure) {profileFailure(failure);}
     finally {readBusy.current = false; if (mounted.current) setReading(false);}
