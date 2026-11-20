@@ -49,14 +49,18 @@ export default function Workbench() {
   const hasMultipleSpaces = authenticated && spaceAccess.token === sessionToken && spaceAccess.multiple;
   const limited = account?.workspace?.permission === "limited";
   const ownerWorkspace = !account?.workspace || account.workspace.permission === "owner";
-  const showFollows = Boolean(account && ownerWorkspace && authenticated);
+  const membershipExpiresAt = account?.home.membershipExpiresAt;
+  const memberStatus = account?.home.memberStatus;
+  const showVipEntries = Boolean(account && ownerWorkspace && authenticated &&
+    (memberStatus == null ? ["basic", "advanced", "professional", "team"].includes(account.plan) : [1, 2, 3, 4, 6].includes(memberStatus)) &&
+    (!membershipExpiresAt || Date.parse(membershipExpiresAt) > Date.now()));
   const [followSummary, setFollowSummary] = useState<{token: string; value: FollowSummary} | null>(null);
   useRefreshOnShow(["follows", "visitor-blocks"], async () => {
     const token = session()?.token;
     if (!token) return;
     const value = await getFollowSummary();
     if (session()?.token === token) setFollowSummary({token, value});
-  }, showFollows);
+  }, showVipEntries);
   const follows = followSummary?.token === sessionToken ? followSummary.value : undefined;
   const openFollows = (kind: FollowKind) =>
     void Taro.navigateTo({url: `/packages/account/follows?kind=${kind}`}).catch(profileFailure);
@@ -157,10 +161,10 @@ export default function Workbench() {
           <View className="user-content"><View className="user-name-row"><View className="name">{home?.name || (authenticated ? "资料待加载" : "未登录")}</View>{hasMultipleSpaces && <Button className="user-switch-space" aria-label="切换空间" onClick={event => {event.stopPropagation(); void Taro.navigateTo({url: "/packages/collaboration/workspaces"}).catch(profileFailure);}}><Image className="switch-space-icon" src={asset("common/switch-space-sort.png")} /></Button>}</View><View className="label"><Image src={asset(vipIcon)} mode="aspectFill" style={{width: "30rpx", height: "30rpx", marginRight: "6rpx"}} />{plan}<Image className="arrow-icon" src={asset("common/arrow-icon.png")} /></View></View>
           <View className="user-index_entry">{account ? limited ? "协作账号" : "个人中心" : authenticated ? "刷新资料" : "点击登录"}<Image src={asset("index/arraw-back.png")} /></View>
         </View>
-        {!limited && <View className={`user-work ${showFollows ? "has-follows" : ""}`}>
+        {!limited && <View className={`user-work ${showVipEntries ? "has-follows" : ""}`}>
           <View className="data-item" onClick={openVisitors}>浏览量<Image className="jump-icon" src={asset("common/jump-icon.png")} /></View>
           <View className="data-item" onClick={openHome}>作品<Image className="jump-icon" src={asset("common/jump-icon.png")} /></View>
-          {showFollows && <>
+          {showVipEntries && <>
             <Button className="data-item follow-entry" aria-label={`关注${follows?.followingCount ?? ""}`} onClick={() => openFollows("following")}>
               关注<Text className="follow-count">{followCount(follows?.followingCount)}</Text><Image className="jump-icon" src={asset("common/jump-icon.png")} />
             </Button>
@@ -178,7 +182,7 @@ export default function Workbench() {
         {features.desktopClient && <View className="action-item" onClick={() => account ? void Taro.navigateTo({url: "/packages/tools/desktop"}).catch(profileFailure) : login()}><Image mode="heightFix" src={asset("index/pc-tool.png")} /><Text className="action-name">电脑端</Text></View>}
         {!limited && <View className="action-item" onClick={() => account ? void openSelectionGuide() : login()}><Image mode="heightFix" src={asset("index/pc-tool.png")} /><Text className="action-name">Web端</Text></View>}
         {!limited && <View className="action-item" onClick={() => account ? void openSelectionGuide(true) : login()}><Image mode="heightFix" src={asset("reference/selection.png")} /><Text className="action-name">在线选片</Text></View>}
-        {ownerWorkspace && <View className="action-item" onClick={() => account ? void Taro.navigateTo({url: "/packages/collaboration/index"}).catch(profileFailure) : login()}><Image mode="heightFix" src={asset("index/more-people.png")} /><Text className="action-name">多人管理</Text></View>}
+        {showVipEntries && <View className="action-item" onClick={() => void Taro.navigateTo({url: "/packages/collaboration/index"}).catch(profileFailure)}><Image mode="heightFix" src={asset("index/more-people.png")} /><Text className="action-name">多人管理</Text></View>}
         {ownerWorkspace && account?.role === "admin" && <View className="action-item" onClick={() => void Taro.navigateTo({url: "/packages/tools/accounts"}).catch(profileFailure)}><Image mode="heightFix" src={asset("reference/workbench-user.png")} /><Text className="action-name">账号管理</Text></View>}
       </View></View>}
       {!limited && <View className="m-module" onClick={openInvite}><Image className="guide-icon" src={asset("reference/share-icon.png")} /><Text className="info">推荐好友</Text><View className="send-vip">得会员</View><Image className="arrow" src={asset("index/arraw-back.png")} /></View>}

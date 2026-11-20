@@ -14,7 +14,7 @@ test('两类邀请与取消保持有效；两个切换图标仅多空间显示�
  writeFileSync(path.join(temporary,'taro.js'),`export const useLoad=()=>{};export const useDidHide=()=>{};export const useShareAppMessage=callback=>{global.__collaborationTest.share=callback};export default {getDeviceInfo:()=>({platform:'devtools'}),getStorageSync:()=>null,getWindowInfo:()=>({windowWidth:375,statusBarHeight:20}),getMenuButtonBoundingClientRect:()=>({top:24,height:32,left:270,width:85,bottom:56}),showActionSheet:async options=>{global.__collaborationTest.options=options.itemList;return {tapIndex:global.__collaborationTest.selection};},navigateTo:async options=>global.__collaborationTest.actions.push(options.url),setClipboardData:async options=>global.__collaborationTest.copies.push(options.data),showToast:async options=>global.__collaborationTest.toasts.push(options.title),showModal:async()=>({confirm:true})};`);
  let root;
  try {
-  for(const[name,entry]of [['people','src/packages/collaboration/index.tsx'],['drawer','src/components/WorkbenchDrawer.tsx'],['workbench','src/components/Workbench.tsx']])await build({entryPoints:[path.resolve(__dirname,'..',entry)],outfile:path.join(temporary,name+'.cjs'),bundle:true,platform:'node',format:'cjs',packages:'external',jsx:'automatic',loader:{'.scss':'empty'},alias:{'@tarojs/components':path.join(temporary,'components.js'),'@tarojs/taro':path.join(temporary,'taro.js')},plugins:[{name:'io',setup(builder){builder.onResolve({filter:/^react$/},()=>({path:"react",external:true}));builder.onResolve({filter:/\/WorkbenchHeader$/},()=>({path:'header',namespace:'stub'}));builder.onResolve({filter:/\/(WorkbenchTabbar|ScheduleCalendar|WorkbenchShare|WechatProfileSheet)$/},()=>({path:'empty',namespace:'stub'}));builder.onLoad({filter:/.*/,namespace:'stub'},args=>({contents:args.path==='header'?`import React from 'react';export const workbenchContentTop=()=>88;export default ({hasMultipleSpaces})=>React.createElement('div',{'data-spaces':String(hasMultipleSpaces)});`:'export default ()=>null;'}));builder.onResolve({filter:/services\/(api|profile|collaboration|use-refresh-on-show|use-account)$/},()=>({path:path.join(temporary,'services.js')}));}}]});
+  for(const[name,entry]of [['people','src/packages/collaboration/index.tsx'],['drawer','src/components/WorkbenchDrawer.tsx'],['workbench','src/components/Workbench.tsx']])await build({entryPoints:[path.resolve(__dirname,'..',entry)],outfile:path.join(temporary,name+'.cjs'),bundle:true,platform:'node',format:'cjs',packages:'external',jsx:'automatic',loader:{'.scss':'empty'},alias:{'@tarojs/components':path.join(temporary,'components.js'),'@tarojs/taro':path.join(temporary,'taro.js')},plugins:[{name:'io',setup(builder){builder.onResolve({filter:/^react$/},()=>({path:"react",external:true}));builder.onResolve({filter:/\/WorkbenchHeader$/},()=>({path:'header',namespace:'stub'}));builder.onResolve({filter:/\/(WorkbenchTabbar|ScheduleCalendar|WorkbenchShare|WechatProfileSheet)$/},()=>({path:'empty',namespace:'stub'}));builder.onLoad({filter:/.*/,namespace:'stub'},args=>({contents:args.path==='header'?`import React from 'react';export const workbenchContentTop=()=>88;export default ({hasMultipleSpaces})=>React.createElement('div',{'data-spaces':String(hasMultipleSpaces)});`:'export default ()=>null;'}));builder.onResolve({filter:/(?:services\/(api|profile|collaboration|use-refresh-on-show|use-account)|^\.\/api)$/},()=>({path:path.join(temporary,'services.js')}));}}]});
   const People=require(path.join(temporary,'people.cjs')).default,Drawer=require(path.join(temporary,'drawer.cjs')).default;
   root=createRoot(document.getElementById('root'));
   await React.act(async()=>root.render(React.createElement(People)));
@@ -51,7 +51,39 @@ test('两类邀请与取消保持有效；两个切换图标仅多空间显示�
   await React.act(async()=>root.render(React.createElement(Drawer,{visible:true,account,hasMultipleSpaces:false,onClose:()=>{},onAction:()=>{}})));
   assert.equal(document.querySelector('.drawer-switch-space'),null);
   const Workbench=require(path.join(temporary,'workbench.cjs')).default;
-  probe.account={...account,workspace:{permission:'owner'},home:{...account.home,logo:'avatar.png',covers:[],works:[],services:[],categories:[]}};
+  const owner={...account,workspace:{permission:'owner'},home:{...account.home,logo:'avatar.png',covers:[],works:[],services:[],categories:[]}};
+  const ownerSession=probe.session;
+  const peopleEntry=()=>[...document.querySelectorAll('.action-item')].find(item=>item.textContent==='多人管理');
+  let previousVisible=false;
+  for(const [identity,status,expiresAt,permission,visible,legacyPlan] of [
+    [null,2,undefined,'owner',false],
+    [ownerSession,0,undefined,'owner',false],
+    [ownerSession,5,undefined,'owner',false],
+    [ownerSession,2,'2000-01-01T00:00:00Z','owner',false],
+    [ownerSession,2,undefined,'full',false],
+    [ownerSession,1,'2999-01-01T00:00:00Z','owner',true],
+    [ownerSession,6,'2999-01-01T00:00:00Z','owner',true],
+    [ownerSession,undefined,undefined,'owner',false,''],
+    [ownerSession,undefined,undefined,'owner',true,'advanced'],
+    [ownerSession,0,undefined,'owner',false],
+    [ownerSession,2,undefined,'owner',true],
+  ]){
+    probe.session=identity;
+    probe.account={...owner,plan:legacyPlan??(status<=1?'basic':'advanced'),workspace:{permission},home:{...owner.home,memberStatus:status,membershipExpiresAt:expiresAt}};
+    const requests=probe.apiPaths.length;
+    await React.act(async()=>root.render(React.createElement(Workbench,{key:'vip-entries'})));
+    assert.equal(Boolean(peopleEntry()),visible,'有效 VIP 主账号可进入多人管理');
+    assert.equal(document.querySelectorAll('.follow-entry').length,visible?2:0);
+    assert.equal(probe.apiPaths.slice(requests).includes('/v1/me/follows/summary'),visible&&!previousVisible);
+    previousVisible=visible;
+  }
+  await React.act(async()=>peopleEntry().click());
+  assert.equal(probe.actions.at(-1),'/packages/collaboration/index');
+  for(const [index,kind] of ['following','followers'].entries()){
+    await React.act(async()=>document.querySelectorAll('.follow-entry')[index].click());
+    assert.equal(probe.actions.at(-1),`/packages/account/follows?kind=${kind}`);
+  }
+  probe.account=owner;
   await React.act(async()=>root.render(React.createElement(Workbench,{key:'one-space'})));
   assert.equal(document.querySelector('.user-switch-space'),null);assert.equal(document.querySelector('[data-spaces]').getAttribute('data-spaces'),'false');
   probe.spaces=[{id:'owner'},{id:'team'}];
