@@ -1,0 +1,86 @@
+backend/package.json
+  s_421feb53c6e128::t_515c7270a0dc34 3
+src/domain/work-detail.ts
+  s_421feb53c6e128::t_b4217791eb6fe0 33-38
+scripts/test-work-detail.cjs
+  s_421feb53c6e128::t_06e22cafe25b36 49-63
+CHANGELOG.md
+  s_421feb53c6e128::t_515c7270a0dc34 1-7
+src/components/ScheduleCalendar.scss
+  s_421feb53c6e128::t_4814c913a17498 11,20-26,28,36,38,40,43-44,47,55-59
+  s_421feb53c6e128::t_d674415582ff4c 34,37,39,42,45,52
+  s_421feb53c6e128::t_35c6c8c53a65c5 53-54
+  s_421feb53c6e128::t_b6ea8eae47039c 35,48-51
+src/types/home.ts
+  s_421feb53c6e128::t_b4217791eb6fe0 36
+backend/src/index.ts
+  s_421feb53c6e128::t_b4217791eb6fe0 417-427,524,528,538,590
+backend/test/api.test.mjs
+  s_421feb53c6e128::t_06e22cafe25b36 2344-2385,2603-2604,2606,2609-2610
+package.json
+  s_421feb53c6e128::t_515c7270a0dc34 3
+backend/src/desktop-store.ts
+  s_421feb53c6e128::t_41a27d2554bf25 55
+  s_421feb53c6e128::t_858e802dbe2acf 54
+src/packages/works/manage.tsx
+  s_ec0a61729a2e12::t_268740a3c62289 51-63
+  s_ec0a61729a2e12::t_9687d0bee78e31 7,18-19,28
+backend/src/work-password.ts
+  s_421feb53c6e128::t_b4217791eb6fe0 17
+src/packages/works/create.scss
+  s_421feb53c6e128::t_1cdcf7e3107974 888-889
+scripts/test-schedule-public.cjs
+  s_421feb53c6e128::t_16f78f35feeb76 160-172,174-175,178,180-182
+  s_421feb53c6e128::t_b6ea8eae47039c 159,173,176-177,179
+backend/src/media-lifecycle.ts
+  s_421feb53c6e128::t_b4217791eb6fe0 35
+src/packages/schedule/api.ts
+  s_421feb53c6e128::t_41a27d2554bf25 8
+src/components/WorkActions.tsx
+  s_ec0a61729a2e12::t_120cbcad5cd192 1-80
+src/components/ScheduleCalendar.tsx
+  s_421feb53c6e128::t_be1c7c203bbd48 60-61,65-67,73-86,89-90,93-98,108-116
+  s_421feb53c6e128::t_41a27d2554bf25 19,63-64
+  s_421feb53c6e128::t_b6ea8eae47039c 87-88
+  s_421feb53c6e128::t_16f78f35feeb76 62
+  s_421feb53c6e128::t_35c6c8c53a65c5 91-92
+src/packages/works/detail.tsx
+  s_421feb53c6e128::t_b4217791eb6fe0 84,86-88,97-98,101,161-163
+src/packages/works/create.tsx
+  s_421feb53c6e128::t_1cdcf7e3107974 26,38-39,47,118-141,147-148,168-170,178,188
+scripts/test-work-display.cjs
+  s_ec0a61729a2e12::t_a5eef737a6e902 96-161
+backend/package-lock.json
+  s_421feb53c6e128::t_e4aed264c766b5 3,9
+package-lock.json
+  s_421feb53c6e128::t_ee964a06840f55 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9e74ab4fc7ceb5a86a3cc52805662932bbbd9979",
+  "prompts": {},
+  "logical_commit_id": "9e74ab4fc7ceb5a86a3cc52805662932bbbd9979",
+  "sessions": {
+    "s_421feb53c6e128": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f6cb-0490-7fb0-b97c-2c932b887225",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 631,
+      "total_deletions": 305
+    },
+    "s_ec0a61729a2e12": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f73d-96b1-74c3-bb5b-91a37dd13798",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 921,
+      "total_deletions": 216
+    }
+  }
+}
