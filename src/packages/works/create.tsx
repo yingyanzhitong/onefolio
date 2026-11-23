@@ -23,6 +23,7 @@ export default function WorkEditor() {
   const [step, setStep] = useState(1), [kind, setKind] = useState<"image" | "video">("image");
   const [media, setMedia] = useState<Uploaded[]>([]), [cover, setCover] = useState<Uploaded | null>(null), [name, setName] = useState(""), [description, setDescription] = useState("");
   const [cutCover, setCutCover] = useState<Uploaded | null>(null), [coverAspectRatio,setCoverAspectRatio] = useState<number | null>(null);
+  const [headerImage, setHeaderImage] = useState<Uploaded | null>();
   const [categoryIds, setCategoryIds] = useState<string[]>([]), [published, setPublished] = useState(true), [allowSave, setAllowSave] = useState(true);
   const [showCreatedAt, setShowCreatedAt] = useState(true);
   const [layout, setLayout] = useState<0 | 1 | 2>(0), [progress, setProgress] = useState<number | null>(null), [saving, setSaving] = useState(false);
@@ -34,6 +35,8 @@ export default function WorkEditor() {
   const cellWidth=Math.round((windowWidth-16*windowWidth/750)/4*2)/2, cellHeight=Math.floor(180*windowWidth/750);
   const images=media.filter(item=>item.mime.startsWith("image/")), videos=media.filter(item=>item.mime.startsWith("video/"));
   const currentMedia=kind === "image" ? images : videos;
+  const storedHeaderImage = account?.home.works.find(item => item.id === params.id)?.headerImage;
+  const headerImageUrl = headerImage === undefined ? storedHeaderImage : headerImage?.url;
   const dragging=useGridDrag(images.map(item=>item.id),cellWidth,cellHeight,4,1,(from,to)=>{setMedia(previous=>{const next=previous.filter(item=>item.mime.startsWith("image/"));next.splice(to,0,next.splice(from,1)[0]);return [...next,...previous.filter(item=>item.mime.startsWith("video/"))];});},progress !== null || saving);
   const reference=(item:Uploaded)=>item.existing?{url:item.url}:{mediaId:item.id};
   useUnload(() => {clearWorkPassword(passwordKey.current); clearWorkCategories(passwordKey.current); clearWorkChannels(passwordKey.current);});
@@ -41,6 +44,7 @@ export default function WorkEditor() {
   useEffect(() => {
     if (!account || initialized.current === account.home.id) return;
     initialized.current = account.home.id;
+    setHeaderImage(undefined);
     passwordKey.current = `${account.home.id}:${params.id || requestKey.current}`;
     beginWorkPassword(passwordKey.current, Boolean(account.home.works.find(item => item.id === params.id)?.accessPasswordEnabled));
     const existingWork = account.home.works.find(item => item.id === params.id);
@@ -111,12 +115,37 @@ export default function WorkEditor() {
     } catch (failure) {profileFailure(failure);}
     finally {setProgress(null);busy.current=false;setCropping(false);}
   }
+  async function chooseHeaderImage() {
+    if (busy.current || !account) return;
+    busy.current = true;
+    try {
+      if (headerImageUrl) {
+        const {tapIndex} = await Taro.showActionSheet({itemList: ["更换置顶图", "恢复默认"]});
+        if (tapIndex === 1) {
+          setHeaderImage(null);
+          return;
+        }
+      }
+      const {tempFiles} = await Taro.chooseMedia({count:1, mediaType:["image"], sourceType:["album"], sizeType:["original"]});
+      if (!tempFiles[0]) return;
+      const file = await coverFile(tempFiles[0].tempFilePath);
+      if (file.size > (account.capabilities.workImageMaxBytes || account.capabilities.imageMaxBytes)) throw Error("置顶图超过作品图片大小限制");
+      setProgress(0);
+      setHeaderImage(await uploadMedia(file, `${requestKey.current}-header-${Date.now()}`, "work-image", setProgress));
+    } catch (failure) {
+      if (!/cancel/i.test((failure as {errMsg?: string}).errMsg || "")) profileFailure(failure);
+    } finally {
+      setProgress(null);
+      busy.current = false;
+    }
+  }
   async function save() {
     if (busy.current) return;
     if (!name.trim()) {void Taro.showToast({title: "请填写名称", icon: "none"}); return;}
     busy.current = true; setSaving(true);
     try {
-      const payload = {name: name.trim(), description, categoryIds, published, layout, imageSavingAllowed: allowSave, showCreatedAt, ...workPasswordPatch()};
+      const payload = {name: name.trim(), description, categoryIds, published, layout, imageSavingAllowed: allowSave, showCreatedAt,
+        ...(headerImage !== undefined ? {headerImageMediaId: headerImage?.id ?? null} : {}), ...workPasswordPatch()};
       const ordered=[...images,...videos];
       const channelMedia=channels.map(item=>({feedId:item.feedId,poster:item.cover.existing?{url:item.cover.url}:{mediaId:item.cover.id}}));
       await api<{home: HomePage}>(params.id ? `/v1/me/works/${encodeURIComponent(params.id)}` : "/v1/me/works", params.id ? "PATCH" : "POST", {...payload,coverAspectRatio, ...(params.id ? {media:[...ordered.map(reference),...channelMedia],...(cover?{cover:reference(cover)}:{}),cutCover:cutCover?reference(cutCover):null} : {mediaIds: ordered.map(item => item.id),...(channelMedia.length?{channelVideos:channelMedia}:{}),...(cover?{coverMediaId:cover.id}:{}),...(cutCover?{cutCoverMediaId:cutCover.id}:{}),requestKey: requestKey.current})});
@@ -136,6 +165,9 @@ export default function WorkEditor() {
     try {const {tapIndex}=await Taro.showActionSheet({itemList:["单图","拼图","瀑布流"]});const value=[0,2,1][tapIndex] as 0|1|2;rememberChosenWorkLayout(value);setLayout(value);}
     catch {}
   }
+  const headerImageField = <OriginalFieldRow title="置顶图" className="work-header-image-field" bordered onClick={() => void chooseHeaderImage()}>
+    {headerImageUrl ? <Image className="work-header-image-thumb" mode="aspectFill" src={imageUrl(headerImageUrl, 200)} /> : <View className="work-header-image-default">{images.length ? "沿用封面" : "未设置"}</View>}
+  </OriginalFieldRow>;
   return <View className={`work-editor has-media-scroll ${kind}-upload`}>
     <WorkHeader title={params.id ? "编辑作品" : "新建作品"} onBack={back} /><ScrollView className="work-editor-scroll" scrollY={!dragging.drag}><View className="work-editor-scroll-content"><View style={{height: `${height}px`, boxSizing: "content-box", borderBottom: "1px solid rgba(0,0,0,.05)"}} />
     <View className="content">
@@ -143,6 +175,7 @@ export default function WorkEditor() {
         <View className="upload-tabs">{(["image", "video"] as const).map((value, index) => <View key={value} className={`upload-tab ${kind === value ? "active" : ""}`} onClick={() => {if (!disabled) setKind(value);}}>{["上传图片", "上传视频"][index]}</View>)}</View>
         {!currentMedia.length && (kind === "image" || !channels.length) ? <View className="upload-content" onClick={() => void choose()}><Image className="upload-icon" src="/packages/works/static/upload.png" /><View className="upload-txt">{kind === "image" ? "上传作品图片" : "上传作品视频"}</View></View> : kind === "image" ? <>
           <View className="upload-content"><View className="cover-image-host"><Image className="cover-img" mode="aspectFill" src={imageUrl(cutCover?.url || cover?.url || images[0].url, 600)} /></View><View className="edit-cover" onClick={()=>void cropCover()}>编辑封面</View></View>
+          {headerImageField}
           <View className="drag-container"><View className="work-image-grid" style={{height:`${Math.ceil((images.length+1)/4)*cellHeight}px`}}>
             <View className="work-grid-position fixed-upload" style={{width:`${cellWidth}px`,height:`${cellHeight}px`}}><View className="work-image-add" onClick={() => void choose()}><Image src="/static/index/plus-icon.png" /></View></View>
             {images.map((item,index)=><View key={item.id} className={`work-grid-position ${dragging.drag?.id===item.id?"dragging":""}`} style={{width:`${cellWidth}px`,height:`${cellHeight}px`,transform:`translate(${(index+1)%4*cellWidth+(dragging.drag?.id===item.id?dragging.drag.x:0)}px,${Math.floor((index+1)/4)*cellHeight+(dragging.drag?.id===item.id?dragging.drag.y:0)}px)`}} onTouchStart={event=>dragging.start(item.id,event)} onLongPress={()=>dragging.hold(item.id)} onTouchMove={event=>dragging.move(item.id,event)} onTouchEnd={dragging.end} onTouchCancel={dragging.cancel}>
@@ -152,6 +185,7 @@ export default function WorkEditor() {
           <View className="upload-info has-space">·长按小图拖动排序，点击小图可更换为封面；</View>
         </> : <>{videos.map(item => <View className="video-wrapper" key={item.id}><Video src={item.url} controls /><Image className="del-icon" src="/static/common/remove-icon.png" onClick={() => !disabled&&setMedia(previous => previous.filter(value => value.id !== item.id))} /></View>)}{channels.map(item=><View className="video-wrapper channel-preview" key={item.feedId}><Image className="sp-video" src={imageUrl(item.cover.url, 600)} mode="aspectFit"/><Image className="play-icon" src="/static/index/play-icon.png" onClick={()=>void Taro.openChannelsActivity({finderUserName:account.home.finderUserName || "",feedId:item.feedId}).catch(()=>void Taro.showToast({title:"视频有误",icon:"none"}))}/><Image className="del-icon" src="/static/common/remove-icon.png" onClick={()=>{if(!disabled){const next=channels.filter(value=>value.feedId!==item.feedId);setChannels(next);beginWorkChannels(passwordKey.current,next);}}}/></View>)}{account.plan === "team" && videos.length+channels.length < 5 && <View className="upload-info" onClick={() => void choose()}>继续添加视频</View>}</>}
         {kind === "video" && <><View className="upload-info has-space">* 推荐电脑端上传视频，速度更快更稳定；</View><View className="upload-info">* 企业/通用小程序支持视频展示，个人小程序请外链视频号视频；</View><View className="upload-info">* 每个作品，团队版最多上传5个视频；</View><View className="upload-info">* 视频播放为特殊类目，规则受微信政策影响可能调整；</View></>}
+        {kind === "video" && !images.length && Boolean(videos.length || channels.length) && headerImageField}
       </> : <View className="work-settings">
         <View className="second-content"><View className="wrap"><Input className="work-title-input" placeholder="添加作品标题" placeholderStyle="color:#bdbdbd" maxlength={30} value={name} onInput={event => setName(event.detail.value)} /><Textarea className="m-textarea" maxlength={500} placeholder="添加作品描述" placeholderStyle="color:#999" value={description} onInput={event => setDescription(event.detail.value)} /></View></View>
         <OriginalFieldRow title="作品分类" value={categoryIds.map(id => workCategory(account.home.categories,id)?.name).filter(Boolean).join(",")} placeholder="请选择分类" align="left" bordered onClick={() => void Taro.navigateTo({url:"/packages/works/categories?origin=1"})} />

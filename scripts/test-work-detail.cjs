@@ -46,6 +46,21 @@ test('原版详情元数据优先，图片原顺序和封面标记保留', () =>
   assert.equal(detail.workMedia(value), media); const result = detail.workPhotos(value, home);
   assert.equal(result.cover.url, 'b'); assert.deepEqual(plain(result.body.map(item => item.url)), ['a', 'c']);
 });
+test('独立置顶图用于详情顶部，保留封面和其余正文，避免重复渲染置顶图', () => {
+  const media = [{id: 'cover', type: 0, url: 'cover.jpg', isCover: true}, {id: 'body', type: 0, url: 'body.jpg?signature=body', aspectRatio: 2}];
+  const value = work({cover: 'cover.jpg', headerImage: 'header.jpg', detail: {media, showHeader: true}});
+  const separate = detail.workPhotos(value, home);
+  assert.equal(separate.cover.url, 'header.jpg');
+  assert.equal(value.cover, 'cover.jpg');
+  assert.deepEqual(plain(separate.body.map(item => item.id)), ['cover', 'body']);
+
+  value.headerImage = 'body.jpg?signature=header';
+  const reused = detail.workPhotos(value, home);
+  assert.equal(reused.cover.aspectRatio, 2);
+  assert.deepEqual(plain(reused.body.map(item => item.id)), ['cover']);
+  value.detail.showHeader = false;
+  assert.equal(detail.workPhotos(value, home).body.length, 2);
+});
 test('单作品头图开关覆盖主页默认而不修改其他作品', () => {
   const first = work({detail: {media: [{id: 'a', type: 0, url: 'a'}], showHeader: false}});
   assert(!detail.workPhotos(first, home).showHeader);

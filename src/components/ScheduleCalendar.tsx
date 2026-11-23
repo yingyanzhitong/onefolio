@@ -16,6 +16,7 @@ export default function ScheduleCalendar({active}: {active: boolean}) {
   const [visibilityTarget, setVisibilityTarget] = useState<boolean | null>(null);
   const visibilityBusy = useRef(false);
   const [history,setHistory] = useState(false), [month,setMonth] = useState(""), [refreshing,setRefreshing] = useState(false);
+  const now = Date.now();
   const currentMonth = today().slice(0,7);
   const groups = useMemo(()=>groupSchedules(value?.items || []),[value]);
   const shown = groups.filter(group => month ? group.month === month : history ? group.month < currentMonth : group.month >= currentMonth);
@@ -56,17 +57,45 @@ export default function ScheduleCalendar({active}: {active: boolean}) {
   }
   function rowView(row: Schedule) {
     const date = row.isPending ? null : dateInfo(row.startTime.slice(0,10));
-    const located = statusOf(row) !== "blocked" && Boolean(scheduleCoordinates(row));
+    const status = statusOf(row);
+    const blocked = status === "blocked";
+    const settled = !blocked && Number(row.isSettle) === 1;
+    const age = now - Date.parse(row.createTime || "");
+    const isNew = !blocked && age >= 0 && age < 24 * 60 * 60 * 1000;
+    const located = !blocked && Boolean(scheduleCoordinates(row));
+    const place = row.servicePlace || (located ? "档期地点" : blocked ? "不接单" : "地点待确认");
+    const company = row.company || row.typeName;
     const id=String(row.id), guided=guide.id===id, offset=guided ? guide.offset : swipe.swipe.id===id ? swipe.swipe.offset : 0, opened=!guided && offset===-144 && !swipe.swipe.dragging;
     return <View className={`agenda-swipe ${guided ? "is-guide-target" : ""}`} id={`agenda-swipe-${id}`} key={row.id}>
       <View className="agenda-row-actions" aria-hidden={!opened} style={{visibility:offset ? "visible" : "hidden",pointerEvents:opened ? "auto" : "none"}}>
         <Button className="agenda-row-edit" disabled={!opened || deleteBusy} onClick={()=>edit(row)}>编辑</Button><Button className="agenda-row-delete" disabled={!opened || deleteBusy} onClick={()=>void remove(row)}>删除</Button>
       </View>
-      <View className={`agenda-row is-${statusOf(row)} ${swipe.swipe.dragging && swipe.swipe.id===id ? "is-dragging" : ""}`} role="button" data-id={row.id} style={{transform:`translateX(${offset}px)`}} onTouchStart={event=>swipe.start(id,event)} onTouchMove={swipe.move} onTouchEnd={swipe.end} onTouchCancel={swipe.cancel} onClick={()=>{if(swipe.allowTap())go(`detail?id=${encodeURIComponent(id)}`);}}>
-      <View className="agenda-date"><View className="agenda-day">{date ? <><Text>{date.day}</Text><Text className="agenda-day-unit">日</Text></> : "待定"}</View><View className="agenda-time">{timeLabel(row)}</View>{date && <View className="agenda-lunar">{date.lunar} {date.week}</View>}</View>
-      <View className="agenda-place">{located ? <Button className="agenda-place-link" aria-label={`导航至${row.servicePlace || "档期地点"}`} onClick={event=>{event.stopPropagation();if(swipe.allowTap())void openScheduleLocation(row);}}><Image className="agenda-location-icon" src="/static/worklist/location-icon.svg"/><Text className="agenda-place-name">{row.servicePlace || "档期地点"}</Text></Button> : <View className="agenda-place-name">{row.servicePlace || (statusOf(row)==="blocked" ? "当天不接单" : "地点待确认")}</View>}<View className="agenda-meta"><Text className={`agenda-status is-${statusOf(row)}`}>{statusLabel(row)}</Text>{statusOf(row)!=="blocked" && <Text>{row.isSettle ? "已结清" : row.paidAmount ? "已付定金" : "未收款"}</Text>}</View></View>
-      <View className="agenda-contact"><View className="agenda-company">{row.company || row.typeName}</View><View className="agenda-person" role={row.phone ? "button" : undefined} aria-label={row.phone ? `拨打${row.customerName}的电话` : undefined} onClick={event=>{if(!row.phone)return;event.stopPropagation();if(swipe.allowTap())void Taro.makePhoneCall({phoneNumber:row.phone}).catch(phoneFailure);}}><Text className="agenda-contact-name">{row.customerName}</Text>{row.phone && <View className="agenda-phone"><Image className="agenda-phone-icon" src="/static/worklist/phone-icon.png"/></View>}</View></View>
-      <Button className="agenda-icon agenda-more" aria-label="更多档期操作" aria-expanded={opened} disabled={guided || deleteBusy} onClick={event=>{event.stopPropagation();swipe.toggle(id);}}>⋮</Button>
+      <View className={`agenda-row is-${status} ${swipe.swipe.dragging && swipe.swipe.id===id ? "is-dragging" : ""}`} role="button" data-id={row.id} style={{transform:`translateX(${offset}px)`}} onTouchStart={event=>swipe.start(id,event)} onTouchMove={swipe.move} onTouchEnd={swipe.end} onTouchCancel={swipe.cancel} onClick={()=>{if(swipe.allowTap())go(`detail?id=${encodeURIComponent(id)}`);}}>
+        <View className="agenda-date">
+          <View className="agenda-date-main">
+            <Text className="agenda-day">{date ? <>{date.day}<Text className="agenda-day-unit">日</Text></> : "待定"}</Text>
+            {date && !blocked && <Text className="agenda-time">{timeLabel(row)}</Text>}
+          </View>
+          {date && <View className="agenda-lunar">{date.lunar} {date.week}</View>}
+        </View>
+        <View className="agenda-place">
+          {located ? <Button className="agenda-place-link" aria-label={`导航至${place}`} onClick={event=>{event.stopPropagation();if(swipe.allowTap())void openScheduleLocation(row);}}>
+            <Image className="agenda-location-icon" src="/static/worklist/location-icon.svg"/><Text className="agenda-place-name">{place}</Text>
+          </Button> : <View className={`agenda-place-name ${!row.servicePlace && !blocked ? "is-empty" : ""}`}>{place}</View>}
+          {(!blocked || row.servicePlace) && <View className="agenda-meta">
+            <Text className={`agenda-status is-${status}`}>{statusLabel(row)}</Text>
+            {!blocked && <Text className={settled ? "agenda-settled" : undefined}>{settled ? "已结清" : row.paidAmount ? "已付定金" : "未收款"}</Text>}
+            {isNew && <Text className="agenda-new" aria-label="新建档期">NEW</Text>}
+          </View>}
+        </View>
+        <View className="agenda-contact">
+          {(row.customerName || row.phone) && <View className="agenda-person" role={row.phone ? "button" : undefined} aria-label={row.phone ? `拨打${row.customerName || "联系人"}的电话` : undefined} onClick={event=>{if(!row.phone)return;event.stopPropagation();if(swipe.allowTap())void Taro.makePhoneCall({phoneNumber:row.phone}).catch(phoneFailure);}}>
+            <Text className="agenda-contact-name">{row.customerName || "拨号"}</Text>
+            {row.phone && <Image className="agenda-phone-icon" src="/static/worklist/phone-icon.png"/>}
+          </View>}
+          {company && <View className="agenda-company">{company}</View>}
+        </View>
+        <Button className="agenda-icon agenda-more" aria-label="更多档期操作" aria-expanded={opened} disabled={guided || deleteBusy} onClick={event=>{event.stopPropagation();swipe.toggle(id);}}>⋮</Button>
       </View>
     </View>;
   }
@@ -76,8 +105,15 @@ export default function ScheduleCalendar({active}: {active: boolean}) {
       <View className="agenda-filter"><View className="agenda-tabs">{[false,true].map(item=><Button key={String(item)} className={!month && history===item?"active":""} onClick={()=>{setMonth("");setHistory(item);}}>{item?"历史档期":"本月起"}</Button>)}</View><Picker mode="date" fields="month" value={month||currentMonth} onChange={event=>setMonth(event.detail.value.slice(0,7))}><View className="agenda-month-picker">{month?month.replace("-","年")+"月":"按月查看"}</View></Picker></View>
       <View className="agenda-scroll-wrap">{!value?<PageState error={error} retry={()=>void reload()}/>:<ScrollView className="agenda-scroll" scrollY onScroll={swipe.scroll} refresherEnabled refresherTriggered={refreshing} onRefresherRefresh={()=>void refresh()}>
         {error && <View className="agenda-retry" onClick={()=>void reload()}>刷新失败，点击重试：{error}</View>}
-        {pending.length>0 && !month && !history && <View className="agenda-month"><View className="agenda-month-header"><Text className="agenda-month-title">日期待定</Text><Text className="agenda-month-summary">{pending.length}单</Text></View>{pending.map(rowView)}</View>}
-        {shown.map(group=><View className="agenda-month" key={group.month}><View className="agenda-month-header"><Text className="agenda-month-title">{group.month.slice(0,4)}年<Text className="agenda-month-number">{Number(group.month.slice(5))}月</Text></Text><View className="agenda-month-summary"><View>共计{group.rows.length}单</View><View>总额 ¥{money(group.amount)}</View></View></View>{group.rows.map(rowView)}</View>)}
+        {pending.length>0 && !month && !history && <View className="agenda-month"><View className="agenda-month-header is-pending"><Text className="agenda-month-title">日期待定</Text><Text className="agenda-month-summary">{pending.length}单</Text></View>{pending.map(rowView)}</View>}
+        {shown.map(group=><View className="agenda-month" key={group.month}>
+          <View className="agenda-month-header">
+            <Text className="agenda-month-year">{group.month.slice(0,4)}年</Text>
+            <Text className="agenda-month-title">{Number(group.month.slice(5))}月</Text>
+            <View className="agenda-month-summary"><View>共计 {group.rows.length} 单</View><View>总额 <Text className="agenda-month-amount">¥{money(group.amount)}</Text></View></View>
+          </View>
+          {group.rows.map(rowView)}
+        </View>)}
         {!shown.length && !(pending.length&&!month&&!history) && <View className="agenda-empty"><View className="agenda-empty-title">{month?"本月暂无档期":history?"暂无历史档期":"安排好每一个重要日子"}</View><View className="agenda-empty-text">记录已定或预留的时间</View><Button className="agenda-empty-create" onClick={()=>go(`edit${month?`?startTime=${month}-01`:""}`)}>创建档期</Button></View>}
         <View className="agenda-end">{shown.length?"已显示全部档期 · 下拉刷新":""}</View>
       </ScrollView>}</View>

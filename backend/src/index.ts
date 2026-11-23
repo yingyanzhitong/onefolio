@@ -414,6 +414,17 @@ function sameMediaUrl(left: string, right: string) {
   if (left === right) return true;
   try {const a = new URL(left), b = new URL(right); return a.origin === b.origin && a.pathname === b.pathname;} catch {return false;}
 }
+async function changeWorkHeaderImage(env: Env, tenant: Tenant, work: HomePage["works"][number], mediaId: unknown) {
+  if (mediaId === undefined) return;
+  if (mediaId === null) {
+    delete work.headerImage;
+    return;
+  }
+  const [file] = await mediaByIds(env, tenant, [mediaId]);
+  requireValue(file.mime.startsWith("image/"), "作品置顶图必须是图片");
+  requireValue(file.expected_size <= workImageMaxBytes, "作品图片不能超过100MB");
+  work.headerImage = file.url!;
+}
 async function changeWorkMedia(env: Env, tenant: Tenant, work: HomePage["works"][number], input: Record<string, unknown>) {
   const previous = existingMedia(work);
   const references = input.media ?? previous.map(item => item.type===2 ? {feedId:item.feedId,poster:{url:item.poster || item.url}} : {url: item.url});
@@ -510,10 +521,11 @@ async function changeWork(request: Request, env: Env, tenant: Tenant, id: string
   }
   else {
     const input = await body(request, false, 262144);
-    requireValue(Object.keys(input).every(key => ["name", "description", "categoryId", "categoryIds", "published", "pinned", "layout", "imageSavingAllowed", "showCreatedAt", "accessPassword", "media", "cover", "cutCover", "coverAspectRatio"].includes(key)), "作品字段无效");
+    requireValue(Object.keys(input).every(key => ["name", "description", "categoryId", "categoryIds", "published", "pinned", "layout", "imageSavingAllowed", "showCreatedAt", "accessPassword", "media", "cover", "cutCover", "coverAspectRatio", "headerImageMediaId"].includes(key)), "作品字段无效");
     if (input.name !== undefined) work.name = text(input.name, "作品名称", 100);
     if (input.description !== undefined) work.description = text(input.description, "作品说明", 2000, false);
     if (input.media !== undefined || input.cover !== undefined || input.cutCover !== undefined || input.coverAspectRatio !== undefined) await changeWorkMedia(env, tenant, work, input);
+    await changeWorkHeaderImage(env, tenant, work, input.headerImageMediaId);
     applyWorkSettings(home, work, input);
     work.updatedAt = new Date().toISOString();
   }
@@ -523,7 +535,7 @@ async function createWork(request: Request, env: Env, tenant: Tenant) {
   const input = await body(request),
     name = text(input.name, "作品名称", 100),
     description = text(input.description ?? "", "作品说明", 2000, false);
-  requireValue(Object.keys(input).every(key => ["name", "description", "mediaIds", "channelVideos", "coverMediaId", "cutCoverMediaId", "coverAspectRatio", "categoryId", "categoryIds", "published", "pinned", "layout", "imageSavingAllowed", "showCreatedAt", "requestKey", "accessPassword"].includes(key)), "作品字段无效");
+  requireValue(Object.keys(input).every(key => ["name", "description", "mediaIds", "channelVideos", "coverMediaId", "cutCoverMediaId", "coverAspectRatio", "headerImageMediaId", "categoryId", "categoryIds", "published", "pinned", "layout", "imageSavingAllowed", "showCreatedAt", "requestKey", "accessPassword"].includes(key)), "作品字段无效");
   const requestKey = input.requestKey === undefined ? "" : text(input.requestKey, "请求标识", 100);
   const existingHome = JSON.parse(tenant.home_json) as HomePage;
   const existing = requestKey && existingHome.works.find(item => item.requestKey === requestKey);
@@ -575,6 +587,7 @@ async function createWork(request: Request, env: Env, tenant: Tenant) {
   };
   if (Array.isArray(input.channelVideos)&&input.channelVideos.length) await changeWorkMedia(env,tenant,work,{media:[...files.map(file=>({url:file.url})),...input.channelVideos],...(coverFile?{cover:{url:coverFile.url}}:{})});
   if (input.cutCoverMediaId !== undefined || input.coverAspectRatio !== undefined) await changeWorkMedia(env,tenant,work,{...(input.cutCoverMediaId !== undefined ? {cutCover:{mediaId:input.cutCoverMediaId}} : {}),...(input.coverAspectRatio !== undefined ? {coverAspectRatio:input.coverAspectRatio} : {})});
+  await changeWorkHeaderImage(env, tenant, work, input.headerImageMediaId);
   applyWorkSettings(home, work, input);
   if (work.published !== false && !ownerWork(work).accessPasswordEnabled && !home.covers.length && images.length) home.covers = [images[0].url!];
   if (work.published !== false && !ownerWork(work).accessPasswordEnabled && videos.length && !images.length && !home.videoUrl) {

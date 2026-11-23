@@ -51,7 +51,8 @@ export class DesktopRepository {
         ...rows.map((row) => Number(row.id)).filter(Number.isSafeInteger),
       ) + 1;
     const next = {
-      createTime: now,
+      // 旧档期可能缺少创建时间，编辑时保留该状态，避免被标为新建。
+      createTime: table === "schedule" && existing ? existing.createTime : now,
       ...existing,
       ...input,
       id: existing?.id ?? (input.id !== "" ? input.id : null) ?? nextId,

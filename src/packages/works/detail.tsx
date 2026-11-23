@@ -81,8 +81,11 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
   const [metrics, setMetrics] = useState(() => Taro.getWindowInfo()), [capsule, setCapsule] = useState(() => Taro.getMenuButtonBoundingClientRect());
   const busy = useRef(false), likeVersion = useRef(0), refreshVersion = useRef(0);
   const scrollTop = useRef(0), lastLoad = useRef(0);
-  const media = workMedia(work), onlyPhoto = media.length === 1 && media[0].type === 0, onlyVideo = media.length <= 1 && media.every(item => item.type !== 0);
+  const media = workMedia(work);
   const {cover, showHeader, body} = workPhotos(work, home);
+  const customHeader = Boolean(work.headerImage && showHeader);
+  const onlyPhoto = !customHeader && media.length === 1 && media[0].type === 0;
+  const onlyVideo = !customHeader && media.length <= 1 && media.every(item => item.type !== 0);
   const {photos, recordSize} = usePhotoSizes(onlyPhoto ? media : body.slice(0, limit), layout, onlyPhoto);
   const dark = onlyPhoto || onlyVideo || [1, 6, 8, 10].includes(home.templateId);
   const color = dark ? "#111111" : "#ffffff";
@@ -91,10 +94,11 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
   const safeBottom = Math.max(metrics.screenHeight - (metrics.safeArea?.bottom ?? metrics.screenHeight), 18);
   const description = work.description + (work.categoryNames || home.categories.filter(category => (work.categoryIds || [work.categoryId]).includes(category.id)).map(category => category.name)).map(name => `#${name}`).join("");
   const sharePath = `/packages/works/detail?home=${encodeURIComponent(home.id)}&id=${encodeURIComponent(work.id)}&isShare=1`;
-  const shareImage = serviceImage(cover?.url || work.cover, "?imageView2/1/w/500/h/400/q/85");
+  const shareCover = work.headerImage ? work.cover : cover?.url || work.cover;
+  const shareImage = serviceImage(shareCover, "?imageView2/1/w/500/h/400/q/85");
   useShareAppMessage(() => ({title: work.name, imageUrl: shareImage, path: sharePath}));
   useShareTimeline(() => ({title: work.name, imageUrl: shareImage, query: sharePath.split("?")[1]}));
-  useAddToFavorites(() => ({title: home.name || work.name, imageUrl: serviceImage(cover?.url || work.cover, "?imageMogr2/thumbnail/1400x10000>/format/webp/quality/80"), query: `home=${encodeURIComponent(home.id)}&id=${encodeURIComponent(work.id)}`}));
+  useAddToFavorites(() => ({title: home.name || work.name, imageUrl: serviceImage(shareCover, "?imageMogr2/thumbnail/1400x10000>/format/webp/quality/80"), query: `home=${encodeURIComponent(home.id)}&id=${encodeURIComponent(work.id)}`}));
   useEffect(() => {
     const resize = () => {setMetrics(Taro.getWindowInfo()); setCapsule(Taro.getMenuButtonBoundingClientRect());};
     Taro.onWindowResize(resize);
@@ -154,7 +158,9 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
     if (!work.detail?.imageSavingAllowed && ["mac", "windows", "linux"].includes(Taro.getDeviceInfo().platform)) return;
     const original = (source: string) => workImage(originalImageUrl(source), "", home.watermarkSuffix);
     const urls = [...new Set(media.filter(item => item.type === 0).map(item => original(item.url)))];
-    void Taro.previewImage({current: original(url), urls, showmenu: work.detail?.imageSavingAllowed === true}).catch(() => notice("预览失败，请重试"));
+    const current = original(url);
+    if (!urls.includes(current)) urls.unshift(current);
+    void Taro.previewImage({current, urls, showmenu: work.detail?.imageSavingAllowed === true}).catch(() => notice("预览失败，请重试"));
   }
   async function contact() {
     try {

@@ -29,10 +29,13 @@ export function workMedia(work: Work): WorkMedia[] {
 
 export function workPhotos(work: Work, home: HomePage) {
   const media = workMedia(work), images = media.filter(item => item.type === 0);
-  const cover: WorkMedia | undefined = !work.detail && work.cover && images.length ? {id: "cover", type: 0, url: work.cover} : images.find(item => item.isCover) || images[0];
-  const showHeader = work.detail?.showHeader ?? workDisplay(home).showHeaders;
   const address = (url: string) => url.split(/[?#]/, 1)[0];
-  const body = images.filter(item => !showHeader || !item.isCover && address(item.url) !== address(cover?.url || ""));
+  const {headerImage} = work;
+  const cover: WorkMedia | undefined = headerImage
+    ? images.find(item => address(item.url) === address(headerImage)) || {id: "header", type: 0, url: headerImage}
+    : !work.detail && work.cover && images.length ? {id: "cover", type: 0, url: work.cover} : images.find(item => item.isCover) || images[0];
+  const showHeader = work.detail?.showHeader ?? workDisplay(home).showHeaders;
+  const body = images.filter(item => !showHeader || (headerImage || !item.isCover) && address(item.url) !== address(cover?.url || ""));
   const seen = new Set<string>();
   return {cover, showHeader: Boolean(showHeader && cover), body: body.filter(item => {
     const key = address(item.url);

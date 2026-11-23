@@ -33,6 +33,7 @@ export interface Work {
   picTotal?: number;
   onlyHaveVideo?: boolean;
   cutCover?: string;
+  headerImage?: string;
   coverAspectRatio?: number | string;
   videoUrl?: string;
   id: string;

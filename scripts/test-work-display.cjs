@@ -93,3 +93,69 @@ test('初见横向列表沿用原版十字符截断，其余列表保留完整�
     assert.equal(elements(tree, 'name')[0].props.children, horizontal ? '一二三四五六七八九十...' : name);
   }
 });
+
+test('作品管理长按与三点打开同一菜单，复用分享、编辑、置顶和删除行为', async () => {
+  const state = [], requests = [], routes = [];
+  let cursor = 0, share, confirm = false, refreshed = 0;
+  const work = {id: 'work-1', name: '作品', cover: 'work.jpg', accessPasswordEnabled: true};
+  const account = {published: true, home: {id: 'owner', name: '主页', works: [work], categories: [], covers: []}};
+  const taro = {
+    getWindowInfo: () => ({windowWidth: 375}), getStorageSync: () => true,
+    navigateTo: async ({url}) => {routes.push(url);}, showModal: async () => ({confirm}), showToast: async () => {},
+  };
+  const imports = {
+    'react': {useEffect() {}, useRef: value => ({current: value}), useState: initial => {
+      const index = cursor++;
+      if (!(index in state)) state[index] = typeof initial === 'function' ? initial() : initial;
+      return [state[index], value => {state[index] = value;}];
+    }},
+    'react/jsx-runtime': require('react/jsx-runtime'),
+    '@tarojs/components': {Button: 'Button', Image: 'Image', Input: 'Input', ScrollView: 'ScrollView', View: 'View'},
+    '@tarojs/taro': {__esModule: true, default: taro, usePullDownRefresh() {}, useShareAppMessage: fn => {share = fn;}},
+    '../services/api': {api: async (...args) => {requests.push(args);}, session: () => ({token: 'token', homeId: 'owner'})},
+    '../services/profile': {profileFailure: error => {throw error;}},
+    '../../services/profile': {useAccount: () => ({account, retry: () => {refreshed++;}})},
+    '../../components/home': {MediaImage: 'MediaImage'},
+    '../../domain/work-order': {orderedWorks: values => values},
+    './WorkHeader': {default: 'WorkHeader', workHeaderMetrics: () => ({status: 20, menu: {top: 24, height: 32}})},
+  };
+  function run(file) {
+    const exports = {};
+    vm.runInNewContext(compile(file), {exports, require: name => imports[name] || {}});
+    return exports;
+  }
+  const actions = imports['../../components/WorkActions'] = run('src/components/WorkActions.tsx');
+  const Management = run('src/packages/works/manage.tsx').default;
+  function render() {cursor = 0; return Management();}
+  function menu() {
+    const overlay = elements(render(), 'work-do')[0];
+    const component = overlay.props.children[1];
+    return {overlay, items: elements(actions.default(component.props), 'do-item')};
+  }
+  elements(render(), 'dots')[0].props.onClick();
+  const first = menu();
+  first.overlay.props.children[0].props.onClick();
+  elements(render(), 'work-item')[0].props.onLongPress();
+  const {items} = menu();
+  assert.deepEqual(items.map(item => item.props.children), first.items.map(item => item.props.children));
+  assert.deepEqual(items.map(item => item.props.children), ['分享作品', '编辑作品', '置顶作品', '删除作品']);
+  assert.equal(items[0].props.openType, 'share');
+  const shared = share({target: {dataset: {id: work.id}}});
+  assert.equal(shared.path, '/packages/works/detail?home=owner&id=work-1&isShare=1');
+  assert.equal(shared.imageUrl, undefined);
+  items[1].props.onClick();
+  assert.deepEqual(routes, ['/packages/works/create?id=work-1']);
+  items[2].props.onClick();
+  await new Promise(setImmediate);
+  assert.equal(JSON.stringify(requests[0]), JSON.stringify(['/v1/me/works/work-1', 'PATCH', {pinned: true}]));
+  elements(render(), 'work-item')[0].props.onLongPress();
+  menu().items[3].props.onClick();
+  await new Promise(setImmediate);
+  assert.equal(requests.length, 1);
+  confirm = true;
+  elements(render(), 'work-item')[0].props.onLongPress();
+  menu().items[3].props.onClick();
+  await new Promise(setImmediate);
+  assert.deepEqual(requests[1], ['/v1/me/works/work-1', 'DELETE']);
+  assert.equal(refreshed, 2);
+});

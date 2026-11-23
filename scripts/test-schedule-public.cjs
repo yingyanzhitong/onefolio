@@ -156,6 +156,30 @@ const action=(page,name,index=0)=>nodes(page.render()).filter(node=>(node.props.
 const touch=(x,y)=>({touches:[{clientX:x,clientY:y}],preventDefault(){this.prevented=true;}});
 function left(page,id='a') {rowNode(page,id).props.onTouchStart(touch(220,50));rowNode(page,id).props.onTouchMove(touch(70,52));rowNode(page,id).props.onTouchEnd();}
 
+test('地点下方展示结清和新建标记，最近编辑及不接单记录不会触发 NEW',()=>{
+  const now=Date.now(), oneHour=60*60*1000;
+  const recent=new Date(now-oneHour).toISOString();
+  const expired=new Date(now-24*oneHour).toISOString();
+  const future=new Date(now+oneHour).toISOString();
+  const items=[
+    {...swipeRow,id:'settled',isSettle:1,createTime:recent},
+    {...swipeRow,id:'open',isSettle:0,createTime:recent},
+    {...swipeRow,id:'old',isSettle:1,createTime:expired,updateTime:recent},
+    {...swipeRow,id:'legacy',isSettle:0,updateTime:recent},
+    {...swipeRow,id:'future',isSettle:0,createTime:future},
+    {...swipeRow,id:'blocked',status:'blocked',isSettle:0,createTime:recent},
+  ];
+  const page=calendar({items,settings:{}});
+  const marks=id=>nodes(nodes(rowNode(page,id)).find(node=>node.props.className==='agenda-meta'))
+    .filter(node=>['agenda-settled','agenda-new'].includes(node.props.className))
+    .map(node=>node.props.children);
+  assert.deepEqual(marks('settled'),['已结清','NEW']);
+  assert.equal(nodes(rowNode(page,'settled')).find(node=>node.props.className==='agenda-date-main').props.children.length,2);
+  assert.deepEqual(marks('open'),['NEW']);
+  assert.deepEqual(marks('old'),['已结清']);
+  for(const id of ['legacy','future','blocked']) assert.deepEqual(marks(id),[]);
+});
+
 test('左滑展开编辑删除，纵向滚动、短滑、右滑和触摸取消不会误操作',()=>{
   const page=calendar({items:[swipeRow],settings:{}});
   assert.equal(action(page,'agenda-row-edit').props.disabled,true);

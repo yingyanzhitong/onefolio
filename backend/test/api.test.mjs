@@ -2341,6 +2341,48 @@ test("作品裁切封面与原图分别保存，重新编辑保留，换封面�
  changed=await s.request('/v1/me/works/'+id,{method:'PATCH',data:{cutCover:null,coverAspectRatio:null}});assert.equal(changed.status,200);work=(await changed.json()).home.works[0];assert.equal(work.cutCover,'');assert.equal(work.coverAspectRatio,undefined);
 });
 
+test("作品置顶图与封面独立读写，检查图片归属及加密作品保护", async t => {
+  const s = await setup();
+  t.after(() => s.runtime.dispose());
+  const first = await coverUpload(s, "header-body-one");
+  const second = await coverUpload(s, "header-body-two");
+  const header = await coverUpload(s, "header-first");
+  const replacement = await coverUpload(s, "header-second");
+  const foreign = await coverUpload(s, "header-foreign", "image/png", "b");
+  const video = await coverUpload(s, "header-video", "video/mp4");
+  const created = await s.request("/v1/me/works", {method: "POST", data: {
+    name: "独立置顶图", mediaIds: [first, second], coverMediaId: first, headerImageMediaId: header,
+  }});
+  assert.equal(created.status, 201, await created.clone().text());
+  const {work} = await created.json();
+  assert(work.headerImage);
+  assert.notEqual(work.headerImage, work.cover);
+  assert(!work.images.includes(work.headerImage));
+
+  const path = "/v1/me/works/" + work.id;
+  const patch = data => s.request(path, {method: "PATCH", data});
+  const read = async () => (await (await s.request("/v1/me")).json()).home.works.find(item => item.id === work.id);
+  assert.equal((await patch({cover: {url: work.images[1]}})).status, 200);
+  assert.equal((await read()).headerImage, work.headerImage);
+  assert.equal((await patch({headerImageMediaId: replacement})).status, 200);
+  const edited = await read();
+  assert.equal(edited.cover, work.images[1]);
+  assert.notEqual(edited.headerImage, work.headerImage);
+  assert.deepEqual(edited.images, work.images);
+  for (const headerImageMediaId of [foreign, video, "missing"]) {
+    assert.equal((await patch({headerImageMediaId})).status, 400);
+  }
+  assert.equal((await read()).headerImage, edited.headerImage);
+
+  const publicWork = async () => (await (await s.request("/v1/public/homes/a", {token: ""})).json()).works.find(item => item.id === work.id);
+  assert.equal((await publicWork()).headerImage, edited.headerImage);
+  assert.equal((await patch({accessPassword: "Ab12"})).status, 200);
+  assert.equal((await publicWork()).headerImage, undefined);
+  assert.equal((await patch({headerImageMediaId: null})).status, 200);
+  assert.equal((await read()).headerImage, undefined);
+  assert.equal((await read()).cover, edited.cover);
+});
+
 test("裁切封面拒绝越权、未确认文件、视频及任意URL，无效比例不写入作品", async t => {
  const s=await setup({plan:'advanced'});t.after(()=>s.runtime.dispose());const image=await coverUpload(s,'crop-safe'),foreign=await coverUpload(s,'crop-foreign','image/png','b'),pending=await coverUpload(s,'crop-pending','image/png','a',false),video=await coverUpload(s,'crop-video','video/mp4');
  const data={name:'裁切校验',mediaIds:[image]};for(const cutCoverMediaId of [foreign,pending,video,'missing',null,{}])assert.notEqual((await s.request('/v1/me/works',{method:'POST',data:{...data,cutCoverMediaId}})).status,201);
@@ -2558,14 +2600,14 @@ test('自动采用首图的主页封面仍引用，删除作品后保留图片�
  assert.equal((await inspectTenant(s.db,"a",["used_bytes"])).used_bytes,1);assert(s.objects.has('/yingji/published/a/'+id+'.png'));
 });
 
-test('删除混合媒体作品释放独立图片、视频、封面与裁切图，不受业务文字中的UUID影响',async t=>{
- const s=await setup({releaseTenants:'a'});t.after(()=>s.runtime.dispose());const ids=[];for(let i=0;i<5;i++)ids.push(await coverUpload(s,'release-mixed-'+i,i===1?'video/mp4':'image/png'));
+test('删除混合媒体作品释放独立图片、视频、封面、裁切图和置顶图，不受业务文字中的UUID影响',async t=>{
+ const s=await setup({releaseTenants:'a'});t.after(()=>s.runtime.dispose());const ids=[];for(let i=0;i<6;i++)ids.push(await coverUpload(s,'release-mixed-'+i,i===1?'video/mp4':'image/png'));
  await seedHome(s.db,"a",JSON.stringify({...home('a'),covers:['https://media.example.com/other.png']}),{});
- const created=await s.request('/v1/me/works',{method:'POST',data:{name:ids[4],description:ids[4],mediaIds:ids.slice(0,2),coverMediaId:ids[2],cutCoverMediaId:ids[3]}});assert.equal(created.status,201);const work=(await created.json()).work;
+ const created=await s.request('/v1/me/works',{method:'POST',data:{name:ids[5],description:ids[5],mediaIds:ids.slice(0,2),coverMediaId:ids[2],cutCoverMediaId:ids[3],headerImageMediaId:ids[4]}});assert.equal(created.status,201);const work=(await created.json()).work;
  assert.equal((await s.request('/v1/me/works/'+work.id,{method:'DELETE'})).status,200);await runMediaCleanup(s);
  assert.equal((await inspectTenant(s.db,"a",["used_bytes"])).used_bytes,1);
- for(let i=0;i<4;i++)assert(!s.objects.has('/yingji/published/a/'+ids[i]+(i===1?'.mp4':'.png')));
- assert(s.objects.has('/yingji/published/a/'+ids[4]+'.png'));
+ for(let i=0;i<5;i++)assert(!s.objects.has('/yingji/published/a/'+ids[i]+(i===1?'.mp4':'.png')));
+ assert(s.objects.has('/yingji/published/a/'+ids[5]+'.png'));
 });
 
 test('并发删除共用媒体的两个作品，冲突重试后仅释放一次',async t=>{

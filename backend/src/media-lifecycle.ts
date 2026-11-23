@@ -32,6 +32,7 @@ export function workMediaIds(work: HomePage["works"][number]) {
   const urls = [
     work.cover,
     work.cutCover,
+    work.headerImage,
     work.videoUrl,
     ...work.images,
     ...(work.detail?.media || []).flatMap((item) => [item.url, item.poster]),

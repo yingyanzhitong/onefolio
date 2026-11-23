@@ -5,7 +5,7 @@ import {api, session} from "../../services/api";
 export type ScheduleStatus = "confirmed" | "reserved" | "blocked";
 export type TimeSlot = "morning" | "noon" | "afternoon" | "evening" | "all-day" | "specific";
 export type ScheduleContact = {role: string; name: string; phone: string};
-export type Schedule = {onlineBookingId?: string;id?: string | number; customerName: string; phone: string; typeId: string | number; typeName: string; servicePackageId: string | number; servicePackageName: string; servicePlace: string; lat: string; lon: string; startTime: string; isPending: 0 | 1; amount: number; paidAmount: number; unpaidAmount: number; isSettle: 0 | 1; remark: string; remarkImages: string[]; status?: ScheduleStatus; timeSlot?: TimeSlot; company?: string; contacts?: ScheduleContact[]; reservedDays?: number};
+export type Schedule = {onlineBookingId?: string;id?: string | number; createTime?: string; customerName: string; phone: string; typeId: string | number; typeName: string; servicePackageId: string | number; servicePackageName: string; servicePlace: string; lat: string; lon: string; startTime: string; isPending: 0 | 1; amount: number; paidAmount: number; unpaidAmount: number; isSettle: 0 | 1; remark: string; remarkImages: string[]; status?: ScheduleStatus; timeSlot?: TimeSlot; company?: string; contacts?: ScheduleContact[]; reservedDays?: number};
 export type ScheduleType = {id: string | number; name: string; orderNumber?: number};
 export type Settings = {isPublic?: 0 | 1; openSchedule: string; dailySingleQuantity: number; onlineBooking: 0 | 1; cusSessions: {id?: string | number; startTime: string; maxQuantity: number}[]};
 export const root = "/v1/me/schedules";

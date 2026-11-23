@@ -14,7 +14,7 @@ export function ownerHome(home: HomePage): HomePage {return {...home, works: hom
 export function visitorWork(work: StoredWork): Work {
   const visible = ownerWork(work);
   if (!work.accessPasswordHash) return visible;
-  return {...visible, locked: true, cover: "", cutCover: "", images: [], videoUrl: undefined, description: "",
+  return {...visible, locked: true, cover: "", cutCover: "", headerImage: undefined, images: [], videoUrl: undefined, description: "",
     ...(visible.detail ? {detail: {...visible.detail, media: [], videoCover: ""}} : {})};
 }
 export function setWorkPassword(home: HomePage, work: StoredWork, input: unknown) {
