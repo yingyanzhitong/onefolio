@@ -2,6 +2,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { createRuntime } from "./runtime";
+import { processNextImagePreview } from "./image-previews";
 import { cleanup } from "./index";
 import { dispatchReminders } from "./wechat-reminders";
 import {reconcilePayments} from "./virtual-payments";
@@ -12,6 +13,18 @@ export async function runWorker() {
   const shutdown = () => stop.abort();
   process.once("SIGTERM", shutdown);
   process.once("SIGINT", shutdown);
+  // Only one image in memory at a time. Image I/O must not delay reminders.
+  const previews = async () => {
+    while (!stop.signal.aborted) {
+      try {
+        if (await processNextImagePreview(runtime.env)) continue;
+      } catch {
+        console.error(JSON.stringify({event: "worker.preview.failed"}));
+      }
+      await sleep(10_000, undefined, {signal: stop.signal}).catch(() => {});
+    }
+  };
+  const processing = previews();
   let nextCleanup = 0;
   let nextPayments = 0;
   try {
@@ -49,6 +62,8 @@ export async function runWorker() {
   } finally {
     process.removeListener("SIGTERM", shutdown);
     process.removeListener("SIGINT", shutdown);
+    shutdown();
+    await processing;
     await runtime.close();
   }
 }

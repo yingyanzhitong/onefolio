@@ -147,8 +147,10 @@ export async function cleanupReleasedMedia(env: Env) {
     tenant_id: string;
     object_key: string;
     generation: number;
+    expected_size: number;
+    mime: string;
   }>(
-    `SELECT q.upload_id,q.tenant_id,q.object_key,q.generation FROM media_deletions q
+    `SELECT q.upload_id,q.tenant_id,q.object_key,q.generation,u.expected_size,u.mime FROM media_deletions q
     JOIN uploads u ON u.id=q.upload_id AND u.tenant_id=q.tenant_id AND u.object_key=q.object_key
     JOIN tenants t ON t.id=q.tenant_id WHERE q.deleted_at IS NULL AND u.status='complete' AND u.released_at IS NOT NULL
     AND ($1::boolean OR q.tenant_id=ANY($2::text[]) OR t.status='closed' OR q.reason='abandoned-upload')
@@ -169,6 +171,10 @@ export async function cleanupReleasedMedia(env: Env) {
       .run();
     if (!active.meta.changes) continue;
     try {
+      if (row.expected_size > 32 * 1024 ** 2 && row.mime.startsWith("image/")) {
+        await removeObject(env, row.object_key + ".thumb.jpg");
+        await removeObject(env, row.object_key + ".preview.jpg");
+      }
       await removeObject(env, row.object_key);
       await env.DB.prepare(
         "UPDATE media_deletions SET deleted_at=? WHERE upload_id=? AND generation=? AND deleted_at IS NULL",

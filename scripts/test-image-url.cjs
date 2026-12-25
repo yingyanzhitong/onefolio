@@ -36,6 +36,19 @@ for (const file of ["src/domain/image-url.ts", "../onefolio-pc/src/adapters/imag
     assert.equal(imageUrl(imageUrl(signed, 200), watermark), signed + "&imageView2/2/w/200/q/85|" + watermark);
     assert.equal(originalImageUrl(imageUrl(signed, 200)), signed);
   });
+  test(`${file} 大图按尺寸切换签名，保留水印和原图入口`, () => {
+    const thumb = "b".repeat(32), preview = "c".repeat(32);
+    const source = cos + "?sign=original&t=123&of_thumb=" + thumb + "&of_preview=" + preview;
+    const small = cos + ".thumb.jpg?sign=" + thumb + "&t=123";
+    const large = cos + ".preview.jpg?sign=" + preview + "&t=123";
+    assert.equal(imageUrl(source, 150), small + "&imageView2/2/w/150/q/85");
+    assert.equal(imageUrl(source + "?imageView2/2/w/400/q/85&format=webp"), small + "&format=webp&imageView2/2/w/400/q/85");
+    assert.equal(imageUrl(source, 1200), large + "&imageView2/2/w/1200/q/85");
+    const mark = "watermark/2/text/dGVzdA";
+    assert.equal(imageUrl(originalImageUrl(source), mark), large + "&" + mark);
+    assert.equal(imageUrl(source + "&" + mark, 400), small + "&imageView2/2/w/400/q/85|" + mark);
+    assert.equal(originalImageUrl(source + "?imageView2/2/w/400/q/85"), source);
+  });
   test(`${file} 本地文件、data、blob和外部头像保持可访问`, () => {
     for (const source of ["", "/static/a.png", "wxfile://tmp/a.png", "data:image/png;base64,abc", "blob:https://example.com/id", "https://wx.qlogo.cn/avatar/0"])
       assert.equal(imageUrl(source, 200), source);

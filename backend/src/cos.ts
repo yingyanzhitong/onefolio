@@ -93,23 +93,25 @@ export async function signedCosHeaders(env: Pick<Env, "COS_SECRET_ID" | "COS_SEC
   headers.authorization = `q-sign-algorithm=sha1&q-ak=${env.COS_SECRET_ID}&q-sign-time=${keyTime}&q-key-time=${keyTime}&q-header-list=${names.join(";")}&q-url-param-list=${parameters.map(([key]) => key).join(";")}&q-signature=${signature}`;
   return headers;
 }
-async function signedRequest(
+export async function signedRequest(
   env: Env,
   key: string,
   method: string,
   extra: Record<string, string> = {},
+  body?: Uint8Array<ArrayBuffer>,
 ) {
   requireMedia(env);
   const url = new URL(`${origin(env)}/${encodeKey(key)}`);
   const headers = await signedCosHeaders(env, url, method, extra);
   const started = performance.now();
-  const operation = method === "HEAD" ? "verify" : method === "PUT" ? "publish-copy" : "delete";
+  const operation = method === "GET" ? "preview-read" : body ? "preview-write" : method === "HEAD" ? "verify" : method === "PUT" ? "publish-copy" : "delete";
   try {
   const response = await (env.COS_FETCH || fetch)(url, {
     method,
     headers,
+    body,
     redirect: "manual",
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(method === "GET" ? 60000 : 10000),
   });
   observe(env, response.status >= 500 ? "error" : response.status >= 400 ? "warn" : "info", "dependency.cos.completed", {
     dependency: "cos", operation, statusCode: response.status, durationMs: Math.round(performance.now()-started),

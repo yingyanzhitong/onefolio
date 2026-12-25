@@ -8,6 +8,7 @@ import {api, uploadMedia} from "../../services/api";
 import {profileFailure, useAccount} from "../../services/profile";
 import {coverFile} from "../../services/covers";
 import type {HomePage} from "../../types/home";
+import {prepareWorkImages} from "./prepare-images";
 import WorkHeader, {workHeaderMetrics} from "./WorkHeader";
 import {beginWorkPassword, clearWorkPassword, workPasswordPatch} from "./password-draft";
 import {beginWorkCategories, readWorkCategories, clearWorkCategories} from "./category-draft";
@@ -84,14 +85,14 @@ export default function WorkEditor() {
       const remaining = kind === "video" ? (account.plan === "team" ? 5 : 1) - videos.length - channels.length : (account.capabilities.workImageMaxCount || 20)-images.length;
       if (remaining <= 0) {void Taro.showToast({title:kind==="video"?"当前作品已达视频上传上限":"当前作品已达图片上传上限",icon:"none"});return;}
       const selected = await Taro.chooseMedia({count: Math.min(20,remaining), mediaType: [kind], sourceType: ["album"], sizeType: ["original"]});
-      const files = await Promise.all(selected.tempFiles.map(async item => {
+      const chosen = await Promise.all(selected.tempFiles.map(async item => {
         if (kind === "image") return coverFile(item.tempFilePath);
         await Taro.getVideoInfo({src: item.tempFilePath});
         return {path: item.tempFilePath, size: item.size, mime: "video/mp4"};
       }));
-      for (const file of files) {
-        if (file.size > (kind === "video" ? account.capabilities.videoMaxBytes : (account.capabilities.workImageMaxBytes || account.capabilities.imageMaxBytes))) throw Error(kind === "video" ? "视频大小超过当前套餐限制" : "作品图片不能超过30MB");
-      }
+      if (kind === "video" && chosen.some(file => file.size > account.capabilities.videoMaxBytes))
+        throw Error("视频大小超过当前套餐限制");
+      const files = kind === "image" ? await prepareWorkImages(chosen, account.capabilities.workImageMaxBytes) : chosen;
       for (let index = 0; index < files.length; index++) {
         setProgress(Math.floor(index / files.length * 100));
         const uploaded = await uploadMedia(files[index], `${requestKey.current}-${Date.now()}-${index}`, kind === "image" ? "work-image" : undefined, value => setProgress(Math.floor((index + value / 100) / files.length * 100)));
@@ -109,7 +110,9 @@ export default function WorkEditor() {
       let path = original.path;
       // 原版在原生裁切不可用或失败时，继续使用原图作为封面衍生文件。
       try {path=(await Taro.cropImage({src:path,cropScale:"16:9"})).tempFilePath;} catch {}
-      const [file,info]=await Promise.all([coverFile(path),Taro.getImageInfo({src:path})]);
+      const [file] = await prepareWorkImages([await coverFile(path)], account?.capabilities.workImageMaxBytes);
+      if (!file) return;
+      const info = await Taro.getImageInfo({src:file.path});
       setProgress(0);const uploaded=await uploadMedia(file,`${requestKey.current}-crop-${Date.now()}`,"work-image",setProgress);
       setCutCover(uploaded);setCoverAspectRatio(Number((info.width/info.height).toFixed(2)));
     } catch (failure) {profileFailure(failure);}
@@ -128,10 +131,11 @@ export default function WorkEditor() {
       }
       const {tempFiles} = await Taro.chooseMedia({count:1, mediaType:["image"], sourceType:["album"], sizeType:["original"]});
       if (!tempFiles[0]) return;
-      const file = await coverFile(tempFiles[0].tempFilePath);
-      if (file.size > (account.capabilities.workImageMaxBytes || account.capabilities.imageMaxBytes)) throw Error("置顶图超过作品图片大小限制");
+      const [file] = await prepareWorkImages([await coverFile(tempFiles[0].tempFilePath)], account.capabilities.workImageMaxBytes);
+      if (!file) return;
       setProgress(0);
-      setHeaderImage(await uploadMedia(file, `${requestKey.current}-header-${Date.now()}`, "work-image", setProgress));
+      const uploaded = await uploadMedia(file, `${requestKey.current}-header-${Date.now()}`, "work-image", setProgress);
+      setHeaderImage(uploaded);
     } catch (failure) {
       if (!/cancel/i.test((failure as {errMsg?: string}).errMsg || "")) profileFailure(failure);
     } finally {

@@ -38,7 +38,7 @@ services:
     command: [node, --enable-source-maps, .tmp/node/worker.mjs]
     environment: {<<: *runtime, INSTANCE_ID: worker, PGPOOL_MAX: '2'}
     stop_grace_period: 90s
-    mem_limit: 256m
+    mem_limit: 768m
     healthcheck:
       test: [CMD, node, -e, "const fs=require('fs');const age=Date.now()-fs.statSync('/tmp/worker-heartbeat').mtimeMs;if(age>120000)process.exit(1)"]
       interval: 30s

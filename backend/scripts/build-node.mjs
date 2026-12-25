@@ -20,6 +20,7 @@ await build({
     "node-media": "src/node-media.ts",
     logger: "src/logger.ts",
     cos: "src/cos.ts",
+    "image-previews": "src/image-previews.ts",
     "wechat-auth": "src/wechat-auth.ts",
     "home-code": "src/home-code.ts",
     "desktop-wechat": "src/desktop-wechat.ts",

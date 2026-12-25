@@ -18,6 +18,16 @@ function imageParts(source: string) {
 }
 
 function composeImage(parts: NonNullable<ReturnType<typeof imageParts>>, operations: string[]) {
+  // The CDN authenticates each object path separately. Select the matching signature
+  // only when transforming a photo, preserving the original for fullscreen access.
+  const small = operations[0]?.match(/^imageView2\/2\/w\/(\d+)(?:\/|$)/);
+  const variant = small && Number(small[1]) <= 400 ? "thumb" : "preview";
+  const signature = parts.parameters.find(part => part.startsWith("of_" + variant + "="))?.split("=")[1];
+  if (operations.length && signature && /^[a-f0-9]{32}$/.test(signature)) {
+    parts.base += "." + variant + ".jpg";
+    parts.parameters = parts.parameters.filter(part => !/^of_(thumb|preview)=/.test(part))
+      .map(part => part.startsWith("sign=") ? "sign=" + signature : part);
+  }
   const query = [...parts.parameters, ...(operations.length ? [operations.join("|")] : [])].join("&");
   return parts.base + (query ? "?" + query : "") + parts.fragment;
 }

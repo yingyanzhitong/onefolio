@@ -71,7 +71,9 @@ import {
   type Upload,
 } from "./types";
 const MiB = 1024 * 1024;
-const workImageMaxBytes = 100 * MiB;
+const workImageMaxBytes = 32 * MiB;
+// Already published uploads remain valid when editing existing works.
+const storedWorkImageMaxBytes = 100 * MiB;
 function workImageLimit(tenant: Tenant) {
   const home = JSON.parse(tenant.home_json) as HomePage;
   return home.memberStatus === 0 || home.memberStatus === 5 ? 20 : tenant.plan === "basic" ? 150 : 300;
@@ -224,7 +226,8 @@ async function reserveUpload(request: Request, env: Env, tenant: Tenant) {
   if (max === 0)
     throw new ApiError(403, "VIDEO_NOT_IN_PLAN", input.purpose === "home-video" ? "上传视频为会员专属服务，请开通后使用" : "当前套餐仅支持外链视频");
   if (size > max)
-    throw new ApiError(413, "FILE_TOO_LARGE", `单个文件不能超过${max / MiB}MB`);
+    throw new ApiError(413, "FILE_TOO_LARGE", input.purpose === "work-image"
+      ? "单张作品图片不能超过32MB，请压缩后上传" : `单个文件不能超过${max / MiB}MB`);
   let upload = await env.DB.prepare(
     "SELECT * FROM uploads WHERE tenant_id=? AND request_key=?",
   )
@@ -422,7 +425,7 @@ async function changeWorkHeaderImage(env: Env, tenant: Tenant, work: HomePage["w
   }
   const [file] = await mediaByIds(env, tenant, [mediaId]);
   requireValue(file.mime.startsWith("image/"), "作品置顶图必须是图片");
-  requireValue(file.expected_size <= workImageMaxBytes, "作品图片不能超过100MB");
+  requireValue(file.expected_size <= storedWorkImageMaxBytes, "作品图片不能超过100MB");
   work.headerImage = file.url!;
 }
 async function changeWorkMedia(env: Env, tenant: Tenant, work: HomePage["works"][number], input: Record<string, unknown>) {
@@ -444,7 +447,7 @@ async function changeWorkMedia(env: Env, tenant: Tenant, work: HomePage["works"]
     const ref = reference as {mediaId?: unknown; url?: unknown};
     if (typeof ref.mediaId === "string") {
       const file = files.find(item=>item.id===ref.mediaId)!;
-      if (file.mime.startsWith("image/")) requireValue(file.expected_size <= workImageMaxBytes, "作品图片不能超过100MB");
+      if (file.mime.startsWith("image/")) requireValue(file.expected_size <= storedWorkImageMaxBytes, "作品图片不能超过100MB");
       else requireValue(!cover && file.expected_size <= videoLimits[tenant.plan] && videoLimits[tenant.plan] > 0, "视频超过当前套餐限制");
       return {id:file.id,type:file.mime.startsWith("image/") ? 0 as const : 1 as const,url:file.url!};
     }
@@ -547,7 +550,7 @@ async function createWork(request: Request, env: Env, tenant: Tenant) {
     home = JSON.parse(tenant.home_json) as HomePage,
     videos = files.filter((file) => file.mime.startsWith("video/")), images = files.filter(file => file.mime.startsWith("image/"));
   requireValue(images.length <= workImageLimit(tenant), `作品最多${workImageLimit(tenant)}张图片`);
-  if (files.some(file => file.mime.startsWith("image/") && file.expected_size > workImageMaxBytes))
+  if (files.some(file => file.mime.startsWith("image/") && file.expected_size > storedWorkImageMaxBytes))
     throw new ApiError(413, "FILE_TOO_LARGE", "作品图片不能超过100MB");
   requireValue(
     videos.length <= (tenant.plan === "team" ? 5 : 1),
@@ -559,7 +562,7 @@ async function createWork(request: Request, env: Env, tenant: Tenant) {
   if (input.coverMediaId !== undefined) {
     [coverFile] = await mediaByIds(env, tenant, [input.coverMediaId]);
     requireValue(coverFile.mime.startsWith("image/"), "作品封面必须是已上传图片");
-    if (coverFile.expected_size > workImageMaxBytes)
+    if (coverFile.expected_size > storedWorkImageMaxBytes)
       throw new ApiError(413, "FILE_TOO_LARGE", "作品图片不能超过100MB");
   }
   requireValue(home.works.length < 100, "联调版最多100个作品");

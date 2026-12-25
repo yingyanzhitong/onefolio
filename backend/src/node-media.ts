@@ -31,6 +31,19 @@ export async function signMediaResponse(data: unknown, path: string, bearer: str
   }
   if ((!homeId || !/^[a-zA-Z0-9_-]{1,80}$/.test(homeId)) && !guideResponse && !adminResponse && !collaborationResponse && !followAvatars && !legacyResponse && !systemResponse) return data;
   const visitorAvatars = ["/v1/me/visitors", "/v1/me/visitor-blocks"].includes(path.split("?")[0]);
+  // Resolve readiness once per response. Keep the original URL as the saved media identity.
+  const ready = new Set<string>();
+  if (signCdn && homeId && env.DB) {
+    const keys = new Set<string>();
+    for (const [key] of content.matchAll(/yingji\/published\/[\w-]+\/[a-f0-9-]{36}\.(?:jpg|png|webp)/g))
+      if (key.startsWith(`yingji/published/${homeId}/`)) keys.add(key);
+    if (keys.size) {
+      const rows = await env.DB.query<{object_key: string}>(
+        `SELECT object_key FROM uploads WHERE tenant_id=$1 AND object_key=ANY($2::text[])
+         AND status='complete' AND released_at IS NULL AND preview_ready_at IS NOT NULL`, [homeId, [...keys]]);
+      for (const row of rows.results) ready.add(row.object_key);
+    }
+  }
   const cache = new Map<string, string>();
   return JSON.parse(JSON.stringify(data, function(this: {id?: unknown; ownerId?: unknown}, _key, value) {
     if (typeof value !== "string") return value;
@@ -59,9 +72,11 @@ export async function signMediaResponse(data: unknown, path: string, bearer: str
     if (cache.has(value)) return cache.get(value);
     if (signCdn) {
       const timestamp = String(Math.floor(Date.now()/1000));
-      const query = url.search.slice(1).split("&").filter(part => part && !/^(?:q-[^=]+|sign|t)=/i.test(part)).join("&");
-      const signature = createHash("md5").update(env.CDN_AUTH_KEY! + url.pathname + timestamp).digest("hex");
-      const signed = `${env.CDN_BASE_URL.replace(/\/$/, "")}${url.pathname}?${query ? query + "&" : ""}sign=${signature}&t=${timestamp}${url.hash}`;
+      const query = url.search.slice(1).split("&").filter(part => part && !/^(?:q-[^=]+|sign|t|of_thumb|of_preview)=/i.test(part)).join("&");
+      const sign = (suffix: string) => createHash("md5").update(env.CDN_AUTH_KEY! + url.pathname + suffix + timestamp).digest("hex");
+      const variants = ready.has(url.pathname.slice(1))
+        ? `&of_thumb=${sign(".thumb.jpg")}&of_preview=${sign(".preview.jpg")}` : "";
+      const signed = `${env.CDN_BASE_URL.replace(/\/$/, "")}${url.pathname}?${query ? query + "&" : ""}sign=${sign("")}&t=${timestamp}${variants}${url.hash}`;
       cache.set(value, signed); return signed;
     }
     const now = Math.floor(Date.now()/1000), time = `${now-30};${now+3600}`;

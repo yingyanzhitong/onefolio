@@ -658,12 +658,12 @@ export async function desktopRequest(
         !/^(url|picUrl|coverUrl|cutUrl|logoUrl|imageUrl|videoUrl|poster|cover|images)$/.test(
           key,
         ) ||
-        !value.includes("q-signature=")
+        !/[?&](?:q-signature|of_thumb|of_preview)=/.test(value)
       )
         return value;
       const url = new URL(value);
       for (const name of [...url.searchParams.keys()])
-        if (name.startsWith("q-")) url.searchParams.delete(name);
+        if (name.startsWith("q-") || ["sign", "t", "of_thumb", "of_preview"].includes(name)) url.searchParams.delete(name);
       return url.href;
     }),
   );
