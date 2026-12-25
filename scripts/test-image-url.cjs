@@ -44,7 +44,11 @@ for (const file of ["src/domain/image-url.ts", "../onefolio-pc/src/adapters/imag
     assert.equal(imageUrl(source, 150), small + "&imageView2/2/w/150/q/85");
     assert.equal(imageUrl(source + "?imageView2/2/w/400/q/85&format=webp"), small + "&format=webp&imageView2/2/w/400/q/85");
     assert.equal(imageUrl(source, 1200), large + "&imageView2/2/w/1200/q/85");
+    const resize = "imageView2/2/w/2048/h/2048/q/85";
+    assert.equal(imageUrl(source, resize), large + "&" + resize);
+    assert.equal(originalImageUrl(source), source);
     const mark = "watermark/2/text/dGVzdA";
+    assert.equal(imageUrl(source + "&" + mark, resize), large + "&" + resize + "|" + mark);
     assert.equal(imageUrl(originalImageUrl(source), mark), large + "&" + mark);
     assert.equal(imageUrl(source + "&" + mark, 400), small + "&imageView2/2/w/400/q/85|" + mark);
     assert.equal(originalImageUrl(source + "?imageView2/2/w/400/q/85"), source);

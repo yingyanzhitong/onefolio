@@ -1,4 +1,5 @@
-import {imageUrl, originalImageUrl} from "../../domain/image-url";
+import {imageUrl} from "../../domain/image-url";
+import {WorkPhotoViewer, type PhotoViewerHandle} from "./WorkPhotoViewer";
 import {useEffect, useRef, useState} from "react";
 import {useRefreshOnShow} from "../../services/use-refresh-on-show";
 import {Button, Image, Input, Label, ScrollView, Video, View} from "@tarojs/components";
@@ -75,6 +76,7 @@ function WorkAccessPassword({home, work, shared, onUnlock}: {home: HomePage; wor
 }
 
 function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassword, onLocked}: {initialHome: HomePage; initialWork: Work; shared: boolean; ownerPreview: boolean; accessPassword?: string; onLocked: () => void}) {
+  const viewer = useRef<PhotoViewerHandle>(null);
   const [home, setHome] = useState(initialHome), [work, setWork] = useState(initialWork);
   const [layout, setLayout] = useState<0 | 1 | 2>(initialWork.detail?.layout || 0), [limit, setLimit] = useState(11);
   const [liked, setLiked] = useState(false), [refreshing, setRefreshing] = useState(false), [expanded, setExpanded] = useState(false), [overflow, setOverflow] = useState(false);
@@ -156,11 +158,9 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
   }
   function preview(url: string) {
     if (!work.detail?.imageSavingAllowed && ["mac", "windows", "linux"].includes(Taro.getDeviceInfo().platform)) return;
-    const original = (source: string) => workImage(originalImageUrl(source), "", home.watermarkSuffix);
-    const urls = [...new Set(media.filter(item => item.type === 0).map(item => original(item.url)))];
-    const current = original(url);
-    if (!urls.includes(current)) urls.unshift(current);
-    void Taro.previewImage({current, urls, showmenu: work.detail?.imageSavingAllowed === true}).catch(() => notice("预览失败，请重试"));
+    const urls = [...new Set(media.filter(item => item.type === 0).map(item => item.url))];
+    if (!urls.includes(url)) urls.unshift(url);
+    viewer.current?.open(urls, urls.indexOf(url));
   }
   async function contact() {
     try {
@@ -208,5 +208,7 @@ function WorkDetail({initialHome, initialWork, shared, ownerPreview, accessPassw
         <View className="work-visite">{work.detail?.showViewCount && <View className="visite-num"><Image src="/static/show/eye-icon.png" />{work.detail.viewCount}</View>}{(work.detail?.showCreatedAt ?? Boolean(work.date)) && <View className="work-time">{work.date}</View>}</View><View className="split" /><Contact home={home} showContact={false} singleTheme /><View className="bottom-placeholder" />
       </ScrollView>{actions()}
     </View>}
+    <WorkPhotoViewer ref={viewer} watermark={home.watermarkSuffix} allowSave={work.detail?.imageSavingAllowed === true}
+      top={status} bottom={safeBottom} />
   </View>;
 }
