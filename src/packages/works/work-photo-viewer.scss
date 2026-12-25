@@ -8,6 +8,11 @@
   .work-lightbox-bar {position: absolute; left: 0; right: 0; z-index: 2; text-align: center; line-height: 88rpx; font-size: 28rpx; pointer-events: none;}
   .work-lightbox-close {position: absolute; left: 12rpx; width: 88rpx; height: 88rpx; font-size: 56rpx;}
   &.is-open .work-lightbox-close {pointer-events: auto;}
+  .work-lightbox-status {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+    background: rgba(16,18,22,.85); color: #fff; padding: 0 36rpx; border-radius: 44rpx;
+    font-size: 28rpx; line-height: 84rpx; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
   .work-lightbox-original {
     position: absolute; left: 50%; transform: translateX(-50%); z-index: 2;
     padding: 0 34rpx; line-height: 76rpx; border-radius: 40rpx; font-size: 28rpx;
